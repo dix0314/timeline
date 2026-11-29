@@ -209,11 +209,11 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 .mline { position: relative; flex: 1 1 auto; min-width: 0; height: 52px; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
 .mtrack { position: absolute; inset: 0; will-change: transform; }
-.ln { position: absolute; top: 24.5px; height: 2px; border-radius: 1px; font-style: normal; }
+.ln { position: absolute; top: 24.5px; height: 2px; opacity: .45; border-radius: 1px; font-style: normal; }
 .ln.dash { background: repeating-linear-gradient(90deg, #d4d4dc 0 3px, transparent 3px 6px) !important; }   /* 지난 달 ~ 이번 달: 촘촘한 회색 점선 */
 .ms { position: absolute; top: 20px; width: 58px; margin-left: -29px; padding: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 5px; }
 .ms .dot { position: relative; z-index: 1; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--c); transition: transform .2s, background .2s; font-style: normal; }
-.ms span { font: 700 9.5px/1 var(--font-body); color: color-mix(in srgb, var(--c) 45%, #b4b4be); white-space: nowrap; transition: color .2s; }
+.ms span { font: 700 9px/1 var(--font-body); color: color-mix(in srgb, var(--c) 45%, #b4b4be); white-space: nowrap; transition: color .2s; }
 .ms.now .dot { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 3px #fff, 0 0 0 4.2px var(--c); }
 .ms.now span { color: var(--c); }
 .ms.on .dot { background: var(--c); box-shadow: none; transform: scale(1.45); animation: mlPulse 2.08s linear infinite; }   /* 고른 달: 꽉 찬 큰 원 + TIMELINE 진행 중 점처럼 퍼지는 원 */
@@ -259,7 +259,7 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 .cday.sel { background: var(--hot); }
 .cday.sel .cnum, .cday.sel .cmon { color: #fff; }
 /* 11월 · TODAY : 같은 글꼴·크기·위치 */
-.cmon { position: absolute; top: 5px; left: 0; right: 0; text-align: center; font: 800 8px/1 var(--font-num); letter-spacing: .4px; text-indent: .4px; color: var(--rose); }
+.cmon { position: absolute; top: 5px; left: 0; right: 0; text-align: center; font: 800 9px/1 var(--font-num); letter-spacing: .4px; text-indent: .4px; color: var(--rose); }
 .cday.today .cmon { color: var(--hot); }
 .cday.today.sel .cmon { color: #fff; }
 .cday.past .cmon { color: #e6e6ea; }
@@ -296,7 +296,7 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 .tab.dbtn { font-family: var(--font-body); font-weight: 600; }   /* "11. 24 화": 에스코어드림 Bold (6Bold) */
 .tab.active { background: var(--hot); color: #fff; }
 
-main { max-width: var(--maxw); margin: 0 auto; padding: env(safe-area-inset-top) 16px calc(var(--navh) + 14px + env(safe-area-inset-bottom)); }   /* 아래: 떠 있는 메뉴 바만큼 비움 */
+main { max-width: var(--maxw); margin: 0 auto; padding: env(safe-area-inset-top) 16px calc(var(--navh) + 7px + env(safe-area-inset-bottom)); }   /* 아래: 떠 있는 메뉴 바만큼 비움 */
 main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO MORE KEY EVENTS)일 때 그 아래 여백도 절반 */
 .loading { text-align: center; color: var(--sub); padding: 60px 0; font: 600 13px var(--font-num); letter-spacing: 1px; }
 
@@ -455,7 +455,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .elt, .lct { text-box: trim-both cap alphabetic; }   /* 글꼴마다 다른 위아래 여백을 잘라 글자 자체를 가운데로 */
 .eline { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(196, 80, 106, .07); }
 /* 카드 안 내용: 알약 · 이름 · 소요 시간 칩을 한 줄로, 카드 세로 가운데 */
-.evbody { position: absolute; top: 0; bottom: 0; left: calc(var(--gut) + 6px); right: 0; padding: 0 18px 0 0; display: flex; align-items: center; gap: 6px; }
+.evbody { position: absolute; top: 0; bottom: 0; left: calc(var(--gut) + 6px); right: 0; padding: 0 9px 0 0; display: flex; align-items: center; gap: 6px; }
 .ev.narrow .evbody { left: 12px; padding-right: 6px; }
 .evname {
   flex: 1 1 auto; min-width: 0; margin-top: 0; padding-left: 8px; border-left: 2px dotted var(--dotline);
@@ -473,7 +473,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .ev.one .elab.first { top: 50%; transform: translateY(-50%); }
 .ev:not(.one) .evbody { bottom: auto; height: var(--slot); align-items: center; }   /* 30분 넘는 카드: 첫 줄(시작 시각 줄) 가운데에 이름 · 칩 */
 /* 소요 시간 칩 (BASIC): 이름 오른쪽 끝 · 시계 + "1시간" (다음 날로 이어지면 시계 대신 "다음 날로" 심볼) */
-.lenchip { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 20px; padding: 0 8px 0 7px; border-radius: 999px; line-height: 1;
+.lenchip { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 20px; padding: 0 6px 0 5px; border-radius: 999px; line-height: 1;
   box-shadow: inset 0 0 0 1px #f2a3b6; background: rgba(255, 255, 255, .55); color: #e0426a; font: 600 10.5px/1 var(--font-body); white-space: nowrap; }
 .lenchip svg { display: block; width: 11px; height: 11px; flex: none; }
 .lenchip .lct { display: block; }
@@ -653,7 +653,8 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .kband .kcap { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; min-height: 0; z-index: 2; pointer-events: none; }
 .kband .kcap .kln-t { flex: 0 1 auto; max-width: calc(var(--kh) * 16 / 9 - 22px); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-.kband .kcap .kln-rule { opacity: .85; }
+.kband .kb-dd { flex: none; margin: 0 0 10.5px 8px; color: #e8305c; }   /* D-DAY: 사진 바로 오른쪽 · 이름 줄 높이 */
+.daycard.today .kband .kb-dd { color: #c8103f; }
 .klink { position: absolute; top: 6px; right: 6px; }
 .klink .lbtn { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #e8305c; box-shadow: 0 2px 6px -2px rgba(0, 0, 0, .35); }
 .klink .lbtn .lico { width: 14px; height: 14px; }
@@ -663,12 +664,14 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .kln { display: flex; align-items: center; gap: 8px; min-height: 22px; color: #e8305c; }
 .kln + .kln { margin-top: 3px; }
 /* 왕관: 기본 일정 점 자리(왼쪽 0 ~ 8px)에 · 이름은 일정 이름과 같은 20px 에서 시작 */
-.kln-ic { flex: none; width: 12px; height: 12px; margin: 0 1px 0 0;   /* 왕관: 일정 점 세로줄 · 이름은 일정 글자 세로줄과 같은 x */
+.kln-ic { flex: none; width: 12px; height: 12px; margin: 0 2.5px 0 -1.5px;   /* 왕관: 일정 점 세로줄 · 이름은 일정 글자 세로줄과 같은 x */
   background: currentColor; font-style: normal;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 7.5l5 4.2L12 4l4.5 7.7 5-4.2-2 11H4.5z'/%3E%3Crect x='4.5' y='19.6' width='15' height='2.4' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 7.5l5 4.2L12 4l4.5 7.7 5-4.2-2 11H4.5z'/%3E%3Crect x='4.5' y='19.6' width='15' height='2.4' rx='1'/%3E%3C/svg%3E") center / contain no-repeat; }
 .kln-t { min-width: 0; font: 700 12.5px/1.3 var(--font-body); word-break: keep-all; overflow-wrap: anywhere; }   /* 일정 이름과 같은 크기 · 굵게 */
-.kln-rule { flex: 1 1 auto; min-width: 14px; height: 1px; background: linear-gradient(90deg, currentColor, color-mix(in srgb, currentColor 35%, transparent)); opacity: .7; font-style: normal; }   /* 이름 끝에서 D-DAY 까지 이어짐 (끝으로 갈수록 옅게) */
+.kln-rule { position: relative; flex: 1 1 auto; min-width: 14px; height: 1.5px; margin-right: 3px; border-radius: 1px; font-style: normal;
+  background: linear-gradient(90deg, color-mix(in srgb, currentColor 12%, transparent), color-mix(in srgb, currentColor 70%, transparent)); }   /* 이름 쪽은 옅게 → D-DAY 쪽으로 진하게 */
+.kln-rule::after { content: ''; position: absolute; right: -3px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: currentColor; }   /* 끝 점: D-DAY 를 가리킴 */
 .kln-dd { flex: none; font: 400 11px/1 var(--font-cal); letter-spacing: .6px; }
 .kln .lbtn { width: 22px; height: 22px; margin: -2px -3px -2px -2px; color: inherit; }
 .kln .lbtn .lico { width: 16px; height: 16px; }
@@ -1404,8 +1407,8 @@ body.theme-red .tabs .tab.dbtn.active { background: linear-gradient(135deg, #ff4
 body.theme-lv .tabs .tab.dbtn.active { background: linear-gradient(120deg, #7cc04a 0%, #3fa48a 40%, #7357e6 100%); text-shadow: 0 1px 1px rgba(30, 20, 80, .3); }   /* 특별한 날: 연두 → 보라 */
 body.theme-lv .tabs .tab.dbtn.active .dbt { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; -webkit-text-fill-color: #fff; }
 /* 날짜 버튼 안: 요일은 작은 동그라미 배지 */
-.tabs .dbtn { gap: 7px; }
-.tabs .dbt { gap: 6px; }
+.tabs .dbtn { gap: 5px; padding: 0 9px !important; }
+.tabs .dbt { gap: 4px; }
 .tabs .dbw { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%;
   background: rgba(255, 255, 255, .26); font: 700 11px/1 var(--font-title); text-shadow: none; }
 .tabs .tab.dbtn.active .dbw { background: #fff; color: #ec2d5f; }
@@ -1426,8 +1429,8 @@ body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-co
   background: linear-gradient(135deg, #ff5f86, #ec2d5f); color: #fff; font: 400 10.5px/1 var(--font-cal); letter-spacing: .5px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 10px -5px rgba(200, 20, 70, .6); }
 .cb-today .cbt-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); font-style: normal; }
-.cb-today.here { opacity: 1; background: #fff0f4; color: #ec2d5f; box-shadow: inset 0 0 0 1px #ffc6d4; }
-.cb-today.here .cbt-dot { background: #ec2d5f; box-shadow: 0 0 0 2px rgba(236, 45, 95, .18); }
+.cb-today.here { opacity: 1; background: #f0f0f3; color: #9d9da8; box-shadow: inset 0 0 0 1px #e2e2e8; }   /* 이미 이번 달: 회색 */
+.cb-today.here .cbt-dot { background: #b4b4be; box-shadow: 0 0 0 2px rgba(150, 150, 165, .18); }
 .cb-today:active { transform: scale(.94); }
 /* 달력 아래 여백: 반으로 */
 .cal { padding-bottom: 6px; }
@@ -1438,3 +1441,28 @@ body.pbg .daykey { background: var(--pbg); box-shadow: 0 6px 14px -9px color-mix
 body.pbg .daykey .evtitle { color: #26222a; }
 body.pbg.pbg-dark .daykey .evtitle { color: #fff; }
 body.pbg .daykey .lbtn { background: rgba(255, 255, 255, .85); color: #26222a; }
+
+/* ---------- UNTIL (일정 끝): FROM 과 반대 방향 · 차가운 남색 ----------
+   · 선: 왼쪽은 투명하게 시작해 오른쪽으로 진해짐 (FROM 은 왼쪽 점에서 시작해 옅어짐)
+   · 태그: 오른쪽에 붙고 75% 폭 · 왼쪽 끝이 > 모양으로 파임 (FROM 은 오른쪽 끝)
+   · 끝: 태그 오른쪽 끝에 흰 테두리 동그라미 = 여기서 끝 */
+.ev.untilln { z-index: 3; pointer-events: none; --ul: #4b55c4; --ull: #9aa3ee; --ult: #4b55c4; }   /* 다른 일정 카드 위로 지나감 (지금 시각 선처럼) — 겹친 일정 안의 마감도 보임 */
+.ev.untilln .elab.first { top: .5px; color: var(--ult); z-index: 2; }
+.ev.untilln .elab.first .elt { position: relative; z-index: 0; }
+.ev.untilln .elab.first .elt-s { position: absolute; left: 0; top: 0; z-index: -1; color: #fff; -webkit-text-stroke: 4px #fff; text-box: trim-both cap alphabetic; white-space: nowrap; }
+.ul-line { position: absolute; left: 6px; right: 12px; top: 13.5px; height: 2px; border-radius: 1px; font-style: normal;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ull) 0%, transparent) 0%, var(--ull) 30%, var(--ul) 100%); }
+.ul-tag { position: absolute; right: 6px; top: 3.5px; height: 22px; width: calc((100% - var(--gut) - 6px) * .75); box-sizing: border-box;
+  pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; padding: 0 26px 0 18px; border-radius: 0 11px 11px 0; background: var(--ul); color: #fff;
+  -webkit-mask: linear-gradient(#000, #000) right / calc(100% - 13px) 100% no-repeat, var(--ulwing) left / 14px 22px no-repeat;
+  mask: linear-gradient(#000, #000) right / calc(100% - 13px) 100% no-repeat, var(--ulwing) left / 14px 22px no-repeat; }
+.ev.untilln { --ulwing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cpath d='M14 0H3.4Q0.4 0 1.8 2.7L5.4 9.4Q6.2 11 5.4 12.6L1.8 19.3Q0.4 22 3.4 22H14Z'/%3E%3C/svg%3E"); }
+.ul-tag b { flex: 1 1 auto; min-width: 0; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .7); font: 500 12.5px/16px var(--font-body); -webkit-text-stroke: .3px currentColor;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ul-end { position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2.5px var(--ul); font-style: normal; }
+.ul-end::after { content: ''; position: absolute; inset: 3.5px; border-radius: 50%; background: var(--ul); }
+.ev.untilln.past { --ul: #c9c9d2; --ull: #dedee4; --ult: #b8b8c2; }
+.ev.untilln.past .ul-tag b { text-decoration: line-through; }
+.ev.untilln.saving { opacity: .6; }
+body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ull: #9fd6c8; --ult: #2f8f7a; }   /* 특별한 날: 청록 */

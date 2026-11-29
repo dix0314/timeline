@@ -298,13 +298,14 @@ function calcSegs(key) {
   out.sort(function (x, y) { return x.s - y.s || (y.e - y.s) - (x.e - x.s); });
 
   // FROM: 카드 대신 그 시각의 가로선 + 깃발 태그 (높이는 한 칸 · 다른 일정과 나란히 놓지 않고 맨 아래)
-  out.forEach(function (g) { if (g.ev.kind === "in") g.ve = Math.min(1440, g.s + 30); });
+  //  · UNTIL(일정 끝)도 같은 방식: 그 시각의 가로선 + 오른쪽 태그 (FROM 과 반대 방향)
+  out.forEach(function (g) { if (g.ev.kind === "in" || g.ev.kind === "out") g.ve = Math.min(1440, g.s + 30); });
 
   // 겹치는 일정은 옆으로 나란히 (FROM 은 빼고 맨 아래에 깔아 둠)
   var cols = [], cluster = [], clusterEnd = -1;
   function close() { cluster.forEach(function (g) { g.n = cols.length; }); cols = []; cluster = []; }
   out.forEach(function (g) {
-    if (g.ev.kind === "in") { g.col = 0; g.n = 1; return; }
+    if (g.ev.kind === "in" || g.ev.kind === "out") { g.col = 0; g.n = 1; return; }
     g.ve = Math.min(1440, Math.max(g.e, g.s + 30));
     if (g.s >= clusterEnd) close();
     var c = 0;
@@ -1324,14 +1325,45 @@ function photoBg(img) {
   } catch (e) { out = null; }
   return (pbgCache[key] = out);
 }
+// 사진의 핵심 색: 사진 전체를 색상(hue) 12칸으로 나눠 "많이 쓰였고 + 또렷한" 칸을 고름 → { h, s, l }
+//  · 획(TIMELINE 사진 둘레) · 날짜 화면 핵심 일정 상자 색이 이 색을 씀
+var pkeyCache = {};
+function photoKey(img) {
+  var key = img.src;
+  if (key in pkeyCache) return pkeyCache[key];
+  var out = null;
+  try {
+    var N = 32, c = document.createElement("canvas");
+    c.width = N; c.height = N;
+    var g = c.getContext("2d");
+    g.drawImage(img, 0, 0, N, N);
+    var d = g.getImageData(0, 0, N, N).data, bins = [];
+    for (var i = 0; i < 12; i++) bins.push({ w: 0, s: 0, l: 0, x: 0, y: 0 });
+    for (var p = 0; p < d.length; p += 4) {
+      var r = d[p] / 255, gg = d[p + 1] / 255, b = d[p + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, dd = mx - mn;
+      if (dd < .08 || l < .12 || l > .94) continue;               // 회색 · 너무 어둡거나 밝은 픽셀은 빼고
+      var s = dd / (1 - Math.abs(2 * l - 1)), h;
+      if (mx === r) h = ((gg - b) / dd) % 6; else if (mx === gg) h = (b - r) / dd + 2; else h = (r - gg) / dd + 4;
+      h = (h * 60 + 360) % 360;
+      var w = s * s, k = bins[Math.floor(h / 30) % 12];               // 또렷할수록 무게를 더 줌
+      k.w += w; k.s += s * w; k.l += l * w;
+      k.x += Math.cos(h * Math.PI / 180) * w; k.y += Math.sin(h * Math.PI / 180) * w;
+    }
+    var top = bins.reduce(function (a, b2) { return b2.w > a.w ? b2 : a; });
+    if (top.w > .5) out = { h: Math.round((Math.atan2(top.y, top.x) * 180 / Math.PI + 360) % 360), s: top.s / top.w, l: top.l / top.w };
+  } catch (e) { out = null; }
+  return (pkeyCache[key] = out);
+}
 // 날짜 화면: 첫 핵심 일정 사진의 대표 색으로 바탕을 옅게 (사진이 없거나 TIMELINE 이면 흰 바탕)
 //  · 핵심 일정 상자는 사진의 배경색(가장자리 평균)으로 칠함 — 어두우면 글자는 흰색
 function tintDay() {
   var img = state.view !== "TIMELINE" && $("main").querySelector(".daykey img.thumb"), b = document.body;
   if (!img) { b.classList.remove("ptint", "pbg"); return; }
   var apply = function () {
-    var bg = photoBg(img);
-    if (bg) { b.style.setProperty("--pbg", bg.css); b.classList.add("pbg"); b.classList.toggle("pbg-dark", bg.dark); }
+    // 핵심 일정 상자: 사진의 핵심 색을 밝은 파스텔로 (없으면 가장자리 배경색)
+    var pk = photoKey(img), bg = photoBg(img);
+    if (pk) { b.style.setProperty("--pbg", "hsl(" + pk.h + " " + Math.round(Math.min(85, Math.max(45, pk.s * 100))) + "% 87%)"); b.classList.add("pbg"); b.classList.remove("pbg-dark"); }
+    else if (bg) { b.style.setProperty("--pbg", bg.css); b.classList.add("pbg"); b.classList.toggle("pbg-dark", bg.dark); }
     else b.classList.remove("pbg", "pbg-dark");
     var t = photoTint(img), m = t && /hsl\((\d+)/.exec(t);
     if (!m) { b.classList.remove("ptint"); return; }
@@ -1706,14 +1738,15 @@ function dowCls(k) {
 function kbandHtml(pic) {
   return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
     (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>" +
-    '<div class="kln kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + '</span><i class="kln-rule"></i>' +
-    (pic.dday ? '<span class="kln-dd bng">' + esc(pic.dday) + "</span>" : "") + "</div></div>";
+    (pic.dday ? '<span class="kln-dd kb-dd bng">' + esc(pic.dday) + "</span>" : "") +
+    '<div class="kln kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + "</span></div></div>";
 }
 // TIMELINE 사진 둘레 획: 사진의 포인트 색(없으면 배경색)으로
 function tintKeys() {
   $("main").querySelectorAll(".kph img.thumb").forEach(function (img) {
     var apply = function () {
-      var t = photoTint(img), bg = photoBg(img), c = t ? t.replace("92%, 78%", "70%, 62%") : bg && bg.css;
+      var pk = photoKey(img), bg = photoBg(img);
+      var c = pk ? "hsl(" + pk.h + " " + Math.round(Math.min(90, Math.max(55, pk.s * 100))) + "% 58%)" : bg && bg.css;   // 사진 둘레 획: 핵심 색을 또렷하게
       if (c) img.closest(".kph").style.setProperty("--kst", c);
     };
     if (img.complete && img.naturalWidth) apply(); else img.addEventListener("load", apply, { once: true });
@@ -1869,6 +1902,12 @@ function cardHtml(g, isToday, nm, list) {
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
       '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + "</span></div>";
+  }
+  // UNTIL (시간표): FROM 과 반대 — 왼쪽에서 옅게 시작해 진해지는 선 → 오른쪽에 붙은 태그(왼쪽이 > 모양으로 파임) → 끝에 체크 깃발 점
+  if (kind === "out" && !list) {
+    return '<div class="ev k-out untilln' + (past ? " past" : "") + (e.saving ? " saving" : "") + '" style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px" data-edit="' + e.id + '">' +
+      '<i class="ul-line"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
+      '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="ul-end"></i></span></div>';
   }
   // 알약: (나란히 놓인 칸이면 시작 시각) · 대기 표시 · FROM/UNTIL · 시간 미정 — 이름 오른쪽 끝에는 소요 시간 칩 (BASIC)
   var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.delPending ? '<span class="dwait"><i></i>삭제 대기중</span>' : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
