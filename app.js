@@ -501,6 +501,9 @@ function updateStatus() {
   $("tabs").classList.toggle("sync", !!state.loading);
 }
 
+// 요약 화면 FROM / UNTIL 칩 아이콘: 시작 = 깃발 · 끝 = 정지 동그라미
+var ICON_KFROM = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>';
+var ICON_KUNTIL = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/></svg>';
 var ICON_CHEV_L = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
 var ICON_CHEV_R = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
 var ICON_LIST = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>';
@@ -769,8 +772,14 @@ function goToday() {
   setTimeout(function () {
     if (!state.calOpen) return;
     setCal(false);
+    state.keepScroll = null;
     selectView(todayKey());
     renderTabs();
+    // 날짜 → 날짜로 넘어오면 보던 스크롤을 지키므로, 여기서 지금 시각 줄로 직접 옮김
+    requestAnimationFrame(function () {
+      var n = document.querySelector("#main .nowline");
+      if (n) n.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
   }, away ? 520 : 60);
 }
 function goPage(to) {
@@ -1145,7 +1154,7 @@ function fixDigits(root) {
     while ((t = walker.nextNode())) {
       // 색이 흐르는 글자(.flowt)는 나누지 않음 — 나누면 휴대폰에 따라 글자가 안 보일 수 있음
       if (/\d/.test(t.nodeValue) && !(t.parentNode.classList && t.parentNode.classList.contains("n")) &&
-        !(t.parentNode.closest && t.parentNode.closest(".flowt, .lvt, .bng"))) nodes.push(t);
+        !(t.parentNode.closest && t.parentNode.closest(".flowt, .lvt, .bng, .fromln .elab, .untilln .elab"))) nodes.push(t);
     }
     nodes.forEach(function (node) {
       var wrap = document.createElement("span");
@@ -1179,6 +1188,7 @@ function renderPage() {
   ringCards();
   tintDay();
   tintKeys();
+  joinKeys();
 
   // 날짜를 바꿨을 때만 옆으로 미끄러지는 효과 (자동 새로고침 때는 그대로)
   var m = $("main");
@@ -1739,8 +1749,20 @@ function kbandHtml(pic) {
   return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
     (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>" +
     (pic.dday ? '<span class="kln-dd kb-dd bng">' + esc(pic.dday) + "</span>" : "") +
-    '<div class="kln kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + "</span></div></div>";
+    '<div class="kln kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + '</span><i class="kc-rule"></i></div></div>';
 }
+// TIMELINE: 왕관 → 아래 일정 첫 점까지 세로선 길이를 카드마다 재서 맞춤 (--kj: 이름 줄 아래 · --kjp: 사진 이름 줄 아래)
+function joinKeys() {
+  $("main").querySelectorAll(".daycard").forEach(function (c) {
+    var d = c.querySelector(".dets .det");
+    if (!d) return;
+    var dot = d.getBoundingClientRect().top + 9;                      // 첫 일정 점 가운데
+    var kl = c.querySelector(".klines .kln:last-child"), kc = c.querySelector(".kcap");
+    if (kl) c.style.setProperty("--kj", Math.max(0, Math.round(dot - kl.getBoundingClientRect().bottom)) + "px");
+    if (kc) c.style.setProperty("--kjp", Math.max(0, Math.round(dot - kc.getBoundingClientRect().bottom)) + "px");
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.view === "TIMELINE") joinKeys(); });   // 글꼴이 늦게 오면 높이가 바뀌므로 한 번 더
 // TIMELINE 사진 둘레 획: 사진의 포인트 색(없으면 배경색)으로
 function tintKeys() {
   $("main").querySelectorAll(".kph img.thumb").forEach(function (img) {
@@ -1898,22 +1920,23 @@ function cardHtml(g, isToday, nm, list) {
   var nm2 = esc(e.name);
   // FROM (시간표): 그 시각에 점 + 가로선, 선 위에 깃발 태그 "🏳 이름 부터" — 태그만 눌림 (선 위 빈 곳은 일정 추가)
   if (kind === "in" && !list) {
-    return '<div class="ev k-in fromln' + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px" data-edit="' + e.id + '">' +
+    return '<div class="ev k-in fromln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px" data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
       '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + "</span></div>";
   }
   // UNTIL (시간표): FROM 과 반대 — 왼쪽에서 옅게 시작해 진해지는 선 → 오른쪽에 붙은 태그(왼쪽이 > 모양으로 파임) → 끝에 체크 깃발 점
   if (kind === "out" && !list) {
-    return '<div class="ev k-out untilln' + (past ? " past" : "") + (e.saving ? " saving" : "") + '" style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px" data-edit="' + e.id + '">' +
-      '<i class="ul-line"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
+    return '<div class="ev k-out untilln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (e.saving ? " saving" : "") + '" style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px" data-edit="' + e.id + '">' +
+      '<i class="ul-line"></i><i class="ul-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="ul-end"></i></span></div>';
   }
   // 알약: (나란히 놓인 칸이면 시작 시각) · 대기 표시 · FROM/UNTIL · 시간 미정 — 이름 오른쪽 끝에는 소요 시간 칩 (BASIC)
   var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.delPending ? '<span class="dwait"><i></i>삭제 대기중</span>' : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
-    (kind !== "norm" && !e.delPending ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
+    (kind !== "norm" && !e.delPending && !list ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
-  var chip = kind === "norm" && !narrow && !e.delPending ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>" : "";
+  var chip = kind === "norm" && !narrow && !e.delPending ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>"
+    : list && kind !== "norm" && !e.delPending ? '<span class="lenchip lc-' + kind + '">' + (kind === "in" ? ICON_KFROM : ICON_KUNTIL) + '<span class="lct">' + kindLabel(kind) + "</span></span>" : "";
   var body = pills + '<span class="evname">' + nm2 + "</span>" + chip;   // 한 줄 · 카드 세로 가운데
 
   return '<div class="ev k-' + kind + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.delPending ? " delwait" : "") + (e.saving ? " saving" : "") +

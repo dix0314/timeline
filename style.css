@@ -461,7 +461,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
   flex: 1 1 auto; min-width: 0; margin-top: 0; padding-left: 8px; border-left: 2px dotted var(--dotline);
   font: 500 12.5px/20px var(--font-body); color: var(--ink);   /* 날짜 화면 일정 이름 (에스코어드림 5Medium) */
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  position: relative; top: .75px;   /* 에스코어드림 한글이 살짝 위에 그려져서 → 시간 글자 · 칩 글자와 가운데를 맞춤 */
+  position: relative; top: 2px;   /* 에스코어드림 한글이 살짝 위에 그려져서 → 시간 글자(1 AM)와 같은 선에 오도록 아래로 */
   -webkit-text-stroke: .3px currentColor;   /* 정말 살짝만 두껍게 */
 }
 .endpill .nxd { display: inline-block; vertical-align: 0; margin-right: 3px; }
@@ -473,9 +473,9 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .ev.one .elab.first { top: 50%; transform: translateY(-50%); }
 .ev:not(.one) .evbody { bottom: auto; height: var(--slot); align-items: center; }   /* 30분 넘는 카드: 첫 줄(시작 시각 줄) 가운데에 이름 · 칩 */
 /* 소요 시간 칩 (BASIC): 이름 오른쪽 끝 · 시계 + "1시간" (다음 날로 이어지면 시계 대신 "다음 날로" 심볼) */
-.lenchip { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 20px; padding: 0 6px 0 5px; border-radius: 999px; line-height: 1;
+.lenchip { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 1px; height: 20px; padding: 0 6px 0 5px; border-radius: 999px; line-height: 1;
   box-shadow: inset 0 0 0 1px #f2a3b6; background: rgba(255, 255, 255, .55); color: #e0426a; font: 600 10.5px/1 var(--font-body); white-space: nowrap; }
-.lenchip svg { display: block; width: 11px; height: 11px; flex: none; }
+.lenchip svg { display: block; width: 11px; height: 11px; flex: none; margin-right: -1px; }
 .lenchip .lct { display: block; }
 .ev.live .lenchip { background: #fff; box-shadow: inset 0 0 0 1px var(--hot); }
 .ev.m-imp .lenchip { box-shadow: inset 0 0 0 1px #efc65a; color: #b37f00; background: rgba(255, 255, 255, .7); }
@@ -650,12 +650,12 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
    · 왕관은 점 세로줄 (사진 바깥) · 가는 선은 이름 끝에서 사진 밖 D-DAY 까지 */
 .kshade { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; font-style: normal;
   background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .62)); }
-.kband .kcap { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; min-height: 0; z-index: 2; pointer-events: none; }
+.kband .kcap { position: absolute; left: 0; width: calc(14px + var(--kh) * 16 / 9 + 4px); bottom: 8px; margin: 0; min-height: 0; z-index: 2; pointer-events: none; }   /* 사진 오른쪽 끝(+4px)까지 → 점선이 D-DAY 바로 앞에서 끝남 */
 .kband .kcap .kln-t { flex: 0 1 auto; max-width: calc(var(--kh) * 16 / 9 - 22px); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-.kband .kb-dd { flex: none; margin: 0 0 10.5px 8px; color: #e8305c; }   /* D-DAY: 사진 바로 오른쪽 · 이름 줄 높이 */
+.kband .kb-dd { flex: none; margin: 0 0 10.5px 6px; color: #e8305c; }   /* D-DAY: 사진 바로 오른쪽 · 이름 줄 높이 */
 .daycard.today .kband .kb-dd { color: #c8103f; }
-.klink { position: absolute; top: 6px; right: 6px; }
+.klink { position: absolute; top: 6px; right: 6px; z-index: 2; }
 .klink .lbtn { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #e8305c; box-shadow: 0 2px 6px -2px rgba(0, 0, 0, .35); }
 .klink .lbtn .lico { width: 14px; height: 14px; }
 /* 핵심 일정 이름: 알약 대신 별 + 이름 + 옅어지는 선 + D-DAY (사진이 없는 날도 같은 모양, 날짜 줄 아래) */
@@ -1442,27 +1442,73 @@ body.pbg .daykey .evtitle { color: #26222a; }
 body.pbg.pbg-dark .daykey .evtitle { color: #fff; }
 body.pbg .daykey .lbtn { background: rgba(255, 255, 255, .85); color: #26222a; }
 
-/* ---------- UNTIL (일정 끝): FROM 과 반대 방향 · 차가운 남색 ----------
-   · 선: 왼쪽은 투명하게 시작해 오른쪽으로 진해짐 (FROM 은 왼쪽 점에서 시작해 옅어짐)
-   · 태그: 오른쪽에 붙고 75% 폭 · 왼쪽 끝이 > 모양으로 파임 (FROM 은 오른쪽 끝)
-   · 끝: 태그 오른쪽 끝에 흰 테두리 동그라미 = 여기서 끝 */
-.ev.untilln { z-index: 3; pointer-events: none; --ul: #4b55c4; --ull: #9aa3ee; --ult: #4b55c4; }   /* 다른 일정 카드 위로 지나감 (지금 시각 선처럼) — 겹친 일정 안의 마감도 보임 */
+/* ---------- UNTIL (일정 끝): "선이 멈추는 끝" ----------
+   · FROM: 꽉 찬 점 → 선 → 배너 → 선이 오른쪽으로 계속 이어지며 옅어짐 (시작)
+   · UNTIL: 빈 동그라미 → 선 → 시간 → 선 → 남색 배너에서 딱 멈춤 (배너 뒤로 선 없음) · 배너 오른쪽 끝은 둥글고 정지 마크 */
+.ev.untilln { z-index: 3; pointer-events: none; --ul: #4b55c4; --ult: #4b55c4; }   /* 다른 일정 카드 위로 지나감 (지금 시각 선처럼) */
 .ev.untilln .elab.first { top: .5px; color: var(--ult); z-index: 2; }
 .ev.untilln .elab.first .elt { position: relative; z-index: 0; }
 .ev.untilln .elab.first .elt-s { position: absolute; left: 0; top: 0; z-index: -1; color: #fff; -webkit-text-stroke: 4px #fff; text-box: trim-both cap alphabetic; white-space: nowrap; }
-.ul-line { position: absolute; left: 6px; right: 12px; top: 13.5px; height: 2px; border-radius: 1px; font-style: normal;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--ull) 0%, transparent) 0%, var(--ull) 30%, var(--ul) 100%); }
-.ul-tag { position: absolute; right: 6px; top: 3.5px; height: 22px; width: calc((100% - var(--gut) - 6px) * .75); box-sizing: border-box;
+.ul-dot { position: absolute; left: 8px; top: 9.5px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 2.5px solid var(--ul); font-style: normal; z-index: 1; }   /* 빈 동그라미 */
+.ul-line { position: absolute; left: 13px; top: 13.5px; height: 2px; width: calc(var(--gut) - 6px); border-radius: 1px; background: var(--ul); font-style: normal; }   /* 동그라미 → 배너 앞까지만 */
+.ul-tag { position: absolute; left: calc(var(--gut) - 3px); top: 3.5px; height: 22px; width: calc((100% - var(--gut) - 6px) * .75 + 9px); box-sizing: border-box;
   pointer-events: auto; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 5px; padding: 0 26px 0 18px; border-radius: 0 11px 11px 0; background: var(--ul); color: #fff;
-  -webkit-mask: linear-gradient(#000, #000) right / calc(100% - 13px) 100% no-repeat, var(--ulwing) left / 14px 22px no-repeat;
-  mask: linear-gradient(#000, #000) right / calc(100% - 13px) 100% no-repeat, var(--ulwing) left / 14px 22px no-repeat; }
-.ev.untilln { --ulwing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cpath d='M14 0H3.4Q0.4 0 1.8 2.7L5.4 9.4Q6.2 11 5.4 12.6L1.8 19.3Q0.4 22 3.4 22H14Z'/%3E%3C/svg%3E"); }
+  display: inline-flex; align-items: center; gap: 5px; padding: 0 28px 0 9px; border-radius: 4px 11px 11px 4px; background: var(--ul); color: #fff;
+  box-shadow: 0 4px 10px -6px color-mix(in srgb, var(--ul) 70%, transparent); }
 .ul-tag b { flex: 1 1 auto; min-width: 0; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .7); font: 500 12.5px/16px var(--font-body); -webkit-text-stroke: .3px currentColor;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ul-end { position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2.5px var(--ul); font-style: normal; }
-.ul-end::after { content: ''; position: absolute; inset: 3.5px; border-radius: 50%; background: var(--ul); }
-.ev.untilln.past { --ul: #c9c9d2; --ull: #dedee4; --ult: #b8b8c2; }
+.ul-end { position: absolute; right: 4px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #fff; font-style: normal; }   /* 정지 마크: 흰 동그라미 안 네모 */
+.ul-end::after { content: ''; position: absolute; left: 5px; top: 5px; width: 6px; height: 6px; border-radius: 1.5px; background: var(--ul); }
+.ev.untilln.past { --ul: #c9c9d2; --ult: #b8b8c2; }
 .ev.untilln.past .ul-tag b { text-decoration: line-through; }
 .ev.untilln.saving { opacity: .6; }
-body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ull: #9fd6c8; --ult: #2f8f7a; }   /* 특별한 날: 청록 */
+body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특별한 날: 청록 */
+
+/* 요약 화면 FROM · UNTIL 칩: 1시간 칩과 같은 모양 · 색만 (FROM 분홍 / UNTIL 남색) */
+.lenchip.lc-in { color: #e8466f; box-shadow: inset 0 0 0 1px #f6b9c8; background: #fff5f7; }
+.lenchip.lc-out { color: #4b55c4; box-shadow: inset 0 0 0 1px #c3c8f3; background: #f5f6ff; }
+.lenchip.lc-in .lct, .lenchip.lc-out .lct { font: 700 10px/1 var(--font-num); letter-spacing: .3px; }
+.lenchip.lc-in svg, .lenchip.lc-out svg { margin-right: 1px; }
+.ev.past .lenchip.lc-in, .ev.past .lenchip.lc-out { color: #b8b8c2; box-shadow: inset 0 0 0 1px #e3e3e8; background: #f6f6f8; }
+
+/* ---------- TIMELINE 핵심 일정 (v42) ----------
+   · 왕관: 이름 글자와 세로 가운데를 맞춤 (왕관 그림이 글자보다 1.5px 아래에 그려져서 올림)
+   · 사진 위 이름 뒤: 흰 반투명 점선이 D-DAY 앞까지
+   · 왕관 ↔ 아래 일정: 기본 일정 점끼리 잇는 세로선과 같은 선으로 이어 줌 (왕관 둘레는 살짝 비움) */
+.kln-ic { transform: translateY(-1.5px); }
+.kc-rule { flex: 1 1 auto; min-width: 10px; height: 0; border-top: 1.5px dotted rgba(255, 255, 255, .6); font-style: normal; }
+.kln { position: relative; }
+.kln::before, .kln::after { content: none; position: absolute; left: 3px; width: 2px; border-radius: 1px; background: var(--tlline); pointer-events: none; }
+.daycard.today .kln::before, .daycard.today .kln::after { background: #fff; }
+/* 아래로: 왕관 밑에서 다음 줄(또는 아래 일정 첫 점)까지 */
+.klines .kln:not(:last-child)::before { content: ''; top: calc(50% + 6px); bottom: -3px; }
+.daycard:has(.dets .det) .klines .kln:last-child::before { content: ''; top: calc(50% + 6px); bottom: calc(-1 * var(--kj, 38px)); }
+/* 위에서: 앞줄에서 내려온 선을 왕관 위까지 */
+.klines .kln + .kln::after { content: ''; top: 0; height: calc(50% - 8px); }
+.khead + .klines .kln:first-child::after { content: ''; top: 0; height: calc(50% - 8px); }
+/* 사진 위 이름 줄: 사진 아래로 → 다음 이름 줄 또는 아래 일정 */
+.khead:has(+ .klines) .kcap::before { content: ''; top: calc(50% + 6px); bottom: -18px; }
+.daycard:has(.dets .det) .khead:has(+ .dets) .kcap::before { content: ''; top: calc(50% + 6px); bottom: calc(-1 * var(--kjp, 42px)); }
+.kband .kcap::before { background: var(--tlline); }
+
+/* 오늘 카드의 핵심 일정: 사진 둘레가 은은하게 빛나고 사진 위로 빛이 한 번씩 지나감 · 사진 없는 줄은 이름에 빛이 흐름 */
+.daycard.today .kph { animation: kGlow 2.6s ease-in-out infinite; }
+@keyframes kGlow {
+  0%, 100% { box-shadow: 0 0 0 2px var(--kst, #fff), 0 0 0 3.5px rgba(255, 255, 255, .9), 0 0 0 0 color-mix(in srgb, var(--kst, #ff5a7a) 0%, transparent), 0 6px 14px -10px rgba(30, 20, 40, .5); }
+  50% { box-shadow: 0 0 0 2px var(--kst, #fff), 0 0 0 3.5px rgba(255, 255, 255, .9), 0 0 14px 4px color-mix(in srgb, var(--kst, #ff5a7a) 55%, transparent), 0 6px 14px -10px rgba(30, 20, 40, .5); }
+}
+.daycard.today .kph::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .38) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%; animation: kSheen 3.6s ease-in-out infinite; }
+@keyframes kSheen { 0% { background-position: 150% 0; } 55%, 100% { background-position: -60% 0; } }
+.daycard.today .klines .kln-t {
+  background: linear-gradient(100deg, currentColor 40%, color-mix(in srgb, currentColor 30%, #fff) 50%, currentColor 60%) no-repeat; background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: kSheen 3.6s ease-in-out infinite; }
+.daycard.today .klines .kln-ic { animation: kCrown 2.6s ease-in-out infinite; }
+@keyframes kCrown { 0%, 100% { transform: translateY(-1.5px) scale(1); } 50% { transform: translateY(-2.5px) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .daycard.today .kph, .daycard.today .kph::after, .daycard.today .klines .kln-t, .daycard.today .klines .kln-ic { animation: none; } }
+
+/* FROM · UNTIL 시각에 분이 있으면(11:30 PM) 글자가 길어 왼쪽 점을 덮음 → 점과 점에서 나오는 짧은 선은 숨김 */
+.ev.fromln.lng .fl-dot, .ev.untilln.lng .ul-dot { display: none; }
+.ev.untilln.lng .ul-line { left: calc(var(--gut) - 12px); width: 10px; }   /* 시간 글자 → 배너 사이 짧은 선만 */
+.ev.fromln.lng .fl-line { left: calc(var(--gut) - 10px); }
