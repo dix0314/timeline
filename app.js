@@ -64,8 +64,7 @@ var MEMO_SLOTS = 3;
 var CACHE_KEY = "rundown_cache_v4", IMG_KEY = "rundown_img_v1";
 // FROM: 진행 · 종료 판정은 60분짜리 일정처럼
 var FROM_LIVE = 60;
-var ICON_FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5h11l-2.2 3.8L16 12H5"/></svg>';
-var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+var ICON_CLOCK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';   // 시계 (길이 칩) — 한 곳에서만 선언
 var LIVE_FLOW_MS = 2500, NEXT_FLOW_MS = 5000;   // 글자 색이 한 바퀴 흐르는 시간 (CSS --flow 와 같게)
 var DAYS_EN = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 var DAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
@@ -185,7 +184,6 @@ function calPageOf(k) {
 // 고를 수 있는 날짜: 오늘부터 끝없이 (지난 날은 제외)
 function isDayKey(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) && v >= todayKey(); }
 function tabParts(k) { var d = new Date(keyMs(k)); return { md: pad(d.getMonth() + 1) + ". " + pad(d.getDate()), w: DAYS_KO[d.getDay()] }; }
-function tabName(k) { var d = new Date(keyMs(k)); return pad(d.getMonth() + 1) + ". " + pad(d.getDate()) + " " + DAYS_KO[d.getDay()]; }
 function dateParts(ms) {
   var d = new Date(ms);
   return { y: d.getFullYear(), m: pad(d.getMonth() + 1), d: pad(d.getDate()), dow: d.getDay() };
@@ -501,13 +499,9 @@ function updateStatus() {
   $("tabs").classList.toggle("sync", !!state.loading);
 }
 
-// 요약 화면 FROM / UNTIL 칩 아이콘: 시작 = 깃발 · 끝 = 정지 동그라미
-var ICON_KFROM = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>';
-var ICON_KUNTIL = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none"/></svg>';
 var ICON_CHEV_L = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
 var ICON_CHEV_R = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
 var ICON_LIST = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>';
-var ICON_REFRESH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
 
 // 화살표: 넘어갈 날이 특별한 날이면 연두·보라, 일요일 · 빨간 날이면 빨강으로 살짝 물듦
 function arrowTint(k) { return !k ? "" : isLv(k) ? " a-lv" : isRed(k) ? " a-red" : ""; }
@@ -728,11 +722,6 @@ var ML_START = new Date(2026, 10, 1);                            // 2026년 11�
 var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"];                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
 function yearCol(y) { return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
 // 색을 어둡게 (f: 남길 밝기 비율)
-function shade(hex, f) {
-  var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
-  function c(v) { return ("0" + Math.round(v * f).toString(16)).slice(-2); }
-  return "#" + c(r) + c(g) + c(b);
-}
 // 역 하나의 색: 2026년 11월 앞 = 회색 / 지난 달 = 그 해 색을 어둡게 / 이번 달부터 = 그 해 색
 function mlCol(p) {
   var mo = calMonth(p);
@@ -824,7 +813,6 @@ $("tabs").addEventListener("click", function (e) {
   if (t.hasAttribute("data-act")) {
     state.calOpen = false;
     var a = t.getAttribute("data-act");
-    if (a === "refresh") load(true);
     if (a === "hide") {
       state.hideEmpty = !state.hideEmpty;
       try { localStorage.setItem("hideEmpty", state.hideEmpty ? "1" : "0"); } catch (err) {}
@@ -1146,7 +1134,7 @@ document.addEventListener("click", function (e) {
 }, true);
 
 // 날짜·시간 숫자를 한 글자씩 같은 폭 상자에 넣음 (글꼴과 상관없이 정렬 고정)
-var FIXED_NUM = ".tab, .dch, .evdate, .dday, .gut, .elab, .tm, .endpill, .nowline > span, #mmSub";
+var FIXED_NUM = ".tab, .dch, .evdate, .dday, .gut, .elab, .tm, .nowline > span, #mmSub";
 function fixDigits(root) {
   root.querySelectorAll(FIXED_NUM).forEach(function (el) {
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
@@ -1458,7 +1446,38 @@ function saveImgs() {
   var keep = {};
   if (state.all) state.all.events.forEach(function (e) { if (imgCache[e.img]) keep[e.img] = imgCache[e.img]; });
   imgCache = keep;
-  try { localStorage.setItem(IMG_KEY, JSON.stringify(keep)); } catch (e) {}
+  try { localStorage.setItem(IMG_KEY, JSON.stringify(keep)); }
+  catch (e) { shrinkImgs(keep); }                            // 저장 공간이 모자라면 큰 사진만 줄여서 다시 저장
+}
+// 큰 사진(300KB 넘음)을 긴 변 1000px 로 줄여서 저장 — 화면에 보이는 크기(약 750px)보다 커서 선명함은 그대로
+//  · 줄인 결과가 더 크면 원본 유지 · 픽셀 그림도 뭉개지지 않게 정수 배율로만 줄임
+function shrinkImgs(keep) {
+  var urls = Object.keys(keep).filter(function (u) { return keep[u].length > 300000; }), left = urls.length;
+  function done() {
+    if (--left > 0) return;
+    try { localStorage.setItem(IMG_KEY, JSON.stringify(keep)); } catch (e) {}
+  }
+  if (!left) return;
+  urls.forEach(function (u) {
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var big = Math.max(im.naturalWidth, im.naturalHeight), k = Math.ceil(big / 1000);
+        if (k > 1) {
+          var c = document.createElement("canvas");
+          c.width = Math.round(im.naturalWidth / k); c.height = Math.round(im.naturalHeight / k);
+          var g = c.getContext("2d");
+          g.imageSmoothingEnabled = !/png|gif/i.test(keep[u].slice(5, 20));   // PNG · GIF(대개 그림 · 픽셀 그림)는 픽셀 그대로
+          g.drawImage(im, 0, 0, c.width, c.height);
+          var d = c.toDataURL(/jpe?g/i.test(keep[u].slice(5, 20)) ? "image/jpeg" : "image/webp", .88);
+          if (d.length < keep[u].length) { keep[u] = d; if (imgCache[u]) imgCache[u] = d; }
+        }
+      } catch (e) {}
+      done();
+    };
+    im.onerror = done;
+    im.src = keep[u];
+  });
 }
 document.addEventListener("error", function (e) {
   var t = e.target;
@@ -1928,16 +1947,16 @@ function cardHtml(g, isToday, nm, list) {
 
   var nm2 = esc(e.name);
   // FROM (시간표): 그 시각에 점 + 가로선, 선 위에 깃발 태그 "🏳 이름 부터" — 태그만 눌림 (선 위 빈 곳은 일정 추가)
-  var lnPos = list ? 'style="height:' + SLOT + 'px"' : 'style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px"';
+  var lnPos = 'style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px"';
   if (kind === "in" && !list) {
-    return '<div class="ev k-in fromln' + (list ? " inlist" : "") + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
+    return '<div class="ev k-in fromln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
       '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + "</span></div>";
   }
   // UNTIL (시간표): FROM 과 반대 — 왼쪽에서 옅게 시작해 진해지는 선 → 오른쪽에 붙은 태그(왼쪽이 > 모양으로 파임) → 끝에 체크 깃발 점
   if (kind === "out" && !list) {
-    return '<div class="ev k-out untilln' + (list ? " inlist" : "") + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
+    return '<div class="ev k-out untilln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       '<i class="ul-line"></i><i class="ul-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="ul-end"></i></span></div>';
   }
@@ -2456,7 +2475,6 @@ function mainPt(ed) {
 
 // ----- 창 그리기 -----
 var ICON_CAL = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
-var ICON_CLOCK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 var ICON_PLAY = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10.5 9l4 3-4 3z" fill="currentColor"/></svg>';
 var ICON_STOP = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5" fill="currentColor" fill-opacity=".25"/></svg>';   // 종료: 깃발
 var PK_PREV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
