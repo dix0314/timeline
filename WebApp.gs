@@ -24,6 +24,59 @@ const WEB_DAYS = 3660;    // 오늘부터 약 10년치 일정을 불러옴 (달�
 const MEMO_SLOTS = 3;
 const WEB_DEFAULT_DURATIONS = ["FROM", "30m", "60m", "90m", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "UNTIL"];
 
+// 주소를 브라우저로 그냥 열면: 작동 확인 글자만 (화면은 GitHub 앱에 있음 · 여기서 화면을 내보내지 않음)
+function doGet() {
+  return ContentService.createTextOutput(WEB_TITLE + " 서버 작동 중");
+}
+
+// -------------------------------------------------------------
+// 앱 → 서버 요청 (GitHub 앱의 callApi)
+//  · 본문: { key: 비밀 키, fn: 함수 이름, args: [인자...] }
+//  · 답: { ok: true, data: 결과 } / { ok: false, error: "이유", auth: 키 문제면 true }
+//  · 아래 목록에 있는 함수만 부를 수 있음 (그 밖의 함수는 이름을 알아도 못 부름)
+// -------------------------------------------------------------
+function doPost(e) {
+  let out;
+  try {
+    const req = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    webCheckKey_(req.key);
+    const api = {
+      getAll: getAll, saveEvent: saveEvent, saveMemo: saveMemo, setMemoDone: setMemoDone,
+      setHoliday: setHoliday, setLvDay: setLvDay, getImages: getImages
+    };
+    if (!Object.prototype.hasOwnProperty.call(api, req.fn)) throw new Error("알 수 없는 요청이에요.");
+    out = { ok: true, data: api[req.fn].apply(null, Array.isArray(req.args) ? req.args : []) };
+  } catch (err) {
+    out = { ok: false, error: String((err && err.message) || err), auth: !!(err && err.auth) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// 비밀 키 확인 (스크립트 속성 API_KEY 와 같아야 함)
+function webCheckKey_(key) {
+  const real = PropertiesService.getScriptProperties().getProperty("API_KEY");
+  let err = "";
+  if (!real) err = "서버에 앱 키가 없어요. 시트 메뉴 [RUNDOWN] → 앱 키 보기 를 한 번 눌러 주세요.";
+  else if (typeof key !== "string" || key.length !== real.length) err = "앱 키가 맞지 않아요.";
+  else {
+    let diff = 0;                                              // 글자마다 다 비교 (맞는 자리 수로 키를 짐작하지 못하게)
+    for (let i = 0; i < real.length; i++) diff |= key.charCodeAt(i) ^ real.charCodeAt(i);
+    if (diff) err = "앱 키가 맞지 않아요.";
+  }
+  if (err) { const e = new Error(err); e.auth = true; throw e; }
+}
+
+// 앱 키 만들기 (이미 있으면 그대로) — renew: true 면 새로 만들어서 예전 키는 못 쓰게
+function webApiKey_(renew) {
+  const props = PropertiesService.getScriptProperties();
+  let key = props.getProperty("API_KEY");
+  if (!key || renew) {
+    key = Utilities.getUuid().replace(/-/g, "");               // 32자리 무작위
+    props.setProperty("API_KEY", key);
+  }
+  return key;
+}
+
 // 문서 잠금 안에서 실행 (저장 함수 공통)
 function webLocked_(fn) {
   const lock = LockService.getDocumentLock();

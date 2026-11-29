@@ -1,12 +1,16 @@
 // TIMELINE 앱 서비스 워커 — 아이콘을 누르면 바로 열리게
-//  · 앱 화면 파일(index.html · 아이콘): 기기에 저장해 둔 걸 바로 보여 주고, 뒤에서 새 버전을 받아 둠
-//    → GitHub 에서 index.html 을 고치면 "그다음 번" 실행부터 반영됨
-//  · 글꼴(구글 폰트 · 에스코어드림): 한 번 받으면 계속 기기에 저장된 걸 씀
+//  · 앱 화면 파일(index.html · style.css · app.js · 아이콘): 기기에 저장해 둔 걸 바로 보여 주고, 뒤에서 새 버전을 받아 둠
+//    → GitHub 에서 파일을 고치면 "그다음 번" 실행부터 반영됨
+//    → style.css / app.js 를 고칠 때는 index.html 의 ?v= 숫자를 올리면 화면 · 동작이 항상 같은 버전끼리 맞춰짐
+//  · 글꼴(구글 폰트 · 에스코어드림 · 세방고딕): 한 번 받으면 계속 기기에 저장된 걸 씀
+//    → SHELL 버전을 올려도 글꼴은 다시 받지 않음
 //  · 일정 데이터(script.google.com)는 저장하지 않고 항상 서버에서 받음
-const SHELL = "timeline-shell-v7";
+const SHELL = "timeline-shell-v8";
 const FONTS = "timeline-fonts-v1";
-const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
+const FILES = ["./", "index.html", "style.css?v=33", "app.js?v=33", "manifest.json",
+  "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
+const LOCAL_FONT_RE = /\.(woff2?|ttf|otf)$/i;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -25,8 +29,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;                       // 서버 요청(POST)은 그대로 통과
   const url = new URL(req.url);
 
-  // 글꼴: 저장본 먼저, 없으면 받아서 저장
-  if (FONT_HOSTS.includes(url.hostname)) {
+  // 글꼴: 저장본 먼저, 없으면 받아서 저장 (외부 글꼴 + 저장소에 올린 세방고딕)
+  if (FONT_HOSTS.includes(url.hostname) || (url.origin === location.origin && LOCAL_FONT_RE.test(url.pathname))) {
     e.respondWith(
       caches.open(FONTS).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
         if (res.ok || res.type === "opaque") c.put(req, res.clone());
@@ -37,9 +41,12 @@ self.addEventListener("fetch", (e) => {
   }
 
   // 앱 파일: 저장본을 바로 주고, 뒤에서 새로 받아 저장 (인터넷이 없어도 열림)
+  //  · 페이지 주소(./?...)는 뒤의 ?... 를 무시하고 찾음
+  //  · style.css?v= · app.js?v= 는 숫자까지 맞아야 함 → 새 index.html 이 옛 app.js 와 섞이지 않음
   if (url.origin === location.origin) {
+    const nav = req.mode === "navigate";
     e.respondWith(
-      caches.open(SHELL).then((c) => c.match(req, { ignoreSearch: true }).then((hit) => {
+      caches.open(SHELL).then((c) => c.match(req, { ignoreSearch: nav }).then((hit) => {
         const fresh = fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
         if (hit) { e.waitUntil(fresh); return hit; }
         return fresh;
