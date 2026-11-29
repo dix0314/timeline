@@ -5,9 +5,9 @@
 //  · 글꼴(구글 폰트 · 에스코어드림 · 세방고딕): 한 번 받으면 계속 기기에 저장된 걸 씀
 //    → SHELL 버전을 올려도 글꼴은 다시 받지 않음
 //  · 일정 데이터(script.google.com)는 저장하지 않고 항상 서버에서 받음
-const SHELL = "timeline-shell-v11";
+const SHELL = "timeline-shell-v12";
 const FONTS = "timeline-fonts-v1";
-const FILES = ["./", "index.html", "style.css?v=36", "app.js?v=36", "manifest.json",
+const FILES = ["./", "index.html", "style.css?v=37", "app.js?v=37", "manifest.json",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
 const LOCAL_FONT_RE = /\.(woff2?|ttf|otf)$/i;

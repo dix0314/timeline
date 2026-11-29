@@ -589,47 +589,63 @@ function calTitle(pg) {
 //  · 달력을 열 때: 전체를 차례로 씀
 //  · "2026. 11 - 12" → "2026. 12": "11 -" 은 사라지고 뒤의 "12" 가 왼쪽으로 미끄러져 붙음 (반대로 넘기면 반대로)
 //  · 그 밖에 (12 → 01 처럼): 바뀐 글자만 새로 씀
-var CAL_TITLE_O = { h: 17, d0: 0, uniform: 340, seq: 120, sw: 15 };   // 글자 하나 0.34초 · 다음 글자 0.12초 뒤 (숫자로 적음: 위 HD_* 값은 아래에서 정해져서 여기서는 아직 비어 있음)
+var CAL_TITLE_O = { h: 17, d0: 0, uniform: 340, seq: 120, sw: 19 };   // 글자 하나 0.34초 · 다음 글자 0.12초 뒤 (숫자로 적음: 위 HD_* 값은 아래에서 정해져서 여기서는 아직 비어 있음)
 function calTitleSvg(txt, since) {
   var o = Object.assign({}, CAL_TITLE_O), tr = state.calTr;
   if (since >= 2500) return heroDateSvg(txt, o).svg;                        // 이미 다 쓴 제목: 그대로
   // 열 때: 전체를 빠르게 (글자 하나 0.15초 · 다음 글자는 0.06초 뒤)
   if (!tr) { o.draw = true; o.t = since; o.uniform = 150; o.seq = 60; return heroDateSvg(txt, o).svg; }
-  return calTitleTr(tr.from, tr.to).svg;
+  return calTitleTr(tr.from, tr.to, true).svg;
 }
 // from → to 로 바뀌는 제목 (시간은 .cal-mt 의 --t 로 정함 → 끄는 손가락 위치로 멈춰 두고 앞뒤로 돌릴 수 있음)
 //  · 돌려주는 D: 바뀌는 데 걸리는 전체 시간(ms) — 손가락이 한 페이지를 다 끌었을 때 딱 끝나게
-function calTitleTr(from, to) {
+function calTitleTr(from, to, fast) {
   var o = Object.assign({}, CAL_TITLE_O, { noT: true }), k = from.indexOf(" - "), k2 = to.indexOf(" - ");
-  var same = from.slice(0, 6) === to.slice(0, 6) && from.slice(-2) === to.slice(-2);
+  if (fast) { o.uniform = 150; o.seq = 60; }                       // 끌지 않고 넘어감: 빠르게 (달력을 열 때와 같은 빠르기)
+  var tail = from.slice(-2) === to.slice(-2);                      // 끝 두 자리(달)가 같음 → 미끄러져 붙기만
+  var ydiff = to.split("").map(function (c, i) { return i < 6 && c !== from.charAt(i); });   // 해(2026 → 2027)에서 바뀐 글자만
+  var yN = ydiff.filter(Boolean).length;
   function glyphs(txt, mask) { var n = 0; txt.split("").forEach(function (c, i) { if (mask[i] && HD_GLYPHS[c] && HD_GLYPHS[c][1]) n++; }); return n; }
-  // 긴 제목 → 짧은 제목 ("2026. 11 - 12" → "2026. 12"): "11 -" 은 사라지고 뒤 "12" 가 왼쪽으로 미끄러져 붙음
-  if (k > 0 && k2 < 0 && same) {
+  // 해에서 바뀐 글자: 예전 글자는 흐려지며 사라지고(아래 겹친 판) 그 자리에 새 글자를 씀 — 나머지 글자는 그대로
+  function yearSwap() {
+    if (!yN) return "";
+    var oo = Object.assign({}, o, { groups: from.split("").map(function (c, i) { return i < 6 && ydiff[i] ? "animation: calTOut .2s ease both; animation-delay: var(--t)" : "opacity: 0"; }) });
+    delete oo.draw;
+    var no = Object.assign({}, o, { draw: true, d0: 120, anim: ydiff, groups: to.split("").map(function (c, i) { return i < 6 && ydiff[i] ? "" : "opacity: 0"; }) });
+    return '<div class="cal-old">' + heroDateSvg(from, oo).svg + '</div><div class="cal-old">' + heroDateSvg(to, no).svg + "</div>";
+  }
+  var yD = yN ? 120 + (yN - 1) * o.seq + o.uniform : 0;
+  // 긴 제목 → 짧은 제목 ("2026. 11 - 01" → "2027. 01"): "11 -" 은 사라지고 뒤 "01" 이 왼쪽으로 미끄러져 붙음 · 해는 바뀐 글자만
+  if (k > 0 && k2 < 0 && tail) {
     var xs = heroDateSvg(from, o).xs, a = 6, b = from.length - 2, dx = xs[b] - xs[a];
-    o.groups = from.split("").map(function (c, i) {
+    var mo = Object.assign({}, o, { groups: from.split("").map(function (c, i) {
+      if (i < 6 && ydiff[i]) return "opacity: 0";                // 바뀌는 해 글자는 위 겹친 판에서 처리
       if (i >= a && i < b) return "animation: calTOut .22s ease both; animation-delay: var(--t)";
       if (i >= b) return "--sx:" + (-dx) + "px; animation: calTSlide .38s cubic-bezier(.4, 0, .3, 1) both; animation-delay: calc(120ms + var(--t))";
       return "";
-    });
-    return { svg: heroDateSvg(from, o).svg, D: 500 };
+    }) });
+    return { svg: heroDateSvg(from, mo).svg + yearSwap(), D: Math.max(500, yD) };
   }
-  // 짧은 제목 → 긴 제목 ("2026. 12" → "2026. 11 - 12"): "12" 가 오른쪽으로 비켜나고 그 자리에 "11 -" 을 씀
-  if (k < 0 && k2 > 0 && same) {
+  // 짧은 제목 → 긴 제목 ("2027. 01" → "2026. 11 - 01"): "01" 이 오른쪽으로 비켜나고 그 자리에 "11 -" 을 씀 · 해는 바뀐 글자만
+  if (k < 0 && k2 > 0 && tail) {
     var xs2 = heroDateSvg(to, o).xs, a2 = 6, b2 = to.length - 2, dx2 = xs2[b2] - xs2[a2];
-    o.groups = to.split("").map(function (c, i) {
-      return i >= b2 ? "--sx:" + (-dx2) + "px; animation: calTSlideIn .34s cubic-bezier(.4, 0, .3, 1) both; animation-delay: var(--t)" : "";
+    var so = Object.assign({}, o, {
+      groups: to.split("").map(function (c, i) {
+        if (i < 6 && ydiff[i]) return "opacity: 0";
+        return i >= b2 ? "--sx:" + (-dx2) + "px; animation: calTSlideIn .34s cubic-bezier(.4, 0, .3, 1) both; animation-delay: var(--t)" : "";
+      }),
+      anim: to.split("").map(function (c, i) { return i >= a2 && i < b2; }), draw: true, d0: 200
     });
-    o.anim = to.split("").map(function (c, i) { return i >= a2 && i < b2; });
-    o.draw = true; o.d0 = 200;
-    return { svg: heroDateSvg(to, o).svg, D: 200 + Math.max(0, glyphs(to, o.anim) - 1) * o.seq + o.uniform };
+    return { svg: heroDateSvg(to, so).svg + yearSwap(), D: Math.max(200 + Math.max(0, glyphs(to, so.anim) - 1) * o.seq + o.uniform, yD) };
   }
   // 같은 길이: 바뀐 글자만 (요일 숫자 바뀌는 것처럼) — 앞 글자가 흐려지며 사라지고 그 자리에 새 글자를 씀 / 그 밖에는 전체
-  var diff = to.split("").map(function (c, i) { return from.length !== to.length || c !== from.charAt(i); });
+  //  · 길이가 달라도 앞의 해("2026. ")는 바뀐 글자만 — 뒤쪽(달 부분)은 새로 씀
+  var diff = to.split("").map(function (c, i) { return (from.length !== to.length && i >= 6) || c !== from.charAt(i); });
   var n = glyphs(to, diff);
   if (!n) return { svg: heroDateSvg(to, CAL_TITLE_O).svg, D: 0 };
   o.draw = true; o.anim = diff; o.d0 = 150;
-  var oldO = Object.assign({}, CAL_TITLE_O, {
-    groups: from.split("").map(function (c, i) { return (from.length === to.length && !diff[i]) ? "opacity: 0" : "animation: calTOut .2s ease both; animation-delay: var(--t)"; })
+  var oldO = Object.assign({}, CAL_TITLE_O, { noT: true,
+    groups: from.split("").map(function (c, i) { return ((from.length === to.length || i < 6) && c === to.charAt(i)) ? "opacity: 0" : "animation: calTOut .2s ease both; animation-delay: var(--t)"; })
   });
   return { svg: heroDateSvg(to, o).svg + '<div class="cal-old">' + heroDateSvg(from, oldO).svg + "</div>", D: 150 + (n - 1) * o.seq + o.uniform };
 }
@@ -699,7 +715,7 @@ function calGridHtml(pg, tk, isCur) {
 // =============================================================
 // 달 줄 (지하철): 달력 바로 밑 한 줄 — 역 = 달 (0번 역 = 이번 달 = 달력 첫 페이지)
 //  .cbot ├ .cb-today (↩ 오늘)
-//        └ .mline (넘치는 부분 숨김 · 양 끝 흐림) ├ .mlk (▼ 가운데 고정 — .mk 는 날짜 화면 핵심 일정 칩이 쓰는 이름이라 다르게)
+//        └ .mline (넘치는 부분 숨김 · 양 끝 흐림) (고른 달 = 깜빡이는 원)
 //                                               └ .mtrack (역이 올라탄 판 — 옆으로 미끄러짐) ├ .ln (역 사이 선) · .ms (역: .dot + "11월")
 //  · 역 간격은 MS_GAP, 해마다 색은 YEAR_COL 만 고치면 됨
 // =============================================================
@@ -725,13 +741,15 @@ function mlineHtml(pg) {
   for (var i = -MS_SIDE; i <= MS_SIDE; i++) {
     var p = pg + i, mo = calMonth(p), c = mlCol(p), x = i * MS_GAP;
     // 역 사이 선: 앞 역 색 → 70% 지점부터 다음 역 색으로
-    if (i > -MS_SIDE) h += '<i class="ln' + (p < 0 ? " dash" : "") + '" style="left:calc(50% + ' + (x - MS_GAP) + "px);width:" + MS_GAP + "px;background:linear-gradient(90deg," + mlCol(p - 1) + " 70%," + c + ')"></i>';
-    var lab = mo.getMonth() === 0 ? "1월<small>" + mo.getFullYear() + "</small>" : (mo.getMonth() + 1) + "월";
-    h += '<button class="ms' + (p === 0 ? " now" : "") + (p < 0 ? " off" : "") + (i === 0 ? " on" : "") + '" data-pg="' + p + '" data-i="' + i + '" style="left:calc(50% + ' + x + "px);--c:" + c + '"><i class="dot"></i><span>' + lab + "</span></button>";
+    // 지난 달 → 이번 달까지(이번 달로 들어오는 선 포함)는 촘촘한 점선
+    if (i > -MS_SIDE) h += '<i class="ln' + (p <= 0 ? " dash" : "") + '" style="left:calc(50% + ' + (x - MS_GAP) + "px);width:" + MS_GAP + "px;background:linear-gradient(90deg," + mlCol(p - 1) + " 70%," + c + ')"></i>';
+    // 1월: 해가 바뀌는 곳에 깃발 (2027)
+    var flag = mo.getMonth() === 0 ? '<i class="mflag"><b>' + mo.getFullYear() + "</b></i>" : "";
+    h += '<button class="ms' + (p === 0 ? " now" : "") + (p < 0 ? " off" : "") + (i === 0 ? " on" : "") + '" data-pg="' + p + '" data-i="' + i + '" style="left:calc(50% + ' + x + "px);--c:" + c + '">' + flag + '<i class="dot"></i><span>' + (mo.getMonth() + 1) + "월</span></button>";
   }
-  return '<div class="cbot"><div class="mline"><i class="mlk" style="--c:' + mlCol(pg) + '"></i><div class="mtrack">' + h + "</div></div></div>";
+  return '<div class="cbot"><div class="mline"><div class="mtrack">' + h + "</div></div></div>";
 }
-// 달 줄을 dx(px)만큼 밀고 (ms 동안 미끄러지며) → ▼ 밑에 가장 가까운 역을 꽉 찬 점(.on)으로, ▼ 색도 그 역 색으로
+// 달 줄을 dx(px)만큼 밀고 (ms 동안 미끄러지며) → 가운데에 가장 가까운 역을 꽉 찬 점(.on, 깜빡이는 원)으로
 function mlineShift(dx, ms) {
   var ml = $("cal").querySelector(".mline");
   if (!ml) return;
@@ -739,7 +757,7 @@ function mlineShift(dx, ms) {
   tr.style.transition = ms ? "transform " + ms + "ms cubic-bezier(.2, .8, .2, 1)" : "none";
   tr.style.transform = "translateX(" + dx + "px)";
   tr.querySelectorAll(".ms").forEach(function (st) { var hit = +st.getAttribute("data-i") === k; st.classList.toggle("on", hit); if (hit) on = st; });
-  if (on) ml.querySelector(".mlk").style.setProperty("--c", on.style.getPropertyValue("--c"));
+
 }
 // 그 페이지(달)로 넘어감 — 한 칸이면 옆 달이 들어오고, 여러 칸이면 옆 칸에 그 달을 미리 그려 두고 한 번에 넘어감
 //  · 달 줄도 넘어가는 칸 수만큼 달력과 같은 속도로 미끄러짐
@@ -1098,11 +1116,12 @@ $("cal").addEventListener("click", function (e) {
   renderTabs();
 });
 // 달력 밖을 누르면 닫힘
+//  · 먼저 받는 단계(capture)에서 처리 → 빈 칸 누르기로 일정 추가 창이 열리지 않음
 document.addEventListener("click", function (e) {
   // 꾹 누르고 뗀 직후 따라오는 "클릭"은 무시 (누르던 칸이 새로 그려져서 클릭이 달력 밖으로 떨어져 달력이 닫히던 문제)
   if (Date.now() - (cpress.endAt || 0) < 700) return;
-  if (state.calOpen && !e.target.closest("header")) setCal(false);
-});
+  if (state.calOpen && !e.target.closest("header")) { e.stopPropagation(); e.preventDefault(); setCal(false); }
+}, true);
 
 // 날짜·시간 숫자를 한 글자씩 같은 폭 상자에 넣음 (글꼴과 상관없이 정렬 고정)
 var FIXED_NUM = ".tab, .dch, .evdate, .dday, .gut, .elab, .tm, .endpill, .nowline > span, #mmSub";
