@@ -1719,7 +1719,7 @@ function renderTimeline(all) {
       var fc = fl && mk !== "tbd" ? " flowt" : "";          // 미정은 글자 애니메이션 없음
       // 날짜를 넘어가는 일정: 글자 표시 대신 왼쪽 선이 카드 위(전날에서) · 아래(다음 날로)까지 흐려지며 이어짐
       var carry = k2 === "norm" && g.carry, cont = k2 === "norm" && g.cont;
-      h += '<div class="det k-' + k2 + (mk ? " m-" + mk : "") + step + (carry ? " carry" : "") + (cont ? " cont" : "") + (g.ev.delPending ? " delwait" : "") + (g.ev.saving ? " saving" : "") + '"' + flow + '>' +
+      h += '<div class="det k-' + k2 + (mk ? " m-" + mk : "") + step + (carry ? " carry" : "") + (cont ? " cont" : "") + (g.ev.saving ? " saving" : "") + '"' + flow + '>' +
         (carry ? '<i class="tl-in"></i>' : "") + (mk === "imp" ? '<i class="impfx"></i>' : "") +
         (mk === "imp" && live ? '<i class="srip"></i><i class="srip b"></i>' : "") + '<div class="dt"><span class="dtt' + fc + '">' +
         // 전날에서 넘어옴: "- 01:30" / 다음 날로 넘어감: "23:30 -" / 하루를 통째로 지나감: "ALL DAY"
@@ -1961,14 +1961,14 @@ function cardHtml(g, isToday, nm, list) {
       '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="ul-end"></i></span></div>';
   }
   // 알약: (나란히 놓인 칸이면 시작 시각) · 대기 표시 · FROM/UNTIL · 시간 미정 — 이름 오른쪽 끝에는 소요 시간 칩 (BASIC)
-  var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.delPending ? '<span class="dwait"><i></i>삭제 대기중</span>' : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
-    (kind !== "norm" && !e.delPending && !list ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
+  var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
+    (kind !== "norm" && !list ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
-  var chip = kind === "norm" && !narrow && !e.delPending ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>"
+  var chip = kind === "norm" && !narrow ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>"
     : list && kind === "out" ? '<i class="lb-stop"></i>' : "";                  // 요약 화면 UNTIL 상자: 오른쪽 끝 정지 마크
   var body = pills + '<span class="evname">' + nm2 + "</span>" + chip;   // 한 줄 · 카드 세로 가운데
 
-  return '<div class="ev k-' + kind + (list && kind !== "norm" ? " lnbox" : "") + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.delPending ? " delwait" : "") + (e.saving ? " saving" : "") +
+  return '<div class="ev k-' + kind + (list && kind !== "norm" ? " lnbox" : "") + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") +
     (list ? " static" : "") + '" style="' + pos + '" data-edit="' + e.id + '">' +
     '<div class="evcard">' + (mark === "imp" ? '<span class="star evstar"></span>' : "") + labels + '<div class="evbody">' + body + "</div></div></div>";
 }
@@ -2416,7 +2416,6 @@ function openEdit(id, src) {
   if (id < 0) { toast("저장 중이에요. 잠시 후 다시 눌러 주세요"); return; }
   var e = state.all.sched.filter(function (x) { return x.id === id; })[0];
   if (!e) return;
-  if (e.delPending) { toast("삭제 대기중이에요"); return; }
   if (evPhase(e) === "past") { toast("종료된 일정입니다."); return; }   // 끝난 일정은 열리지 않음
   openSheet({
     mode: "edit", id: id,
