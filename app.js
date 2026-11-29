@@ -1920,14 +1920,14 @@ function cardHtml(g, isToday, nm, list) {
   var nm2 = esc(e.name);
   // FROM (시간표): 그 시각에 점 + 가로선, 선 위에 깃발 태그 "🏳 이름 부터" — 태그만 눌림 (선 위 빈 곳은 일정 추가)
   var lnPos = list ? 'style="height:' + SLOT + 'px"' : 'style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px"';
-  if (kind === "in") {
+  if (kind === "in" && !list) {
     return '<div class="ev k-in fromln' + (list ? " inlist" : "") + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
       '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + "</span></div>";
   }
   // UNTIL (시간표): FROM 과 반대 — 왼쪽에서 옅게 시작해 진해지는 선 → 오른쪽에 붙은 태그(왼쪽이 > 모양으로 파임) → 끝에 체크 깃발 점
-  if (kind === "out") {
+  if (kind === "out" && !list) {
     return '<div class="ev k-out untilln' + (list ? " inlist" : "") + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       '<i class="ul-line"></i><i class="ul-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="ul-end"></i></span></div>';
@@ -1936,10 +1936,11 @@ function cardHtml(g, isToday, nm, list) {
   var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.delPending ? '<span class="dwait"><i></i>삭제 대기중</span>' : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
     (kind !== "norm" && !e.delPending && !list ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
-  var chip = kind === "norm" && !narrow && !e.delPending ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>" : "";
+  var chip = kind === "norm" && !narrow && !e.delPending ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>"
+    : list && kind === "out" ? '<i class="lb-stop"></i>' : "";                  // 요약 화면 UNTIL 상자: 오른쪽 끝 정지 마크
   var body = pills + '<span class="evname">' + nm2 + "</span>" + chip;   // 한 줄 · 카드 세로 가운데
 
-  return '<div class="ev k-' + kind + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.delPending ? " delwait" : "") + (e.saving ? " saving" : "") +
+  return '<div class="ev k-' + kind + (list && kind !== "norm" ? " lnbox" : "") + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.delPending ? " delwait" : "") + (e.saving ? " saving" : "") +
     (list ? " static" : "") + '" style="' + pos + '" data-edit="' + e.id + '">' +
     '<div class="evcard">' + (mark === "imp" ? '<span class="star evstar"></span>' : "") + labels + '<div class="evbody">' + body + "</div></div></div>";
 }
