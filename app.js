@@ -184,6 +184,7 @@ function calPageOf(k) {
 }
 // 고를 수 있는 날짜: 오늘부터 끝없이 (지난 날은 제외)
 function isDayKey(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) && v >= todayKey(); }
+function tabParts(k) { var d = new Date(keyMs(k)); return { md: pad(d.getMonth() + 1) + ". " + pad(d.getDate()), w: DAYS_KO[d.getDay()] }; }
 function tabName(k) { var d = new Date(keyMs(k)); return pad(d.getMonth() + 1) + ". " + pad(d.getDate()) + " " + DAYS_KO[d.getDay()]; }
 function dateParts(ms) {
   var d = new Date(ms);
@@ -499,6 +500,8 @@ function updateStatus() {
   $("tabs").classList.toggle("sync", !!state.loading);
 }
 
+var ICON_CHEV_L = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
+var ICON_CHEV_R = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
 var ICON_LIST = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>';
 var ICON_REFRESH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
 
@@ -514,10 +517,10 @@ function renderTabs() {
     '<div class="dnav">' +
       // 요약하기: 왼쪽 화살표 왼쪽 · TIMELINE 에서는 꺼진 상태
       '<button class="ibtn hidebtn' + (onDay && state.hideEmpty ? " on" : "") + '" data-act="hide"' + (onDay ? "" : " disabled") + ' title="' + (state.hideEmpty ? "전체보기" : "요약하기") + '">' + ICON_LIST + "</button>" +
-      '<button class="arrow' + arrowTint(canPrev ? addDays(v, -1) : null) + '" data-step="-1"' + (canPrev ? "" : " disabled") + ">‹</button>" +
+      '<button class="arrow' + arrowTint(canPrev ? addDays(v, -1) : null) + '" data-step="-1"' + (canPrev ? "" : " disabled") + ' aria-label="이전 날">' + ICON_CHEV_L + "</button>" +
       '<button class="tab dbtn' + (onDay ? " active" : "") + (state.calOpen ? " open" : "") + '" data-cal="1">' +
-        '<span class="dbt">' + esc(tabName(shown)) + '</span><i class="caret"></i></button>' +
-      '<button class="arrow' + arrowTint(nextK) + '" data-step="1">›</button>' +
+        '<span class="dbt"><span class="dbd bng">' + tabParts(shown).md + '</span><span class="dbw">' + tabParts(shown).w + '</span></span><i class="caret"></i></button>' +
+      '<button class="arrow' + arrowTint(nextK) + '" data-step="1" aria-label="다음 날">' + ICON_CHEV_R + "</button>" +
     "</div>";
   var el = $("tabs");
   el.innerHTML = html;
@@ -861,6 +864,16 @@ function vibLong(ms) {
     vib(Math.min(left, 1000));                                 // 진동이 도는 중에 다시 걸어서 끊김 없이 이어짐
   }, 400);
 }
+// 점점 세지는 진동: 패턴 하나로 한 번에 걸어 둠 (도중에 다시 거는 방식은 일부 휴대폰에서 진동이 안 느껴짐)
+function vibRamp(ms) {
+  if (vibT) { clearInterval(vibT); vibT = null; }
+  var p = [], t = 0;
+  while (t < ms) {
+    var f = t / ms, on = Math.round(70 + f * 130), off = Math.max(12, Math.round(90 - f * 80));
+    p.push(on, off); t += on + off;
+  }
+  vib(p);
+}
 function vibStop() { if (vibT) { clearInterval(vibT); vibT = null; } vib(1); vib(0); }
 function buzzStart() { buzzStop(); cpress.bz = true; vibLong(LV_BUZZ_MS + 400); }
 function buzzStop() { if (cpress.bz) { cpress.bz = false; vibStop(); } }
@@ -1100,7 +1113,7 @@ function fixDigits(root) {
     while ((t = walker.nextNode())) {
       // 색이 흐르는 글자(.flowt)는 나누지 않음 — 나누면 휴대폰에 따라 글자가 안 보일 수 있음
       if (/\d/.test(t.nodeValue) && !(t.parentNode.classList && t.parentNode.classList.contains("n")) &&
-        !(t.parentNode.closest && t.parentNode.closest(".flowt, .lvt"))) nodes.push(t);
+        !(t.parentNode.closest && t.parentNode.closest(".flowt, .lvt, .bng"))) nodes.push(t);
     }
     nodes.forEach(function (node) {
       var wrap = document.createElement("span");
@@ -1361,11 +1374,11 @@ function ddayClass(t) {
   return (!isNaN(n) && n <= 7) ? "soon" : "";
 }
 
-// KEY EVENTS 날짜 표기: "26. 11. 04 수"
+// KEY EVENTS 날짜 표기: "2027. 02. 01 - MON"
 function keyDate(e) {
   if (e.time === null || e.time === undefined) return e.dateText;
   var p = dateParts(e.time);
-  return p.y + ". " + p.m + ". " + p.d + " (" + DAYS_EN[p.dow] + ")";
+  return p.y + ". " + p.m + ". " + p.d + " - " + DAYS_EN[p.dow];
 }
 
 // ---------- 획으로 그린 글씨 (TIMELINE 위 날짜) ----------
@@ -1607,7 +1620,7 @@ function renderTimeline(all) {
   keyList.forEach(function (e) {
     h += '<div class="evrow' + (e.view ? "" : " off") + '">' + imgTag(e.img) +
       '<div class="evinfo"><div class="evdate">' + esc(keyDate(e)) + '</div><div class="evtitle">' + esc(e.title) + "</div></div>" +
-      '<div class="evside"><span class="dday ' + ddayClass(e.dday) + '">' + esc(e.dday) + "</span>" +
+      '<div class="evside"><span class="dday bng ' + ddayClass(e.dday) + '">' + esc(e.dday) + "</span>" +
       linkBtn(e.link) +
       "</div></div>";
   });
@@ -1623,16 +1636,18 @@ function dowCls(k) {
   return k === tk ? "w-today" : isLv(k) ? "w-lv" : isRed(k) ? "w-red" : k === addDays(tk, 1) ? "w-tmr" : "";
 }
 function kbandHtml(pic) {
-  var src = imgCache[pic.img];
-  return '<div class="kband">' + (src ? '<img class="kglow" src="' + esc(src) + '" alt="" aria-hidden="true">' : "") + '<div class="kph">' + imgTag(pic.img) + "</div>" +
-    (pic.dday ? '<span class="kdd">' + esc(pic.dday) + "</span>" : "") + "</div>";
+  return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '</div><i class="kshade"></i>' +
+    '<div class="kcap"><i class="kln-ic"></i><span class="kcap-t">' + esc(pic.title) + "</span>" +
+    (pic.dday ? '<span class="kdd bng">' + esc(pic.dday) + "</span>" : "") + "</div>" +
+    (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>";
 }
 // 이름 줄: ★ 이름 ───── D-2 🔗 (사진이 있든 없든 같은 모양)
 function keyLinesHtml(majors, pic) {
+  majors = majors.filter(function (m) { return m !== pic; });
   if (!majors.length) return "";
   return '<div class="klines">' + majors.map(function (m) {
     return '<div class="kln"><i class="kln-ic"></i><span class="kln-t">' + esc(m.title) + '</span><i class="kln-rule"></i>' +
-      (m.dday && m !== pic ? '<span class="kln-dd">' + esc(m.dday) + "</span>" : "") + linkBtn(m.link) + "</div>";
+      (m.dday ? '<span class="kln-dd bng">' + esc(m.dday) + "</span>" : "") + linkBtn(m.link) + "</div>";
   }).join("") + "</div>";
 }
 
@@ -1764,7 +1779,7 @@ function cardHtml(g, isToday, nm, list) {
       for (var t = Math.floor(g.s / 60) * 60 + 60; t < g.ve; t += 60) {
         var off = (t - g.s) / 30 * SLOT;
         labels += '<div class="eline" style="top:' + (off - 1) + 'px"></div>';
-        if (off >= 18) labels += '<div class="elab" style="top:' + (off + 6) + 'px">' + fmtMinAmPm(t) + "</div>";
+        if (off >= 18) labels += '<div class="elab" style="top:' + off + 'px"><span class="elt">' + fmtMinAmPm(t) + "</span></div>";
       }
     }
   }
@@ -1781,7 +1796,7 @@ function cardHtml(g, isToday, nm, list) {
   var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.delPending ? '<span class="dwait"><i></i>삭제 대기중</span>' : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
     (kind !== "norm" && !e.delPending ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
-  var chip = kind === "norm" && !narrow && !e.delPending ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + esc(lenText(e.len).trim() || "30분") + "</span>" : "";
+  var chip = kind === "norm" && !narrow && !e.delPending ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>" : "";
   var body = pills + '<span class="evname">' + nm2 + "</span>" + chip;   // 한 줄 · 카드 세로 가운데
 
   return '<div class="ev k-' + kind + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.delPending ? " delwait" : "") + (e.saving ? " saving" : "") +
@@ -1842,7 +1857,7 @@ function dayBodyHtml(key) {
     for (var i = 0; i < 48; i++) {
       var past = isToday && (i + 1) * 30 <= nm;
       g += '<div class="row' + (i % 2 === 0 ? " hour" : "") + (past ? " past" : "") + '" data-add="' + i + '">' +
-        '<div class="gut">' + (i % 2 === 0 ? fmtMinAmPm(i * 30) : "") + "</div></div>";
+        '<div class="gut">' + (i % 2 === 0 ? '<span class="elt">' + fmtMinAmPm(i * 30) + "</span>" : "") + "</div></div>";
     }
     g += '<div class="ovl">';
     segs.forEach(function (sg) { g += cardHtml(sg, isToday, nm, false); });
@@ -2333,7 +2348,7 @@ function renderEditor() {
   $("exStart").innerHTML = field("sd", ICON_CAL, w + " 날짜", koDate(m.key)) + field("st", ICON_CLOCK, w + " 시간", koTime(m.min), "tm");
   $("exStart").className = "ex-pair" + (k === "out" ? " end" : "");
   // 종료 칸 (윗선에 길이 알약) — 다른 날로 넘어가면 "종료 · 11. 07"
-  var pill = '<span class="ex-len' + (k === "norm" ? "" : " mute") + '">' + (k === "norm" ? esc(lenText(ed.len).trim()) : kindLabel(k)) + "</span>";
+  var pill = '<span class="ex-len' + (k === "norm" ? "" : " mute") + '"><span class="lct">' + (k === "norm" ? esc(lenText(ed.len).trim()) : kindLabel(k)) + "</span></span>";
   var ek = ed.e.key, ep = ek.split("-");
   $("exEnd").innerHTML = pill + '<span class="pk-l">' + ICON_STOP.replace('width="13" height="13"', 'width="12" height="12"') + "종료" +
     (k === "norm" && ek !== ed.s.key ? ' <span class="ed2">· ' + ep[1] + ". " + ep[2] + "</span>" : "") + "</span>" +
@@ -2878,7 +2893,7 @@ $("pkWheel").addEventListener("click", function (e) {
 function closeSheet() {
   var bg = $("sheetbg"), sh = bg.querySelector(".sheet"), ed = state.edit;
   $("popbg").classList.remove("open");
-  if (ed && ed.killing) killHide(bg, sh);                    // 삭제: 창은 바로 숨기고 카드에서 DELETED 연출
+  if (ed && ed.killing) killHide(bg, sh);                    // 삭제: 창은 바로 숨기고 카드에서 삭제 연출
   // 카드에서 펼쳐진 창은 그 카드 자리로 다시 접히며 닫힘 (카드가 없으면 살짝 내려가며 사라짐)
   else if (bg.classList.contains("flip") && bg.classList.contains("open")) foldTo(ed && ed.id ? document.querySelector('#main [data-edit="' + ed.id + '"]') : null, bg, sh);
   bg.classList.remove("open");
@@ -2959,7 +2974,7 @@ $("edSave").onclick = function () { if (!this.disabled) submit(state.edit.mode);
 
 // ---------- 삭제: 휴지통을 3초 꾹 (일정 · 메모 같은 방식) ----------
 //  · 누르는 동안: 휴지통에 빨강이 차오르고 · 진동이 끊기지 않고 이어지고 · 창이 점점 세게 흔들리며 색이 빠짐
-//  · 3초 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 3초를 채우면: 창이 닫히고 DELETED 연출 → 삭제
+//  · 3초 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 3초를 채우면: 창이 닫히고 카드 삭제 연출 → 삭제
 //  · 아이폰은 브라우저가 진동을 지원하지 않아 진동만 빠짐
 var HOLD_MS = 3000;
 function holdTrash(btn, sheet, onDone) {
@@ -2985,7 +3000,7 @@ function holdTrash(btn, sheet, onDone) {
     on = true; t0 = performance.now();
     btn.classList.add("holding");
     sheet.classList.add("shaking");
-    vibLong(HOLD_MS + 400);                                      // 3초 내내 끊기지 않고 이어지는 진동
+    vibRamp(HOLD_MS + 200);                                      // 3초 내내 이어지는 진동 (점점 촘촘하게)
     (function step() {
       var p = Math.min(1, (performance.now() - t0) / HOLD_MS);
       set(p);
@@ -3002,17 +3017,16 @@ function holdTrash(btn, sheet, onDone) {
   btn.addEventListener("touchstart", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
   btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toast("휴지통을 3초 동안 꾹 누르면 삭제돼요"); } });
 }
-// DELETED 연출: 화면 색이 빠지고 가운데에 DELETED 쾅 · 지울 카드는 덜덜 떨다 바스러짐 → 끝나면 done
-//  · 연출 동안(3초)은 화면을 눌러도 아무 일 없음
+// 삭제 연출: 지울 카드만 덜덜 떨다 바스러지듯 사라짐 (글자 · 화면 효과 없음) → 끝나면 done
+//  · 연출 동안(1초)은 화면을 눌러도 아무 일 없음 (보이지 않는 막)
+var DEL_FX_MS = 1000;
 function deletedFx(card, name, done) {
-  if (SHEET_STILL) { done(); return; }
-  var ov = document.createElement("div");
-  ov.className = "wasted";
-  ov.innerHTML = '<div class="wt"><b>DELETED</b>' + (name ? "<small>" + esc(name) + "</small>" : "") + "</div>";
-  document.body.appendChild(ov);
-  if (card) card.classList.add("deleting");
-  setTimeout(function () { ov.classList.add("out"); }, 2620);
-  setTimeout(function () { ov.remove(); done(); }, 3000);   // DELETED 화면 3초 뒤 → 창이 바뀜
+  if (SHEET_STILL || !card) { done(); return; }
+  var blk = document.createElement("div");
+  blk.className = "delblock";
+  document.body.appendChild(blk);
+  card.classList.add("deleting");
+  setTimeout(function () { blk.remove(); done(); }, DEL_FX_MS);
 }
 holdTrash($("edDel"), $("sheetbg").querySelector(".sheet"), function () {
   var ed = state.edit;
@@ -3108,7 +3122,7 @@ function submit(mode) {
 var tmpId = -1;
 function applyLocalEvent(r) {
   var list = state.all.sched;
-  // 삭제: DELETED 연출이 끝났으니 화면에서 바로 지움 (서버가 실패하면 submit 이 원래대로 되돌림)
+  // 삭제: 연출이 끝났으니 화면에서 바로 지움 (서버가 실패하면 submit 이 원래대로 되돌림)
   if (r.mode === "delete") { state.all.sched = list.filter(function (x) { return x.id !== r.id; }); return; }
   var e = r.mode === "edit" ? list.filter(function (x) { return x.id === r.id; })[0] : null;
   if (!e) { e = { id: tmpId-- }; list.push(e); }
