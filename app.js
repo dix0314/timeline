@@ -1701,11 +1701,13 @@ function dowCls(k) {
 //  · 왕관: 사진 바깥 왼쪽 (기본 일정의 점 · 별과 같은 세로줄) · 사진은 일정 글자와 같은 자리에서 시작
 //  · D-DAY: 사진 바깥 오른쪽 아래 (다른 핵심 일정 줄의 D-DAY 와 같은 자리)
 //  · 사진 둘레: 사진에서 뽑은 색으로 얇은 획 (tintKeys)
+//  · 이름 줄은 사진 없는 핵심 일정 줄(.kln)과 같은 모양 · 같은 자리: 왕관(점 세로줄) · 이름(일정 글자 세로줄) · 가는 선 · D-DAY(오른쪽 끝)
+//    → 사진 아래쪽 검은 그라데이션 위에 겹쳐 놓음 (이름은 흰 글자 · 선은 사진 밖까지 이어져 D-DAY 에 닿음)
 function kbandHtml(pic) {
-  return '<div class="kband"><i class="kln-ic kb-ic"></i><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
-    '<div class="kcap"><span class="kln-t">' + esc(pic.title) + "</span></div>" +
+  return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
     (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>" +
-    (pic.dday ? '<span class="kln-dd kb-dd bng">' + esc(pic.dday) + "</span>" : "") + "</div>";
+    '<div class="kln kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + '</span><i class="kln-rule"></i>' +
+    (pic.dday ? '<span class="kln-dd bng">' + esc(pic.dday) + "</span>" : "") + "</div></div>";
 }
 // TIMELINE 사진 둘레 획: 사진의 포인트 색(없으면 배경색)으로
 function tintKeys() {
