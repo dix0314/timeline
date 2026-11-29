@@ -563,7 +563,7 @@ function renderCal() {
     '</div><div class="cal-vp"><div class="cal-track">' +
     (pg > 0 ? calGridHtml(pg - 1, tk) : '<div class="cal-page cal-none"></div>') +
     calGridHtml(pg, tk, true) + calGridHtml(pg + 1, tk) + "</div></div>" + mlineHtml(pg) +
-    '<button class="cb-today' + (pg === 0 ? " here" : "") + '">오늘</button>';   // 오른쪽 위 (제목 줄)
+    '<button class="cb-today' + (pg === 0 ? " here" : "") + '"><i class="cbt-dot"></i>TODAY</button>';   // 오른쪽 위 (제목 줄)
   el.innerHTML = h;
   fixDigits(el);
   // 달마다 주 수(4~6줄)가 달라서 → 달력 높이를 지금 달에 맞춰 부드럽게 늘이고 줄임
@@ -721,7 +721,7 @@ function calGridHtml(pg, tk, isCur) {
 // =============================================================
 var MS_GAP = 62, MS_SIDE = 14;                                   // 역 간격(px) · 가운데 앞뒤로 만드는 역 수 (끌어도 끝이 비지 않게)
 var ML_START = new Date(2026, 10, 1);                            // 2026년 11월 — 이보다 앞 달은 회색
-var YEAR_COL = ["#ff5a7a", "#e5326a", "#a8124a"];                // 올해 분홍 → 다음 해 짙은 분홍 → 그다음 해 더 짙은 분홍 (3년째부터는 마지막 색 그대로)
+var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"];                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
 function yearCol(y) { return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
 // 색을 어둡게 (f: 남길 밝기 비율)
 function shade(hex, f) {
@@ -761,6 +761,17 @@ function mlineShift(dx, ms) {
 }
 // 그 페이지(달)로 넘어감 — 한 칸이면 옆 달이 들어오고, 여러 칸이면 옆 칸에 그 달을 미리 그려 두고 한 번에 넘어감
 //  · 달 줄도 넘어가는 칸 수만큼 달력과 같은 속도로 미끄러짐
+// 오늘 버튼: 달력을 이번 달로 넘긴 뒤(이미 이번 달이면 바로) 달력을 닫고 오늘 날짜 화면을 엶
+function goToday() {
+  var away = (state.calPage || 0) !== 0;
+  if (away) goPage(0);
+  setTimeout(function () {
+    if (!state.calOpen) return;
+    setCal(false);
+    selectView(todayKey());
+    renderTabs();
+  }, away ? 520 : 60);
+}
 function goPage(to) {
   to = Math.max(0, to);
   var from = state.calPage || 0, n = to - from, t = calTrack();
@@ -1050,7 +1061,8 @@ $("cal").addEventListener("touchcancel", calDragEnd, { passive: true });
     if (!b) return;
     e.stopPropagation();
     if (Date.now() - (state.mlNoClick || 0) < 400) return;         // 끌고 뗀 직후의 클릭은 무시
-    goPage(b.classList.contains("cb-today") ? 0 : +b.getAttribute("data-pg"));
+    if (b.classList.contains("cb-today")) { goToday(); return; }
+    goPage(+b.getAttribute("data-pg"));
   });
 })();
 
@@ -1285,11 +1297,41 @@ function photoTint(img) {
   } catch (e) { out = null; }
   return (kcCache[key] = out);
 }
+// 사진의 배경색: 가장자리(사진 바깥 테두리 = 대개 배경)에서 가장 많이 보이는 색 → { css, dark }
+var pbgCache = {};
+function photoBg(img) {
+  var key = img.src;
+  if (key in pbgCache) return pbgCache[key];
+  var out = null;
+  try {
+    var N = 24, c = document.createElement("canvas");
+    c.width = N; c.height = N;
+    var g = c.getContext("2d");
+    g.drawImage(img, 0, 0, N, N);
+    // 바깥 두 줄 픽셀을 비슷한 색끼리 묶어서 가장 많은 색 무리의 평균 (여러 색을 그냥 섞으면 탁한 회색이 됨)
+    var d = g.getImageData(0, 0, N, N).data, bins = {}, top = null;
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      if (x > 1 && x < N - 2 && y > 1 && y < N - 2) continue;
+      var i = (y * N + x) * 4, k = (d[i] >> 5) + "," + (d[i + 1] >> 5) + "," + (d[i + 2] >> 5);
+      var s = bins[k] || (bins[k] = { n: 0, r: 0, g: 0, b: 0 });
+      s.n++; s.r += d[i]; s.g += d[i + 1]; s.b += d[i + 2];
+      if (!top || s.n > top.n) top = s;
+    }
+    var r = Math.round(top.r / top.n), gg = Math.round(top.g / top.n), b = Math.round(top.b / top.n);
+    var lum = (0.299 * r + 0.587 * gg + 0.114 * b) / 255;
+    out = { css: "rgb(" + r + "," + gg + "," + b + ")", dark: lum < .55 };
+  } catch (e) { out = null; }
+  return (pbgCache[key] = out);
+}
 // 날짜 화면: 첫 핵심 일정 사진의 대표 색으로 바탕을 옅게 (사진이 없거나 TIMELINE 이면 흰 바탕)
+//  · 핵심 일정 상자는 사진의 배경색(가장자리 평균)으로 칠함 — 어두우면 글자는 흰색
 function tintDay() {
   var img = state.view !== "TIMELINE" && $("main").querySelector(".daykey img.thumb"), b = document.body;
-  if (!img) { b.classList.remove("ptint"); return; }
+  if (!img) { b.classList.remove("ptint", "pbg"); return; }
   var apply = function () {
+    var bg = photoBg(img);
+    if (bg) { b.style.setProperty("--pbg", bg.css); b.classList.add("pbg"); b.classList.toggle("pbg-dark", bg.dark); }
+    else b.classList.remove("pbg", "pbg-dark");
     var t = photoTint(img), m = t && /hsl\((\d+)/.exec(t);
     if (!m) { b.classList.remove("ptint"); return; }
     b.style.setProperty("--ph", m[1]);
@@ -1654,12 +1696,16 @@ function dowCls(k) {
   var tk = todayKey();
   return k === tk ? "w-today" : isLv(k) ? "w-lv" : isRed(k) ? "w-red" : k === addDays(tk, 1) ? "w-tmr" : "";
 }
-// 사진 띠: 사진은 원래 비율 그대로 왼쪽에 (틀은 예전과 같음) · 번진 색 · 사진 옆 D-DAY 는 없앰 → D-DAY 는 아래 이름 줄 끝에
+// 사진 띠: 16:9 사진 · 사진 아래쪽에 검은 그라데이션을 깔고 그 위에 ★ 이름 · D-DAY (링크는 사진 오른쪽 위)
 function kbandHtml(pic) {
-  return '<div class="kband"><div class="kph">' + imgTag(pic.img) + "</div></div>";
+  return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
+    '<div class="kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + "</span>" +
+    (pic.dday ? '<span class="kln-dd bng">' + esc(pic.dday) + "</span>" : "") + "</div>" +
+    (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div></div>";
 }
 // 이름 줄: ★ 이름 ───── D-2 🔗 (사진이 있든 없든 같은 모양)
 function keyLinesHtml(majors, pic) {
+  majors = majors.filter(function (m) { return m !== pic; });      // 사진 속 일정은 사진 위에 이미 있음
   if (!majors.length) return "";
   return '<div class="klines">' + majors.map(function (m) {
     return '<div class="kln"><i class="kln-ic"></i><span class="kln-t">' + esc(m.title) + '</span><i class="kln-rule"></i>' +

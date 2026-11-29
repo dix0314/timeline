@@ -150,8 +150,8 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 .arrow { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--grey); color: var(--ink); font: 700 18px/1 var(--font-num); padding: 0 0 2px; }
 .arrow:disabled { opacity: .3; cursor: default; }
 .dbtn { padding: 0 11px !important; touch-action: manipulation; display: inline-flex; align-items: center; gap: 7px; }
-.caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 5px solid currentColor; transition: transform .25s cubic-bezier(.4, 0, .2, 1); }   /* ▲: 달력이 위로 펼쳐짐 */
-.dbtn.open .caret { transform: rotate(-180deg); }
+.caret { width: 6px; height: 6px; margin: 3px 1px 0 0; border-left: 2px solid currentColor; border-top: 2px solid currentColor; border-radius: 1px; transform: rotate(45deg); opacity: .9; transition: transform .25s cubic-bezier(.4, 0, .2, 1), margin .25s; }   /* ⌃: 달력이 위로 펼쳐짐 */
+.dbtn.open .caret { transform: rotate(225deg); margin-top: -3px; }
 
 /* 5주 달력 */
 .cal { display: none; position: absolute; left: 10px; right: 10px; bottom: 100%; max-width: calc(var(--maxw) - 20px); margin: 0 auto 8px; background: #fff; padding: 2px 14px 12px; border-radius: 22px;
@@ -455,13 +455,14 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .elt, .lct { text-box: trim-both cap alphabetic; }   /* 글꼴마다 다른 위아래 여백을 잘라 글자 자체를 가운데로 */
 .eline { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(196, 80, 106, .07); }
 /* 카드 안 내용: 알약 · 이름 · 소요 시간 칩을 한 줄로, 카드 세로 가운데 */
-.evbody { position: absolute; top: 0; bottom: 0; left: calc(var(--gut) + 6px); right: 0; padding: 0 13px 0 0; display: flex; align-items: center; gap: 6px; }
+.evbody { position: absolute; top: 0; bottom: 0; left: calc(var(--gut) + 6px); right: 0; padding: 0 18px 0 0; display: flex; align-items: center; gap: 6px; }
 .ev.narrow .evbody { left: 12px; padding-right: 6px; }
 .evname {
   flex: 1 1 auto; min-width: 0; margin-top: 0; padding-left: 8px; border-left: 2px dotted var(--dotline);
   font: 500 12.5px/20px var(--font-body); color: var(--ink);   /* 날짜 화면 일정 이름 (에스코어드림 5Medium) */
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   position: relative; top: .75px;   /* 에스코어드림 한글이 살짝 위에 그려져서 → 시간 글자 · 칩 글자와 가운데를 맞춤 */
+  -webkit-text-stroke: .3px currentColor;   /* 정말 살짝만 두껍게 */
 }
 .endpill .nxd { display: inline-block; vertical-align: 0; margin-right: 3px; }
 .endpill, .xpill { flex: 0 0 auto; background: #ffd9e2; color: #e0426a; border-radius: 999px; padding: 1px 6px; font: 700 11px var(--font-num); white-space: nowrap; }
@@ -486,10 +487,10 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .ev.fromln { z-index: 1; pointer-events: none; --fl: #e8466f; }
 /* 시각 글자는 선 위에 · 흰 오라로 선과 또렷하게 나뉨 (정각이면 시간표 글자 자리를 그대로 덮음) */
 .ev.fromln .elab.first { top: .5px; color: var(--fl); z-index: 2; }
-.ev.fromln .elab.first .elt { margin-right: -2px; padding: 0 2px; border-radius: 6px; background: rgba(255, 255, 255, .85); box-shadow: 0 0 3px 2px rgba(255, 255, 255, .8); }   /* 흰 오라: 약하게 */
+.ev.fromln .elab.first .elt { -webkit-text-stroke: 4px #fff; paint-order: stroke fill; }   /* 흰 오라 대신 글자 둘레 흰 획 (선이 글자 뒤로 지나가도 또렷) */
 /* 선: 점(맨 왼쪽)에서 시각 글자를 관통해 오른쪽까지 · 끝 쪽은 점선 없이 그라데이션으로 옅어짐 */
 .fl-line { position: absolute; left: 6px; right: 0; top: 13.5px; height: 2px; border-radius: 1px; font-style: normal;
-  background: linear-gradient(90deg, var(--fl) 0%, var(--fl) 80%, color-mix(in srgb, var(--fl) 30%, transparent) 100%); }   /* 끝까지 옅게 남음 (뒷부분 색을 조금 짙게) */
+  background: linear-gradient(90deg, var(--fl) 0%, var(--fl) 74%, #a07cf2 88%, color-mix(in srgb, #a07cf2 30%, transparent) 100%); }   /* 뒷부분: 분홍 → 보라로 바뀌며 옅어짐 */
 .fl-dot { position: absolute; left: 0; top: 9.5px; width: 10px; height: 10px; border-radius: 50%; background: var(--fl); box-shadow: 0 0 0 2.5px #fff; font-style: normal; z-index: 1; }
 /* 태그: 화면 가운데까지 분홍으로 · 이름 앞에 기본 일정과 같은 점점점 세로줄 */
 .fl-tag { position: absolute; left: calc(var(--gut) - 3px); top: 3.5px; height: 22px; width: calc((100% - var(--gut) - 6px) * .75 + 9px); box-sizing: border-box;
@@ -500,7 +501,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 /* 날개: 오른쪽이 < 모양으로 파이고 세 꼭짓점이 모두 둥근 끝 조각 (14 × 22) */
 .ev.fromln { --flwing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cpath d='M0 0H10.6Q13.6 0 12.2 2.7L8.6 9.4Q7.8 11 8.6 12.6L12.2 19.3Q13.6 22 10.6 22H0Z'/%3E%3C/svg%3E"); }
 .fl-tag svg { flex: none; width: 12px; height: 12px; }
-.fl-tag b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .75); font: 500 12.5px/16px var(--font-body); }
+.fl-tag b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .75); font: 500 12.5px/16px var(--font-body); -webkit-text-stroke: .3px currentColor; }
 .fl-tag small { flex: none; font: 500 10px var(--font-body); opacity: .8; }
 .fl-tag .dwait.sv { color: #fff; }
 .ev.fromln.live { --fl: var(--hot); }
@@ -640,6 +641,16 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; }
 .kph div.thumb { background: #f6d9e0; }      /* 사진 받기 전 자리 */
 .daycard.today .kph { box-shadow: 0 0 0 2px #fff, 0 6px 14px -10px rgba(30, 20, 40, .5); }
 .khead + .klines { margin-top: 10px; }
+/* 사진 위 이름: 사진 아래쪽 검은 그라데이션(반투명) 위에 흰 글자 */
+.kshade { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; font-style: normal;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .62)); }
+.kcap { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; align-items: center; gap: 6px; color: #fff; }
+.kcap .kln-ic { width: 11px; height: 11px; margin: 0; background: #ffd34d; }
+.kcap .kln-t { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.kcap .kln-dd { flex: none; font-size: 10.5px; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.klink { position: absolute; top: 6px; right: 6px; }
+.klink .lbtn { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #e8305c; box-shadow: 0 2px 6px -2px rgba(0, 0, 0, .35); }
+.klink .lbtn .lico { width: 14px; height: 14px; }
 /* 핵심 일정 이름: 알약 대신 별 + 이름 + 옅어지는 선 + D-DAY (사진이 없는 날도 같은 모양, 날짜 줄 아래) */
 .klines { margin: 10px 0 0; }
 .klines + .dets { margin-top: 16px; }   /* 이름 줄과 아래 일정 사이 여유 */
@@ -649,7 +660,7 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; }
 .kln-ic { flex: none; width: 12px; height: 12px; margin: 0 1px 0 -2px; background: currentColor; font-style: normal;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 7.5l5 4.2L12 4l4.5 7.7 5-4.2-2 11H4.5z'/%3E%3Crect x='4.5' y='19.6' width='15' height='2.4' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 7.5l5 4.2L12 4l4.5 7.7 5-4.2-2 11H4.5z'/%3E%3Crect x='4.5' y='19.6' width='15' height='2.4' rx='1'/%3E%3C/svg%3E") center / contain no-repeat; }
-.kln-t { min-width: 0; font: 700 14.5px/1.25 var(--font-title); word-break: keep-all; overflow-wrap: anywhere; }
+.kln-t { min-width: 0; font: 700 12.5px/1.3 var(--font-body); word-break: keep-all; overflow-wrap: anywhere; }   /* 일정 이름과 같은 크기 · 굵게 */
 .kln-rule { flex: 1 1 auto; min-width: 14px; height: 1px; background: linear-gradient(90deg, currentColor, transparent); opacity: .7; font-style: normal; }
 .kln-dd { flex: none; font: 400 11px/1 var(--font-cal); letter-spacing: .6px; }
 .kln .lbtn { width: 22px; height: 22px; margin: -2px -3px -2px -2px; color: inherit; }
@@ -743,7 +754,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 
 /* 시간 줄: 숫자 칸(폭 고정)을 쓰지 않고 글꼴 원래 폭으로 → "11" 사이가 벌어지지 않고, 첫 글자가 일정 이름과 같은 왼쪽 선에서 시작 */
 .dt { display: flex; align-items: center; gap: 6px; font: 700 13px var(--font-num); color: var(--navy); font-variant-numeric: proportional-nums; }
-.dn { margin-top: 3px; padding-left: 1px; font: 500 12.5px var(--font-body); color: #33378e; word-break: break-all; }   /* TIMELINE 일정 이름 (예전 14px) */
+.dn { margin-top: 3px; margin-left: -1px; padding-left: 0; font: 500 12.5px var(--font-body); color: #33378e; word-break: break-all; }   /* TIMELINE 일정 이름 (예전 14px) */
 
 /* 오늘 카드 (진분홍 바탕) */
 /* 오늘 카드: 반투명 대신 바탕(#ffbccb)에 미리 섞은 불투명 색 → 선과 점이 겹쳐 보이지 않음 */
@@ -1368,3 +1379,55 @@ body.theme-plain .tab.dbtn.active { background: linear-gradient(120deg, #ffa9bc 
 .keybox input:focus { border-color: var(--hot); background: #fff; }
 .keybox button { width: 100%; height: 48px; margin-top: 10px; border: 0; border-radius: 12px; background: var(--hot); color: #fff; font: 700 15px var(--font-body); }
 .keybox .kerr { min-height: 18px; margin-top: 8px; font: 600 12px var(--font-body); color: #e51440; }
+
+
+/* =============================================================
+   하단 메뉴 (v38)
+   · 고른 버튼: 진한 분홍 바탕 + 흰 글자 · 흰 테두리와 그림자로 분홍 유리 바와 구분
+   · 날짜 버튼: "11. 30" (번지) + 요일 동그라미 + 꺾쇠 — 그날 종류(오늘 · 보통 · 빨간 날 · 특별한 날)마다 바탕만 바뀜
+   · 좌우 화살표: 조금 더 또렷한 유리 동그라미 + 굵은 꺾쇠
+   ============================================================= */
+.tabs .tab.active, .tabs .ibtn.on, body .tabs .tab.dbtn.active,
+body.theme-plain .tabs .tab.dbtn.active, body.theme-red .tabs .tab.dbtn.active, body.theme-lv .tabs .tab.dbtn.active {
+  color: #fff; text-shadow: 0 1px 1px rgba(120, 0, 40, .25);
+  background: linear-gradient(135deg, #ff5f86 0%, #ec2d5f 100%);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9), 0 5px 12px -4px rgba(160, 10, 50, .6); }
+body.theme-plain .tabs .tab.dbtn.active { background: linear-gradient(135deg, #ff8aa6 0%, #f75a80 100%); }                      /* 오늘이 아닌 보통 날: 한 톤 밝은 분홍 */
+body.theme-red .tabs .tab.dbtn.active { background: linear-gradient(135deg, #ff4760 0%, #c90f35 100%); }                        /* 일요일 · 빨간 날: 빨강 */
+body.theme-lv .tabs .tab.dbtn.active { background: linear-gradient(120deg, #7cc04a 0%, #3fa48a 40%, #7357e6 100%); text-shadow: 0 1px 1px rgba(30, 20, 80, .3); }   /* 특별한 날: 연두 → 보라 */
+body.theme-lv .tabs .tab.dbtn.active .dbt { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; -webkit-text-fill-color: #fff; }
+/* 날짜 버튼 안: 요일은 작은 동그라미 배지 */
+.tabs .dbtn { gap: 7px; }
+.tabs .dbt { gap: 6px; }
+.tabs .dbw { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%;
+  background: rgba(255, 255, 255, .26); font: 700 11px/1 var(--font-title); text-shadow: none; }
+.tabs .tab.dbtn.active .dbw { background: #fff; color: #ec2d5f; }
+body.theme-plain .tabs .tab.dbtn.active .dbw { color: #f75a80; }
+body.theme-red .tabs .tab.dbtn.active .dbw { color: #c90f35; }
+body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-color: #5b45c8; }
+/* 좌우 화살표 */
+.tabs .arrow { background: rgba(255, 255, 255, .26); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 0 0 1px rgba(255, 255, 255, .28), 0 3px 8px -4px rgba(160, 20, 60, .45);
+  transition: transform .12s, background .2s; }
+.tabs .arrow svg { width: 17px; height: 17px; stroke-width: 3.2; filter: drop-shadow(0 1px 1px rgba(150, 10, 50, .3)); }
+.tabs .arrow:not(:disabled):active { transform: scale(.88); }
+.tabs .arrow.a-red { background: #fff; color: #e51440; }
+.tabs .arrow.a-red svg, .tabs .arrow.a-lv svg { filter: none; }
+.tabs .arrow:disabled { opacity: .3; box-shadow: none; }
+
+/* 달력 오늘 버튼: 분홍 알약 + 작은 점 · 이미 이번 달이면 옅게 (눌러도 오늘 날짜 화면으로 감) */
+.cb-today { display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 11px 0 9px; border-radius: 999px;
+  background: linear-gradient(135deg, #ff5f86, #ec2d5f); color: #fff; font: 400 10.5px/1 var(--font-cal); letter-spacing: .5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 10px -5px rgba(200, 20, 70, .6); }
+.cb-today .cbt-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); font-style: normal; }
+.cb-today.here { opacity: 1; background: #fff0f4; color: #ec2d5f; box-shadow: inset 0 0 0 1px #ffc6d4; }
+.cb-today.here .cbt-dot { background: #ec2d5f; box-shadow: 0 0 0 2px rgba(236, 45, 95, .18); }
+.cb-today:active { transform: scale(.94); }
+/* 달력 아래 여백: 반으로 */
+.cal { padding-bottom: 6px; }
+.mline { height: 49px; }
+
+/* 날짜 화면 핵심 일정 상자: 사진의 배경색(가장자리 평균)으로 · 어두운 사진이면 글자 흰색 */
+body.pbg .daykey { background: var(--pbg); box-shadow: 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000), inset 0 0 0 1px rgba(255, 255, 255, .25); }
+body.pbg .daykey .evtitle { color: #26222a; }
+body.pbg.pbg-dark .daykey .evtitle { color: #fff; }
+body.pbg .daykey .lbtn { background: rgba(255, 255, 255, .85); color: #26222a; }
