@@ -84,9 +84,9 @@ body.theme-lv .tabs { background: linear-gradient(135deg, rgba(150, 120, 245, .3
 .tabs .arrow { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .tabs .arrow svg { display: block; }
 .tabs .ibtn:disabled { opacity: .35; cursor: default; }
-/* 불러오는 중(자동 동기화): 바 아래쪽에 가는 빛이 흐름 (새로고침 버튼 대신) */
+/* 불러오는 중(자동 동기화): 바 위쪽에 가는 빛이 흐름 (새로고침 버튼 대신) */
 .tabs { position: relative; overflow: hidden; }
-.tabs::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 3px; height: 2px; border-radius: 1px; opacity: 0; transition: opacity .3s; pointer-events: none;
+.tabs::after { content: ''; position: absolute; left: 18px; right: 18px; top: 3px; height: 2px; border-radius: 1px; opacity: 0; transition: opacity .3s; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95), transparent) 0 0 / 40% 100% no-repeat; }
 .tabs.sync::after { opacity: 1; animation: syncRun 1.1s linear infinite; }
 @keyframes syncRun { from { background-position: -60% 0; } to { background-position: 160% 0; } }
@@ -484,14 +484,16 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 
 /* FROM (시간표): 시각 라인(점 + 가로선) 위에 깃발 태그 — 카드 없이 맨 아래에 깔림, 뒤 일정은 위에 겹침
    · 태그만 눌림 · 진행 중(60분)은 점이 두근 · 끝나면 회색 */
-.ev.fromln { z-index: 1; pointer-events: none; --fl: #e8466f; }
+.ev.fromln { z-index: 1; pointer-events: none; --fl: #e8466f; --fll: #8a66e4; }   /* --fl: 태그(깃발) · --fll: 선 · 점 · 시간 글자 (보라 — 태그와 다른 느낌) */
 /* 시각 글자는 선 위에 · 흰 오라로 선과 또렷하게 나뉨 (정각이면 시간표 글자 자리를 그대로 덮음) */
-.ev.fromln .elab.first { top: .5px; color: var(--fl); z-index: 2; }
-.ev.fromln .elab.first .elt { -webkit-text-stroke: 4px #fff; paint-order: stroke fill; }   /* 흰 오라 대신 글자 둘레 흰 획 (선이 글자 뒤로 지나가도 또렷) */
+.ev.fromln .elab.first { top: .5px; color: var(--fll); z-index: 2; }
+.ev.fromln .elab.first .elt { position: relative; z-index: 0; }
+/* 흰 획: 같은 글자를 뒤에 한 번 더 깔고 그 글자에만 획 → 앞 글자(9 AM 의 9)를 덮지 않음 */
+.ev.fromln .elab.first .elt-s { position: absolute; left: 0; top: 0; z-index: -1; color: #fff; -webkit-text-stroke: 4px #fff; text-box: trim-both cap alphabetic; white-space: nowrap; }
 /* 선: 점(맨 왼쪽)에서 시각 글자를 관통해 오른쪽까지 · 끝 쪽은 점선 없이 그라데이션으로 옅어짐 */
-.fl-line { position: absolute; left: 6px; right: 0; top: 13.5px; height: 2px; border-radius: 1px; font-style: normal;
-  background: linear-gradient(90deg, var(--fl) 0%, var(--fl) 74%, #a07cf2 88%, color-mix(in srgb, #a07cf2 30%, transparent) 100%); }   /* 뒷부분: 분홍 → 보라로 바뀌며 옅어짐 */
-.fl-dot { position: absolute; left: 0; top: 9.5px; width: 10px; height: 10px; border-radius: 50%; background: var(--fl); box-shadow: 0 0 0 2.5px #fff; font-style: normal; z-index: 1; }
+.fl-line { position: absolute; left: 13px; right: 0; top: 13.5px; height: 2px; border-radius: 1px; font-style: normal;
+  background: linear-gradient(90deg, var(--fll) 0%, var(--fll) 76%, color-mix(in srgb, var(--fll) 28%, transparent) 100%); }   /* 선: 보라 · 끝으로 갈수록 옅어짐 */
+.fl-dot { position: absolute; left: 8px; top: 9.5px; width: 10px; height: 10px; border-radius: 50%; background: var(--fll); box-shadow: 0 0 0 2.5px #fff; font-style: normal; z-index: 1; }
 /* 태그: 화면 가운데까지 분홍으로 · 이름 앞에 기본 일정과 같은 점점점 세로줄 */
 .fl-tag { position: absolute; left: calc(var(--gut) - 3px); top: 3.5px; height: 22px; width: calc((100% - var(--gut) - 6px) * .75 + 9px); box-sizing: border-box;
   pointer-events: auto; cursor: pointer;
@@ -506,11 +508,11 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .fl-tag .dwait.sv { color: #fff; }
 .ev.fromln.live { --fl: var(--hot); }
 .ev.fromln.live .fl-dot { animation: flBeat 1.4s ease-in-out infinite; }
-@keyframes flBeat { 0%, 100% { box-shadow: 0 0 0 2.5px #fff, 0 0 0 2.5px rgba(255, 90, 122, .35); } 50% { box-shadow: 0 0 0 2.5px #fff, 0 0 0 8px rgba(255, 90, 122, 0); } }
-.ev.fromln.past { --fl: #c9c9d2; }
+@keyframes flBeat { 0%, 100% { box-shadow: 0 0 0 2.5px #fff, 0 0 0 2.5px color-mix(in srgb, var(--fll) 40%, transparent); } 50% { box-shadow: 0 0 0 2.5px #fff, 0 0 0 8px color-mix(in srgb, var(--fll) 0%, transparent); } }
+.ev.fromln.past { --fl: #c9c9d2; --fll: #d2d2da; }   /* 지난 FROM: 태그 · 선 · 점 모두 회색 */
 .ev.fromln.past .fl-tag b { text-decoration: line-through; }
 .ev.fromln.saving { opacity: .6; }
-body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; }
+body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #3fa48a; }   /* 특별한 날: 태그가 보라라 선은 청록 */
 
 /* UNTIL: 기본 분홍을 회색 쪽으로 눌러 둔탁하게 (FROM 은 BASIC 과 똑같이) */
 .ev.k-out .evcard { background: #eddfe3; }
@@ -634,12 +636,18 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; }
 .daycard.today { --cbg: #ffbccb; }
 .daycard.tmr { --cbg: #fff4f7; }
 .khead { position: relative; }
-.kband { position: relative; height: var(--kh); margin-top: 10px; display: flex; align-items: flex-end; }
+.kband { position: relative; height: var(--kh); margin-top: 10px; padding-left: 20px; display: flex; align-items: flex-end; }   /* 사진은 일정 글자 자리(20px 안쪽)에서 시작 */
 .kph { position: relative; flex: none; height: 100%; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; overflow: hidden;
   box-shadow: 0 6px 14px -10px rgba(30, 20, 40, .5); }
 .kph .thumb { display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 0; object-fit: cover; background: transparent; }   /* 16:9 틀에 꽉 채움 */
 .kph div.thumb { background: #f6d9e0; }      /* 사진 받기 전 자리 */
-.daycard.today .kph { box-shadow: 0 0 0 2px #fff, 0 6px 14px -10px rgba(30, 20, 40, .5); }
+.kph { box-shadow: 0 0 0 2px var(--kst, #f3c9d4), 0 6px 14px -10px rgba(30, 20, 40, .5); }   /* 사진 색으로 얇은 획 */
+.daycard.today .kph { box-shadow: 0 0 0 2px var(--kst, #fff), 0 0 0 3.5px rgba(255, 255, 255, .9), 0 6px 14px -10px rgba(30, 20, 40, .5); }
+/* 사진 바깥 왕관 · D-DAY */
+.kband .kb-ic { position: absolute; left: -2px; bottom: 11px; width: 12px; height: 12px; margin: 0; color: #e8305c; }
+.daycard.today .kband .kb-ic { color: #c8103f; }
+.kband .kb-dd { margin: 0 0 13px auto; padding-left: 10px; color: #e8305c; }
+.daycard.today .kband .kb-dd { color: #c8103f; }
 .khead + .klines { margin-top: 10px; }
 /* 사진 위 이름: 사진 아래쪽 검은 그라데이션(반투명) 위에 흰 글자 */
 .kshade { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; font-style: normal;
@@ -1410,7 +1418,7 @@ body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-co
   transition: transform .12s, background .2s; }
 .tabs .arrow svg { width: 17px; height: 17px; stroke-width: 3.2; filter: drop-shadow(0 1px 1px rgba(150, 10, 50, .3)); }
 .tabs .arrow:not(:disabled):active { transform: scale(.88); }
-.tabs .arrow.a-red { background: #fff; color: #e51440; }
+.tabs .arrow.a-red { background: linear-gradient(135deg, #ff4760 0%, #c90f35 100%); color: #fff; }   /* 빨간 날로 넘어가는 화살표: 빨간 유리 + 흰 꺾쇠 */
 .tabs .arrow.a-red svg, .tabs .arrow.a-lv svg { filter: none; }
 .tabs .arrow:disabled { opacity: .3; box-shadow: none; }
 

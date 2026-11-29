@@ -1177,6 +1177,7 @@ function renderPage() {
   fitStars();
   ringCards();
   tintDay();
+  tintKeys();
 
   // 날짜를 바꿨을 때만 옆으로 미끄러지는 효과 (자동 새로고침 때는 그대로)
   var m = $("main");
@@ -1697,11 +1698,24 @@ function dowCls(k) {
   return k === tk ? "w-today" : isLv(k) ? "w-lv" : isRed(k) ? "w-red" : k === addDays(tk, 1) ? "w-tmr" : "";
 }
 // 사진 띠: 16:9 사진 · 사진 아래쪽에 검은 그라데이션을 깔고 그 위에 ★ 이름 · D-DAY (링크는 사진 오른쪽 위)
+//  · 왕관: 사진 바깥 왼쪽 (기본 일정의 점 · 별과 같은 세로줄) · 사진은 일정 글자와 같은 자리에서 시작
+//  · D-DAY: 사진 바깥 오른쪽 아래 (다른 핵심 일정 줄의 D-DAY 와 같은 자리)
+//  · 사진 둘레: 사진에서 뽑은 색으로 얇은 획 (tintKeys)
 function kbandHtml(pic) {
-  return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
-    '<div class="kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + "</span>" +
-    (pic.dday ? '<span class="kln-dd bng">' + esc(pic.dday) + "</span>" : "") + "</div>" +
-    (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div></div>";
+  return '<div class="kband"><i class="kln-ic kb-ic"></i><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
+    '<div class="kcap"><span class="kln-t">' + esc(pic.title) + "</span></div>" +
+    (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>" +
+    (pic.dday ? '<span class="kln-dd kb-dd bng">' + esc(pic.dday) + "</span>" : "") + "</div>";
+}
+// TIMELINE 사진 둘레 획: 사진의 포인트 색(없으면 배경색)으로
+function tintKeys() {
+  $("main").querySelectorAll(".kph img.thumb").forEach(function (img) {
+    var apply = function () {
+      var t = photoTint(img), bg = photoBg(img), c = t ? t.replace("92%, 78%", "70%, 62%") : bg && bg.css;
+      if (c) img.closest(".kph").style.setProperty("--kst", c);
+    };
+    if (img.complete && img.naturalWidth) apply(); else img.addEventListener("load", apply, { once: true });
+  });
 }
 // 이름 줄: ★ 이름 ───── D-2 🔗 (사진이 있든 없든 같은 모양)
 function keyLinesHtml(majors, pic) {
@@ -1851,7 +1865,7 @@ function cardHtml(g, isToday, nm, list) {
   if (kind === "in" && !list) {
     return '<div class="ev k-in fromln' + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px" data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
-      '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt">' + fmtMinAmPm(g.s) + "</span></div>" +
+      '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + "</span></div>";
   }
   // 알약: (나란히 놓인 칸이면 시작 시각) · 대기 표시 · FROM/UNTIL · 시간 미정 — 이름 오른쪽 끝에는 소요 시간 칩 (BASIC)
