@@ -1374,11 +1374,11 @@ function ddayClass(t) {
   return (!isNaN(n) && n <= 7) ? "soon" : "";
 }
 
-// KEY EVENTS 날짜 표기: "2027. 02. 01 - MON"
+// KEY EVENTS 날짜 표기: "2027. 02. 01 / MON"
 function keyDate(e) {
   if (e.time === null || e.time === undefined) return e.dateText;
   var p = dateParts(e.time);
-  return p.y + ". " + p.m + ". " + p.d + " - " + DAYS_EN[p.dow];
+  return p.y + ". " + p.m + ". " + p.d + " / " + DAYS_EN[p.dow];
 }
 
 // ---------- 획으로 그린 글씨 (TIMELINE 위 날짜) ----------
@@ -1635,15 +1635,12 @@ function dowCls(k) {
   var tk = todayKey();
   return k === tk ? "w-today" : isLv(k) ? "w-lv" : isRed(k) ? "w-red" : k === addDays(tk, 1) ? "w-tmr" : "";
 }
+// 사진 띠: 사진은 원래 비율 그대로 왼쪽에 (틀은 예전과 같음) · 번진 색 · 사진 옆 D-DAY 는 없앰 → D-DAY 는 아래 이름 줄 끝에
 function kbandHtml(pic) {
-  return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '</div><i class="kshade"></i>' +
-    '<div class="kcap"><i class="kln-ic"></i><span class="kcap-t">' + esc(pic.title) + "</span>" +
-    (pic.dday ? '<span class="kdd bng">' + esc(pic.dday) + "</span>" : "") + "</div>" +
-    (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>";
+  return '<div class="kband"><div class="kph">' + imgTag(pic.img) + "</div></div>";
 }
 // 이름 줄: ★ 이름 ───── D-2 🔗 (사진이 있든 없든 같은 모양)
 function keyLinesHtml(majors, pic) {
-  majors = majors.filter(function (m) { return m !== pic; });
   if (!majors.length) return "";
   return '<div class="klines">' + majors.map(function (m) {
     return '<div class="kln"><i class="kln-ic"></i><span class="kln-t">' + esc(m.title) + '</span><i class="kln-rule"></i>' +
@@ -3050,7 +3047,8 @@ function killHide(bg, sh) {
   sh.style.transition = bg.style.transition = "";
 }
 
-$("edName").addEventListener("keydown", function (e) { if (e.key === "Enter" && !$("edSave").disabled) submit(state.edit.mode); });
+// 키보드의 "이동"(Enter): 저장하지 않고 키보드만 닫음 (저장은 저장 버튼으로만)
+$("edName").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); $("edName").blur(); } });
 $("edName").addEventListener("input", updateSaveState);
 
 function submit(mode) {
@@ -3224,34 +3222,40 @@ setInterval(function () { if (canRefresh()) load(); }, REFRESH_MS);
 
 // ---------- 휴대폰 뒤로 가기: 한 단계씩 ----------
 //  고르는 창 → 일정 · 메모 창 → 달력 → 날짜 화면(→ TIMELINE) → TIMELINE 에서 "한 번 더 누르면 종료됩니다" → 종료
-//  · 방문 기록에 "가림막" 한 칸을 깔아 두고, 뒤로 가기가 그 칸을 지우면 맨 위 화면만 닫고 다시 깔아 둠
-//  · 크롬은 손을 대기 전에 깐 칸은 뒤로 가기에서 건너뛰므로, 화면을 만질 때마다 칸이 있는지 확인
-var backArmed = 0;
+//  · 방문 기록에 "가림막" 칸을 여러 개(GUARD_N) 미리 깔아 두고, 뒤로 가기 한 번에 한 칸씩 쓰며 맨 위 화면만 닫음
+//  · 크롬은 화면을 "누르지 않은 상태에서" 깐 칸은 뒤로 가기에서 건너뛰고, 그 바로 앞 칸까지 건너뛰게 표시함
+//    → 그래서 예전처럼 뒤로 가기 처리 중에 칸을 다시 깔면, 다음 뒤로 가기에서 앱이 바로 꺼졌음
+//    → 칸은 화면을 누르거나(손을 뗄 때) 키를 칠 때만 깔고, 뒤로 가기 처리 중에는 절대 깔지 않음
+var GUARD_N = 6, backArmed = 0, backSkip = 0;
+function guardDepth() { return (history.state && history.state.tlGuard) || 0; }
 function backGuard() {
-  if (!(history.state && history.state.tlGuard)) { try { history.pushState({ tlGuard: 1 }, ""); } catch (e) {} }
+  var d = guardDepth();
+  try { while (d < GUARD_N) history.pushState({ tlGuard: ++d }, ""); } catch (e) {}
 }
-document.addEventListener("pointerdown", function () { if (!backArmed || Date.now() - backArmed > 2000) backGuard(); }, true);
+["pointerup", "touchend", "keydown", "click"].forEach(function (t) {
+  document.addEventListener(t, function () { if (!backArmed) backGuard(); }, true);
+});
 window.addEventListener("popstate", function () {
+  if (backSkip) { backSkip--; return; }                                 // 종료 준비로 남은 칸을 지우는 중
   var ed = state.edit;
-  if ($("keybg").classList.contains("open")) { backGuard(); return; }
-  if (ed && ed.killing) { backGuard(); return; }                       // 삭제 연출 중: 아무것도 안 함
+  if ($("keybg").classList.contains("open")) return;
+  if (ed && ed.killing) return;                                         // 삭제 연출 중: 아무것도 안 함
   if ($("popbg").classList.contains("open")) closePop();
   else if (ed) closeSheet();
   else if (state.memo) closeMemo();
   else if (state.calOpen) setCal(false);
   else if (state.view !== "TIMELINE") { selectView("TIMELINE"); renderTabs(); }
   else {
-    // TIMELINE: 2초 안에 한 번 더 → 가림막 없이 그대로 나감
-    if (backArmed && Date.now() - backArmed < 2000) { backArmed = 0; history.back(); return; }
+    // TIMELINE: 첫 번째 → 알림 + 남은 칸을 모두 지워 둠 → 2초 안에 한 번 더 누르면 그대로 종료
+    //  · 2초가 지나도 칸은 바로 깔지 않음 (누르지 않고 깐 칸은 크롬이 건너뜀) → 다음에 화면을 만지면 다시 깔림
+    if (backArmed && Date.now() - backArmed < 2000) return;
     backArmed = Date.now();
     toast("한 번 더 누르면 종료됩니다.");
-    setTimeout(function () { if (backArmed && Date.now() - backArmed >= 1990) { backArmed = 0; backGuard(); } }, 2000);
-    return;
+    var d = guardDepth();
+    if (d > 0) { backSkip = 1; history.go(-d); }
+    setTimeout(function () { if (backArmed && Date.now() - backArmed >= 1990) backArmed = 0; }, 2000);
   }
-  backArmed = 0;
-  backGuard();
 });
-backGuard();
 // 분이 바뀌면 다시 그림 (서버 호출 없음): 현재 시각 선 · 진행 중/끝난 일정 · 달력 빗금
 //  · 자동 갱신은 바뀐 게 없으면 다시 그리지 않으므로, 시간에 따라 달라지는 표시는 여기서 맞춤
 setInterval(function () {
