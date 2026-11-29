@@ -1761,6 +1761,15 @@ function joinKeys() {
     if (kl) c.style.setProperty("--kj", Math.max(0, Math.round(dot - kl.getBoundingClientRect().bottom)) + "px");
     if (kc) c.style.setProperty("--kjp", Math.max(0, Math.round(dot - kc.getBoundingClientRect().bottom)) + "px");
   });
+  trimDash();
+}
+window.addEventListener("resize", function () { if (state.view === "TIMELINE") trimDash(); });
+// 사진 위 점선: 무늬가 오른쪽(D-DAY 쪽) 끝부터 선 4px · 틈 4px 로 깔리므로, 왼쪽 끝에 4px 보다 짧게 잘린 선 조각이 생기면 그 조각만 가림
+function trimDash() {
+  $("main").querySelectorAll(".kc-rule").forEach(function (r) {
+    var w = r.getBoundingClientRect().width, rem = w % 8;
+    r.style.setProperty("--kcl", (rem > 0 && rem < 4 ? rem + 0.5 : 0) + "px");
+  });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.view === "TIMELINE") joinKeys(); });   // 글꼴이 늦게 오면 높이가 바뀌므로 한 번 더
 // TIMELINE 사진 둘레 획: 사진의 포인트 색(없으면 배경색)으로
