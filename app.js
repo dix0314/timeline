@@ -1748,7 +1748,7 @@ function dowCls(k) {
 function kbandHtml(pic) {
   return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
     (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>" +
-    (pic.dday ? '<i class="kb-tail"></i><span class="kln-dd kb-dd bng">' + esc(pic.dday) + "</span>" : "") +
+    (pic.dday ? '<span class="kln-dd kb-dd bng">' + esc(pic.dday) + "</span>" : "") +
     '<div class="kln kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + '</span><i class="kc-rule"></i></div></div>';
 }
 // TIMELINE: 왕관 → 아래 일정 첫 점까지 세로선 길이를 카드마다 재서 맞춤 (--kj: 이름 줄 아래 · --kjp: 사진 이름 줄 아래)
@@ -2788,7 +2788,7 @@ $("popOk").onclick = function () {
     if (durWheelRaw() > DUR_MAX) { toast("진행 시간은 최대 24시간이에요"); setCol("dm", ed.wm.indexOf(0) < 0 ? 0 : ed.wm.indexOf(0)); ed.kind = wasK; ed.mark = wasM; durEndTag(); return; }
     ok = lenTo(durWheelValue());
     if (!ok) { ed.kind = wasK; ed.mark = wasM; }
-    if (ok) ed.custom = true;                                  // 시간 휠로 정한 길이 → 잠김
+    if (ok) ed.custom = !isSliderLen(ed.len);                  // 시간 휠로 정한 길이: 바로 나타낼 수 없는 길이(2시간 넘음 등)만 잠김
   }
   else {
     // 지난 시간은 고를 수 없음 → 창은 그대로 두고 안내만
