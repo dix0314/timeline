@@ -338,7 +338,9 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 }
 .hero.hero-day::before { left: 16px; bottom: 8px; transition: top .28s cubic-bezier(.2, .7, .2, 1), bottom .28s cubic-bezier(.2, .7, .2, 1); }
 .hero-day > .hero-date { transform-origin: left bottom; transition: opacity .2s ease, transform .28s cubic-bezier(.2, .7, .2, 1); }
-.hero-day .hero-main { transform-origin: left center; transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.hero-day .hero-main { transform-origin: left center; transition: transform .28s cubic-bezier(.2, .7, .2, 1);
+  display: grid; grid-auto-flow: column; grid-template-columns: var(--hdw, auto); justify-content: start; }   /* 날짜 칸 폭 고정 → 요일 알약 자리 고정 */
+.hero-day .hero-main > .hero-date { justify-self: start; }
 .hero-day.compact > .hero-date { opacity: 0; transform: translateY(-4px) scale(.9); }
 .hero-day.compact .hero-main { transform: scale(.84); }
 /* 스크롤하면 TODAY 알약은 접히며 사라짐 (칩이 그 자리로 붙음) */
@@ -691,6 +693,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 /* 요일 알약: 날짜 줄 오른쪽 끝 · 기본은 차분한 검정 계열 / 오늘 · 내일 · 토 · 일(빨간 날) · 연두보라 날은 색이 다름 */
 .wpill { margin-left: auto; flex: none; box-sizing: border-box; width: 44px; height: 20px; padding: 0 0 0 .9px; border-radius: 999px; background: #3a3a46; color: #fff;
   display: inline-flex; align-items: center; justify-content: center; font: 800 10.5px/1 var(--font-num); letter-spacing: .9px; }   /* 왼쪽 .9px = 글자 간격만큼 → 정확히 가운데 */
+.dch .wpill { justify-content: flex-end; padding: 0 8px 0 0; }   /* TIMELINE: 알약 크기는 그대로 · 글자만 오른쪽 */
 .wpill.w-today { background: #d81e4e; box-shadow: 0 2px 6px -2px rgba(216, 30, 78, .6); }
 .wpill.w-tmr { background: #ef6f8e; }
 .wpill.w-red { background: #e51440; }
@@ -1477,9 +1480,8 @@ body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특
 .kc-rule { flex: 1 1 auto; min-width: 10px; height: 1.5px; margin-right: 0; font-style: normal;
   /* 한 줄 점선: 사진 안은 흰 반투명 · 사진 밖 17px 은 분홍 (같은 줄이라 무늬가 끊기지 않음) */
   background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 14px), #ff6f93 calc(100% - 14px));
-  -webkit-mask: repeating-linear-gradient(270deg, #000 0 4px, transparent 4px 8px); mask: repeating-linear-gradient(270deg, #000 0 4px, transparent 4px 8px); }
+  border-radius: 1px; }   /* 실선 */
 .daycard.today .kc-rule { background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 14px), #c8103f calc(100% - 14px)); }
-.kc-rule { clip-path: inset(0 0 0 var(--kcl, 0px)); }   /* 왼쪽 끝 잘린 조각만 가림 (trimDash) */
 .kln { position: relative; }
 .kln::before, .kln::after { content: none; position: absolute; left: 3px; width: 2px; border-radius: 1px; background: var(--tlline); pointer-events: none; }
 .daycard.today .kln::before, .daycard.today .kln::after { background: #fff; }
