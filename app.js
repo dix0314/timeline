@@ -470,7 +470,7 @@ function placeMinis(hero) {
     if (hero.classList.contains("compact") && c.classList.contains("hot")) return;   // 접혀서 사라진 TODAY 는 빼고
     right = Math.max(right, c.getBoundingClientRect().right - rr.left);
   });
-  var left = Math.round(row.offsetLeft + right / k * .84 + 10);
+  var left = Math.round(row.offsetLeft + right / k * .84 + 5);   // 요일 알약 ↔ 칩 여백 (10 → 5)
   if (hero._chipl !== left) { hero._chipl = left; hero.style.setProperty("--chipl", left + "px"); hero._fit = 0; }
   if (!hero._fit) { hero._fit = 1; fitMinis(hero); }
 }
@@ -1489,8 +1489,8 @@ document.addEventListener("error", function (e) {
 }, true);
 
 // ---------- TIMELINE 화면 ----------
-// 시트 D-DAY 수식의 "D-DAY"(당일)는 화면에서 "TODAY" 로 보여 줌 (시트는 그대로)
-function ddayText(t) { return String(t).toUpperCase() === "D-DAY" ? "TODAY" : t; }
+// 시트 D-DAY 수식의 "D-DAY"(당일)는 화면에서 "LIVE" 로 보여 줌 (시트는 그대로)
+function ddayText(t) { return String(t).toUpperCase() === "D-DAY" ? "LIVE" : t; }
 function ddayClass(t) {
   var s = String(t).toUpperCase();
   if (s === "D-DAY" || s === "NOW ON") return "now";
