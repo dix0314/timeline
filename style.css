@@ -647,7 +647,7 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .kshade { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; font-style: normal;
   background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .28) 45%, rgba(0, 0, 0, .62)); }
 .kband .kcap { position: absolute; left: 0; width: calc(14px + var(--kh) * 16 / 9 + 14px); z-index: 2; bottom: 8px; margin: 0; min-height: 0; pointer-events: none; }   /* 사진 오른쪽 끝 + 14px 까지 → 점선이 D-DAY 바로 앞에서 끝남 · 사진 테두리(층 1) 위로 지나감 · 세로선은 일정 점(층 2, 뒤에 그려짐) 아래 */
-.kband .kcap .kln-t { flex: 0 1 auto; margin-left: 6px; max-width: calc(var(--kh) * 16 / 9 - 28px); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+.kband .kcap .kln-t { flex: 0 1 auto; margin-left: 3px; max-width: calc(var(--kh) * 16 / 9 - 25px); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
 .kband .kb-dd { flex: none; margin: 0 0 10.5px 18px; color: #e8305c; }   /* 사진 끝에서 18px (그 사이 14px 를 점선이 이어 줌) */   /* D-DAY: 사진 바로 오른쪽 · 이름 줄 높이 */
 .daycard.today .kband .kb-dd { color: #c8103f; }
@@ -1483,11 +1483,9 @@ body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특
   background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 14px), #ff6f93 calc(100% - 14px));
   border-radius: 1px; }   /* 실선 */
 .daycard.today .kc-rule { background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 14px), #c8103f calc(100% - 14px)); }
-/* 사진 테두리를 지나는 자리: 작은 매듭(분홍 점 + 흰 테)으로 사진 안 흰 선 → 사진 밖 분홍 선을 이어 줌 */
-.kband .kc-rule { position: relative; }
-.kband .kc-rule::after { content: ''; position: absolute; right: 14px; top: 50%; width: 5px; height: 5px; margin: -2.5px -2.5px 0 0; border-radius: 50%;
-  background: #ff6f93; box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(60, 10, 30, .35); }
-.daycard.today .kband .kc-rule::after { background: #c8103f; }
+/* 사진 테두리를 지나는 자리: 점 없이 선 색으로만 엣지 — 흰 선이 테두리 앞에서 또렷한 흰색으로 밝아지고 → 테두리 밖은 진한 분홍으로 시작해 원래 분홍으로 */
+.kband .kc-rule { background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 26px), #fff calc(100% - 15px), #ff3d6e calc(100% - 13px), #ff6f93); }
+.daycard.today .kband .kc-rule { background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 26px), #fff calc(100% - 15px), #9e0a33 calc(100% - 13px), #c8103f); }
 .kln { position: relative; }
 .kln::before, .kln::after { content: none; position: absolute; left: 3px; width: 2px; border-radius: 1px; background: var(--tlline); pointer-events: none; }
 .daycard.today .kln::before, .daycard.today .kln::after { background: #fff; }
