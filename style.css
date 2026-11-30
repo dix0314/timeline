@@ -694,7 +694,6 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 /* 요일 알약: 날짜 줄 오른쪽 끝 · 기본은 차분한 검정 계열 / 오늘 · 내일 · 토 · 일(빨간 날) · 연두보라 날은 색이 다름 */
 .wpill { margin-left: auto; flex: none; box-sizing: border-box; width: 44px; height: 20px; padding: 0 0 0 .9px; border-radius: 999px; background: #3a3a46; color: #fff;
   display: inline-flex; align-items: center; justify-content: center; font: 800 10.5px/1 var(--font-num); letter-spacing: .9px; }   /* 왼쪽 .9px = 글자 간격만큼 → 정확히 가운데 */
-.dch .wpill { justify-content: flex-end; padding: 0 8px 0 0; }   /* TIMELINE: 알약 크기는 그대로 · 글자만 오른쪽 */
 .wpill.w-today { background: #d81e4e; box-shadow: 0 2px 6px -2px rgba(216, 30, 78, .6); }
 .wpill.w-tmr { background: #ef6f8e; }
 .wpill.w-red { background: #e51440; }

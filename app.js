@@ -1489,6 +1489,8 @@ document.addEventListener("error", function (e) {
 }, true);
 
 // ---------- TIMELINE 화면 ----------
+// 시트 D-DAY 수식의 "D-DAY"(당일)는 화면에서 "TODAY" 로 보여 줌 (시트는 그대로)
+function ddayText(t) { return String(t).toUpperCase() === "D-DAY" ? "TODAY" : t; }
 function ddayClass(t) {
   var s = String(t).toUpperCase();
   if (s === "D-DAY" || s === "NOW ON") return "now";
@@ -1749,7 +1751,7 @@ function renderTimeline(all) {
   keyList.forEach(function (e) {
     h += '<div class="evrow' + (e.view ? "" : " off") + '">' + imgTag(e.img) +
       '<div class="evinfo"><div class="evdate">' + esc(keyDate(e)) + '</div><div class="evtitle">' + esc(e.title) + "</div></div>" +
-      '<div class="evside"><span class="dday bng ' + ddayClass(e.dday) + '">' + esc(e.dday) + "</span>" +
+      '<div class="evside"><span class="dday bng ' + ddayClass(e.dday) + '">' + esc(ddayText(e.dday)) + "</span>" +
       linkBtn(e.link) +
       "</div></div>";
   });
@@ -1773,7 +1775,7 @@ function dowCls(k) {
 function kbandHtml(pic) {
   return '<div class="kband"><div class="kph">' + imgTag(pic.img) + '<i class="kshade"></i>' +
     (safeUrl(pic.link) ? '<span class="klink">' + linkBtn(pic.link) + "</span>" : "") + "</div>" +
-    (pic.dday ? '<span class="kln-dd kb-dd bng">' + esc(pic.dday) + "</span>" : "") +
+    (pic.dday ? '<span class="kln-dd kb-dd bng">' + esc(ddayText(pic.dday)) + "</span>" : "") +
     '<div class="kln kcap"><i class="kln-ic"></i><span class="kln-t">' + esc(pic.title) + '</span><i class="kc-rule"></i></div></div>';
 }
 // TIMELINE: 왕관 → 아래 일정 첫 점까지 세로선 길이를 카드마다 재서 맞춤 (--kj: 이름 줄 아래 · --kjp: 사진 이름 줄 아래)
@@ -1805,7 +1807,7 @@ function keyLinesHtml(majors, pic) {
   if (!majors.length) return "";
   return '<div class="klines">' + majors.map(function (m) {
     return '<div class="kln"><i class="kln-ic"></i><span class="kln-t">' + esc(m.title) + '</span><i class="kln-rule"></i>' +
-      (m.dday ? '<span class="kln-dd bng">' + esc(m.dday) + "</span>" : "") + linkBtn(m.link) + "</div>";
+      (m.dday ? '<span class="kln-dd bng">' + esc(ddayText(m.dday)) + "</span>" : "") + linkBtn(m.link) + "</div>";
   }).join("") + "</div>";
 }
 
