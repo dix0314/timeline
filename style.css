@@ -339,8 +339,8 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .hero.hero-day::before { left: 16px; bottom: 8px; transition: top .28s cubic-bezier(.2, .7, .2, 1), bottom .28s cubic-bezier(.2, .7, .2, 1); }
 .hero-day > .hero-date { transform-origin: left bottom; transition: opacity .2s ease, transform .28s cubic-bezier(.2, .7, .2, 1); }
 .hero-day .hero-main { transform-origin: left center; transition: transform .28s cubic-bezier(.2, .7, .2, 1);
-  display: grid; grid-auto-flow: column; grid-template-columns: var(--hdw, auto); justify-content: start; }   /* 날짜 칸 폭 고정 → 요일 알약 자리 고정 */
-.hero-day .hero-main > .hero-date { justify-self: start; }
+  display: grid; grid-auto-flow: column; grid-template-columns: calc(var(--hdw, 0px) - 5px); column-gap: 4px; justify-content: start; }   /* 날짜 칸 폭 고정(가장 넓은 날짜 글자 끝까지) → 요일 알약 자리 고정 · 바짝 붙임 */
+.hero-day .hero-main > .hero-date { justify-self: start; overflow: visible; }   /* 그림 오른쪽 빈 여백은 칸 밖으로 넘쳐도 됨 */
 .hero-day.compact > .hero-date { opacity: 0; transform: translateY(-4px) scale(.9); }
 .hero-day.compact .hero-main { transform: scale(.84); }
 /* 스크롤하면 TODAY 알약은 접히며 사라짐 (칩이 그 자리로 붙음) */
@@ -372,7 +372,8 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .mini.mm { border-radius: 2px; background: linear-gradient(160deg, #fff7c4, #ffe98c); color: #5c4a0a; box-shadow: 0 3px 5px -3px rgba(120, 90, 0, .35); transform: rotate(var(--rot, -1.5deg)); }
 .hero-pill { font: 800 11px/1 var(--font-num); letter-spacing: 1px; padding: 5px 9px; border-radius: 999px; background: var(--soft); color: var(--rose); }
 .hero-pill.hot { background: var(--hot); color: #fff; height: 20px; display: inline-flex; align-items: center; padding: 0 9px 0 9.9px; font-size: 10.5px; line-height: 1; letter-spacing: .9px; }
-.hero-pill.wpill { margin-left: 0; }   /* 날짜 화면 요일: TIMELINE 요일 알약과 같은 크기 · 색 규칙 */
+.hero-pill.wpill { margin-left: 0; position: relative; }   /* 날짜 화면 요일: TIMELINE 요일 알약과 같은 크기 · 색 규칙 */
+.hero-pill.wpill .pill-to { position: absolute; inset: 0; width: auto; margin: 0; opacity: 0; pointer-events: none; }   /* 넘기는 동안 겹쳐 두는 다음 날 알약 */
 
 .sec { font: 400 12px var(--font-cal); letter-spacing: 1.2px; color: var(--sub); margin: 24px 0 10px; }   /* SCHEDULE · MORE KEY EVENTS: 번지 (시험) */
 /* TIMELINE: 위 날짜 바로 아래 SCHEDULE — 위 날짜 글씨 아래 빈 공간(약 7px)까지 감안해서 위아래 공백이 같아 보이게
@@ -637,7 +638,7 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .kph div.thumb { background: #f6d9e0; }      /* 사진 받기 전 자리 */
 .kph { box-shadow: 0 6px 14px -10px rgba(30, 20, 40, .5); }
 .kph::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 2px var(--kst, #f3c9d4); }   /* 사진 색으로 얇은 획 (사진 위에 덮어서 모서리가 매끈) */
-.daycard.today .kph { box-shadow: 0 0 0 2px #fff, 0 6px 14px -10px rgba(30, 20, 40, .5); }   /* 오늘: 사진 바깥 흰 테 */
+.daycard.today .kph { box-shadow: 0 0 0 1.5px #fff, 0 6px 14px -10px rgba(30, 20, 40, .5); }   /* 오늘: 사진 바깥 흰 테 */
 
 .khead + .klines { margin-top: 10px; }
 /* 사진 위 이름 줄: 사진 없는 핵심 일정 줄(.kln)과 같은 모양을 사진 아래쪽에 겹쳐 놓음
@@ -1499,8 +1500,8 @@ body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특
 /* 오늘 카드의 핵심 일정: 사진 둘레가 은은하게 빛나고 사진 위로 빛이 한 번씩 지나감 · 사진 없는 줄은 이름에 빛이 흐름 */
 .daycard.today .kph { animation: kGlow 2.6s ease-in-out infinite; }
 @keyframes kGlow {
-  0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 0 0 color-mix(in srgb, var(--kst, #ff5a7a) 0%, transparent), 0 6px 14px -10px rgba(30, 20, 40, .5); }
-  50% { box-shadow: 0 0 0 2px #fff, 0 0 14px 5px color-mix(in srgb, var(--kst, #ff5a7a) 55%, transparent), 0 6px 14px -10px rgba(30, 20, 40, .5); }
+  0%, 100% { box-shadow: 0 0 0 1.5px #fff, 0 0 0 0 color-mix(in srgb, var(--kst, #ff5a7a) 0%, transparent), 0 6px 14px -10px rgba(30, 20, 40, .5); }
+  50% { box-shadow: 0 0 0 1.5px #fff, 0 0 14px 5px color-mix(in srgb, var(--kst, #ff5a7a) 55%, transparent), 0 6px 14px -10px rgba(30, 20, 40, .5); }
 }
 .daycard.today .kph::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .38) 50%, transparent 65%) no-repeat;
@@ -1531,9 +1532,9 @@ body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특
 .evname::before { content: ''; position: absolute; left: 0; top: calc(50% - 10px); height: 18px; border-left: 2px dotted; border-left-color: inherit; }
 
 /* 날짜 화면 핵심 일정 상자: 바탕색을 조금 진하게 섞은 옅은 테두리 */
-.daykey { box-shadow: inset 0 0 0 .6px color-mix(in srgb, var(--soft) 76%, #c0506a); }
-body.ptint .daykey { box-shadow: inset 0 0 0 .6px hsl(var(--ph) 45% 66% / .9), 0 6px 12px -8px hsl(var(--ph) 60% 40% / .45); }
-body.pbg .daykey { box-shadow: inset 0 0 0 .6px color-mix(in srgb, var(--pbg) 74%, #000), 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000); }
+.daykey { box-shadow: inset 0 0 0 .4px color-mix(in srgb, var(--soft) 76%, #c0506a); }
+body.ptint .daykey { box-shadow: inset 0 0 0 .4px hsl(var(--ph) 45% 66% / .9), 0 6px 12px -8px hsl(var(--ph) 60% 40% / .45); }
+body.pbg .daykey { box-shadow: inset 0 0 0 .4px color-mix(in srgb, var(--pbg) 74%, #000), 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000); }
 
 @property --ka { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 .daycard.today .kph::before { box-shadow: none; padding: 2px;

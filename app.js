@@ -2188,7 +2188,11 @@ function dayScrubStart(fromK, toK) {
   }
   swap(ySvg, l1, hero);
   swap(mSvg, l2, row);
-  var pill = row && row.querySelector(".hero-pill:not(.hot)"), hot = row && row.querySelector(".hero-pill.hot");
+  var pill = row && row.querySelector(".hero-pill:not(.hot)"), hot = row && row.querySelector(".hero-pill.hot"), pillTo = null;
+  if (pill) {
+    pill.insertAdjacentHTML("beforeend", '<span class="hero-pill wpill pill-to ' + dowCls(toK) + '" aria-hidden="true">' + DAYS_EN[b.dow] + "</span>");
+    pillTo = pill.lastElementChild;
+  }
   if (!hot && row && toK === todayKey()) {                       // 오늘로 돌아가는 중: TODAY 알약이 서서히 나타남
     row.insertAdjacentHTML("beforeend", '<span class="hero-pill hot" style="opacity:0;transition:none">TODAY</span>');
     hot = row.lastElementChild;
@@ -2212,8 +2216,7 @@ function dayScrubStart(fromK, toK) {
     fitMinis(hero, nextMinis);                                   // 다 안 들어가면 +N
   }
   return {
-    hero: hero, D: D, p: 0, pill: pill, hot: hot, minis: minis, nextMinis: nextMinis, showNext: showNext,
-    pillFrom: { t: DAYS_EN[a.dow], sun: fc.red }, pillTo: { t: DAYS_EN[b.dow], sun: tc.red }
+    hero: hero, D: D, p: 0, pill: pill, pillTo: pillTo, hot: hot, minis: minis, nextMinis: nextMinis, showNext: showNext
   };
 }
 function dayScrubSet(sc, p) {
@@ -2221,11 +2224,7 @@ function dayScrubSet(sc, p) {
   p = Math.max(0, Math.min(1, p));
   sc.p = p;
   sc.hero.style.setProperty("--t", (-Math.round(p * sc.D)) + "ms");
-  if (sc.pill) {
-    var pp = p < .5 ? sc.pillFrom : sc.pillTo;
-    if (sc.pill.textContent !== pp.t) sc.pill.textContent = pp.t;
-    sc.pill.classList.toggle("sun", !!pp.sun);
-  }
+  if (sc.pillTo) sc.pillTo.style.opacity = String(p);           // 다음 날 알약(색 · 글자)이 끄는 만큼 겹쳐 나타남
   if (sc.hot) {
     sc.hot.style.transition = "none";
     sc.hot.style.opacity = String(sc.hot.getAttribute("data-in") ? p : 1 - p);
