@@ -339,7 +339,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .hero.hero-day::before { left: 16px; bottom: 8px; transition: top .28s cubic-bezier(.2, .7, .2, 1), bottom .28s cubic-bezier(.2, .7, .2, 1); }
 .hero-day > .hero-date { transform-origin: left bottom; transition: opacity .2s ease, transform .28s cubic-bezier(.2, .7, .2, 1); }
 .hero-day .hero-main { transform-origin: left center; transition: transform .28s cubic-bezier(.2, .7, .2, 1);
-  display: grid; grid-auto-flow: column; grid-template-columns: calc(var(--hdw, 0px) - 5px); column-gap: 4px; justify-content: start; }   /* 날짜 칸 폭 고정(가장 넓은 날짜 글자 끝까지) → 요일 알약 자리 고정 · 바짝 붙임 */
+  display: grid; grid-auto-flow: column; grid-template-columns: calc(var(--hdw, 0px) - 5px); column-gap: 10px; justify-content: start; }   /* 날짜 칸 폭 고정(가장 넓은 날짜 글자 끝까지) → 요일 알약 자리 고정 · 바짝 붙임 */
 .hero-day .hero-main > .hero-date { justify-self: start; overflow: visible; }   /* 그림 오른쪽 빈 여백은 칸 밖으로 넘쳐도 됨 */
 .hero-day.compact > .hero-date { opacity: 0; transform: translateY(-4px) scale(.9); }
 .hero-day.compact .hero-main { transform: scale(.84); }
