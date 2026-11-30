@@ -1506,6 +1506,8 @@ function keyDate(e) {
 
 // ---------- 획으로 그린 글씨 (TIMELINE 위 날짜) ----------
 // 글자 하나 = 획 여러 개 (가로 w, 세로 100 칸 기준 중심선). 획 순서 = 그어지는 순서
+// 같은 칸 숫자용 "1": 왼쪽으로 길게 휘어 내려오는 깃발 → 넓은 칸에서도 비어 보이지 않음 (시계 숫자처럼)
+var HD_ONE_TAB = [60, ["M12 34C21 30 29 23 34 14", "M34 14L34 86"]];
 var HD_GLYPHS = {
   "0": [60, ["M30 14C16 14 10 30 10 50C10 70 16 86 30 86", "M30 86C44 86 50 70 50 50C50 30 44 14 30 14"]],
   "1": [44, ["M10 26L26 14", "M26 14L26 86"]],
@@ -1583,7 +1585,7 @@ function heroDateSvg(txt, o) {
     if ((o.starts && o.starts[ci]) || (o.together && an) || o.uniform) delay = o.d0 || 0;
     if (o.seq && an && HD_GLYPHS[ch] && HD_GLYPHS[ch][1]) { delay = (o.d0 || 0) + seqK * o.seq; seqK++; }   // 차례로: 그어지는 글자 순서만큼 늦게 (띄어쓰기는 건너뜀)
     var uL = 0, uAt = 0;                                   // uniform: 이 글자 획 길이 합 · 지금까지 길이 (획을 읽은 뒤 계산)
-    var g = HD_GLYPHS[ch] || HD_GLYPHS[" "], w = g[0], strokes = g[1];
+    var g = (o.tab !== false && ch === "1" && HD_ONE_TAB) || HD_GLYPHS[ch] || HD_GLYPHS[" "], w = g[0], strokes = g[1];
     // 영문은 가로로 조금 넓게 (좌우가 눌려 보이지 않게) — 좌표만 늘리므로 획 두께는 숫자와 같음
     var wide = /[A-Z]/.test(ch) ? HD_WIDE : 1;
     if (wide !== 1 && strokes) {
@@ -1602,6 +1604,10 @@ function heroDateSvg(txt, o) {
       if (wide !== 1) {                                       // 영문: 획 폭 + 옆모양에 맞춘 간격
         var sd = HD_SIDES[ch] || "rr", sl = first ? 0 : HD_SIDE[sd[0]], sr = HD_SIDE[sd[1]];
         gx = x + sl - lead; w = sl + (b[1] - b[0]) + SW + sr + HD_LBASE;
+      }
+      else if (o.tab !== false && /\d/.test(ch)) {          // 숫자 칸 같은 폭(기본): 모든 숫자가 획 폭 40 칸 가운데 → 어떤 날짜든 폭 · 자간이 같음 (o.tab:false 면 예전처럼 숫자마다 폭)
+        var dsl2 = first ? 0 : HD_DSIDE, ink = b[1] - b[0];
+        gx = x + dsl2 - lead + (40 - ink) / 2; w = dsl2 + 40 + SW + HD_DSIDE;
       }
       else {                                                  // 숫자 · 점: 실제 획 폭 + 양옆 같은 여백 → 어떤 숫자끼리든 간격이 같음 (1 도 똑같이)
         var dsl = first ? 0 : HD_DSIDE;
