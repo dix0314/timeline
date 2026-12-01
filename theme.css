@@ -67,17 +67,25 @@ html.royale {
   color-scheme: dark;
 }
 html.royale, html.royale body { background-color: var(--rbg); }
+/* 바탕: 맨 위(상태 표시줄 · 배터리 부분)와 같은 남색에서 시작 → 끊김 없이 쭉 이어짐
+   · 무늬 · 빛은 화면에 고정(fixed) → 날짜 화면의 위 날짜 칸(고정 영역)도 같은 바탕을 그려서 경계가 안 보임 */
+html.royale { --rbgimg:
+    radial-gradient(120% 45% at 50% 36%, rgba(70, 82, 215, .32) 0%, rgba(70, 82, 215, 0) 70%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px); }
 html.royale body {
   color: var(--ink);
-  background:
-    radial-gradient(130% 50% at 50% 0%, rgba(70, 82, 215, .5) 0%, rgba(70, 82, 215, 0) 62%) no-repeat,
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px),
-    var(--rbg);
+  background: var(--rbgimg), var(--rbg);
+  background-attachment: fixed;
 }
 html.royale ::selection { background: rgba(255, 210, 63, .45); }
 /* 핵심 일정 사진이 있는 날: 바탕이 사진 색을 아주 살짝 따라감 (어둡게) */
-html.royale body.ptint { background: linear-gradient(180deg, hsl(var(--ph) 42% 26%) 0, hsl(var(--ph) 35% 20%) 420px, var(--rbg) 900px) no-repeat, var(--rbg); }
+/* 핵심 일정 사진이 있는 날: 사진 색이 살짝 비침 — 맨 위는 남색 그대로라 상태 표시줄과 이어짐 */
+html.royale body.ptint { --rbgimg:
+    linear-gradient(180deg, rgba(31, 37, 99, 0) 0, hsl(var(--ph) 40% 26% / .55) 22%, rgba(31, 37, 99, 0) 70%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px);
+  background: var(--rbgimg), var(--rbg); background-attachment: fixed; }
 html.royale .loading { color: #c9cdfa; text-shadow: 0 2px 0 rgba(10, 12, 40, .6); }
 
 /* ---------- 아래 메뉴 바: 남색 판 + 파란 게임 버튼 · 고른 것은 금색 ---------- */
@@ -175,10 +183,10 @@ html.royale .hero-pill.hot { background: linear-gradient(180deg, #ff7aa6, #ff4f8
 html.royale body.theme-lv .hero-pill.hot { background: var(--lvgrad); }
 html.royale body.theme-lv .hero.hero-day::before { background: linear-gradient(180deg, #a6e06a, #8a62ff); }
 /* 날짜 화면 위 날짜 · 고정 영역: 남색 바탕 */
-html.royale .hero.hero-day, html.royale .pinned { background: var(--rbg); }
-html.royale body.ptint .hero.hero-day, html.royale body.ptint .pinned { background: hsl(var(--ph) 42% 26%); }
+html.royale .hero.hero-day, html.royale .pinned { background: var(--rbgimg), var(--rbg); background-attachment: fixed; }
+html.royale body.ptint .hero.hero-day, html.royale body.ptint .pinned { background: var(--rbgimg), var(--rbg); background-attachment: fixed; }
 html.royale .hero.hero-day::after { background: linear-gradient(rgba(31, 37, 99, .95), rgba(31, 37, 99, .6) 45%, rgba(31, 37, 99, 0)); }
-html.royale body.ptint .hero.hero-day::after { background: linear-gradient(hsl(var(--ph) 42% 26% / .95), hsl(var(--ph) 42% 26% / .6) 45%, hsl(var(--ph) 42% 26% / 0)); }
+html.royale body.ptint .hero.hero-day::after { background: linear-gradient(rgba(31, 37, 99, .9), rgba(31, 37, 99, .5) 45%, rgba(31, 37, 99, 0)); }
 html.royale .mini.more { background: linear-gradient(#fff3c2, #ffe17a); color: #6a5200; box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .mini.mk { background: linear-gradient(180deg, #ff7aa6, #e8336a); color: #fff; text-shadow: 0 1px 0 rgba(90, 0, 30, .6); box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .mini.mm { box-shadow: 0 0 0 1.5px var(--ol), 0 3px 0 rgba(8, 10, 40, .5); }
