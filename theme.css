@@ -67,10 +67,19 @@ html.royale {
   color-scheme: dark;
 }
 html.royale, html.royale body { background-color: var(--rbg); }
-/* 바탕: 남색 한 가지 (무늬 없음)
-   · 무늬를 넣으면 맨 위 띠(무늬 없음)와 날짜 화면 위 고정 칸(무늬를 따로 그림)에서 무늬가 끊기거나 어긋나 보여서 뺌
-   · 카드 · 버튼 · 상자에는 각자 무늬 · 입체감이 그대로 있음 */
+/* 바탕: 남색 한 가지 (바탕 자체에는 무늬를 그리지 않음 — 무늬는 아래 '한 장'으로) */
 html.royale { --rbgimg: none; }
+/* 바탕 무늬: 화면에 붙은 "한 장"을 본문 위에 아주 옅게 덮음
+   · 바탕 · 맨 위 띠 · 날짜 화면 위 고정 칸에 따로 그리면 폰에서 어긋남 → 한 장이라 끊김 · 어긋남이 생길 수 없음
+   · 스크롤 · 좌우 넘김에도 그대로 (화면 기준으로 고정) · 누르기는 그대로 통과(pointer-events: none)
+   · 높이: 본문(위 날짜 고정 칸 11) 위 · 아래 메뉴 바(20) · 창들(50~) 아래 → 메뉴 · 창에는 안 덮임
+   · 아주 옅은 흰 선이라 카드 · 글자 위에서는 거의 안 보이고 남색 바탕에서만 무늬로 보임 */
+html.royale body::after {
+  content: ''; position: fixed; inset: 0; z-index: 12; pointer-events: none;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .026) 0 2px, transparent 2px 34px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .026) 0 2px, transparent 2px 34px);
+}
 html.royale body {
   color: var(--ink);
   background: var(--rbgimg), var(--rbg);
