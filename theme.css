@@ -620,3 +620,43 @@ html.royale .daycard .srip, html.royale .daycard.today .srip { background-image:
 html.royale .daycard .dets .det.m-imp.done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%233e4596' stroke='%233e4596' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"); animation: none; filter: none; }
 html.royale .daycard.today .dets .det.m-imp.done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23eba2d9' stroke='%23eba2d9' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 html.royale .ev.past .star, html.royale .det.done .star { filter: none; }
+
+/* =============================================================
+   로열: FROM(시작) · UNTIL(종료) 줄 — 다른 칸처럼 외곽선 · 입체 · 두꺼운 글씨
+   · FROM 태그는 깃발 모양으로 잘려 있어(mask) 테두리를 못 그림 → 줄 전체에 외곽선 그림자를 둘러서
+     깃발 모양 · 선 · 점이 모두 남색 외곽선으로 감싸짐
+   · 색: 시작 = 밝은 분홍 / 종료 = 짙은 자홍 (같은 계열이지만 확실히 구분)
+   ============================================================= */
+html.royale .ev.fromln { --fl: #ff4f86; --fll: #ff8fb0; --flt: #ffc2d2;
+  filter: drop-shadow(1.5px 0 0 var(--ol)) drop-shadow(-1.5px 0 0 var(--ol)) drop-shadow(0 1.5px 0 var(--ol)) drop-shadow(0 -1.5px 0 var(--ol)) drop-shadow(0 2.5px 0 rgba(8, 10, 40, .55)); }
+html.royale .ev.fromln.live { --fl: #ff3d7a; --fll: #ff9ab8; }
+html.royale .ev.fromln.past { --fl: #3d4494; --fll: #3d4494; --flt: #6f76b8; filter: none; }
+html.royale body.theme-lv .ev.fromln:not(.past) { --fl: #8a62ff; --fll: #b9a2ff; --flt: #d6caff; }
+html.royale .fl-line { height: 3px; top: 13px; background: linear-gradient(90deg, var(--fll) 0%, var(--fll) 70%, color-mix(in srgb, var(--fll) 35%, transparent) 100%); }
+html.royale .fl-tag { background:
+    linear-gradient(180deg, rgba(255, 255, 255, .38) 0 2px, rgba(255, 255, 255, 0) 2px),
+    linear-gradient(180deg, color-mix(in srgb, var(--fl) 72%, #fff) 0%, var(--fl) 50%, color-mix(in srgb, var(--fl) 78%, #000) 100%); }
+html.royale .fl-tag b, html.royale .ul-tag b { font-weight: 700; -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 rgba(40, 0, 25, .6); border-left-color: rgba(255, 255, 255, .8); }
+html.royale .ev.fromln.past .fl-tag { background: #3d4494; }
+html.royale .ev.fromln.past .fl-tag b, html.royale .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; border-left-color: rgba(141, 148, 214, .6); }
+html.royale .ev.fromln .elab.first, html.royale .ev.untilln .elab.first { font-weight: 700; }
+
+html.royale .ev.untilln { --ul: #c81d6e; --ult: #ff8fb0; }
+html.royale .ev.untilln.past { --ul: #3d4494; --ult: #6f76b8; }
+html.royale body.theme-lv .ev.untilln:not(.past) { --ul: #1f9e83; --ult: #7fe3c6; }
+html.royale .ul-tag { background:
+    linear-gradient(180deg, rgba(255, 255, 255, .32) 0 2px, rgba(255, 255, 255, 0) 2px),
+    linear-gradient(180deg, color-mix(in srgb, var(--ul) 70%, #fff) 0%, var(--ul) 50%, color-mix(in srgb, var(--ul) 75%, #000) 100%);
+  box-shadow: 0 0 0 1.5px var(--ol), 0 2.5px 0 1.5px rgba(8, 10, 40, .55); }
+html.royale .ev.untilln.past .ul-tag { background: #3d4494; box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .ul-line { height: 3px; top: 13px; box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .ul-dot { background: var(--rbg); box-shadow: 0 0 0 1.5px var(--ol); }
+/* 종료 마크: 흰 테 · 흰 네모 → 남색 외곽선이 있는 작은 게임 버튼 */
+html.royale .ul-end { background: rgba(255, 255, 255, .2); border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--ol), 0 1.5px 0 1.5px var(--ol); }
+html.royale .ul-end::after { box-shadow: 0 1px 0 rgba(40, 0, 25, .5); }
+html.royale .ev.untilln.past .ul-end { border-color: #8d94d6; background: transparent; box-shadow: none; }
+html.royale .ev.untilln.past .ul-end::after { background: #8d94d6; box-shadow: none; }
+/* 시각 글자(2 PM 등) 뒤 오라: 바탕색 대신 외곽선 색 → 외곽선과 하나로 이어져 깔끔한 테두리 글씨 */
+html.royale .ev.fromln .elab.first .elt-s, html.royale .ev.untilln .elab.first .elt-s { color: var(--ol); -webkit-text-stroke: 3.5px var(--ol); }
+html.royale .ev.fromln.past .elab.first .elt-s, html.royale .ev.untilln.past .elab.first .elt-s { color: var(--rbg); -webkit-text-stroke: 4px var(--rbg); }
+html.royale .ev.fromln:not(.past) .elab.first .elt-s, html.royale .ev.untilln:not(.past) .elab.first .elt-s { background: var(--ol); border-radius: 3px; box-shadow: 0 0 0 2.5px var(--ol); }
