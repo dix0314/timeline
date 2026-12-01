@@ -1421,10 +1421,12 @@ function photoKey(img) {
 //  · 핵심 일정 상자는 사진의 배경색(가장자리 평균)으로 칠함 — 어두우면 글자는 흰색
 function tintDay() {
   var img = state.view !== "TIMELINE" && $("main").querySelector(".daykey img.thumb"), b = document.body;
-  if (!img) { b.classList.remove("ptint", "pbg"); return; }
+  if (!img) { b.classList.remove("ptint", "pbg", "pkey"); return; }
   var apply = function () {
     // 핵심 일정 상자: 사진의 핵심 색을 밝은 파스텔로 (없으면 가장자리 배경색)
     var pk = photoKey(img), bg = photoBg(img);
+    // 로열 테마: 사진 핵심 색(색상 h)으로 진한 게임 칸을 칠함 → --pkh
+    if (pk) { b.style.setProperty("--pkh", pk.h); b.classList.add("pkey"); } else b.classList.remove("pkey");
     if (pk) { b.style.setProperty("--pbg", "hsl(" + pk.h + " " + Math.round(Math.min(85, Math.max(45, pk.s * 100))) + "% 87%)"); b.classList.add("pbg"); b.classList.remove("pbg-dark"); }
     else if (bg) { b.style.setProperty("--pbg", bg.css); b.classList.add("pbg"); b.classList.toggle("pbg-dark", bg.dark); }
     else b.classList.remove("pbg", "pbg-dark");

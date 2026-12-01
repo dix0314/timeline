@@ -67,12 +67,11 @@ html.royale {
   color-scheme: dark;
 }
 html.royale, html.royale body { background-color: var(--rbg); }
-/* 바탕: 맨 위(상태 표시줄 · 배터리 부분)와 같은 남색에서 시작 → 끊김 없이 쭉 이어짐
-   · 무늬 · 빛은 화면에 고정(fixed) → 날짜 화면의 위 날짜 칸(고정 영역)도 같은 바탕을 그려서 경계가 안 보임 */
+/* 바탕: 상태 표시줄(배터리 부분)과 같은 남색 한 가지 + 옅은 마름모 무늬 → 끊김 · 띠 없이 쭉 이어짐
+   · 무늬는 화면에 고정(fixed) → 날짜 화면의 위 날짜 칸(고정 영역)도 같은 바탕을 그려서 경계가 안 보임 */
 html.royale { --rbgimg:
-    radial-gradient(120% 45% at 50% 36%, rgba(70, 82, 215, .32) 0%, rgba(70, 82, 215, 0) 70%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px); }
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 34px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 34px); }
 html.royale body {
   color: var(--ink);
   background: var(--rbgimg), var(--rbg);
@@ -80,12 +79,8 @@ html.royale body {
 }
 html.royale ::selection { background: rgba(255, 210, 63, .45); }
 /* 핵심 일정 사진이 있는 날: 바탕이 사진 색을 아주 살짝 따라감 (어둡게) */
-/* 핵심 일정 사진이 있는 날: 사진 색이 살짝 비침 — 맨 위는 남색 그대로라 상태 표시줄과 이어짐 */
-html.royale body.ptint { --rbgimg:
-    linear-gradient(180deg, rgba(31, 37, 99, 0) 0, hsl(var(--ph) 40% 26% / .55) 22%, rgba(31, 37, 99, 0) 70%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .02) 0 2px, transparent 2px 34px);
-  background: var(--rbgimg), var(--rbg); background-attachment: fixed; }
+/* 핵심 일정 사진이 있는 날도 바탕은 남색 그대로 (사진 색은 핵심 일정 상자에만) */
+html.royale body.ptint { background: var(--rbgimg), var(--rbg); background-attachment: fixed; }
 html.royale .loading { color: #c9cdfa; text-shadow: 0 2px 0 rgba(10, 12, 40, .6); }
 
 /* ---------- 아래 메뉴 바: 남색 판 + 파란 게임 버튼 · 고른 것은 금색 ---------- */
@@ -417,14 +412,6 @@ html.royale .daykey .evtitle { color: #fff; -webkit-text-stroke: 1.6px var(--ol)
 html.royale .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
 html.royale body.theme-lv .daykey { background: linear-gradient(135deg, #6fbf4a 0%, #3fae96 45%, #7357e6 100%); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(30, 20, 80, .3), 0 5px 0 1px rgba(8, 10, 40, .5); }
 html.royale body.theme-lv .daykey .lbtn { color: #6a55d0; }
-html.royale body.ptint .daykey { background: linear-gradient(135deg, hsl(var(--ph) 70% 58%), hsl(var(--ph) 60% 40%));
-  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(0, 0, 0, .2), 0 5px 0 1px rgba(8, 10, 40, .5); }
-html.royale body.ptint .daykey .thumb { background: hsl(var(--ph) 50% 30%); }
-html.royale body.ptint .daykey .evtitle { color: #fff; }
-html.royale body.ptint .daykey .lbtn { color: hsl(var(--ph) 60% 35%); }
-html.royale body.pbg .daykey { background: var(--pbg); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .3), 0 5px 0 1px rgba(8, 10, 40, .5); }
-html.royale body.pbg .daykey .evtitle { color: #fff; }
-html.royale body.pbg .daykey .lbtn { background: #fff; color: #26222a; }
 
 /* ---------- 연두·보라 날: 분홍 포인트 → 보라 (어두운 바탕에 맞게 밝게) ---------- */
 html.royale body.theme-lv main, html.royale body.theme-lv .dbtn, html.royale body.theme-lv .sheetbg, html.royale body.theme-lv .popbg {
@@ -668,3 +655,22 @@ html.royale .ev.untilln.past .ul-end::after { background: #8d94d6; box-shadow: n
 html.royale .ev.fromln .elab.first .elt-s, html.royale .ev.untilln .elab.first .elt-s { color: var(--ol); -webkit-text-stroke: 3.5px var(--ol); }
 html.royale .ev.fromln.past .elab.first .elt-s, html.royale .ev.untilln.past .elab.first .elt-s { color: var(--rbg); -webkit-text-stroke: 4px var(--rbg); }
 html.royale .ev.fromln:not(.past) .elab.first .elt-s, html.royale .ev.untilln:not(.past) .elab.first .elt-s { background: var(--ol); border-radius: 3px; box-shadow: 0 0 0 2.5px var(--ol); }
+
+/* =============================================================
+   로열: 날짜 화면 핵심 일정 상자 — 사진 색을 따라가되 게임 칸 모양으로
+   · 원래 테마: 사진 색의 옅은 파스텔 (style.css) → 로열에서는 같은 색상(hue)의 진한 칸 + 외곽선 · 입체 · 흰 테두리 글씨
+   · 사진 핵심 색(--pkh)을 못 뽑은 사진: 가장자리 배경색(--pbg)을 남색 쪽으로 어둡게 섞어 씀
+   ============================================================= */
+html.royale body.pbg .daykey {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pbg) 70%, #ffffff) 0%, color-mix(in srgb, var(--pbg) 62%, #2a2f86) 55%, color-mix(in srgb, var(--pbg) 40%, #1a1d5e) 100%);
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(0, 0, 0, .22), 0 5px 0 1px rgba(8, 10, 40, .5); }
+html.royale body.pkey .daykey {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(135deg, hsl(var(--pkh) 82% 60%) 0%, hsl(var(--pkh) 72% 44%) 55%, hsl(calc(var(--pkh) + 22) 68% 32%) 100%);
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .32), inset 0 -4px 0 hsl(var(--pkh) 70% 20% / .45), 0 5px 0 1px rgba(8, 10, 40, .5), 0 0 22px -6px hsl(var(--pkh) 85% 60% / .55); }
+html.royale body.pbg .daykey .evtitle, html.royale body.pbg.pbg-dark .daykey .evtitle, html.royale body.ptint .daykey .evtitle, html.royale body.pkey .daykey .evtitle {
+  color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
+html.royale body.pbg .daykey .thumb, html.royale body.pkey .daykey .thumb { background: rgba(10, 12, 50, .35); box-shadow: 0 0 0 2px var(--ol), 0 3px 0 1px rgba(8, 10, 40, .45); }
+html.royale body.pbg .daykey .lbtn, html.royale body.pkey .daykey .lbtn { background: #fff; color: #2a2f86; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
+html.royale body.pkey .daykey .lbtn { color: hsl(var(--pkh) 70% 36%); }
