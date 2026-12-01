@@ -66,25 +66,17 @@ html.royale {
   --lvgrad: linear-gradient(120deg, #8fd44a 0%, #3fc0a0 30%, #7f8cff 64%, #8a62ff 100%);
   color-scheme: dark;
 }
-html.royale, html.royale body { background-color: var(--rbg); }
-/* 바탕: 남색 한 가지 (바탕 자체에는 무늬를 그리지 않음 — 무늬는 아래 '한 장'으로) */
-html.royale { --rbgimg: none; }
-/* 바탕 무늬: 화면에 붙은 "한 장"을 본문 위에 아주 옅게 덮음
-   · 바탕 · 맨 위 띠 · 날짜 화면 위 고정 칸에 따로 그리면 폰에서 어긋남 → 한 장이라 끊김 · 어긋남이 생길 수 없음
-   · 스크롤 · 좌우 넘김에도 그대로 (화면 기준으로 고정) · 누르기는 그대로 통과(pointer-events: none)
-   · 높이: 본문(위 날짜 고정 칸 11) 위 · 아래 메뉴 바(20) · 창들(50~) 아래 → 메뉴 · 창에는 안 덮임
-   · 아주 옅은 흰 선이라 카드 · 글자 위에서는 거의 안 보이고 남색 바탕에서만 무늬로 보임 */
-html.royale body::after {
-  content: ''; position: fixed; inset: 0; z-index: 12; pointer-events: none;
-  background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, .026) 0 2px, transparent 2px 34px),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .026) 0 2px, transparent 2px 34px);
+/* 바탕 무늬: 페이지 바탕(맨 위 띠까지)에 마름모 무늬 → 스크롤하면 내용과 함께 움직임
+   · 무늬는 48px 네모 칸을 이어 붙인 것 → 어디에 그려도 같은 간격 (긴 화면 · 작은 칸 모두 똑같이 맞물림)
+   · 날짜 화면 위에 붙는 날짜 칸은 자기 바탕에 같은 무늬를 그리되, 스크롤한 만큼 밀어서(--bgx · --bgy, app.js) 바탕 무늬와 딱 이어지게 */
+html.royale {
+  --rtile: 48px;
+  --rbgimg:
+    linear-gradient(45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)),
+    linear-gradient(-45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px));
+  background: var(--rbgimg), var(--rbg); background-size: var(--rtile) var(--rtile), var(--rtile) var(--rtile), auto;
 }
-html.royale body {
-  color: var(--ink);
-  background: var(--rbgimg), var(--rbg);
-  background-attachment: fixed;
-}
+html.royale body { color: var(--ink); background: transparent; }
 html.royale ::selection { background: rgba(255, 210, 63, .45); }
 /* 핵심 일정 사진이 있는 날: 바탕이 사진 색을 아주 살짝 따라감 (어둡게) */
 html.royale .loading { color: #c9cdfa; text-shadow: 0 2px 0 rgba(10, 12, 40, .6); }
@@ -184,7 +176,9 @@ html.royale .hero-pill.hot { background: linear-gradient(180deg, #ff7aa6, #ff4f8
 html.royale body.theme-lv .hero-pill.hot { background: var(--lvgrad); }
 html.royale body.theme-lv .hero.hero-day::before { background: linear-gradient(180deg, #a6e06a, #8a62ff); }
 /* 날짜 화면 위 날짜 · 고정 영역: 남색 바탕 */
-html.royale .hero.hero-day, html.royale .pinned { background: var(--rbgimg), var(--rbg); background-attachment: fixed; }
+html.royale .hero.hero-day { background: var(--rbgimg), var(--rbg); background-size: var(--rtile) var(--rtile), var(--rtile) var(--rtile), auto;
+  background-position: var(--bgx, 0px) var(--bgy, 0px), var(--bgx, 0px) var(--bgy, 0px), 0 0; }
+html.royale .pinned { background: transparent; }
 html.royale .hero.hero-day::after { background: linear-gradient(rgba(31, 37, 99, .95), rgba(31, 37, 99, .6) 45%, rgba(31, 37, 99, 0)); }
 html.royale .mini.more { background: linear-gradient(#fff3c2, #ffe17a); color: #6a5200; box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .mini.mk { background: linear-gradient(180deg, #ff7aa6, #e8336a); color: #fff; text-shadow: 0 1px 0 rgba(90, 0, 30, .6); box-shadow: 0 0 0 1.5px var(--ol); }

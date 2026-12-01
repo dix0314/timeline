@@ -474,7 +474,16 @@ function placeMinis(hero) {
   if (hero._chipl !== left) { hero._chipl = left; hero.style.setProperty("--chipl", left + "px"); hero._fit = 0; }
   if (!hero._fit) { hero._fit = 1; fitMinis(hero); }
 }
+// 로열 테마: 위에 붙은 날짜 칸의 바탕 무늬를 페이지 바탕 무늬와 같은 자리로 밀어 둠 (스크롤해도 무늬가 이어져 보이게)
+function heroBgSync() {
+  var hero = document.querySelector("#main .hero-day");
+  if (!hero || !isRoyale()) return;
+  var r = hero.getBoundingClientRect(), o = document.documentElement.getBoundingClientRect();
+  hero.style.setProperty("--bgx", Math.round(o.left - r.left) + "px");
+  hero.style.setProperty("--bgy", Math.round(o.top - r.top) + "px");
+}
 function updateHeroCompact() {
+  heroBgSync();
   if (document.body.hasAttribute("data-lock")) return;      // 창이 열려 있는 동안은 그대로
   var hero = document.querySelector("#main .hero-day");
   state.heroCompact = !!hero && window.scrollY > 8;
