@@ -1420,20 +1420,26 @@ function photoKey(img) {
 // 날짜 화면: 첫 핵심 일정 사진의 대표 색으로 바탕을 옅게 (사진이 없거나 TIMELINE 이면 흰 바탕)
 //  · 핵심 일정 상자는 사진의 배경색(가장자리 평균)으로 칠함 — 어두우면 글자는 흰색
 function tintDay() {
-  var img = state.view !== "TIMELINE" && $("main").querySelector(".daykey img.thumb"), b = document.body;
-  if (!img) { b.classList.remove("ptint", "pbg", "pkey"); return; }
+  document.body.classList.remove("ptint", "pbg", "pbg-dark", "pkey");   // 예전 버전: 화면 전체에 붙이던 색 (이제는 상자마다)
+  if (state.view === "TIMELINE") return;
+  $("main").querySelectorAll(".daykey").forEach(tintKey);
+}
+// 핵심 일정 상자 하나에 그 사진의 색을 붙임 — 상자마다 따로 (옆 날짜 미리 보기도 처음부터 제 색 → 넘긴 뒤 색이 탁 바뀌지 않음)
+//  · 바탕(페이지 전체)은 칠하지 않음: 위 날짜 칸(흰색)과 그 아래 바탕 사이에 색 띠가 생기던 것 없앰
+function tintKey(box) {
+  var img = box.querySelector("img.thumb");
+  if (!img) { box.classList.remove("ptint", "pbg", "pbg-dark", "pkey"); return; }
   var apply = function () {
-    // 핵심 일정 상자: 사진의 핵심 색을 밝은 파스텔로 (없으면 가장자리 배경색)
+    // 핵심 일정 상자: 사진의 핵심 색을 밝은 파스텔로 (없으면 가장자리 배경색) · 로열 테마는 같은 색상(--pkh)의 진한 칸
     var pk = photoKey(img), bg = photoBg(img);
-    // 로열 테마: 사진 핵심 색(색상 h)으로 진한 게임 칸을 칠함 → --pkh
-    if (pk) { b.style.setProperty("--pkh", pk.h); b.classList.add("pkey"); } else b.classList.remove("pkey");
-    if (pk) { b.style.setProperty("--pbg", "hsl(" + pk.h + " " + Math.round(Math.min(85, Math.max(45, pk.s * 100))) + "% 87%)"); b.classList.add("pbg"); b.classList.remove("pbg-dark"); }
-    else if (bg) { b.style.setProperty("--pbg", bg.css); b.classList.add("pbg"); b.classList.toggle("pbg-dark", bg.dark); }
-    else b.classList.remove("pbg", "pbg-dark");
+    if (pk) { box.style.setProperty("--pkh", pk.h); box.classList.add("pkey"); } else box.classList.remove("pkey");
+    if (pk) { box.style.setProperty("--pbg", "hsl(" + pk.h + " " + Math.round(Math.min(85, Math.max(45, pk.s * 100))) + "% 87%)"); box.classList.add("pbg"); box.classList.remove("pbg-dark"); }
+    else if (bg) { box.style.setProperty("--pbg", bg.css); box.classList.add("pbg"); box.classList.toggle("pbg-dark", bg.dark); }
+    else box.classList.remove("pbg", "pbg-dark");
     var t = photoTint(img), m = t && /hsl\((\d+)/.exec(t);
-    if (!m) { b.classList.remove("ptint"); return; }
-    b.style.setProperty("--ph", m[1]);
-    b.classList.add("ptint");
+    if (!m) { box.classList.remove("ptint"); return; }
+    box.style.setProperty("--ph", m[1]);
+    box.classList.add("ptint");
   };
   if (img.complete && img.naturalWidth) apply(); else img.addEventListener("load", apply, { once: true });
 }
@@ -2194,6 +2200,7 @@ function dayGhostMake(key, side) {
   g.innerHTML = '<div class="hero" style="display:none"></div>' + dayBodyHtml(key);
   m.appendChild(g);
   fixDigits(g);
+  g.querySelectorAll(".daykey").forEach(tintKey);                 // 옆 날짜 핵심 일정 상자도 제 사진 색으로
   var a = scrollAnchor(), cur = anchorEl(), ga = g.querySelector(".grid, .dlist");
   var top;
   if (a.g != null && cur && ga) top = cur.offsetTop - ga.offsetTop;

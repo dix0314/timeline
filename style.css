@@ -50,11 +50,10 @@ body { font-variant-numeric: tabular-nums; }
 html, body { margin: 0; background: #fff; overflow-anchor: none; }   /* overflow-anchor: 날짜를 넘길 때 브라우저가 스크롤을 멋대로 보정하지 않게 (위치는 앱이 직접 맞춤) */
 body { font-family: var(--font-body); color: var(--ink); font-size: 15px; -webkit-text-size-adjust: 100%; }
 /* 날짜 화면에 핵심 일정 사진이 있으면: 화면 바탕 · 핵심 일정 칸이 그 사진의 대표 색(--ph = 색상 각도)을 아주 옅게 따라감 */
-body.ptint { background: linear-gradient(180deg, hsl(var(--ph) 85% 95%) 0, hsl(var(--ph) 70% 97.5%) 420px, #fff 900px) no-repeat; }
-body.ptint .daykey { background: hsl(var(--ph) 82% 84%); box-shadow: 0 6px 12px -8px hsl(var(--ph) 60% 40% / .45), 0 1px 2px rgba(0, 0, 0, .03); }   /* 사진의 핵심 색 */
-body.ptint .daykey .thumb { background: hsl(var(--ph) 60% 76%); }
-body.ptint .daykey .evtitle { color: hsl(var(--ph) 55% 20%); }
-body.ptint .daykey .lbtn { color: hsl(var(--ph) 60% 32%); box-shadow: 0 1px 3px hsl(var(--ph) 50% 30% / .2); }
+body .daykey.ptint { background: hsl(var(--ph) 82% 84%); box-shadow: 0 6px 12px -8px hsl(var(--ph) 60% 40% / .45), 0 1px 2px rgba(0, 0, 0, .03); }   /* 사진의 핵심 색 */
+body .daykey.ptint .thumb { background: hsl(var(--ph) 60% 76%); }
+body .daykey.ptint .evtitle { color: hsl(var(--ph) 55% 20%); }
+body .daykey.ptint .lbtn { color: hsl(var(--ph) 60% 32%); box-shadow: 0 1px 3px hsl(var(--ph) 50% 30% / .2); }
 button { font-family: inherit; cursor: pointer; }
 
 /* 메뉴 바: 화면 아래에 떠 있음 (TIMELINE · 요약 · ‹ 날짜 › · 새로고침) — 달력은 이 바 위로 펼쳐짐
@@ -1422,10 +1421,10 @@ body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-co
 .mline { height: 49px; }
 
 /* 날짜 화면 핵심 일정 상자: 사진의 배경색(가장자리 평균)으로 · 어두운 사진이면 글자 흰색 */
-body.pbg .daykey { background: var(--pbg); box-shadow: 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000), inset 0 0 0 1px rgba(255, 255, 255, .25); }
-body.pbg .daykey .evtitle { color: #26222a; }
-body.pbg.pbg-dark .daykey .evtitle { color: #fff; }
-body.pbg .daykey .lbtn { background: rgba(255, 255, 255, .85); color: #26222a; }
+body .daykey.pbg { background: var(--pbg); box-shadow: 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000), inset 0 0 0 1px rgba(255, 255, 255, .25); }
+body .daykey.pbg .evtitle { color: #26222a; }
+body .daykey.pbg.pbg-dark .evtitle { color: #fff; }
+body .daykey.pbg .lbtn { background: rgba(255, 255, 255, .85); color: #26222a; }
 
 /* ---------- UNTIL (일정 끝): "선이 멈추는 끝" ----------
    · FROM: 꽉 찬 점 → 선 → 배너 → 선이 오른쪽으로 계속 이어지며 옅어짐 (시작)
@@ -1539,8 +1538,8 @@ body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특
 
 /* 날짜 화면 핵심 일정 상자: 바탕색을 조금 진하게 섞은 옅은 테두리 */
 .daykey { box-shadow: inset 0 0 0 .4px color-mix(in srgb, var(--soft) 76%, #c0506a); }
-body.ptint .daykey { box-shadow: inset 0 0 0 .4px hsl(var(--ph) 45% 66% / .9), 0 6px 12px -8px hsl(var(--ph) 60% 40% / .45); }
-body.pbg .daykey { box-shadow: inset 0 0 0 .4px color-mix(in srgb, var(--pbg) 74%, #000), 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000); }
+body .daykey.ptint { box-shadow: inset 0 0 0 .4px hsl(var(--ph) 45% 66% / .9), 0 6px 12px -8px hsl(var(--ph) 60% 40% / .45); }
+body .daykey.pbg { box-shadow: inset 0 0 0 .4px color-mix(in srgb, var(--pbg) 74%, #000), 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000); }
 
 @property --ka { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 .daycard.today .kph::before { box-shadow: none; padding: 2px;
