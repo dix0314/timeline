@@ -67,11 +67,10 @@ html.royale {
   color-scheme: dark;
 }
 html.royale, html.royale body { background-color: var(--rbg); }
-/* 바탕: 상태 표시줄(배터리 부분)과 같은 남색 한 가지 + 옅은 마름모 무늬 → 끊김 · 띠 없이 쭉 이어짐
-   · 무늬는 화면에 고정(fixed) → 날짜 화면의 위 날짜 칸(고정 영역)도 같은 바탕을 그려서 경계가 안 보임 */
-html.royale { --rbgimg:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 34px),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 34px); }
+/* 바탕: 남색 한 가지 (무늬 없음)
+   · 무늬를 넣으면 맨 위 띠(무늬 없음)와 날짜 화면 위 고정 칸(무늬를 따로 그림)에서 무늬가 끊기거나 어긋나 보여서 뺌
+   · 카드 · 버튼 · 상자에는 각자 무늬 · 입체감이 그대로 있음 */
+html.royale { --rbgimg: none; }
 html.royale body {
   color: var(--ink);
   background: var(--rbgimg), var(--rbg);
