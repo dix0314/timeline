@@ -563,7 +563,7 @@ function renderCal() {
     '</div><div class="cal-vp"><div class="cal-track">' +
     (pg > 0 ? calGridHtml(pg - 1, tk) : '<div class="cal-page cal-none"></div>') +
     calGridHtml(pg, tk, true) + calGridHtml(pg + 1, tk) + "</div></div>" + mlineHtml(pg) +
-    '<button class="cb-today' + (pg === 0 ? " here" : "") + '"><i class="cbt-dot"></i>TODAY</button>';   // 오른쪽 위 (제목 줄)
+    '<button class="cb-today' + (pg === 0 && state.view === tk ? " here" : "") + '"><i class="cbt-dot"></i>TODAY</button>';   // 이미 오늘 날짜 화면일 때만 회색 (다른 날짜 · TIMELINE 에서는 누를 수 있게 진하게)   // 오른쪽 위 (제목 줄)
   el.innerHTML = h;
   fixDigits(el);
   // 달마다 주 수(4~6줄)가 달라서 → 달력 높이를 지금 달에 맞춰 부드럽게 늘이고 줄임
@@ -858,8 +858,8 @@ $("tabs").addEventListener("click", function (e) {
 var THEME_KEY = "tl_theme";
 var ICON_THEME = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2.8c-5.2 0-9.3 3.9-9.3 8.9 0 4.6 3.6 8.5 8.2 8.5 1.4 0 2-.9 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h2.2c2.8 0 5.3-2.1 5.3-5.1 0-4-4.1-6.2-9.2-6.2zM7.4 12.9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.6-4.4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4.6-.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.9 3.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill-rule="evenodd"/></svg>';
 var THEMES = [
-  { id: "classic", name: "클래식", sub: "원래 분홍 화면" },
-  { id: "royale", name: "로열", sub: "게임 메뉴 느낌" }
+  { id: "classic", name: "ORIGINAL" },
+  { id: "royale", name: "ROYAL" }
 ];
 function isRoyale() { return document.documentElement.classList.contains("royale"); }
 function themeNow() { return isRoyale() ? "royale" : "classic"; }
@@ -868,7 +868,7 @@ function themePickHtml() {
   return '<div class="thp-h">테마</div><div class="thp-g">' + THEMES.map(function (t) {
     return '<button class="tho' + (t.id === cur ? " on" : "") + '" data-theme="' + t.id + '" aria-pressed="' + (t.id === cur) + '">' +
       '<span class="tpv ' + t.id + '"><i class="c t"></i><i class="c"></i><i class="bar"></i></span>' +
-      "<b>" + t.name + "</b><small>" + t.sub + "</small>" +
+      "<b>" + t.name + "</b>" +
       '<span class="tck"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>';
   }).join("") + "</div>";
 }
@@ -903,7 +903,10 @@ function setTheme(t) {
 $("thp").addEventListener("click", function (e) {
   e.stopPropagation();
   var b = e.target.closest("[data-theme]");
-  if (b) setTheme(b.getAttribute("data-theme"));
+  if (!b) return;
+  setTheme(b.getAttribute("data-theme"));
+  setThemePick(false);                     // 고르면 바로 닫힘
+  renderTabs();
 });
 
 // 달력 날짜 꾹 누르기
