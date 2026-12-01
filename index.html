@@ -12,6 +12,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>TIMELINE</title>
 <meta name="theme-color" content="#ffffff">
+<!-- 테마: 처음 그리기 전에 정함 (깜빡이지 않게) · classic = 원래 분홍 화면(기본) · royale = 클래시로얄 메뉴 느낌 -->
+<script>(function () { var t = null; try { t = localStorage.getItem("tl_theme"); } catch (e) {} if (t === "royale") { document.documentElement.classList.add("royale"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#1f2563"); } })();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -24,10 +26,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
+<link rel="stylesheet" href="theme.css?v=63">
 </head>
 <body>
-  <header><div class="tabs" id="tabs"></div><div class="cal" id="cal"></div></header>
+  <header><div class="tabs" id="tabs"></div><div class="cal" id="cal"></div><div class="thp" id="thp"></div></header>
   <main id="main"><div class="loading">LOADING…</div></main>
   <!-- 넓은 화면: 앱을 왼쪽 · 오른쪽으로 옮기는 손잡이 -->
   <button class="mvh l" id="mvL" aria-label="앱을 왼쪽으로"><span class="grip"></span><svg viewBox="0 0 22 18" width="22" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="2" width="8.5" height="14" rx="2.2"/><path d="M15.5 13.2h1.5"/><path d="M9 9H1.8M4.6 6.2L1.8 9l2.8 2.8"/></svg></button>
@@ -104,6 +107,6 @@
     </div>
   </div>
 
-<script src="app.js?v=62"></script>
+<script src="app.js?v=63"></script>
 </body>
 </html>

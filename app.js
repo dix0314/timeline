@@ -512,6 +512,8 @@ function renderTabs() {
   var shown = onDay ? v : tk, nextK = onDay ? addDays(v, 1) : tk;
   // [TIMELINE] ········ [요약 ‹ 날짜 ›] — 새로고침 버튼은 없앰 (동기화는 자동 + TIMELINE 화면에서 TIMELINE 을 한 번 더 누르면 바로)
   var html = '<button class="tab tl' + (onDay ? "" : " active") + '" data-v="TIMELINE">TIMELINE</button>' +
+    // 테마 고르기: TIMELINE 바로 오른쪽 (누르면 바 위로 테마 창이 펼쳐짐)
+    '<button class="ibtn thbtn' + (state.thOpen ? " on" : "") + '" data-act="theme" title="테마" aria-label="테마 고르기">' + ICON_THEME + "</button>" +
     '<div class="dnav">' +
       // 요약하기: 왼쪽 화살표 왼쪽 · TIMELINE 에서는 꺼진 상태
       '<button class="ibtn hidebtn' + (onDay && state.hideEmpty ? " on" : "") + '" data-act="hide"' + (onDay ? "" : " disabled") + ' title="' + (state.hideEmpty ? "전체보기" : "요약하기") + '">' + ICON_LIST + "</button>" +
@@ -719,13 +721,14 @@ function calGridHtml(pg, tk, isCur) {
 // =============================================================
 var MS_GAP = 62, MS_SIDE = 14;                                   // 역 간격(px) · 가운데 앞뒤로 만드는 역 수 (끌어도 끝이 비지 않게)
 var ML_START = new Date(2026, 10, 1);                            // 2026년 11월 — 이보다 앞 달은 회색
-var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"];                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
-function yearCol(y) { return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
+var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"]; window.YEAR_COL_C = YEAR_COL;                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
+var YEAR_COL_R = ["#ff5a8a", "#ffd23f", "#5fd0ff"];               // 로열: 올해 분홍 → 내년 금색 → 2년 뒤 하늘색 (어두운 바탕에서도 보이게)
+function yearCol(y) { var YEAR_COL = isRoyale() ? YEAR_COL_R : window.YEAR_COL_C; return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
 // 색을 어둡게 (f: 남길 밝기 비율)
 // 역 하나의 색: 2026년 11월 앞 = 회색 / 지난 달 = 그 해 색을 어둡게 / 이번 달부터 = 그 해 색
 function mlCol(p) {
   var mo = calMonth(p);
-  if (mo < ML_START || p < 0) return "#dcdce2";                 // 지난 달: 옅은 회색 (선은 점선)
+  if (mo < ML_START || p < 0) return isRoyale() ? "#4a5199" : "#dcdce2";                 // 지난 달: 옅은 회색 (선은 점선)
   return yearCol(mo.getFullYear());
 }
 // 지금 페이지(pg)를 가운데(0번)로 두고 앞뒤 MS_SIDE 개씩 · 역 위치 = 가운데 + 번호 × MS_GAP
@@ -813,6 +816,8 @@ $("tabs").addEventListener("click", function (e) {
   if (t.hasAttribute("data-act")) {
     state.calOpen = false;
     var a = t.getAttribute("data-act");
+    if (a === "theme") { setThemePick(!state.thOpen); renderTabs(); return; }
+    setThemePick(false);
     if (a === "hide") {
       state.hideEmpty = !state.hideEmpty;
       try { localStorage.setItem("hideEmpty", state.hideEmpty ? "1" : "0"); } catch (err) {}
@@ -821,6 +826,7 @@ $("tabs").addEventListener("click", function (e) {
     renderTabs();
     return;
   }
+  setThemePick(false);
   if (t.hasAttribute("data-cal")) {
     var now = Date.now();
     if (now - (state.lastCalTap || 0) < 350) {          // 따닥 → 오늘 날짜로 바로 이동
@@ -845,6 +851,61 @@ $("tabs").addEventListener("click", function (e) {
   selectView(t.getAttribute("data-v"));
   renderTabs();
 });
+// ---------- 테마: 클래식(분홍 · 원래 화면) / 로열(클래시로얄 메뉴 느낌) ----------
+//  · 아래 메뉴 바 [팔레트] 버튼 → 바 위로 테마 창 (달력과 같은 자리 · 밖을 누르거나 뒤로 가기로 닫힘)
+//  · 고르면 바로 바뀌고 이 기기에 기억 (index.html 맨 위에서 처음 그리기 전에 적용 → 깜빡이지 않음)
+//  · 배치 · 기능은 그대로, 색 · 테두리만 바뀜 (theme.css)
+var THEME_KEY = "tl_theme";
+var ICON_THEME = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2.8c-5.2 0-9.3 3.9-9.3 8.9 0 4.6 3.6 8.5 8.2 8.5 1.4 0 2-.9 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h2.2c2.8 0 5.3-2.1 5.3-5.1 0-4-4.1-6.2-9.2-6.2zM7.4 12.9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.6-4.4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4.6-.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.9 3.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill-rule="evenodd"/></svg>';
+var THEMES = [
+  { id: "classic", name: "클래식", sub: "원래 분홍 화면" },
+  { id: "royale", name: "로열", sub: "게임 메뉴 느낌" }
+];
+function isRoyale() { return document.documentElement.classList.contains("royale"); }
+function themeNow() { return isRoyale() ? "royale" : "classic"; }
+function themePickHtml() {
+  var cur = themeNow();
+  return '<div class="thp-h">테마</div><div class="thp-g">' + THEMES.map(function (t) {
+    return '<button class="tho' + (t.id === cur ? " on" : "") + '" data-theme="' + t.id + '" aria-pressed="' + (t.id === cur) + '">' +
+      '<span class="tpv ' + t.id + '"><i class="c t"></i><i class="c"></i><i class="bar"></i></span>' +
+      "<b>" + t.name + "</b><small>" + t.sub + "</small>" +
+      '<span class="tck"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>';
+  }).join("") + "</div>";
+}
+function setThemePick(open) {
+  var el = $("thp");
+  if (!el || !!state.thOpen === !!open) return;
+  state.thOpen = !!open;
+  clearTimeout(setThemePick._t);
+  if (open) {
+    if (state.calOpen) setCal(false);
+    el.innerHTML = themePickHtml();
+    el.classList.remove("closing");
+    el.classList.add("open", "drop");
+  } else {
+    el.classList.remove("drop");
+    el.classList.add("closing");
+    setThemePick._t = setTimeout(function () { el.classList.remove("open", "closing"); }, 180);
+  }
+}
+function setTheme(t) {
+  if (t === themeNow()) return;
+  var root = document.documentElement;
+  root.classList.toggle("royale", t === "royale");
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  var tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute("content", t === "royale" ? "#1f2563" : "#ffffff");
+  var el = $("thp"); if (el && state.thOpen) el.innerHTML = themePickHtml();
+  state.heroDraw = true;                 // 위 날짜 글씨를 새 색으로 다시 그음
+  renderTabs();
+  renderPage();
+}
+$("thp").addEventListener("click", function (e) {
+  e.stopPropagation();
+  var b = e.target.closest("[data-theme]");
+  if (b) setTheme(b.getAttribute("data-theme"));
+});
+
 // 달력 날짜 꾹 누르기
 //  · 0.45초: 빨간 날 ↔ 검정 (색만 바뀌고 진동 없음 · 일요일은 원래 빨간 날이라 건너뜀) → 여기서 손을 떼면 그대로 저장
 //  · 그대로 0.6초 더 누르고 있으면 지이이잉 시작 → 진동과 함께 1.5초 버티면 뾱! 연두·보라 날(특별한 날)
@@ -1131,6 +1192,7 @@ document.addEventListener("click", function (e) {
   // 꾹 누르고 뗀 직후 따라오는 "클릭"은 무시 (누르던 칸이 새로 그려져서 클릭이 달력 밖으로 떨어져 달력이 닫히던 문제)
   if (Date.now() - (cpress.endAt || 0) < 700) return;
   if (state.calOpen && !e.target.closest("header")) { e.stopPropagation(); e.preventDefault(); setCal(false); }
+  if (state.thOpen && !e.target.closest("header")) { e.stopPropagation(); e.preventDefault(); setThemePick(false); renderTabs(); }
 }, true);
 
 // 날짜·시간 숫자를 한 글자씩 같은 폭 상자에 넣음 (글꼴과 상관없이 정렬 고정)
@@ -1558,6 +1620,9 @@ function hdInkX(strokes) {
 // 색: [획 시작(접힌 면, 밝게), 획 본색, 가운데 점(·)]
 var HD_COL = { mag: ["#7a3a5c", "#2e0e1f", "#ff5a7a"], red: ["#c0485a", "#7a0b1d", "#ff5a7a"],
   lv: ["#5e9a2c", "#33267a", "#6fae36", .5] };   // 자두색 / 빨간 날은 진한 다홍 / 연두·보라 날: 짙은 연두로 시작 → 진한 보라 + 연두 점
+// 로열 테마(어두운 바탕): 흰 획 · 빨간 날은 밝은 다홍 · 연두·보라 날은 밝은 연두 → 라벤더 / 가운데 점은 금색
+var HD_COL_R = { mag: ["#ffe9a8", "#ffffff", "#ffd23f"], red: ["#ffd0d6", "#ff7a8c", "#ffd23f"],
+  lv: ["#c8f59a", "#c9b8ff", "#a6e06a", .5] };
 var hdSeq = 0;                              // 그라데이션 · 그림자 이름이 화면 안에서 겹치지 않게
 // 글자열 → 획으로 그린 SVG
 //  o.h: 화면 높이(px) / o.red: 일요일·빨간 날 색 / o.draw: 획이 그어지는 효과 / o.t: 이미 지난 시간(다시 그려져도 이어지게)
@@ -1579,7 +1644,7 @@ function hdLen(d) {
 }
 
 function heroDateSvg(txt, o) {
-  var col = HD_COL[o.lv ? "lv" : o.red ? "red" : "mag"], sid = "hd" + (hdSeq++);
+  var col = (isRoyale() ? HD_COL_R : HD_COL)[o.lv ? "lv" : o.red ? "red" : "mag"], sid = "hd" + (hdSeq++);
   var x = 1, h = "", n = 0, delay = o.d0 || 0, first = true, sp = o.speed || 1, seqK = 0, xs = [], SW = o.sw || HD_SW;
   txt.split("").forEach(function (ch, ci) {
     var h0 = h; h = ""; xs[ci] = x;                        // o.groups: 글자마다 <g> 로 묶어서 따로 움직일 수 있게
@@ -3423,6 +3488,7 @@ window.addEventListener("popstate", function () {
   else if (ed) closeSheet();
   else if (state.memo) closeMemo();
   else if (state.calOpen) setCal(false);
+  else if (state.thOpen) { setThemePick(false); renderTabs(); }
   else if (state.view !== "TIMELINE") { selectView("TIMELINE"); renderTabs(); }
   else {
     // TIMELINE: 첫 번째 → 알림 + 남은 칸을 모두 지워 둠 → 2초 안에 한 번 더 누르면 그대로 종료

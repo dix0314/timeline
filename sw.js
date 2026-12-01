@@ -6,10 +6,10 @@
 //    → SHELL 버전을 올려도 글꼴은 다시 받지 않음
 //  · 일정 데이터(script.google.com)는 저장하지 않고 항상 서버에서 받음
 //  · 파일을 고치면 아래 V 숫자 하나만 올리고, index.html 의 ?v= 도 같은 숫자로
-const V = "62";
+const V = "63";
 const SHELL = "timeline-shell-v" + V;
 const FONTS = "timeline-fonts-v1";
-const FILES = ["./", "index.html", "style.css?v=" + V, "app.js?v=" + V, "manifest.json",
+const FILES = ["./", "index.html", "style.css?v=" + V, "theme.css?v=" + V, "app.js?v=" + V, "manifest.json",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 // 저장소에 올린 세방고딕: 설치할 때 글꼴 저장소에 미리 넣어 둠 (처음부터 인터넷 없이도 글꼴이 보이게) — 이미 있으면 다시 받지 않음
 const LOCAL_FONTS = ["SebangGothic2-Regular.woff2", "SebangGothic2-Bold.woff2"];
