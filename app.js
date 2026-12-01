@@ -867,7 +867,7 @@ function themePickHtml() {
   var cur = themeNow();
   return '<div class="thp-h">테마</div><div class="thp-g">' + THEMES.map(function (t) {
     return '<button class="tho' + (t.id === cur ? " on" : "") + '" data-theme="' + t.id + '" aria-pressed="' + (t.id === cur) + '">' +
-      '<span class="tpv ' + t.id + '"><i class="c t"></i><i class="c"></i><i class="bar"></i></span>' +
+      '<span class="tpv ' + t.id + '"><i class="c t"></i><i class="c"></i></span>' +
       "<b>" + t.name + "</b>" +
       '<span class="tck"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>';
   }).join("") + "</div>";

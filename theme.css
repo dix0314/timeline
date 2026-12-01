@@ -20,18 +20,22 @@
 .thp-g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .tho { position: relative; padding: 6px 6px 10px; border: 0; border-radius: 16px; background: #f5f5f8; color: var(--ink); text-align: center; box-shadow: inset 0 0 0 1.5px #ececf1; transition: transform .12s, box-shadow .2s; }
 .tho:active { transform: scale(.97); }
-.tho.on { background: #fff; box-shadow: inset 0 0 0 2px var(--hot), 0 6px 14px -8px rgba(255, 90, 122, .55); }
+.tho.on { background: #fff; box-shadow: inset 0 0 0 2px #ff5a7a, 0 6px 14px -8px rgba(255, 90, 122, .55); }
+/* 상자 모양은 지금 테마와 상관없이 늘 그 테마 모양: ORIGINAL = 흰 상자 · 분홍 테 / ROYAL = 남색 게임 상자 · 금테 */
+.tho[data-theme="classic"] { color: #2b2b33; }
+.tho[data-theme="royale"] { background: linear-gradient(180deg, #333b9c, #282e84); color: #fff; box-shadow: 0 0 0 2px #12143e, inset 0 2px 0 rgba(255, 255, 255, .14), 0 4px 0 2px rgba(8, 10, 40, .45); }
+.tho[data-theme="royale"].on { background: linear-gradient(180deg, #333b9c, #282e84); box-shadow: 0 0 0 2px #12143e, inset 0 0 0 3px #ffd23f, 0 0 14px rgba(255, 210, 63, .35), 0 4px 0 2px rgba(8, 10, 40, .45); }
+.tho[data-theme="royale"] b { text-shadow: 0 2px 0 #12143e; }
+.tho[data-theme="royale"] .tck { background: linear-gradient(#fff3b0, #ffd23f 50%, #e09400); color: #12143e; box-shadow: 0 0 0 2px #12143e; }
 .tho b { display: block; margin-top: 9px; font: 400 13px/1 var(--font-cal); letter-spacing: .8px; }
-.tho .tck { position: absolute; top: 12px; right: 12px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: var(--hot); color: #fff; display: none; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff; }
+.tho .tck { position: absolute; top: 12px; right: 12px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: var(--hot); color: #fff; display: none; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff; background: #ff5a7a; }
 .tho.on .tck { display: flex; }
 /* 미리보기: 지금 테마와 상관없이 늘 그 테마 모양 (작은 날짜 카드 2장 + 아래 메뉴 바) */
-.tpv { position: relative; display: block; height: 104px; padding: 10px 9px 0; border-radius: 11px; overflow: hidden; text-align: left; }
+.tpv { position: relative; display: block; height: 84px; padding: 10px 9px 0; border-radius: 11px; overflow: hidden; text-align: left; }
 .tpv i { display: block; font-style: normal; }
 .tpv .c { height: 30px; margin-bottom: 7px; border-radius: 7px; padding: 6px 7px; }
 .tpv .c::before { content: ''; display: block; width: 44%; height: 5px; border-radius: 3px; }
 .tpv .c::after { content: ''; display: block; width: 66%; height: 4px; margin-top: 5px; border-radius: 2px; }
-.tpv .bar { position: absolute; left: 7px; right: 7px; bottom: 7px; height: 16px; border-radius: 8px; }
-.tpv .bar::before { content: ''; position: absolute; left: 4px; top: 3px; width: 30px; height: 10px; border-radius: 5px; }
 .tpv.classic { background: #fff; box-shadow: inset 0 0 0 1px #ececf0; }
 .tpv.classic .c { background: #fff; box-shadow: inset 0 0 0 1px #ececf0; }
 .tpv.classic .c.t { background: #ffbccb; box-shadow: inset 0 0 0 1.5px #ff5a7a; }
@@ -39,16 +43,12 @@
 .tpv.classic .c.t::before { background: #d81e4e; }
 .tpv.classic .c::after { background: #ffa3b8; }
 .tpv.classic .c.t::after { background: #fff; }
-.tpv.classic .bar { background: linear-gradient(135deg, #ff9fb4, #ff7c99); }
-.tpv.classic .bar::before { background: #fff; }
 .tpv.royale { background: radial-gradient(120% 60% at 50% 0%, #3a44b8 0%, rgba(58, 68, 184, 0) 65%), #1f2563; box-shadow: inset 0 0 0 1px #12143e; }
 .tpv.royale .c { background: linear-gradient(#2f3696, #262c80); box-shadow: 0 0 0 1.5px #12143e, inset 0 1.5px 0 rgba(255, 255, 255, .15), 0 2.5px 0 rgba(8, 10, 40, .5); }
 .tpv.royale .c.t { background: linear-gradient(135deg, #ff4f9a, #b52fd0); box-shadow: 0 0 0 1.5px #12143e, inset 0 0 0 1.5px #ffd23f, 0 2.5px 0 rgba(8, 10, 40, .5); }
 .tpv.royale .c::before { background: #fff; }
 .tpv.royale .c::after { background: #ff7aa0; }
 .tpv.royale .c.t::after { background: #fff; opacity: .8; }
-.tpv.royale .bar { background: linear-gradient(#2c3392, #1f2470); box-shadow: 0 0 0 1.5px #12143e; }
-.tpv.royale .bar::before { background: linear-gradient(#ffe768, #f5a915); box-shadow: 0 0 0 1.2px #12143e; }
 @media (prefers-reduced-motion: reduce) { .thp.drop, .thp.closing { animation: none; } }
 
 
@@ -115,10 +115,6 @@ html.royale .tabs::after { top: 3px; background: linear-gradient(90deg, transpar
 html.royale .thp { background: linear-gradient(180deg, #2e3594 0%, #252b7c 100%); box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .14), 0 6px 0 rgba(8, 10, 40, .45), 0 -6px 30px -10px rgba(0, 0, 0, .5); }
 html.royale .thp-h { color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
 html.royale .thp-h::before { background: var(--gold); box-shadow: 0 0 0 1.5px var(--ol); }
-html.royale .tho { background: linear-gradient(180deg, #333b9c, #282e84); color: #fff; box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .14), 0 4px 0 2px rgba(8, 10, 40, .45); }
-html.royale .tho.on { box-shadow: 0 0 0 2px var(--ol), inset 0 0 0 3px var(--gold), 0 0 14px rgba(255, 210, 63, .35), 0 4px 0 2px rgba(8, 10, 40, .45); }
-html.royale .tho b { text-shadow: 0 2px 0 var(--ol); }
-html.royale .tho .tck { background: linear-gradient(#fff3b0, #ffd23f 50%, #e09400); color: var(--ol); box-shadow: 0 0 0 2px var(--ol); }
 
 /* ---------- 5주 달력 ---------- */
 html.royale .cal { background: linear-gradient(180deg, #2e3594 0%, #252b7c 100%); --cbg: #2a3189;
