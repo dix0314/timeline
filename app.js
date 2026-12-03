@@ -1525,7 +1525,7 @@ function tintKey(box) {
 }
 // 중요 일정 별: "11:30 AM" 처럼 시간 글자가 길어 왼쪽 위 별과 겹치면, 그 카드만 시간 글자를 필요한 만큼 오른쪽으로
 function fitStars() {
-  $("main").querySelectorAll(".evstar").forEach(function (s) {
+  $("main").querySelectorAll(".evstar:not(.inl)").forEach(function (s) {   // 이름 뒤 별(.inl)은 시간 글자와 안 겹치므로 제외
     var card = s.closest(".evcard"), lab = card && card.querySelector(".elab.first"), t = lab && lab.querySelector(".elt");
     if (!t) return;
     lab.style.paddingRight = "";

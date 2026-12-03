@@ -1598,8 +1598,8 @@ img.thumb.fresh { animation: thIn .45s ease both; }
 /* =============================================================
    v74
    ============================================================= */
-/* TIMELINE 카드 메모: 구분선 띠가 없는 기본 테마에서는 조금 위로 */
-.dmemos { margin-top: 6px; padding-top: 9px; }
+/* TIMELINE 카드 메모: 간격 · 구분선은 그대로, 기본 테마에서는 메모 아이콘만 글자 가운데에 맞춰 살짝 위로 */
+.dmemo .dm-ic { margin-top: 2.5px; }
 /* 날짜 화면 중요 일정 별: 이름 바로 뒤 (소요 시간 칩은 그대로 오른쪽 끝) */
 .ev.m-imp .evname { flex: 0 1 auto; }
 .evbody .evstar.inl { position: relative; left: auto; top: 1px; transform: none; flex: 0 0 auto; margin-left: -1px; }
