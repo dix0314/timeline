@@ -1616,3 +1616,21 @@ body .daykey.pbg.pbg-dark .evtitle { text-shadow: 0 0 1.5px color-mix(in srgb, v
 .dmemo .dm-ic { transform: rotate(var(--rot, -8deg)); }
 /* 아래 메뉴 바: 연달아 눌러도 글자가 선택(파랗게)되지 않게 · 두 번 눌러 확대도 막음 */
 .tabs, .tabs * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+
+/* =============================================================
+   v78 — 날짜 화면 핵심 일정 상자 (오리지널 테마만)
+   · 사진 색을 따라가지 않고, 아래 메뉴 바(분홍 유리)를 더 진하고 또렷하게 다듬은 분홍 상자 — 어느 날이든 같은 모양
+   · 이름: 흰 글자 + 진분홍 그림자로 또렷하게 · 사진 · 링크 버튼에 흰 테
+   ============================================================= */
+html:not(.royale) body .daykey {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .22) 42%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(135deg, #ffa6ba 0%, #ff7f9c 55%, #f45a80 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(255, 255, 255, .32), 0 10px 22px -12px rgba(232, 40, 90, .55);
+}
+html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle {
+  color: #fff; -webkit-text-stroke: .35px #fff;
+  text-shadow: 0 1px 0 rgba(190, 20, 64, .55), 0 1px 3px rgba(190, 20, 64, .5), 0 0 1px rgba(190, 20, 64, .6);
+}
+html:not(.royale) body .daykey .thumb { background: rgba(255, 255, 255, .3); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 3px 8px -4px rgba(170, 20, 60, .45); }
+html:not(.royale) body .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 0 2px 6px -2px rgba(170, 20, 60, .45); }
