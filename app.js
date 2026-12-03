@@ -1910,7 +1910,8 @@ function renderTimeline(all) {
       .sort(function (a, b) { return (a.done - b.done) || (a.slot - b.slot); });
     if (dm.length) {
       h += '<div class="dmemos">' + dm.map(function (m) {
-        return '<div class="dmemo' + (m.done ? " done" : "") + '"><i class="dm-ic"></i><span class="dm-t">' + esc(String(m.text).trim()) + "</span></div>";
+        // 메모 아이콘 기울기: 날짜 화면의 그 메모지(같은 칸)와 똑같이
+        return '<div class="dmemo' + (m.done ? " done" : "") + '"><i class="dm-ic" style="--rot:' + memoRot(k, m.slot) + 'deg"></i><span class="dm-t">' + esc(String(m.text).trim()) + "</span></div>";
       }).join("") + "</div>";
     }
     h += "</div>";
