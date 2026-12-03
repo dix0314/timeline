@@ -1907,11 +1907,11 @@ function renderTimeline(all) {
     h += "</div>";
     // 메모: 카드 맨 아래 — 일정 줄과 같은 줄맞춤에 점 대신 작은 메모지 · 점선 구분선 / 날짜 화면에서 꾹 눌러 회색으로 한 메모는 끝난 일정처럼
     var dm = all.memos.filter(function (m) { return m.date === k && String(m.text || "").trim() !== ""; })
-      .sort(function (a, b) { return (a.done - b.done) || (a.slot - b.slot); });
+      .sort(function (a, b) { return a.slot - b.slot; });            // 순서는 날짜 화면 메모지 자리(1 · 2 · 3) 그대로 — 회색이어도 자리 안 바뀜
     if (dm.length) {
       h += '<div class="dmemos">' + dm.map(function (m) {
-        // 메모 아이콘 기울기: 날짜 화면의 그 메모지(같은 칸)와 똑같이
-        return '<div class="dmemo' + (m.done ? " done" : "") + '"><i class="dm-ic" style="--rot:' + memoRot(k, m.slot) + 'deg"></i><span class="dm-t">' + esc(String(m.text).trim()) + "</span></div>";
+        // 메모 아이콘 기울기: 날짜 화면의 그 메모지(같은 칸)와 같은 방향 · 작은 아이콘이라 5배로 키워 눈에 띄게 (최대 ±11°)
+        return '<div class="dmemo' + (m.done ? " done" : "") + '"><i class="dm-ic" style="--rot:' + (memoRot(k, m.slot) * 5).toFixed(1) + 'deg"></i><span class="dm-t">' + esc(String(m.text).trim()) + "</span></div>";
       }).join("") + "</div>";
     }
     h += "</div>";
