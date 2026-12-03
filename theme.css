@@ -706,3 +706,9 @@ html.royale .daycard .det.m-imp .impsh { background: linear-gradient(105deg, rgb
 .tho[data-theme="classic"].on { box-shadow: inset 0 0 0 2px #ff5a7a, 0 4px 0 2px rgba(255, 255, 255, .95), 0 8px 18px -6px rgba(255, 255, 255, .5), 0 6px 14px -8px rgba(255, 90, 122, .55); }
 .tho[data-theme="classic"] b { color: #a3125a; }
 .tpv .c { filter: blur(.6px); }
+
+/* v74 */
+html.royale .dmemos { margin-top: 12px; padding-top: 10px; }        /* 로열은 그대로 */
+/* 테마 고르기: ORIGINAL 상자 아래 입체 그림자 = 진한 분홍 (흰 판 · 남색 판 모두에서 보이게) */
+.tho[data-theme="classic"] { box-shadow: inset 0 0 0 1.5px #ececf1, 0 4px 0 2px #ef8aa6, 0 8px 16px -8px rgba(216, 30, 78, .4); }
+.tho[data-theme="classic"].on { box-shadow: inset 0 0 0 2px #ff5a7a, 0 4px 0 2px #ef8aa6, 0 8px 16px -8px rgba(216, 30, 78, .45); }

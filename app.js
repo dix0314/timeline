@@ -866,10 +866,33 @@ function setCal(open) {
   renderCal();
 }
 
+// TIMELINE 버튼 꾹 누르기(1초): 지금 보는 화면(날짜 화면이면 그 날짜) 그대로 새로 불러옴 — TIMELINE 으로 넘어가지 않음
+var tlHold = { t: null, fired: false, x: 0, y: 0 };
+function tlHoldEnd() {
+  clearTimeout(tlHold.t); tlHold.t = null;
+  var b = $("tabs").querySelector(".tab.tl.holding"); if (b) b.classList.remove("holding");
+}
+$("tabs").addEventListener("pointerdown", function (e) {
+  var b = e.target.closest('[data-v="TIMELINE"]');
+  if (!b || (e.pointerType === "mouse" && e.button !== 0)) return;
+  tlHold.fired = false; tlHold.x = e.clientX; tlHold.y = e.clientY;
+  b.classList.add("holding");
+  clearTimeout(tlHold.t);
+  tlHold.t = setTimeout(function () {
+    tlHold.fired = true; tlHoldEnd();
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) {} }
+    load(true); toast("새로 불러오는 중…");
+  }, 1000);
+});
+$("tabs").addEventListener("pointermove", function (e) { if (tlHold.t && (Math.abs(e.clientX - tlHold.x) > 10 || Math.abs(e.clientY - tlHold.y) > 10)) tlHoldEnd(); });
+["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { $("tabs").addEventListener(ev, function () { if (tlHold.t) tlHoldEnd(); }); });
+$("tabs").addEventListener("contextmenu", function (e) { if (e.target.closest('[data-v="TIMELINE"]')) e.preventDefault(); });
+
 $("tabs").addEventListener("click", function (e) {
   e.stopPropagation();   // 아래 "밖을 누르면 닫힘" 처리와 겹치지 않게
   var t = e.target.closest("[data-v],[data-step],[data-cal],[data-act]");
   if (!t || t.disabled) return;
+  if (tlHold.fired && t.getAttribute("data-v") === "TIMELINE") { tlHold.fired = false; return; }   // 꾹 누른 뒤 손을 뗀 클릭은 무시 (화면 그대로)
   if (t.hasAttribute("data-act")) {
     state.calOpen = false;
     var a = t.getAttribute("data-act");
@@ -2125,11 +2148,12 @@ function cardHtml(g, isToday, nm, list) {
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
   var chip = kind === "norm" && !narrow ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>"
     : list && kind === "out" ? '<i class="lb-stop"></i>' : "";                  // 요약 화면 UNTIL 상자: 오른쪽 끝 정지 마크
-  var body = pills + '<span class="evname">' + nm2 + "</span>" + chip;   // 한 줄 · 카드 세로 가운데
+  // 중요 일정 별: 이름 바로 뒤에 (예전엔 카드 왼쪽 끝이라 "5:30 PM" 같은 긴 시각 글자를 밀어냈음)
+  var body = pills + '<span class="evname">' + nm2 + "</span>" + (mark === "imp" ? '<span class="star evstar inl"></span>' : "") + chip;   // 한 줄 · 카드 세로 가운데
 
   return '<div class="ev k-' + kind + (list && kind !== "norm" ? " lnbox" : "") + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") +
     (list ? " static" : "") + '" style="' + pos + '" data-edit="' + e.id + '">' +
-    '<div class="evcard">' + (mark === "imp" ? '<span class="star evstar"></span>' : "") + labels + '<div class="evbody">' + body + "</div></div></div>";
+    '<div class="evcard">' + labels + '<div class="evbody">' + body + "</div></div></div>";
 }
 
 function renderDay(key) {
