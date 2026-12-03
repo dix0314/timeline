@@ -672,3 +672,37 @@ html.royale body .daykey.pbg .evtitle, html.royale body .daykey.pbg.pbg-dark .ev
 html.royale body .daykey.pbg .thumb, html.royale body .daykey.pkey .thumb { background: rgba(10, 12, 50, .35); box-shadow: 0 0 0 2px var(--ol), 0 3px 0 1px rgba(8, 10, 40, .45); }
 html.royale body .daykey.pbg .lbtn, html.royale body .daykey.pkey .lbtn { background: #fff; color: #2a2f86; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
 html.royale body .daykey.pkey .lbtn { color: hsl(var(--pkh) 70% 36%); }
+
+/* =============================================================
+   v73 추가 (로열)
+   ============================================================= */
+/* 오늘 카드 진행 중 일정 글자: 흰색 ↔ 진한 금색이 또렷하게 흐름 (예전보다 대비 크게) */
+html.royale .daycard.today .det.live { --c1: #ffffff; --c2: #ffc400; --c3: #fff2a6; --c4: #ffa800; }
+html.royale .daycard.today .det.live .flowt { filter: drop-shadow(0 1.5px 0 rgba(60, 0, 50, .9)) drop-shadow(0 0 5px rgba(255, 196, 0, .5)); }
+/* 사진 받는 중 · 못 받음 */
+html.royale div.thumb.wait, html.royale .kph div.thumb.wait, html.royale .daykey div.thumb.wait { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, 0) 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: thWait 1.3s linear infinite; }
+html.royale .thumb.fail { color: #6f76b8; }
+/* TIMELINE 카드 메모 */
+html.royale .dmemos { border-top-color: rgba(255, 210, 63, .38); }
+html.royale .dmemo { color: #ffe9a8; text-shadow: 0 1px 0 var(--ol); }
+html.royale .dmemo .dm-ic { background: linear-gradient(135deg, #fff3b0 0%, #ffd23f 100%); box-shadow: 0 0 0 1.2px var(--ol), 0 1.5px 0 1px rgba(8, 10, 40, .5); }
+html.royale .dmemo .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #d89400 50%); }
+html.royale .dmemo.done { color: #6f76b8; text-shadow: none; }
+html.royale .dmemo.done .dm-ic { background: #3e4596; box-shadow: none; }
+html.royale .dmemo.done .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #343a80 50%); }
+html.royale .daycard.tmr .dmemos { border-top-color: rgba(255, 210, 63, .45); }
+html.royale .daycard.today .dmemos { border-top-color: rgba(255, 255, 255, .42); }
+html.royale .daycard.today .dmemo { color: #fff3c4; text-shadow: 0 1px 0 rgba(70, 0, 60, .7); }
+html.royale .daycard.today .dmemo.done { color: rgba(255, 255, 255, .55); text-shadow: none; }
+html.royale .daycard.today .dmemo.done .dm-ic { background: #eba2d9; }
+html.royale .daycard.today .dmemo.done .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #d886c4 50%); }
+/* TIMELINE 중요 일정 줄의 빛: 오리지널보다 조금 더 밝고 넓게 */
+html.royale .daycard .det.m-imp .impsh { background: linear-gradient(105deg, rgba(255, 244, 200, 0) 36%, rgba(255, 244, 200, .7) 50%, rgba(255, 244, 200, 0) 64%) no-repeat; background-size: 260% 100%; }
+
+/* 테마 고르기 상자
+   · ORIGINAL 상자도 ROYAL 상자처럼 아래 입체 그림자 (흰색) · 글자는 진한 마젠타
+   · 안쪽 미리보기 카드는 살짝 흐리게 (두 상자 모두) */
+.tho[data-theme="classic"] { box-shadow: inset 0 0 0 1.5px #ececf1, 0 4px 0 2px rgba(255, 255, 255, .95), 0 8px 18px -6px rgba(255, 255, 255, .5); }
+.tho[data-theme="classic"].on { box-shadow: inset 0 0 0 2px #ff5a7a, 0 4px 0 2px rgba(255, 255, 255, .95), 0 8px 18px -6px rgba(255, 255, 255, .5), 0 6px 14px -8px rgba(255, 90, 122, .55); }
+.tho[data-theme="classic"] b { color: #a3125a; }
+.tpv .c { filter: blur(.6px); }

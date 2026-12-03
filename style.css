@@ -1549,3 +1549,48 @@ body .daykey.pbg { box-shadow: inset 0 0 0 .4px color-mix(in srgb, var(--pbg) 74
   animation: kSpin 3.2s linear infinite; }
 @keyframes kSpin { to { --ka: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .daycard.today .kph::before { animation: none; } }
+
+/* =============================================================
+   v73 추가
+   ============================================================= */
+/* 늘어난 시간표 칸(짧은 일정이 이어지는 30분): 시각 글자는 칸 맨 위 한 칸 자리에 */
+.row.tall .gut { align-self: flex-start; height: var(--slot); }
+
+/* MORE KEY EVENTS: 날짜가 있는 줄은 눌러서 그 날짜로 */
+.evrow.go { cursor: pointer; transition: opacity .15s; }
+.evrow.go:active { opacity: .6; }
+
+/* 사진 칸: 받는 중엔 은은하게 반짝 · 막 받은 사진은 부드럽게 나타남 · 못 받으면 사진 아이콘 (잠시 뒤 저절로 다시 받음) */
+div.thumb.wait { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, 0) 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: thWait 1.3s linear infinite; }
+@keyframes thWait { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.thumb.fail { color: #c9a9b3; }
+.thumb.fail svg { display: block; opacity: .8; }
+img.thumb.fresh { animation: thIn .45s ease both; }
+@keyframes thIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { div.thumb.wait, img.thumb.fresh { animation: none; } }
+
+/* TIMELINE 카드 맨 아래 메모: 일정 줄과 같은 줄맞춤 · 점 대신 작은 노란 메모지 · 점선 구분선
+   · 날짜 화면에서 꾹 눌러 회색으로 한 메모 = 끝난 일정처럼 흐리게 + 가운데 줄 */
+.dmemos { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #f1dca6; display: flex; flex-direction: column; gap: 7px; }
+.dmemo { display: flex; align-items: flex-start; gap: 11px; font: 500 12.5px/1.45 var(--font-body); color: #7a6224; }
+.dmemo .dm-ic { position: relative; flex: none; width: 9px; height: 9px; margin-top: 4px; border-radius: 1.5px; transform: rotate(-8deg);
+  background: linear-gradient(135deg, #fff1b8 0%, #ffd95a 100%); box-shadow: 0 1px 2px rgba(150, 110, 0, .28); }
+.dmemo .dm-ic::after { content: ''; position: absolute; right: 0; bottom: 0; width: 3.5px; height: 3.5px; background: linear-gradient(135deg, transparent 50%, #e2b02a 50%); border-radius: 0 0 1px 0; }
+.dmemo .dm-t { min-width: 0; white-space: pre-line; word-break: break-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dmemo.done { color: #cfc6a6; }
+.dmemo.done .dm-t { text-decoration: line-through; }
+.dmemo.done .dm-ic { background: #ece6cf; box-shadow: none; }
+.dmemo.done .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #ddd5b8 50%); }
+.daycard.today .dmemos { border-top-color: rgba(216, 30, 78, .3); }
+.daycard.today .dmemo { color: #a3123f; }
+.daycard.today .dmemo.done { color: #f58aa3; }
+.daycard.today .dmemo.done .dm-ic { background: #ffd3dd; }
+
+/* TIMELINE 중요 일정 줄: 빛이 4초에 한 번 왼쪽 → 오른쪽으로 살짝 미끄러짐 (끝난 일정은 없음) */
+.daycard .det .impsh { display: none; }
+.daycard .det.m-imp .impsh { display: block; position: absolute; inset: 0; z-index: 0; border-radius: 10px; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, 0) 60%) no-repeat; background-size: 260% 100%;
+  animation: impSh 4.2s ease-in-out infinite; animation-delay: var(--isd, 0ms);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, 0) 100%); }
+@keyframes impSh { 0%, 60% { background-position: 140% 0; } 100% { background-position: -40% 0; } }
+@media (prefers-reduced-motion: reduce) { .daycard .det.m-imp .impsh { display: none; } }

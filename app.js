@@ -299,22 +299,53 @@ function calcSegs(key) {
   //  · UNTIL(일정 끝)도 같은 방식: 그 시각의 가로선 + 오른쪽 태그 (FROM 과 반대 방향)
   out.forEach(function (g) { if (g.ev.kind === "in" || g.ev.kind === "out") g.ve = Math.min(1440, g.s + 30); });
 
-  // 겹치는 일정은 옆으로 나란히 (FROM 은 빼고 맨 아래에 깔아 둠)
+  // ---------- 시간표 칸 높이: 짧은 일정이 이어지면 그 30분 칸을 세로로 늘림 ----------
+  //  · 예) 9:00~9:10 · 9:10~9:20 · 9:20~9:30 → 카드마다 최소 한 칸(SLOT) 높이가 필요 → 9:00~9:30 칸이 3칸(90분 높이)으로
+  //  · 시간이 실제로 겹치는 일정끼리는 늘리지 않고 예전처럼 옆으로 나란히
+  //  · FROM · UNTIL 줄(태그 높이 한 칸)도 같이 셈 → 바로 뒤 일정과 겹치지 않음
+  //  · 늘린 칸은 한 칸 단위로 올림 (칸 줄이 반듯하게)
+  var rh = [], r;
+  for (r = 0; r < 48; r++) rh.push(SLOT);
+  function yRaw(m) { var i = Math.min(47, Math.floor(m / 30)), y = 0; for (var j = 0; j < i; j++) y += rh[j]; return y + (m - i * 30) / 30 * rh[i]; }
+  out.forEach(function (B, bi) {
+    for (var ai = bi - 1; ai >= 0; ai--) {
+      var A = out[ai];
+      if (B.s - A.s >= 30) break;                                // 30분 넘게 떨어지면 칸이 한 칸 이상이라 늘 충분
+      var aEnd = A.ev.kind === "norm" ? A.e : A.s;
+      if (A.s >= B.s || aEnd > B.s) continue;                   // 같은 시각 시작 · 진짜로 겹침 → 옆으로 나란히
+      var d = yRaw(B.s) - yRaw(A.s);
+      if (d >= SLOT - .01) continue;
+      var f = SLOT / d, r1 = Math.min(47, Math.floor((B.s - .001) / 30));
+      for (r = Math.floor(A.s / 30); r <= r1; r++) rh[r] *= f;
+    }
+  });
+  rh = rh.map(function (h) { return Math.ceil(h / SLOT - 1e-6) * SLOT; });
+  var rt = [0];
+  for (r = 0; r < 48; r++) rt.push(rt[r] + rh[r]);
+  function Y(m) { var i = Math.min(47, Math.floor(m / 30)); return rt[i] + (m - i * 30) / 30 * rh[i]; }
+  out.forEach(function (g) {
+    g.Y = Y; g.top = Y(g.s);
+    g.bot = g.ev.kind === "norm" ? Math.max(Y(g.e), g.top + SLOT) : g.top + SLOT;
+  });
+
+  // 겹치는 일정은 옆으로 나란히 (FROM 은 빼고 맨 아래에 깔아 둠) — 화면에서 실제로 겹치는지(px)로 판단
   var cols = [], cluster = [], clusterEnd = -1;
   function close() { cluster.forEach(function (g) { g.n = cols.length; }); cols = []; cluster = []; }
   out.forEach(function (g) {
     if (g.ev.kind === "in" || g.ev.kind === "out") { g.col = 0; g.n = 1; return; }
     g.ve = Math.min(1440, Math.max(g.e, g.s + 30));
-    if (g.s >= clusterEnd) close();
+    if (g.top >= clusterEnd - .5) close();
     var c = 0;
-    while (c < cols.length && cols[c] > g.s) c++;
-    cols[c] = g.ve;
+    while (c < cols.length && cols[c] > g.top + .5) c++;
+    cols[c] = g.bot;
     g.col = c;
     cluster.push(g);
-    clusterEnd = Math.max(clusterEnd, g.ve);
+    clusterEnd = Math.max(clusterEnd, g.bot);
   });
   close();
-  return liveSpans(out);
+  var res = liveSpans(out);
+  res.rh = rh; res.Y = Y;                                     // 시간표 그릴 때 씀 (칸 높이 · 시각 → 위치)
+  return res;
 }
 
 // 진행 중으로 보는 구간 [ls, le) — 오늘 날짜에서 진행 중 · 끝 구분에 사용
@@ -418,11 +449,27 @@ function stickyBottom() {                         // 위에 붙어 있는 영역
 }
 // 기준: 시간표(.grid) — 요약하기 화면이면 일정 목록(.dlist)
 function anchorEl() { return document.querySelector("#main .grid, #main .dlist"); }
+// 시간표 칸 높이가 날짜마다 다를 수 있음(짧은 일정이 이어지면 늘어남) → 위치(px) 대신 "시각"으로 맞춤
+function gridRows(el) { return el.querySelectorAll(":scope > .row"); }
+function gridYAt(el, m) {                         // 시간표 맨 위에서 그 시각까지 몇 px
+  var rows = gridRows(el), i = Math.max(0, Math.min(47, Math.floor(m / 30))), r = rows[i];
+  if (!r) return m / 30 * SLOT;
+  return r.getBoundingClientRect().top - el.getBoundingClientRect().top + (m - i * 30) / 30 * r.offsetHeight;
+}
+function gridMinAt(el, y) {                       // 시간표 맨 위에서 y px 지점의 시각(분)
+  var rows = gridRows(el), top0 = el.getBoundingClientRect().top;
+  for (var i = 0; i < rows.length; i++) {
+    var t = rows[i].getBoundingClientRect().top - top0, h = rows[i].offsetHeight;
+    if (y < t + h) return i * 30 + Math.max(0, (y - t) / h) * 30;
+  }
+  return 1440;
+}
 function scrollAnchor() {
   var y = window.scrollY, el = anchorEl();
   if (!el || y <= 0) return { y: y };
   var g = stickyBottom() - el.getBoundingClientRect().top;   // 고정 영역 바로 아래에 보이던 지점 (시간표 맨 위에서 몇 px)
-  return g > 0 ? { y: y, g: g } : { y: y };
+  if (!(g > 0)) return { y: y };
+  return el.classList.contains("grid") ? { y: y, g: g, m: gridMinAt(el, g) } : { y: y, g: g };   // 시간표면 그 지점의 시각도 기억
 }
 //  · 새 날짜에 핵심 일정 · 메모가 있어 고정 영역이 더 높으면 그만큼 더 내려서, 맨 위에 보던 시각(예: 1 PM)이 가려지지 않게
 //  · 페이지 끝이라 더 못 내려가면 아래에 빈 공간을 잠깐 덧대서 정확히 같은 시각에 맞춤
@@ -432,7 +479,8 @@ function restoreAnchor(a, again) {
   m.style.paddingBottom = "";
   var el = anchorEl();
   if (a.g == null || !el) { window.scrollTo(0, a.y); return; }
-  var want = el.getBoundingClientRect().top + window.scrollY + a.g - stickyBottom();
+  var gg = a.m != null && el.classList.contains("grid") ? gridYAt(el, a.m) : a.g;   // 같은 시각이 맨 위에 오게
+  var want = el.getBoundingClientRect().top + window.scrollY + gg - stickyBottom();
   var max = document.documentElement.scrollHeight - window.innerHeight;
   if (want > max) m.style.paddingBottom = ((parseFloat(getComputedStyle(m).paddingBottom) || 0) + Math.ceil(want - max)) + "px";
   window.scrollTo(0, Math.max(0, want));
@@ -1492,12 +1540,23 @@ var LINK_ICO = '<svg class="lico" viewBox="0 0 24 24" aria-hidden="true"><path d
 function linkBtn(url) {
   return safeUrl(url) ? '<a class="lnk lbtn" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="링크 열기">' + LINK_ICO + "</a>" : "";
 }
+// 사진 칸
+//  · 받는 중: 빈 칸 대신 은은하게 반짝이는 자리 (wait)
+//  · 막 받은 사진: 부드럽게 나타남 (fresh) — 탁 하고 바뀌지 않게
+//  · 못 받음: 글자 대신 사진 아이콘 자리 · 잠시 뒤 저절로 다시 받아 봄 (일시적인 서버 · 통신 오류로 사진이 사라진 채 남지 않게)
+var imgFresh = {}, imgTries = {};
+var ICON_NOIMG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-4.6-4.6L8 19"/></svg>';
 function imgTag(url) {
   if (!safeUrl(url)) return '<div class="thumb"></div>';
-  if (imgCache[url]) return '<img class="thumb" src="' + esc(imgCache[url]) + '" alt="">';
-  if (imgFailed[url]) return '<div class="thumb fail">' + esc(imgFailed[url]) + "</div>";
+  if (imgCache[url]) return '<img class="thumb' + (imgFresh[url] ? " fresh" : "") + '" src="' + esc(imgCache[url]) + '" alt="">';
+  if (imgFailed[url]) return '<div class="thumb fail" title="' + esc(imgFailed[url]) + '">' + ICON_NOIMG + "</div>";
   wantImg(url);
-  return '<div class="thumb"></div>';
+  return '<div class="thumb wait"></div>';
+}
+function imgRetry(u) {
+  var n = imgTries[u] = (imgTries[u] || 0) + 1;
+  if (n > 4) return;                                            // 4번까지 (15 · 30 · 45 · 60초 뒤)
+  setTimeout(function () { delete imgFailed[u]; delete imgAsked[u]; if (!state.edit && !state.memo) renderPage(); }, n * 15000);
 }
 function wantImg(url) {
   if (imgAsked[url]) return;
@@ -1513,13 +1572,14 @@ function flushImgs() {
     .withSuccessHandler(function (map) {
       var data = (map && map.data) || {}, err = (map && map.err) || {};
       list.forEach(function (u) {
-        if (data[u]) imgCache[u] = data[u]; else imgFailed[u] = err[u] || "사진 없음";
+        if (data[u]) { imgCache[u] = data[u]; imgFresh[u] = 1; setTimeout(function () { delete imgFresh[u]; }, 1500); }
+        else { imgFailed[u] = err[u] || "사진 없음"; imgRetry(u); }
       });
       saveImgs();
       if (!state.edit && !state.memo) renderPage();
     })
     .withFailureHandler(function (err) {
-      list.forEach(function (u) { imgFailed[u] = "서버 오류: " + errMsg(err); });
+      list.forEach(function (u) { imgFailed[u] = "서버 오류: " + errMsg(err); imgRetry(u); });
       if (!state.edit && !state.memo) renderPage();
     })
     .getImages(list);
@@ -1814,13 +1874,23 @@ function renderTimeline(all) {
       var carry = k2 === "norm" && g.carry, cont = k2 === "norm" && g.cont;
       h += '<div class="det k-' + k2 + (mk ? " m-" + mk : "") + step + (carry ? " carry" : "") + (cont ? " cont" : "") + (g.ev.saving ? " saving" : "") + '"' + flow + '>' +
         (carry ? '<i class="tl-in"></i>' : "") + (mk === "imp" ? '<i class="impfx"></i>' : "") +
+        (mk === "imp" && !done ? '<i class="impsh" style="--isd:' + (-(nowMs % 4200)) + 'ms"></i>' : "") +   // 중요 일정: 빛이 한 번씩 미끄러짐 (다시 그려도 이어지게)
         (mk === "imp" && live ? '<i class="srip"></i><i class="srip b"></i>' : "") + '<div class="dt"><span class="dtt' + fc + '">' +
         // 전날에서 넘어옴: "- 01:30" / 다음 날로 넘어감: "23:30 -" / 하루를 통째로 지나감: "ALL DAY"
         (k2 !== "norm" ? (k2 === "in" ? fmtHM(g.s) + " -" : "- " + fmtHM(g.s))
           : carry && cont ? "ALL DAY" : carry ? "- " + fmtHM(g.e) : cont ? fmtHM(g.s) + " -" : fmtHM(g.s) + " - " + fmtHM(g.e)) + "</span>" +
         '</div><div class="dn"><span class="' + fc.trim() + '">' + esc(g.ev.name) + "</span></div></div>";
     });
-    h += "</div></div>";
+    h += "</div>";
+    // 메모: 카드 맨 아래 — 일정 줄과 같은 줄맞춤에 점 대신 작은 메모지 · 점선 구분선 / 날짜 화면에서 꾹 눌러 회색으로 한 메모는 끝난 일정처럼
+    var dm = all.memos.filter(function (m) { return m.date === k && String(m.text || "").trim() !== ""; })
+      .sort(function (a, b) { return (a.done - b.done) || (a.slot - b.slot); });
+    if (dm.length) {
+      h += '<div class="dmemos">' + dm.map(function (m) {
+        return '<div class="dmemo' + (m.done ? " done" : "") + '"><i class="dm-ic"></i><span class="dm-t">' + esc(String(m.text).trim()) + "</span></div>";
+      }).join("") + "</div>";
+    }
+    h += "</div>";
   });
 
   // KEY EVENTS: SCHEDULE(오늘부터 20일) 카드에 이미 나온 핵심 일정은 빼고,
@@ -1834,14 +1904,16 @@ function renderTimeline(all) {
   // 더 보여 줄 핵심 일정이 없으면 제목 한 줄만: NO MORE KEY EVENTS
   h += '<div class="sec ksec">' + (keyList.length ? "MORE KEY EVENTS" : "NO MORE KEY EVENTS") + "</div>";
   keyList.forEach(function (e) {
-    h += '<div class="evrow' + (e.view ? "" : " off") + '">' + imgTag(e.img) +
+    // 날짜가 있는 핵심 일정: 누르면 그 날짜 화면으로 (링크 버튼은 링크만 열림)
+    var eo = e.time !== null && e.time !== undefined ? ' data-open="' + keyOf(new Date(e.time)) + '"' : "";
+    h += '<div class="evrow' + (e.view ? "" : " off") + (eo ? " go" : "") + '"' + eo + ">" + imgTag(e.img) +
       '<div class="evinfo"><div class="evdate">' + esc(keyDate(e)) + '</div><div class="evtitle">' + esc(e.title) + "</div></div>" +
       '<div class="evside"><span class="dday bng ' + ddayClass(e.dday) + '">' + esc(ddayText(e.dday)) + "</span>" +
       linkBtn(e.link) +
       "</div></div>";
   });
 
-  $("main").innerHTML = h;
+  setMain(h);
 }
 
 // ---------- TIMELINE 핵심 일정 ----------
@@ -2001,7 +2073,7 @@ function cardHtml(g, isToday, nm, list) {
   var past = isToday && g.le <= nm;                       // FROM · UNTIL 도 TIMELINE 과 같은 기준
   var live = isToday && !past && nm >= g.ls && nm < g.le;
   var mins = g.ve - g.s;
-  var height = list ? SLOT * 2 : mins / 30 * SLOT;
+  var height = list ? SLOT * 2 : g.bot - g.top;           // 시간표: 늘어난 칸까지 반영한 실제 높이
   var one = !list && mins < 60; // 요약 화면은 길이와 상관없이 모두 1시간 모양, 시간표는 1시간 미만만 한 줄
   var narrow = !list && g.n > 1 && g.col > 0;
 
@@ -2010,7 +2082,7 @@ function cardHtml(g, isToday, nm, list) {
   var sweep = "--sw:" + ((height + 110) / 90 / .92).toFixed(2) + "s;";
   if (list) pos = sweep + "height:" + height + "px";
   else {
-    pos = sweep + "top:" + (g.s / 30 * SLOT) + "px;height:" + height + "px;";
+    pos = sweep + "top:" + g.top + "px;height:" + height + "px;";
     if (g.n <= 1) pos += "left:0;right:0";
     else if (g.col === 0) pos += "left:0;width:calc(var(--gut) + (100% - var(--gut)) / " + g.n + " - 2px)";
     else pos += "left:calc(var(--gut) + (100% - var(--gut)) * " + g.col + " / " + g.n + ");width:calc((100% - var(--gut)) / " + g.n + " - 2px)";
@@ -2020,18 +2092,21 @@ function cardHtml(g, isToday, nm, list) {
   var labels = "";
   if (!narrow) {
     labels += '<div class="elab first"><span class="elt">' + fmtMinAmPm(g.s) + "</span></div>";
+    // 카드 안 시각 줄: 시작 시각에서 1시간마다 (6:30 시작 → 7:30 · 8:30 …) — 정각 기준이 아님
+    //  · 끝나는 시각과 같거나, 아래에 글자 한 줄 들어갈 자리가 없으면 줄 · 글자 모두 생략 (6:30~7:30 → 안에 아무것도 없음)
     if (!list) {
-      for (var t = Math.floor(g.s / 60) * 60 + 60; t < g.ve; t += 60) {
-        var off = (t - g.s) / 30 * SLOT;
+      for (var t = g.s + 60; t < g.e; t += 60) {
+        var off = g.Y(t) - g.top;
+        if (off < 18 || height - off < SLOT - 1) continue;
         labels += '<div class="eline" style="top:' + (off - 1) + 'px"></div>';
-        if (off >= 18) labels += '<div class="elab" style="top:' + off + 'px"><span class="elt">' + fmtMinAmPm(t) + "</span></div>";
+        labels += '<div class="elab" style="top:' + off + 'px"><span class="elt">' + fmtMinAmPm(t) + "</span></div>";
       }
     }
   }
 
   var nm2 = esc(e.name);
   // FROM (시간표): 그 시각에 점 + 가로선, 선 위에 깃발 태그 "🏳 이름 부터" — 태그만 눌림 (선 위 빈 곳은 일정 추가)
-  var lnPos = 'style="top:' + (g.s / 30 * SLOT) + "px;left:0;right:0;height:" + SLOT + 'px"';
+  var lnPos = 'style="top:' + (list ? 0 : g.top) + "px;left:0;right:0;height:" + SLOT + 'px"';
   if (kind === "in" && !list) {
     return '<div class="ev k-in fromln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
@@ -2058,7 +2133,17 @@ function cardHtml(g, isToday, nm, list) {
 }
 
 function renderDay(key) {
-  $("main").innerHTML = dayHeroHtml(key, heroAnim()) + dayBodyHtml(key);
+  setMain(dayHeroHtml(key, heroAnim()) + dayBodyHtml(key));
+}
+// 화면 다시 그리기: 이미 보이던 사진(<img>)은 그대로 옮겨 씀 → 20초마다 · 1분마다 다시 그려도 사진이 깜빡 사라졌다 나타나지 않음
+function setMain(html) {
+  var m = $("main"), old = {};
+  m.querySelectorAll("img.thumb").forEach(function (i) { var s = i.getAttribute("src"); (old[s] = old[s] || []).push(i); });
+  m.innerHTML = html;
+  m.querySelectorAll("img.thumb").forEach(function (n) {
+    var o = old[n.getAttribute("src")];
+    if (o && o.length) { var e = o.shift(); e.className = n.className.replace(" fresh", ""); n.parentNode.replaceChild(e, n); }
+  });
 }
 
 // 날짜 화면 위 날짜 (an: 그어지는 효과 — 옆으로 끌다 취소했을 때는 그어지지 않은 그대로 다시 씀)
@@ -2119,14 +2204,14 @@ function dayBodyHtml(key) {
   } else {
     var g = '<div class="grid">';
     for (var i = 0; i < 48; i++) {
-      var past = isToday && (i + 1) * 30 <= nm;
-      g += '<div class="row' + (i % 2 === 0 ? " hour" : "") + (past ? " past" : "") + '" data-add="' + i + '">' +
+      var past = isToday && (i + 1) * 30 <= nm, rhi = segs.rh ? segs.rh[i] : SLOT;
+      g += '<div class="row' + (i % 2 === 0 ? " hour" : "") + (past ? " past" : "") + (rhi > SLOT ? " tall" : "") + '" data-add="' + i + '"' + (rhi > SLOT ? ' style="height:' + rhi + 'px"' : "") + ">" +
         '<div class="gut">' + (i % 2 === 0 ? '<span class="elt">' + fmtMinAmPm(i * 30) + "</span>" : "") + "</div></div>";
     }
     g += '<div class="ovl">';
     segs.forEach(function (sg) { g += cardHtml(sg, isToday, nm, false); });
     g += "</div>";
-    if (isToday) g += nowLineHtml((nm / 30 * SLOT) + "px");
+    if (isToday) g += nowLineHtml((segs.Y ? segs.Y(nm) : nm / 30 * SLOT) + "px");
     h += g + "</div>";
   }
   return h;
@@ -2212,7 +2297,11 @@ function dayGhostMake(key, side) {
   g.querySelectorAll(".daykey").forEach(tintKey);                 // 옆 날짜 핵심 일정 상자도 제 사진 색으로
   var a = scrollAnchor(), cur = anchorEl(), ga = g.querySelector(".grid, .dlist");
   var top;
-  if (a.g != null && cur && ga) top = cur.offsetTop - ga.offsetTop;
+  if (a.g != null && cur && ga) {
+    top = cur.offsetTop - ga.offsetTop;
+    // 둘 다 시간표면: 지금 맨 위에 보이는 시각이 옆 날짜에서도 같은 높이에 오게 (칸 높이가 달라도)
+    if (a.m != null && cur.classList.contains("grid") && ga.classList.contains("grid")) top += gridYAt(cur, a.m) - gridYAt(ga, a.m);
+  }
   else {
     var first = m.querySelector("#main > :not(.hero):not(.day-ghost)");
     top = first ? first.offsetTop - (parseFloat(getComputedStyle(first).marginTop) || 0) : 0;
