@@ -706,3 +706,28 @@ html.royale .evbody .evstar.inl { width: 14px; height: 14px; top: 0; margin-left
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ffd23f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, .55)); }
 html.royale .ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%234a5199' stroke='%234a5199' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
+
+/* v83 — 날짜 화면 핵심 일정 상자 (로열): 마젠타 게임 칸
+   · 왼쪽 위 유리 광택 + 오른쪽 아래 분홍 빛 + 아주 옅은 사선 결 + 가끔 한 번 지나가는 빛 · 바깥에 은은한 마젠타 빛 */
+html.royale .daykey {
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .2) 48%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, .32) 0%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(70% 130% at 100% 100%, rgba(255, 150, 225, .5) 0%, rgba(255, 150, 225, 0) 60%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .06) 0 2px, rgba(255, 255, 255, 0) 2px 8px),
+    linear-gradient(135deg, #ff3cae 0%, #e41a9b 48%, #a8108e 100%);
+  background-size: 260% 100%, auto, auto, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  background-position: 150% 0, 0 0, 0 0, 0 0, 0 0;
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -4px 0 rgba(90, 0, 70, .38), 0 5px 0 1px rgba(8, 10, 40, .5), 0 0 22px -4px rgba(255, 60, 180, .55);
+  animation: dkShineR 6s ease-in-out infinite; }
+@keyframes dkShineR {
+  0%, 62% { background-position: 150% 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: -60% 0, 0 0, 0 0, 0 0, 0 0; }
+}
+html.royale body.theme-lv .daykey { animation: none; }   /* 라벤더 테마는 원래 상자 그대로 */
+@media (prefers-reduced-motion: reduce) { html.royale .daykey { animation: none; } }
+html.royale body:not(.theme-lv) .daykey .lbtn { color: #d4148f; }
+
+/* v83 — 날짜 화면 중요 일정 별 (로열): 진남색 얇은 획 다시 (오라는 흰빛 그대로) */
+html.royale .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%2312143e' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E"); }

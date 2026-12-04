@@ -1507,21 +1507,8 @@ function tintDay() {
 // 핵심 일정 상자 하나에 그 사진의 색을 붙임 — 상자마다 따로 (옆 날짜 미리 보기도 처음부터 제 색 → 넘긴 뒤 색이 탁 바뀌지 않음)
 //  · 바탕(페이지 전체)은 칠하지 않음: 위 날짜 칸(흰색)과 그 아래 바탕 사이에 색 띠가 생기던 것 없앰
 function tintKey(box) {
-  var img = box.querySelector("img.thumb");
-  if (!img) { box.classList.remove("ptint", "pbg", "pbg-dark", "pkey"); return; }
-  var apply = function () {
-    // 핵심 일정 상자: 사진의 핵심 색을 밝은 파스텔로 (없으면 가장자리 배경색) · 로열 테마는 같은 색상(--pkh)의 진한 칸
-    var pk = photoKey(img), bg = photoBg(img);
-    if (pk) { box.style.setProperty("--pkh", pk.h); box.classList.add("pkey"); } else box.classList.remove("pkey");
-    if (pk) { box.style.setProperty("--pbg", "hsl(" + pk.h + " " + Math.round(Math.min(85, Math.max(45, pk.s * 100))) + "% 87%)"); box.classList.add("pbg"); box.classList.remove("pbg-dark"); }
-    else if (bg) { box.style.setProperty("--pbg", bg.css); box.classList.add("pbg"); box.classList.toggle("pbg-dark", bg.dark); }
-    else box.classList.remove("pbg", "pbg-dark");
-    var t = photoTint(img), m = t && /hsl\((\d+)/.exec(t);
-    if (!m) { box.classList.remove("ptint"); return; }
-    box.style.setProperty("--ph", m[1]);
-    box.classList.add("ptint");
-  };
-  if (img.complete && img.naturalWidth) apply(); else img.addEventListener("load", apply, { once: true });
+  // (v83) 핵심 일정 상자는 이제 두 테마 모두 사진 색을 따라가지 않음 → 캔버스 계산 없이 예전 표시만 지움
+  box.classList.remove("ptint", "pbg", "pbg-dark", "pkey");
 }
 // 중요 일정 별: "11:30 AM" 처럼 시간 글자가 길어 왼쪽 위 별과 겹치면, 그 카드만 시간 글자를 필요한 만큼 오른쪽으로
 function fitStars() {
@@ -1554,7 +1541,7 @@ function checkTitleFont() {
     refit();
   });
 }
-window.addEventListener("resize", ringCards);
+window.addEventListener("resize", refit);   // (v83) 한 프레임에 한 번만 다시 잼 (테두리 빛 · 별 · 날짜 칩)
 
 // ---------- 이미지 ----------
 function safeUrl(u) { return /^https?:\/\//i.test(u || ""); }
@@ -3199,11 +3186,22 @@ function wheelCols(cols) {
   }).join("");
   $("pkWheel").querySelectorAll(".wcol").forEach(function (c) {
     c.addEventListener("scroll", function () {
-      if (!c._raf) c._raf = requestAnimationFrame(function () { c._raf = 0; markCol(c); if (state.edit && state.edit.pop === "du") durEndTag(); });
+      if (!c._raf) c._raf = requestAnimationFrame(function () { c._raf = 0; markCol(c); if (state.edit && state.edit.pop === "du") { durEndTag(); durLock(); } });
       clearTimeout(c._end);
-      c._end = setTimeout(function () { wrapCol(c); }, 160);
+      c._end = setTimeout(function () { wrapCol(c); durSnap(); }, 160);
     }, { passive: true });
   });
+}
+// (v83) 진행 시간: 24시간이면 분 휠을 흐리게 하고, 멈추면 00분으로 돌려 놓음 (확인 누른 뒤 튕기지 않게)
+function durLock() {
+  var dm = colEl("dm"), dh = colEl("dh");
+  if (dm && dh) dm.classList.toggle("lock", colIdx(dh) * 60 >= DUR_MAX);
+}
+function durSnap() {
+  var ed = state.edit;
+  if (!ed || ed.pop !== "du" || !colEl("dh") || durWheelRaw() <= DUR_MAX) return;
+  var c = colEl("dm"), n = +c.getAttribute("data-n"), r = colRaw(c), i0 = Math.max(0, ed.wm.indexOf(0));
+  c.scrollTo({ top: (r - r % n + i0) * WH, behavior: "smooth" });
 }
 // 진행 시간 창: 오른쪽 위에 끝나는 시각 (휠을 돌리면 같이 바뀜 · 다른 날로 넘어가면 날짜도)
 function durEndTag() {
@@ -3235,6 +3233,7 @@ function buildDurWheel(len) {
   var mins = state.edit.wm = minList(len % 60);
   wheelCols([{ n: "dh", items: hrs }, { n: "dm", items: mins.map(function (m) { return pad(m) + "분"; }), loop: true }]);
   setCol("dh", Math.floor(len / 60)); setCol("dm", mins.indexOf(len % 60));
+  durLock();
 }
 function durWheelValue() { return Math.min(DUR_MAX, colIdx(colEl("dh")) * 60 + state.edit.wm[colIdx(colEl("dm"))]); }
 function durWheelRaw() { return colIdx(colEl("dh")) * 60 + state.edit.wm[colIdx(colEl("dm"))]; }
@@ -3465,8 +3464,10 @@ function submit(mode) {
   // 빠르게: 서버 응답을 기다리지 않고 화면에 먼저 반영하고 창을 닫음
   //  · 서버가 끝나면 시트의 최신 내용으로 다시 맞춤
   //  · 실패하면 화면을 원래대로 되돌리고, 저장하려던 내용 그대로 창을 다시 열어 줌
-  var snap = JSON.stringify(state.all.sched);
-  applyLocalEvent(req);
+  // (v83) 실패하면 이 일정 하나만 되돌림 (통째로 되돌리면 그사이 저장한 다른 일정까지 사라졌음)
+  var prevIdx = -1, prev = null;
+  if (mode !== "add") state.all.sched.some(function (x, i) { if (x.id === req.id) { prevIdx = i; prev = Object.assign({}, x); return true; } });
+  var mine = applyLocalEvent(req);
   schedRev++;
   closeSheet();
   state.sig = "";                                       // 서버 결과가 오면 반드시 다시 그림 (대기중 표시가 남지 않게)
@@ -3484,7 +3485,7 @@ function submit(mode) {
     })
     .withFailureHandler(function (err) {
       state.pending--;
-      state.all.sched = JSON.parse(snap);
+      undoLocalEvent(mode, mine, prev, prevIdx);
       schedRev++;
       renderTabs();
       renderPage();
@@ -3500,13 +3501,22 @@ var tmpId = -1;
 function applyLocalEvent(r) {
   var list = state.all.sched;
   // 삭제: 연출이 끝났으니 화면에서 바로 지움 (서버가 실패하면 submit 이 원래대로 되돌림)
-  if (r.mode === "delete") { state.all.sched = list.filter(function (x) { return x.id !== r.id; }); return; }
+  if (r.mode === "delete") { state.all.sched = list.filter(function (x) { return x.id !== r.id; }); return null; }
   var e = r.mode === "edit" ? list.filter(function (x) { return x.id === r.id; })[0] : null;
   if (!e) { e = { id: tmpId-- }; list.push(e); }
   e.date = r.date; e.name = r.name; e.start = r.start; e.noTime = false;
   e.dur = r.dur; e.len = durMin(r.dur); e.kind = kindOf(r.dur);
   e.mark = e.kind === "norm" ? (r.mark || "") : "";
   e.saving = true;                                     // 서버가 확인할 때까지 "저장 중" (서버 결과로 바뀌면 사라짐)
+  return e;
+}
+// 저장 실패: 그 일정만 원래대로 (새 일정은 빼고 · 고친 일정은 예전 값으로 · 지운 일정은 제자리에 다시)
+function undoLocalEvent(mode, mine, prev, prevIdx) {
+  var list = state.all.sched;
+  if (!prev) { if (mine) state.all.sched = list.filter(function (x) { return x !== mine; }); return; }
+  var cur = list.filter(function (x) { return x.id === prev.id; })[0];
+  if (cur) { Object.keys(cur).forEach(function (k) { delete cur[k]; }); Object.assign(cur, prev); }
+  else list.splice(Math.min(Math.max(prevIdx, 0), list.length), 0, prev);
 }
 
 // [시작, 끝) 이 1분이라도 겹치면 그 일정 이름을 돌려줌 (FROM/UNTIL 은 1분짜리)
@@ -3566,9 +3576,9 @@ holdTrash($("mmDel"), $("memobg").querySelector(".sheet"), function () {
 function saveMemoText(text) {
   var mm = state.memo;
   if (!mm) return;
-  var snap = JSON.stringify(state.all.memos);
   var t = String(text || "").replace(/\s+$/, "");                 // 서버와 같은 규칙 (끝 공백 제거)
   var list = state.all.memos, m = list.filter(function (x) { return x.date === mm.date && x.slot === mm.slot; })[0];
+  var prev = m ? Object.assign({}, m) : null;                     // (v83) 실패하면 이 메모 하나만 되돌림
   if (!t) state.all.memos = list.filter(function (x) { return x !== m; });
   else if (m) { m.text = t; m.saving = true; }
   else list.push({ id: -1, date: mm.date, slot: mm.slot, text: t, done: false, saving: true });
@@ -3586,7 +3596,9 @@ function saveMemoText(text) {
     })
     .withFailureHandler(function (err) {
       state.pending--;
-      state.all.memos = JSON.parse(snap);
+      var ms = state.all.memos, cur = ms.filter(function (x) { return x.date === mm.date && x.slot === mm.slot; })[0];
+      if (prev) { if (cur) { Object.keys(cur).forEach(function (k) { delete cur[k]; }); Object.assign(cur, prev); } else ms.push(prev); }
+      else if (cur && cur.saving) state.all.memos = ms.filter(function (x) { return x !== cur; });
       renderPage();
       toast(saveErr(err));
       if (!state.edit && !state.memo && state.view === mm.date) { openMemo(mm.slot); $("mmText").value = text; }
@@ -3636,6 +3648,19 @@ window.addEventListener("popstate", function () {
     setTimeout(function () { if (backArmed && Date.now() - backArmed >= 1990) backArmed = 0; }, 2000);
   }
 });
+// (v83) 넓은 화면(PC) 키보드: Esc 로 맨 위 창만 닫음 (뒤로 가기와 같은 순서 · 앱 종료 안내는 없음)
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape" || e.isComposing) return;
+  var ed = state.edit;
+  if ($("keybg").classList.contains("open") || (ed && ed.killing)) return;
+  if ($("popbg").classList.contains("open")) closePop();
+  else if (ed) closeSheet();
+  else if (state.memo) closeMemo();
+  else if (state.calOpen) setCal(false);
+  else if (state.thOpen) { setThemePick(false); renderTabs(); }
+  else return;
+  e.preventDefault();
+});
 // 분이 바뀌면 다시 그림 (서버 호출 없음): 현재 시각 선 · 진행 중/끝난 일정 · 달력 빗금
 //  · 자동 갱신은 바뀐 게 없으면 다시 그리지 않으므로, 시간에 따라 달라지는 표시는 여기서 맞춤
 setInterval(function () {
@@ -3682,4 +3707,15 @@ window.addEventListener("pageshow", function (e) {
 })();
 
 // 설치형 앱: 화면 파일 · 글꼴을 기기에 저장해 두고 바로 열기 (sw.js)
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+//  · (v83) 버전 숫자는 index.html 의 ?v= 한 곳에서만 관리: sw.js 에도 같은 숫자를 넘겨 줌
+//  · 새 버전이 자리를 잡으면 창이 열려 있지 않을 때 조용히 새로고침 (예전엔 다음 실행 때에야 반영)
+if ("serviceWorker" in navigator) {
+  var appVer = (/[?&]v=([^&]+)/.exec((document.querySelector('script[src*="app.js"]') || {}).src || "") || [])[1] || "0";
+  var hadSw = !!navigator.serviceWorker.controller, swReload = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadSw || swReload) return;
+    swReload = true;
+    (function tryReload() { if (canRefresh()) location.reload(); else setTimeout(tryReload, 3000); })();
+  });
+  navigator.serviceWorker.register("sw.js?v=" + appVer).catch(function () {});
+}
