@@ -654,24 +654,9 @@ html.royale .ev.fromln .elab.first .elt-s, html.royale .ev.untilln .elab.first .
 html.royale .ev.fromln.past .elab.first .elt-s, html.royale .ev.untilln.past .elab.first .elt-s { color: var(--rbg); -webkit-text-stroke: 4px var(--rbg); }
 html.royale .ev.fromln:not(.past) .elab.first .elt-s, html.royale .ev.untilln:not(.past) .elab.first .elt-s { background: var(--ol); border-radius: 3px; box-shadow: 0 0 0 2.5px var(--ol); }
 
-/* =============================================================
-   로열: 날짜 화면 핵심 일정 상자 — 사진 색을 따라가되 게임 칸 모양으로
-   · 원래 테마: 사진 색의 옅은 파스텔 (style.css) → 로열에서는 같은 색상(hue)의 진한 칸 + 외곽선 · 입체 · 흰 테두리 글씨
-   · 사진 핵심 색(--pkh)을 못 뽑은 사진: 가장자리 배경색(--pbg)을 남색 쪽으로 어둡게 섞어 씀
-   ============================================================= */
-html.royale body .daykey.pbg {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--pbg) 70%, #ffffff) 0%, color-mix(in srgb, var(--pbg) 62%, #2a2f86) 55%, color-mix(in srgb, var(--pbg) 40%, #1a1d5e) 100%);
-  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(0, 0, 0, .22), 0 5px 0 1px rgba(8, 10, 40, .5); }
-html.royale body .daykey.pkey {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 45%),
-    linear-gradient(135deg, hsl(var(--pkh) 82% 60%) 0%, hsl(var(--pkh) 72% 44%) 55%, hsl(calc(var(--pkh) + 22) 68% 32%) 100%);
-  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .32), inset 0 -4px 0 hsl(var(--pkh) 70% 20% / .45), 0 5px 0 1px rgba(8, 10, 40, .5), 0 0 22px -6px hsl(var(--pkh) 85% 60% / .55); }
-html.royale body .daykey.pbg .evtitle, html.royale body .daykey.pbg.pbg-dark .evtitle, html.royale body .daykey.ptint .evtitle, html.royale body .daykey.pkey .evtitle {
-  color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
-html.royale body .daykey.pbg .thumb, html.royale body .daykey.pkey .thumb { background: rgba(10, 12, 50, .35); box-shadow: 0 0 0 2px var(--ol), 0 3px 0 1px rgba(8, 10, 40, .45); }
-html.royale body .daykey.pbg .lbtn, html.royale body .daykey.pkey .lbtn { background: #fff; color: #2a2f86; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
-html.royale body .daykey.pkey .lbtn { color: hsl(var(--pkh) 70% 36%); }
+/* (v82) 로열: 날짜 화면 핵심 일정 상자는 사진 색을 따라가지 않음 — 위 기본 분홍 → 보라 게임 칸 그대로
+   · 원래 테마용 사진 색 규칙(style.css)이 이름 글자 그림자를 덮어쓰지 않게 기본값으로 되돌림 */
+html.royale body .daykey.pbg.pbg-dark .evtitle { text-shadow: 0 2px 0 var(--ol); }
 
 /* =============================================================
    v73 추가 (로열)
@@ -716,8 +701,8 @@ html.royale .dmemo .dm-ic { margin-top: 4px; }                     /* 로열 메
 /* v78 — 날짜 화면 핵심 일정 상자 (로열): 사진을 살짝 위로 → 상자 아래 어두운 입체 테두리와 겹쳐 보이지 않게 */
 html.royale .daykey { padding: 7px 14px 11px 7px; }   /* (v79) 사진을 조금 작게 · 아래 입체 테두리(4px)를 뺀 앞면의 세로 가운데 */
 
-/* v80 — 날짜 화면 중요 일정 별 (로열): TIMELINE 카드 별과 같은 금색 + 진남색 외곽선 · 조금 크게 · 은은한 금빛 */
-html.royale .evbody .evstar.inl { width: 14px; height: 14px; top: 0; margin-left: -2px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%2312143e' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");
-  filter: drop-shadow(0 0 1px rgba(255, 230, 120, .9)) drop-shadow(0 0 4px rgba(255, 210, 63, .6)); }
-html.royale .ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%234a5199' stroke='%234a5199' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
+/* v81 — 날짜 화면 중요 일정 별 (로열): 이름에 조금 더 붙이고 · 진남색 외곽선 없이 · 오라는 금색 대신 은은한 흰빛 (금색 테두리와 안 겹치게) */
+html.royale .evbody .evstar.inl { width: 14px; height: 14px; top: 0; margin-left: -4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ffd23f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, .55)); }
+html.royale .ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%234a5199' stroke='%234a5199' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }

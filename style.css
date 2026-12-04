@@ -1630,13 +1630,13 @@ html:not(.royale) body .daykey {
 }
 html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle {
   color: #fff; -webkit-text-stroke: 2.6px #cc1d57; paint-order: stroke fill;   /* (v79) 흰 글자 + 진분홍 테두리 → 분홍 바탕에서 또렷하게 */
-  text-shadow: 0 2px 0 rgba(150, 10, 50, .35), 0 3px 6px rgba(150, 10, 50, .3);
+  text-shadow: none;   /* (v82) 글자 뒤 그림자 없앰 */
 }
 html:not(.royale) body .daykey .thumb { background: rgba(255, 255, 255, .3); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 3px 8px -4px rgba(170, 20, 60, .45); }
 html:not(.royale) body .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 0 2px 6px -2px rgba(170, 20, 60, .45); }
 
-/* v80 — 날짜 화면 중요 일정 별 (이름 뒤): 글자 가운데에 맞춰 살짝 위로 · 조금 크게 · 진한 주황 테두리로 크림 바탕에서도 또렷하게 */
-.evbody .evstar.inl { width: 13px; height: 13px; top: -.5px; margin-left: -2px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffb81c' stroke='%23d27a00' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
-  filter: drop-shadow(0 0 2px rgba(255, 190, 40, .55)); }
-.ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23c4c4cc' stroke='%23b4b4bd' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
+/* v81 — 날짜 화면 중요 일정 별 (이름 뒤): 이름에 조금 더 붙이고 · 외곽선 없이 · 오라는 금색 대신 연분홍 */
+.evbody .evstar.inl { width: 13px; height: 13px; top: -.5px; margin-left: -4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffb81c' stroke='%23ffb81c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 2.5px rgba(255, 110, 150, .5)); }
+.ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23c4c4cc' stroke='%23c4c4cc' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
