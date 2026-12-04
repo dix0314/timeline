@@ -1642,6 +1642,6 @@ html:not(.royale) body .daykey .lbtn { background: #fff; color: #e8336a; box-sha
 .ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23c4c4cc' stroke='%23c4c4cc' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
 
 /* v83 — 날짜 화면 중요 일정 별: 진한 주황 얇은 획 다시 (오라는 연분홍 그대로) */
-.evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffb81c' stroke='%23d98300' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffb81c' stroke='%23d98300' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 /* v83 — 진행 시간 휠: 24시간이면 분은 00 으로 고정 (흐리게) */
 .wcol.lock .wi span { opacity: .3; }
