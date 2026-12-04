@@ -715,3 +715,9 @@ html.royale .dmemo .dm-ic { margin-top: 4px; }                     /* 로열 메
 
 /* v78 — 날짜 화면 핵심 일정 상자 (로열): 사진을 살짝 위로 → 상자 아래 어두운 입체 테두리와 겹쳐 보이지 않게 */
 html.royale .daykey { padding: 7px 14px 11px 7px; }   /* (v79) 사진을 조금 작게 · 아래 입체 테두리(4px)를 뺀 앞면의 세로 가운데 */
+
+/* v80 — 날짜 화면 중요 일정 별 (로열): TIMELINE 카드 별과 같은 금색 + 진남색 외곽선 · 조금 크게 · 은은한 금빛 */
+html.royale .evbody .evstar.inl { width: 14px; height: 14px; top: 0; margin-left: -2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%2312143e' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 1px rgba(255, 230, 120, .9)) drop-shadow(0 0 4px rgba(255, 210, 63, .6)); }
+html.royale .ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%234a5199' stroke='%234a5199' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
