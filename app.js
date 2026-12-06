@@ -3741,7 +3741,7 @@ window.addEventListener("pageshow", function (e) {
 //  · 빛 모양(색 · 굵기)은 CSS .impsh 배경, 여기서는 위치만 움직임
 //  · 화면을 다시 그려 새로 생긴 줄은 처음 0.4 ~ 2초 사이에 시작
 // =============================================================
-var IMPSH_MS = 1890, IMPSH_GAPS = [1000, 1300, 1500];   // (v102) 날짜 화면 중요 일정 빛과 같은 1.89초 · 쉬는 간격만 1 · 1.3 · 1.5초 중 아무거나 (더 자주)
+var IMPSH_MS = 2700, IMPSH_GAPS = [1000, 1300, 1500];   // (v102) 날짜 화면 중요 일정 빛 모양 · 쉬는 간격 1 · 1.3 · 1.5초 중 아무거나 · (v103) 속도 70%: 1.89초 → 2.7초
 var impShMotion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function impShFrames() {
   // (v102) 날짜 화면 중요 일정 카드의 빛(theme.css impShineR)을 그대로: 150% → -60% 를 부드럽게(ease-in-out) 한 번

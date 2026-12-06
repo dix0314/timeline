@@ -952,3 +952,13 @@ html.royale .daycard .det.m-imp .impsh {
 html.royale .daycard .det.m-imp .impsh {
   background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .22) 45%, transparent 60%) no-repeat;
   background-size: 250% 100%; background-position: 150% 0; }
+
+/* =============================================================
+   v103 (로열)
+   ============================================================= */
+/* TIMELINE 오늘 카드 중요 일정 줄: 라벤더 대신 카드 마젠타를 한 톤 깊게 누른 짙은 자두색
+   (내일부터의 "카드보다 깊은 남색"과 같은 방식 · 금색 별 · 금색 시간이 또렷하게) */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(255, 244, 205, .4) 0%, rgba(255, 232, 170, .18) 34%, rgba(255, 220, 150, .05) 64%, rgba(255, 220, 150, 0) 100%),
+    linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }

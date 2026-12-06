@@ -1848,3 +1848,10 @@ html:not(.royale) .ex-sb[data-kind="tbd"].on small { color: #85858f; }
   background-size: 250% 100%; background-position: 150% 0;
   -webkit-mask-image: none; mask-image: none;
 }
+
+/* =============================================================
+   v103
+   ============================================================= */
+/* TIMELINE 카드 메모 (오리지널): 글자를 더 짙게 (끝난 메모 색은 그대로) */
+html:not(.royale) .dmemo:not(.done) { color: #5a4512; }
+html:not(.royale) .daycard.today .dmemo:not(.done) { color: #8a0a33; }
