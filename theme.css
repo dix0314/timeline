@@ -1133,3 +1133,13 @@ html.royale .daycard.today .det:not(.done)::before { background: #ffe9a8; }
 html.royale .daycard.today .det .tl-in { background: linear-gradient(rgba(255, 233, 168, 0), #ffe9a8); }
 html.royale .daycard.today .det.cont:last-child::before { background: linear-gradient(#ffe9a8, rgba(255, 233, 168, 0)); }
 html.royale .daycard.today .khead .kcap::before, html.royale .daycard.today .kband .kcap::before { background: #ffe9a8; }
+
+/* =============================================================
+   v116 (로열) — 오늘 카드 중요 일정 별 후광: 어두운 라벤더 → 검정 (v110 값 다시)
+   · 세로 선이 연한 금색이 되면서, 별 뒤가 어둡게 가라앉아야 금색 별 · 금색 선이 더 또렷하게 떠 보임
+   ============================================================= */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .22) 34%, rgba(0, 0, 0, .06) 64%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }
+html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRBlack; }
