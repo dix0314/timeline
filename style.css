@@ -1878,3 +1878,9 @@ html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #6f6b78; }
 html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(160, 128, 228, .45) 0%, rgba(170, 140, 232, .24) 50%, rgba(170, 140, 232, 0) 100%); }
 /* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 회색을 살짝 짙게 */
 html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #5e5a68; }
+
+/* =============================================================
+   v107
+   ============================================================= */
+/* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): v106 보라에서 정말 약간만 하늘빛 쪽으로 */
+html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(150, 136, 234, .45) 0%, rgba(160, 150, 238, .24) 50%, rgba(160, 150, 238, 0) 100%); }

@@ -979,3 +979,10 @@ html.royale .daycard.today .det.m-imp.live { --c1: #ffffff; --c2: #ffe36a; --c3:
 html.royale .daycard.today .det.m-imp.live .flowt { filter: drop-shadow(0 1.5px 0 rgba(60, 0, 50, .5)) drop-shadow(0 0 6px rgba(255, 220, 110, .45)); }
 html.royale .daycard.today .det.m-imp:not(.done):not(.live) .dt { color: #fff1bf; text-shadow: 0 1.5px 0 rgba(40, 0, 40, .45); }
 html.royale .daycard.today .det.m-imp:not(.done):not(.live) .dn { color: #fff; text-shadow: 0 1.5px 0 rgba(40, 0, 40, .45); }
+
+/* =============================================================
+   v107 (로열)
+   ============================================================= */
+/* TIMELINE 중요 일정 별 (아직 안 한 일정 · 다음 일정): 금색 별 테두리를 남색 → 흰색 (진행 중 별은 원래 흰 테 · 끝난 별은 그대로) */
+html.royale .daycard .dets .det.m-imp:not(.live):not(.done)::after, html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
