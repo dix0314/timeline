@@ -12,8 +12,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>TIMELINE</title>
 <meta name="theme-color" content="#ffffff">
+<!-- (v86) 다크 모드: 휴대폰 · 브라우저가 화면 색을 강제로 바꾸지 않게 (로열이면 아래에서 only dark 로 바꿈) -->
+<meta name="color-scheme" content="only light">
 <!-- 테마: 처음 그리기 전에 정함 (깜빡이지 않게) · classic = 원래 분홍 화면(기본) · royale = 클래시로얄 메뉴 느낌 -->
-<script>(function () { var t = null; try { t = localStorage.getItem("tl_theme"); } catch (e) {} if (t === "royale") { document.documentElement.classList.add("royale"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#1f2563"); } })();</script>
+<script>(function () { var t = null; try { t = localStorage.getItem("tl_theme"); } catch (e) {} if (t === "royale") { document.documentElement.classList.add("royale"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#1f2563"); document.querySelector('meta[name="color-scheme"]').setAttribute("content", "only dark"); } })();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -26,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=85">
-<link rel="stylesheet" href="theme.css?v=85">
+<link rel="stylesheet" href="style.css?v=86">
+<link rel="stylesheet" href="theme.css?v=86">
 </head>
 <body>
   <header><div class="tabs" id="tabs"></div><div class="cal" id="cal"></div><div class="thp" id="thp"></div></header>
@@ -107,6 +109,6 @@
     </div>
   </div>
 
-<script src="app.js?v=85"></script>
+<script src="app.js?v=86"></script>
 </body>
 </html>

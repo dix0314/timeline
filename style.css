@@ -1645,3 +1645,46 @@ html:not(.royale) body .daykey .lbtn { background: #fff; color: #e8336a; box-sha
 .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffb81c' stroke='%23d98300' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 /* v83 — 진행 시간 휠: 24시간이면 분은 00 으로 고정 (흐리게) */
 .wcol.lock .wi span { opacity: .3; }
+
+/* =============================================================
+   v86
+   ============================================================= */
+/* 다크 모드: 휴대폰 · 브라우저가 화면을 강제로 어둡게 바꾸지 않게 (오리지널은 늘 밝은 화면) */
+:root { color-scheme: only light; }
+@media (prefers-color-scheme: dark) { :root:not(.royale) { color-scheme: only light; } }   /* 다크 모드를 아는 사이트로 인식 → 삼성 인터넷 등이 색을 뒤집지 않음 */
+
+/* 일정 추가 · 수정 창: MAJOR 칸 — 금빛 · 파란 테두리 대신 옅은 아이보리 + 얇은 금색 테 (너무 튀지 않게) */
+#exKind[data-sel="imp"] .ex-ind { background: linear-gradient(135deg, #fffdf6 0%, #fff5dc 100%); box-shadow: inset 0 0 0 1px rgba(232, 190, 90, .55), 0 1px 2px rgba(30, 30, 60, .06), 0 4px 10px -6px rgba(190, 140, 30, .3); }
+.ex-sb[data-kind="imp"].on { color: #b8860f !important; }
+.ex-sb[data-kind="imp"].on small { color: #d1a24a !important; }
+
+/* TIMELINE 중요 일정 줄 (오늘 카드): 가운데 흰 띠 · 사선 광택 줄 없이 라일락 → 연분홍으로 자연스럽게 옅어짐 */
+.daycard.today .det.m-imp {
+  background-image: linear-gradient(90deg, rgba(222, 204, 255, .82) 0%, rgba(232, 218, 255, .62) 30%, rgba(246, 222, 245, .38) 62%, rgba(255, 214, 236, .14) 85%, rgba(255, 214, 236, 0) 100%);
+}
+/* 중요 일정 빛: 조금 옅게 · 아주 조금 천천히 (4.2초 → 4.8초, app.js 의 --isd 와 같은 숫자) */
+.daycard .det.m-imp .impsh {
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .32) 50%, rgba(255, 255, 255, 0) 62%) no-repeat; background-size: 260% 100%;
+  animation-duration: 4.8s;
+}
+
+/* 날짜 화면 핵심 일정 상자 (오리지널): 이름 글자의 진분홍 획 없앰 */
+html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle { -webkit-text-stroke: 0; }
+
+/* 달력: 6줄이 되는 달은 넘친 날짜를 바로 위 칸 아래에 작게 (예: 24 칸 아래 31) → 달력은 늘 5줄 */
+.cday.dual { justify-content: flex-start; padding-top: 9px; }
+.cday.dual .cdots { bottom: auto; top: 26px; }
+.cmini { position: absolute; left: 3px; right: 3px; bottom: 3px; z-index: 2; height: 15px; display: flex; align-items: center; justify-content: center; gap: 2px;
+  border-radius: 6px; font: 400 9.5px/1 var(--font-cal); letter-spacing: .2px; color: #8a8a96; -webkit-text-stroke: .4px var(--cbg, #fff); }
+.cmini::before { content: ''; position: absolute; left: 25%; right: 25%; top: -1px; height: 1px; background: currentColor; opacity: .22; }   /* 위 날짜와 나누는 아주 옅은 선 */
+.cmini i { display: block; width: 3px; height: 3px; border-radius: 50%; background: #b3b3bd; }
+.cmini.sun { color: #e51440; }
+.cmini.today { color: #e8325a; background: #ffe9ee; --cbg: #ffe9ee; }
+.cmini.sel { color: #fff; background: var(--hot); --cbg: var(--hot); }
+.cmini.sel::before, .cmini.today::before { display: none; }
+.cmini.sel i { background: #fff; }
+.cmini.haskey { box-shadow: inset 0 -3px 0 #ffc4d0; }
+.cmini.past { color: #e6e6ea; }
+.cmini.pressing { transform: scale(.9); transition: transform .45s ease; }
+.cday.sel .cmini:not(.sel) { color: rgba(255, 255, 255, .8); --cbg: var(--hot); }
+.cday.sel .cmini:not(.sel) i { background: #fff; }

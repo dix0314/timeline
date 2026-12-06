@@ -174,6 +174,21 @@ function calKeys(page) {
   } while (d.getMonth() === m);
   return out;
 }
+// (v86) 월 페이지는 항상 5줄: 6번째 줄로 넘치는 이번 달 날짜(예: 2027. 01. 31)는 바로 위 칸(1. 24) 아래에 작게 겹쳐 적음
+//  · 돌려주는 값: keys = 그릴 칸(최대 35칸) · fold[칸 번호] = 그 칸 아래에 작게 붙는 날짜
+//  · 넘친 날짜는 다음 달 페이지 앞쪽 칸에서 옅게 하지 않고 진하게 보여 줌 (calFoldSet)
+function calFoldKeys(page) {
+  var keys = calKeys(page), fold = {};
+  if (!page || keys.length <= 35) return { keys: keys, fold: fold };
+  var m = calMonth(page).getMonth();
+  for (var i = 35; i < keys.length; i++) if (new Date(keyMs(keys[i])).getMonth() === m) fold[i - 7] = keys[i];
+  return { keys: keys.slice(0, 35), fold: fold };
+}
+function calFoldSet(page) {
+  var f = page > 0 ? calFoldKeys(page).fold : {}, s = {};
+  Object.keys(f).forEach(function (i) { s[f[i]] = true; });
+  return s;
+}
 // 그 날짜를 처음 보여 주는 페이지 (35칸 안이면 0, 아니면 그 달 페이지)
 function calPageOf(k) {
   var c = cal35();
@@ -743,11 +758,13 @@ function calGridHtml(pg, tk, isCur) {
   var mo = calMonth(pg), m = mo.getMonth();
   var c35 = cal35(), end35 = c35[c35.length - 1];
   var h = '<div class="cal-page' + (isCur ? " cur" : "") + '"><div class="cal-grid">';
-  calKeys(pg).forEach(function (k, i) {
+  var fk = calFoldKeys(pg), prevFold = pg > 1 ? calFoldSet(pg - 1) : {};
+  fk.keys.forEach(function (k, i) {
     var d = new Date(keyMs(k)), past = k < tk;
     // 옅게: 앞뒤 달 날짜 · 첫 페이지(35칸)에 이미 나온 날짜
     //  · 단, 다음 달 페이지 앞쪽의 이번 달 날짜 중 첫 페이지에 없던 날(예: 1/1 기준 1/31)은 여기서만 보이니 진하게
-    var onlyHere = pg === 1 && k > end35 && keyMs(k) < mo.getTime();
+    //  · (v86) 앞 달 페이지에서 작게 겹쳐 적힌 날(예: 2월 페이지의 1/31)도 여기서는 진하게
+    var onlyHere = (pg === 1 && k > end35 && keyMs(k) < mo.getTime()) || (prevFold[k] && k > end35);
     var faint = pg > 0 && !onlyHere && (d.getMonth() !== m || k <= end35);
     // 일정 점 (최대 5개) — 오늘은 이미 끝난 일정을 빗금으로
     var daySegs = (!past && state.all) ? segsFor(k).slice(0, 5) : [], nmNow = nowMin();
@@ -756,7 +773,7 @@ function calGridHtml(pg, tk, isCur) {
     // 그날 아직 완료 안 한 메모가 하나라도 있으면 작은 메모 심볼 (개수는 표시 안 함 · 다 완료하면 사라짐 · 오늘 칸은 표시 안 함)
     var hasMemo = !past && k !== tk && state.all && (state.all.memos || []).some(function (m) { return m.date === k && !m.done && String(m.text || "").trim() !== ""; });
     var cls = "cday" + (hasKey ? " haskey" : "") + (hasMemo ? " hasmemo" : "") + (!past && isLv(k) ? " lv" : "") + (state.lvPop === k ? " lvpop" : "") + (past ? " past" : "") + (k === tk ? " today" : "") + (k === state.view ? " sel" : "") +
-      (isRed(k) ? " sun" : "") + (faint ? " faint" : "");
+      (isRed(k) ? " sun" : "") + (faint ? " faint" : "") + (fk.fold[i] ? " dual" : "");
     // 첫 페이지(35칸)는 예전처럼 첫 칸 · 1일에 "12월" / 월 페이지는 위 제목이 있으니 TODAY 만
     var mon = k === tk ? '<span class="cmon">TODAY</span>'
       : (!pg && (i === 0 || d.getDate() === 1)) ? '<span class="cmon mo">' + (d.getMonth() + 1) + "월</span>" : "";
@@ -764,9 +781,18 @@ function calGridHtml(pg, tk, isCur) {
       (past ? " disabled" : ' data-k="' + k + '"') + ">" + mon +
       '<span class="cnum">' + (hasKey ? '<i class="hl"></i>' : "") + (!past && isLv(k) ? '<span class="lvt">' + d.getDate() + "</span>" : d.getDate()) + "</span>" +
       (hasMemo ? '<span class="cmemo"></span>' : "") +
-      '<span class="cdots">' + (past ? PAST_CHECK : dotsH) + "</span></button>";
+      '<span class="cdots">' + (past ? PAST_CHECK : dotsH) + "</span>" + (fk.fold[i] ? calMiniHtml(fk.fold[i], tk) : "") + "</button>";
   });
   return h + "</div></div>";
+}
+// (v86) 칸 아래에 작게 붙는 넘친 날짜 (예: 24 칸 아래 "31") — 따로 누를 수 있음 (data-k)
+function calMiniHtml(k, tk) {
+  var d = new Date(keyMs(k)), past = k < tk;
+  var has = !past && state.all && segsFor(k).length > 0;
+  var key = !past && state.all && state.all.events.some(function (e) { return e.view && e.time === keyMs(k); });
+  var cls = "cmini" + (past ? " past" : "") + (k === tk ? " today" : "") + (k === state.view ? " sel" : "") +
+    (isRed(k) ? " sun" : "") + (!past && isLv(k) ? " lv" : "") + (key ? " haskey" : "");
+  return '<span class="' + cls + '"' + (past ? "" : ' data-k="' + k + '"') + ">" + d.getDate() + (has ? "<i></i>" : "") + "</span>";
 }
 
 // =============================================================
@@ -975,6 +1001,8 @@ function setTheme(t) {
   try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
   var tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.setAttribute("content", t === "royale" ? "#1f2563" : "#ffffff");
+  var cs = document.querySelector('meta[name="color-scheme"]');   // (v86) 다크 모드에서 브라우저가 색을 바꾸지 않게: 테마마다 고정
+  if (cs) cs.setAttribute("content", t === "royale" ? "only dark" : "only light");
   var el = $("thp"); if (el && state.thOpen) el.innerHTML = themePickHtml();
   state.heroDraw = true;                 // 위 날짜 글씨를 새 색으로 다시 그음
   renderTabs();
@@ -1884,7 +1912,7 @@ function renderTimeline(all) {
       var carry = k2 === "norm" && g.carry, cont = k2 === "norm" && g.cont;
       h += '<div class="det k-' + k2 + (mk ? " m-" + mk : "") + step + (carry ? " carry" : "") + (cont ? " cont" : "") + (g.ev.saving ? " saving" : "") + '"' + flow + '>' +
         (carry ? '<i class="tl-in"></i>' : "") + (mk === "imp" ? '<i class="impfx"></i>' : "") +
-        (mk === "imp" && !done ? '<i class="impsh" style="--isd:' + (-(nowMs % 4200)) + 'ms"></i>' : "") +   // 중요 일정: 빛이 한 번씩 미끄러짐 (다시 그려도 이어지게)
+        (mk === "imp" && !done ? '<i class="impsh" style="--isd:' + (-(nowMs % 4800)) + 'ms"></i>' : "") +   // 중요 일정: 빛이 한 번씩 미끄러짐 (다시 그려도 이어지게) · (v86) 4.8초 (CSS impsh 와 같게)
         (mk === "imp" && live ? '<i class="srip"></i><i class="srip b"></i>' : "") + '<div class="dt"><span class="dtt' + fc + '">' +
         // 전날에서 넘어옴: "- 01:30" / 다음 날로 넘어감: "23:30 -" / 하루를 통째로 지나감: "ALL DAY"
         (k2 !== "norm" ? (k2 === "in" ? fmtHM(g.s) + " -" : "- " + fmtHM(g.s))
