@@ -3736,24 +3736,17 @@ window.addEventListener("pageshow", function (e) {
 })();
 
 // =============================================================
-// (v89) TIMELINE 중요 일정 빛: "샤샥" — 큰 빛이 지나가고 바로 뒤따라 작은 빛이 한 번 더
-//  · 한 번 지나간 뒤 1 · 2 · 3초 중 아무 간격을 쉬고 다시 (줄마다 따로 → 여러 줄이 같이 움직이지 않음)
-//  · 빛 모양(색 · 굵기)은 CSS .impsh 의 배경 두 겹 (1겹 = 큰 빛 · 2겹 = 작은 빛), 여기서는 위치만 움직임
+// TIMELINE 중요 일정 빛 (v102): 날짜 화면 중요 일정 카드의 빛과 똑같은 모양 · 속도
+//  · 한 번 지나간 뒤 1 · 1.3 · 1.5초 중 아무 간격을 쉬고 다시 (줄마다 따로 → 여러 줄이 같이 움직이지 않음)
+//  · 빛 모양(색 · 굵기)은 CSS .impsh 배경, 여기서는 위치만 움직임
 //  · 화면을 다시 그려 새로 생긴 줄은 처음 0.4 ~ 2초 사이에 시작
 // =============================================================
-var IMPSH_MS = 1700, IMPSH_GAPS = [1000, 2000, 3000];   // (v99) 빛 1.7초 · (v100) 빛 한 줄만 · 쉬는 간격 1 · 2 · 3초 그대로
+var IMPSH_MS = 1890, IMPSH_GAPS = [1000, 1300, 1500];   // (v102) 날짜 화면 중요 일정 빛과 같은 1.89초 · 쉬는 간격만 1 · 1.3 · 1.5초 중 아무거나 (더 자주)
 var impShMotion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function impShFrames() {
-  // (v100) 빛은 한 줄만 (두 번째 작은 빛은 없앰) · 한 번 = 1.7초 (IMPSH_MS)
-  //  · 빛 가운데 위치를 "카드 폭 기준(0 = 왼쪽 끝 · 1 = 오른쪽 끝)"으로 정하고 → 배경 위치(%)로 바꿈
-  //  · 배경 260% · 번진 폭 약 0.73: -0.4 → 1.4 (카드 밖에서 들어와 카드 밖으로)
-  var out = [], N = 60;
-  function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
-  for (var i = 0; i <= N; i++) {
-    var t = i / N, x = -.4 + 1.8 * ease(t);
-    out.push({ offset: t, backgroundPosition: ((1.3 - x) / 1.6 * 100).toFixed(2) + "% 0" });
-  }
-  return out;
+  // (v102) 날짜 화면 중요 일정 카드의 빛(theme.css impShineR)을 그대로: 150% → -60% 를 부드럽게(ease-in-out) 한 번
+  //  · 날짜 화면은 4.2초 중 마지막 45%(1.89초) 동안 지나감 → 여기서도 한 번 = 1.89초 (IMPSH_MS)
+  return [{ backgroundPosition: "150% 0" }, { backgroundPosition: "-60% 0" }];
 }
 var IMPSH_FRAMES = impShFrames();
 function impShTick() {
@@ -3763,7 +3756,7 @@ function impShTick() {
     if (!el.offsetParent) return;                                  // 안 보이는 줄 (지난 일정 등)
     if (!el._next) { el._next = now + 400 + Math.random() * 1600; return; }
     if (now < el._next) return;
-    if (el.animate) el.animate(IMPSH_FRAMES, { duration: IMPSH_MS, easing: "linear" });
+    if (el.animate) el.animate(IMPSH_FRAMES, { duration: IMPSH_MS, easing: "ease-in-out" });
     el._next = now + IMPSH_MS + IMPSH_GAPS[Math.floor(Math.random() * IMPSH_GAPS.length)];
   });
 }
