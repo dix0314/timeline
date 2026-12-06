@@ -1912,7 +1912,7 @@ function renderTimeline(all) {
       var carry = k2 === "norm" && g.carry, cont = k2 === "norm" && g.cont;
       h += '<div class="det k-' + k2 + (mk ? " m-" + mk : "") + step + (carry ? " carry" : "") + (cont ? " cont" : "") + (g.ev.saving ? " saving" : "") + '"' + flow + '>' +
         (carry ? '<i class="tl-in"></i>' : "") + (mk === "imp" ? '<i class="impfx"></i>' : "") +
-        (mk === "imp" && !done ? '<i class="impsh" style="--isd:' + (-(nowMs % 4800)) + 'ms"></i>' : "") +   // 중요 일정: 빛이 한 번씩 미끄러짐 (다시 그려도 이어지게) · (v86) 4.8초 (CSS impsh 와 같게)
+        (mk === "imp" && !done ? '<i class="impsh" style="--isd:' + (-(nowMs % 6000)) + 'ms"></i>' : "") +   // 중요 일정: 빛이 두 번씩 미끄러짐 (다시 그려도 이어지게) · (v88) 6초 (CSS impSh2 와 같게)
         (mk === "imp" && live ? '<i class="srip"></i><i class="srip b"></i>' : "") + '<div class="dt"><span class="dtt' + fc + '">' +
         // 전날에서 넘어옴: "- 01:30" / 다음 날로 넘어감: "23:30 -" / 하루를 통째로 지나감: "ALL DAY"
         (k2 !== "norm" ? (k2 === "in" ? fmtHM(g.s) + " -" : "- " + fmtHM(g.s))

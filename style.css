@@ -1709,3 +1709,21 @@ html:not(.royale) body .daykey {
     radial-gradient(150px 120% at 100% 50%, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .2) 38%, rgba(255, 255, 255, .06) 68%, rgba(255, 255, 255, 0) 100%),
     linear-gradient(135deg, #ffa6ba 0%, #ff7f9c 55%, #f45a80 100%);
 }
+
+/* =============================================================
+   v88
+   ============================================================= */
+/* TIMELINE 중요 일정 빛: 한 번에 두 번 연달아 (샤-샥) — 쉬었다가 빛 두 줄이 잇따라 지나감 · 두 번째는 살짝 빠르고 옅게 (두 테마 공통)
+   · 6초 한 바퀴 (app.js 의 --isd 와 같은 숫자) */
+.daycard .det.m-imp .impsh { animation: impSh2 6s linear infinite; animation-delay: var(--isd, 0ms); }
+@keyframes impSh2 {
+  0%, 42% { background-position: 140% 0; opacity: 1; animation-timing-function: cubic-bezier(.45, .05, .55, .95); }
+  68% { background-position: -40% 0; opacity: 1; }
+  68.01% { background-position: 140% 0; opacity: .75; animation-timing-function: cubic-bezier(.45, .05, .55, .95); }
+  88% { background-position: -40% 0; opacity: .75; }
+  88.01%, 100% { background-position: 140% 0; opacity: 1; }
+}
+
+/* 날짜 화면 핵심 일정 상자 (오리지널): 이름 글자 뒤에 아주 얇고 옅은 어두운 테 — 번지지 않게 글자 가장자리만 살짝 */
+html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle {
+  -webkit-text-stroke: 1.4px rgba(70, 0, 30, .22); paint-order: stroke fill; text-shadow: none; }
