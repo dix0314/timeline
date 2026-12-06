@@ -1124,3 +1124,12 @@ html.royale .daycard:not(.today) .det.m-imp:not(.done) {
 /* 핵심 일정 D-DAY 글자 · 그 앞 가는 선 끝: 분홍 → 금색 (오늘 카드와 같은 금색) */
 html.royale .daycard:not(.today) .kband .kb-dd, html.royale .daycard:not(.today) .kln-dd { color: #ffe36a; }
 html.royale .daycard:not(.today) .kband .kc-rule { --kc: #ffe36a; --kg: rgba(255, 220, 90, .9); }
+
+/* =============================================================
+   v115 (로열) — 오늘 카드 세로 선: 흰색 → 연한 금색
+   · 카드 금테 · MON 금색 알약 · 금색 별 · 왕관과 한 색 계열, 진한 금색보다 마젠타 위에서 덜 튀게 (점 · 별은 그대로 · 지난 구간 선은 그대로)
+   ============================================================= */
+html.royale .daycard.today .det:not(.done)::before { background: #ffe9a8; }
+html.royale .daycard.today .det .tl-in { background: linear-gradient(rgba(255, 233, 168, 0), #ffe9a8); }
+html.royale .daycard.today .det.cont:last-child::before { background: linear-gradient(#ffe9a8, rgba(255, 233, 168, 0)); }
+html.royale .daycard.today .khead .kcap::before, html.royale .daycard.today .kband .kcap::before { background: #ffe9a8; }
