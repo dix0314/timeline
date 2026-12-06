@@ -1038,3 +1038,28 @@ html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { anima
   0%, 100% { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8)) drop-shadow(0 0 2.5px rgba(0, 0, 0, .4)); }
   50% { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8)) drop-shadow(0 0 6px rgba(0, 0, 0, .75)); }
 }
+
+/* =============================================================
+   v111 (로열)
+   ============================================================= */
+/* TIMELINE 내일 이후 카드 중요 일정 별: 오리지널 테마 별과 맞춤
+   · 흰 별 + 진한 분홍 테두리(같은 굵기) + 분홍으로 숨 쉬는 빛 (예전 금빛 빛 · 크림색 후광이 남아 이질적으로 보이던 것 정리)
+   · 줄 바탕: 깊은 남색 그대로, 별 둘레 후광만 옅은 분홍 */
+html.royale .daycard:not(.today) .dets .det.m-imp:not(.live):not(.done)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23fff' stroke='%23ff5a7a' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  animation-name: starGlow; }
+html.royale .daycard:not(.today) .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(255, 90, 122, .22) 0%, rgba(255, 90, 122, .1) 34%, rgba(255, 90, 122, .03) 64%, rgba(255, 90, 122, 0) 100%),
+    linear-gradient(90deg, rgba(14, 16, 58, .55) 0%, rgba(14, 16, 58, .38) 35%, rgba(14, 16, 58, .16) 70%, rgba(14, 16, 58, 0) 100%); }
+
+/* TIMELINE 오늘 카드 중요 일정 별 후광: 검정 → 흰색 (번지는 빛 · 숨 쉬는 빛 모두) */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(255, 255, 255, .38) 0%, rgba(255, 255, 255, .17) 34%, rgba(255, 255, 255, .04) 64%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }
+html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRWhite; }
+@keyframes starGlowRWhite {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) drop-shadow(0 0 2.5px rgba(255, 255, 255, .4)); }
+  50% { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) drop-shadow(0 0 6px rgba(255, 255, 255, .85)); }
+}
