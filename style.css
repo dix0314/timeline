@@ -1727,3 +1727,16 @@ html:not(.royale) body .daykey {
 /* 날짜 화면 핵심 일정 상자 (오리지널): 이름 글자 뒤에 아주 얇고 옅은 어두운 테 — 번지지 않게 글자 가장자리만 살짝 */
 html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle {
   -webkit-text-stroke: 1.4px rgba(70, 0, 30, .22); paint-order: stroke fill; text-shadow: none; }
+
+/* =============================================================
+   v89
+   ============================================================= */
+/* TIMELINE 중요 일정 빛 "샤샥": 배경 두 겹 = 1겹 큰 빛(넓고 밝게) · 2겹 작은 빛(좁고 옅게)
+   · 움직임은 app.js 의 impShine (1 · 2 · 3초 중 아무 간격) → CSS 애니메이션은 끔 · 쉬는 동안은 카드 밖(140%)에 숨어 있음 */
+.daycard .det.m-imp .impsh {
+  animation: none;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, .36) 50%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(105deg, rgba(255, 255, 255, 0) 45.5%, rgba(255, 255, 255, .22) 50%, rgba(255, 255, 255, 0) 54.5%);
+  background-repeat: no-repeat, no-repeat; background-size: 260% 100%, 300% 100%; background-position: 140% 0, 140% 0;
+}

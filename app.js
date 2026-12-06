@@ -1912,7 +1912,7 @@ function renderTimeline(all) {
       var carry = k2 === "norm" && g.carry, cont = k2 === "norm" && g.cont;
       h += '<div class="det k-' + k2 + (mk ? " m-" + mk : "") + step + (carry ? " carry" : "") + (cont ? " cont" : "") + (g.ev.saving ? " saving" : "") + '"' + flow + '>' +
         (carry ? '<i class="tl-in"></i>' : "") + (mk === "imp" ? '<i class="impfx"></i>' : "") +
-        (mk === "imp" && !done ? '<i class="impsh" style="--isd:' + (-(nowMs % 6000)) + 'ms"></i>' : "") +   // 중요 일정: 빛이 두 번씩 미끄러짐 (다시 그려도 이어지게) · (v88) 6초 (CSS impSh2 와 같게)
+        (mk === "imp" && !done ? '<i class="impsh"></i>' : "") +   // 중요 일정: 빛이 "샤샥" (큰 빛 + 바로 뒤 작은 빛) · (v89) 움직임은 아래 impShine 이 1 · 2 · 3초 중 아무 간격으로 줌
         (mk === "imp" && live ? '<i class="srip"></i><i class="srip b"></i>' : "") + '<div class="dt"><span class="dtt' + fc + '">' +
         // 전날에서 넘어옴: "- 01:30" / 다음 날로 넘어감: "23:30 -" / 하루를 통째로 지나감: "ALL DAY"
         (k2 !== "norm" ? (k2 === "in" ? fmtHM(g.s) + " -" : "- " + fmtHM(g.s))
@@ -1988,11 +1988,12 @@ function joinKeys() {
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (state.view === "TIMELINE") joinKeys(); });   // 글꼴이 늦게 오면 높이가 바뀌므로 한 번 더
 // TIMELINE 사진 둘레 획: 사진의 포인트 색(없으면 배경색)으로
 function tintKeys() {
-  $("main").querySelectorAll(".kph img.thumb").forEach(function (img) {
+  // (v89) MORE KEY EVENTS 사진(.evrow)도 같은 색을 받아 둠 → 로열에서 사진 안쪽 획으로 씀
+  $("main").querySelectorAll(".kph img.thumb, .evrow img.thumb").forEach(function (img) {
     var apply = function () {
       var pk = photoKey(img), bg = photoBg(img);
       var c = pk ? "hsl(" + pk.h + " " + Math.round(Math.min(90, Math.max(55, pk.s * 100))) + "% 58%)" : bg && bg.css;   // 사진 둘레 획: 핵심 색을 또렷하게
-      if (c) img.closest(".kph").style.setProperty("--kst", c);
+      if (c) (img.closest(".kph") || img).style.setProperty("--kst", c);
     };
     if (img.complete && img.naturalWidth) apply(); else img.addEventListener("load", apply, { once: true });
   });
@@ -3733,6 +3734,42 @@ window.addEventListener("pageshow", function (e) {
   load();
   checkTitleFont();
 })();
+
+// =============================================================
+// (v89) TIMELINE 중요 일정 빛: "샤샥" — 큰 빛이 지나가고 바로 뒤따라 작은 빛이 한 번 더
+//  · 한 번 지나간 뒤 1 · 2 · 3초 중 아무 간격을 쉬고 다시 (줄마다 따로 → 여러 줄이 같이 움직이지 않음)
+//  · 빛 모양(색 · 굵기)은 CSS .impsh 의 배경 두 겹 (1겹 = 큰 빛 · 2겹 = 작은 빛), 여기서는 위치만 움직임
+//  · 화면을 다시 그려 새로 생긴 줄은 처음 0.4 ~ 2초 사이에 시작
+// =============================================================
+var IMPSH_MS = 1100, IMPSH_GAPS = [1000, 2000, 3000];
+var impShMotion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+function impShFrames() {
+  // 큰 빛: 0 ~ 60% 동안 (100% → 0%: 카드 왼쪽 끝에서 들어와 오른쪽 끝으로 딱 빠져나감)
+  // 작은 빛: 42% ~ 100% 동안 (82% → 18%: 좁은 빛이라 이 구간이 카드 끝에서 끝)
+  //  · 시작 · 끝 위치는 CSS 배경 크기(260% · 300%)에 맞춘 값 — 쉬는 동안은 140% (카드 밖)
+  var out = [], N = 30;
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function pos(t, a, b, p0, p1) {
+    if (t <= a) return p0 + "% 0";                                // 시작 전 · 끝난 뒤: 카드 바로 바깥에서 기다림 (되돌아가며 보이지 않게)
+    if (t >= b) return p1 + "% 0";
+    var k = (t - a) / (b - a); return (p0 + (p1 - p0) * ease(k)).toFixed(2) + "% 0";
+  }
+  for (var i = 0; i <= N; i++) { var t = i / N; out.push({ offset: t, backgroundPosition: pos(t, 0, .6, 100, 0) + ", " + pos(t, .42, 1, 82, 18) }); }
+  return out;
+}
+var IMPSH_FRAMES = impShFrames();
+function impShTick() {
+  if (!impShMotion || document.hidden) return;
+  var now = Date.now();
+  document.querySelectorAll(".impsh").forEach(function (el) {
+    if (!el.offsetParent) return;                                  // 안 보이는 줄 (지난 일정 등)
+    if (!el._next) { el._next = now + 400 + Math.random() * 1600; return; }
+    if (now < el._next) return;
+    if (el.animate) el.animate(IMPSH_FRAMES, { duration: IMPSH_MS, easing: "linear" });
+    el._next = now + IMPSH_MS + IMPSH_GAPS[Math.floor(Math.random() * IMPSH_GAPS.length)];
+  });
+}
+setInterval(impShTick, 100);
 
 // 설치형 앱: 화면 파일 · 글꼴을 기기에 저장해 두고 바로 열기 (sw.js)
 //  · (v83) 버전 숫자는 index.html 의 ?v= 한 곳에서만 관리: sw.js 에도 같은 숫자를 넘겨 줌
