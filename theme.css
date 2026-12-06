@@ -968,3 +968,14 @@ html.royale .daycard.today .det.m-imp:not(.done) {
    ============================================================= */
 /* TIMELINE 오늘 카드의 지난 중요 일정 줄: 옛 보라 대신 진행 전 줄과 같은 자두색 계열로 아주 옅게 */
 html.royale .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(90, 10, 80, .22) 0%, rgba(90, 10, 80, 0) 100%); }
+
+/* =============================================================
+   v105 (로열)
+   ============================================================= */
+/* TIMELINE 오늘 카드 중요 일정 줄: 짙은 자두색 바탕 위에서 글자가 어둡게 보이던 것 → 더 밝은 글자 · 옅은 그림자
+   · 진행 중(흐르는 글자): 진한 주황 대신 흰색 ↔ 밝은 금색만 · 아래 그림자도 옅게
+   · 다음 일정: 시간 = 밝은 크림 금색 · 이름 = 흰색 */
+html.royale .daycard.today .det.m-imp.live { --c1: #ffffff; --c2: #ffe36a; --c3: #fff6cc; --c4: #ffd95a; }
+html.royale .daycard.today .det.m-imp.live .flowt { filter: drop-shadow(0 1.5px 0 rgba(60, 0, 50, .5)) drop-shadow(0 0 6px rgba(255, 220, 110, .45)); }
+html.royale .daycard.today .det.m-imp:not(.done):not(.live) .dt { color: #fff1bf; text-shadow: 0 1.5px 0 rgba(40, 0, 40, .45); }
+html.royale .daycard.today .det.m-imp:not(.done):not(.live) .dn { color: #fff; text-shadow: 0 1.5px 0 rgba(40, 0, 40, .45); }

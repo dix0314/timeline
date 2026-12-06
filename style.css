@@ -1861,3 +1861,12 @@ html:not(.royale) .daycard.today .dmemo:not(.done) { color: #8a0a33; }
    ============================================================= */
 /* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 글자를 살짝 옅게 (오늘 카드는 그대로) */
 html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #6b5520; }
+
+/* =============================================================
+   v105
+   ============================================================= */
+/* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): 흰 · 라일락 대신 옅은 하늘빛으로 (지난 일은 차분한 푸른 계열) */
+html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(205, 226, 255, .82) 0%, rgba(205, 226, 255, .45) 50%, rgba(205, 226, 255, 0) 100%); }
+
+/* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 글자 — 노란 황토빛 없이 살짝 옅은 회색 (오늘 카드는 그대로) */
+html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #6f6b78; }
