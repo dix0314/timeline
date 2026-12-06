@@ -3741,21 +3741,17 @@ window.addEventListener("pageshow", function (e) {
 //  · 빛 모양(색 · 굵기)은 CSS .impsh 의 배경 두 겹 (1겹 = 큰 빛 · 2겹 = 작은 빛), 여기서는 위치만 움직임
 //  · 화면을 다시 그려 새로 생긴 줄은 처음 0.4 ~ 2초 사이에 시작
 // =============================================================
-var IMPSH_MS = 1700, IMPSH_GAPS = [1000, 2000, 3000];   // (v99) 큰 빛 1.4초 → 1.7초 (더 느리게) · 작은 빛 0.88초 → 0.7초 (더 빠르게) · 쉬는 간격은 그대로
+var IMPSH_MS = 1700, IMPSH_GAPS = [1000, 2000, 3000];   // (v99) 빛 1.7초 · (v100) 빛 한 줄만 · 쉬는 간격 1 · 2 · 3초 그대로
 var impShMotion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function impShFrames() {
-  // 빛 가운데 위치를 "카드 폭 기준(0 = 왼쪽 끝 · 1 = 오른쪽 끝)"으로 정하고 → 배경 위치(%)로 바꿈
-  //  · 한 번 = 1.7초 (IMPSH_MS)
-  //  · 큰 빛 (배경 260% · 번진 폭 약 0.52): 0 ~ 1.7초 동안 -0.28 → 1.28 (카드 밖에서 들어와 카드 밖으로 · 느리게)
-  //  · 작은 빛 (배경 300% · 번진 폭 약 0.27): 0.76 ~ 1.46초 동안 -0.15 → 1.15 (빠르게)
-  //    → 큰 빛이 카드 1/3 쯤 갔을 때 출발해서 쫓아가 오른쪽 끝에서 바짝 붙음 (앞지르지는 않음)
+  // (v100) 빛은 한 줄만 (두 번째 작은 빛은 없앰) · 한 번 = 1.7초 (IMPSH_MS)
+  //  · 빛 가운데 위치를 "카드 폭 기준(0 = 왼쪽 끝 · 1 = 오른쪽 끝)"으로 정하고 → 배경 위치(%)로 바꿈
+  //  · 배경 260% · 번진 폭 약 0.73: -0.4 → 1.4 (카드 밖에서 들어와 카드 밖으로)
   var out = [], N = 60;
   function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
-  function x(t, a, b, x0, x1) { var k = Math.max(0, Math.min(1, (t - a) / (b - a))); return x0 + (x1 - x0) * ease(k); }
   for (var i = 0; i <= N; i++) {
-    var t = i / N;
-    var big = (1.3 - x(t, 0, 1, -.28, 1.28)) / 1.6 * 100, small = (1.5 - x(t, .447, .859, -.15, 1.15)) / 2 * 100;   // (v99) 1.7초 기준: 큰 빛 0 ~ 1.7초 · 작은 빛 0.76 ~ 1.46초
-    out.push({ offset: t, backgroundPosition: big.toFixed(2) + "% 0, " + small.toFixed(2) + "% 0" });
+    var t = i / N, x = -.4 + 1.8 * ease(t);
+    out.push({ offset: t, backgroundPosition: ((1.3 - x) / 1.6 * 100).toFixed(2) + "% 0" });
   }
   return out;
 }
