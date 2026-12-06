@@ -3741,7 +3741,7 @@ window.addEventListener("pageshow", function (e) {
 //  · 빛 모양(색 · 굵기)은 CSS .impsh 의 배경 두 겹 (1겹 = 큰 빛 · 2겹 = 작은 빛), 여기서는 위치만 움직임
 //  · 화면을 다시 그려 새로 생긴 줄은 처음 0.4 ~ 2초 사이에 시작
 // =============================================================
-var IMPSH_MS = 1000, IMPSH_GAPS = [1000, 2000, 3000];
+var IMPSH_MS = 2000, IMPSH_GAPS = [1000, 2000, 3000];   // (v98) 빛 속도 50%: 한 번 지나가는 시간 1초 → 2초 (큰 빛 · 작은 빛 비율 · 쉬는 간격은 그대로)
 var impShMotion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function impShFrames() {
   // 빛 가운데 위치를 "카드 폭 기준(0 = 왼쪽 끝 · 1 = 오른쪽 끝)"으로 정하고 → 배경 위치(%)로 바꿈
