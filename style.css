@@ -1688,3 +1688,24 @@ html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-
 .cmini.pressing { transform: scale(.9); transition: transform .45s ease; }
 .cday.sel .cmini:not(.sel) { color: rgba(255, 255, 255, .8); --cbg: var(--hot); }
 .cday.sel .cmini:not(.sel) i { background: #fff; }
+
+/* =============================================================
+   v87
+   ============================================================= */
+/* 일정 추가 · 수정 창: MAJOR 칸 글자 = 테마 남색(--navy, 중요 일정 카드 이름과 같은 색) */
+.ex-sb[data-kind="imp"].on { color: var(--navy) !important; }
+.ex-sb[data-kind="imp"].on small { color: #6d72a8 !important; }
+
+/* TIMELINE 중요 일정 줄 (오늘 카드): 별에서 번져 나오는 흰 빛 — 사선 띠 대신 별 둘레로 둥글게 퍼지다 사라짐 */
+.daycard.today .det.m-imp {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .42) 32%, rgba(255, 250, 255, .14) 62%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, rgba(222, 204, 255, .82) 0%, rgba(232, 218, 255, .62) 30%, rgba(246, 222, 245, .38) 62%, rgba(255, 214, 236, .14) 85%, rgba(255, 214, 236, 0) 100%);
+}
+
+/* 날짜 화면 핵심 일정 상자 (오리지널): 가운데 사선 흰 띠는 빼고, 같은 흰 빛을 오른쪽(링크 버튼 쪽)에만 둥글게 */
+html:not(.royale) body .daykey {
+  background:
+    radial-gradient(150px 120% at 100% 50%, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .2) 38%, rgba(255, 255, 255, .06) 68%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(135deg, #ffa6ba 0%, #ff7f9c 55%, #f45a80 100%);
+}
