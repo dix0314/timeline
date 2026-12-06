@@ -845,3 +845,24 @@ html.royale .daykey .evtitle, html.royale body .daykey.pbg.pbg-dark .evtitle {
 html.royale .evrow { padding: 10px 0 12px; }
 html.royale .evrow .thumb { position: relative; top: 2px; }
 html.royale .evrow img.thumb { outline: 2px solid var(--kst, rgba(255, 255, 255, .35)); outline-offset: -2px; }
+
+/* =============================================================
+   v90 (로열)
+   ============================================================= */
+/* TIMELINE 오늘 카드 중요 일정 줄: 보라를 아주 조금 더 진하게 (내일부터 청록은 그대로) */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(255, 244, 205, .4) 0%, rgba(255, 232, 170, .18) 34%, rgba(255, 220, 150, .05) 64%, rgba(255, 220, 150, 0) 100%),
+    linear-gradient(90deg, rgba(120, 84, 225, .88) 0%, rgba(114, 78, 218, .66) 30%, rgba(106, 72, 210, .38) 62%, rgba(104, 70, 208, .12) 85%, rgba(104, 70, 208, 0) 100%); }
+
+/* 날짜 화면 핵심 일정 상자: 마젠타 · 사선 결 · 번지는 빛을 모두 빼고 또렷한 금색 게임 칸 하나로
+   · 위는 밝고 아래로 진해지는 금색 + 위 가장자리 흰 빛 + 아래 진한 금색 입체 턱 (TIMELINE 버튼과 같은 계열)
+   · 이름: 남색 글자 (금색 위에서 흰 글자는 안 보임) · 링크: 남색 동그라미에 금색 기호 */
+html.royale body:not(.theme-lv) .daykey {
+  animation: none;
+  background: linear-gradient(180deg, #ffe466 0%, #ffcc33 55%, #f7b419 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 4px 0 #c27c00, 0 7px 6px -3px rgba(8, 10, 40, .6); }
+html.royale body:not(.theme-lv) .daykey .evtitle, html.royale body:not(.theme-lv) .daykey.pbg.pbg-dark .evtitle {
+  color: var(--ol); -webkit-text-stroke: 0; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+html.royale body:not(.theme-lv) .daykey .lbtn { background: var(--ol); color: #ffd23f; box-shadow: none; }
+html.royale body:not(.theme-lv) .daykey .thumb { background: rgba(18, 20, 62, .15); box-shadow: 0 0 0 1.2px var(--ol), 0 2px 5px -2px rgba(90, 50, 0, .5); }

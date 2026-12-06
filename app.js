@@ -3741,20 +3741,21 @@ window.addEventListener("pageshow", function (e) {
 //  · 빛 모양(색 · 굵기)은 CSS .impsh 의 배경 두 겹 (1겹 = 큰 빛 · 2겹 = 작은 빛), 여기서는 위치만 움직임
 //  · 화면을 다시 그려 새로 생긴 줄은 처음 0.4 ~ 2초 사이에 시작
 // =============================================================
-var IMPSH_MS = 1100, IMPSH_GAPS = [1000, 2000, 3000];
+var IMPSH_MS = 1000, IMPSH_GAPS = [1000, 2000, 3000];
 var impShMotion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function impShFrames() {
-  // 큰 빛: 0 ~ 60% 동안 (100% → 0%: 카드 왼쪽 끝에서 들어와 오른쪽 끝으로 딱 빠져나감)
-  // 작은 빛: 42% ~ 100% 동안 (82% → 18%: 좁은 빛이라 이 구간이 카드 끝에서 끝)
-  //  · 시작 · 끝 위치는 CSS 배경 크기(260% · 300%)에 맞춘 값 — 쉬는 동안은 140% (카드 밖)
-  var out = [], N = 30;
-  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-  function pos(t, a, b, p0, p1) {
-    if (t <= a) return p0 + "% 0";                                // 시작 전 · 끝난 뒤: 카드 바로 바깥에서 기다림 (되돌아가며 보이지 않게)
-    if (t >= b) return p1 + "% 0";
-    var k = (t - a) / (b - a); return (p0 + (p1 - p0) * ease(k)).toFixed(2) + "% 0";
+  // 빛 가운데 위치를 "카드 폭 기준(0 = 왼쪽 끝 · 1 = 오른쪽 끝)"으로 정하고 → 배경 위치(%)로 바꿈
+  //  · 큰 빛 (배경 260% · 빛 폭 0.62): 0 ~ 70% 동안 -0.32 → 1.32 (카드 밖에서 들어와 카드 밖으로)
+  //  · 작은 빛 (배경 300% · 빛 폭 0.27): 12 ~ 72% 동안 -0.15 → 1.15
+  //  · (v90) 작은 빛이 큰 빛 바로 뒤(카드 폭의 약 1/4 뒤)에 거의 붙어서 · 속도는 소폭 다르게
+  var out = [], N = 40;
+  function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
+  function x(t, a, b, x0, x1) { var k = Math.max(0, Math.min(1, (t - a) / (b - a))); return x0 + (x1 - x0) * ease(k); }
+  for (var i = 0; i <= N; i++) {
+    var t = i / N;
+    var big = (1.3 - x(t, 0, .7, -.32, 1.32)) / 1.6 * 100, small = (1.5 - x(t, .12, .72, -.15, 1.15)) / 2 * 100;
+    out.push({ offset: t, backgroundPosition: big.toFixed(2) + "% 0, " + small.toFixed(2) + "% 0" });
   }
-  for (var i = 0; i <= N; i++) { var t = i / N; out.push({ offset: t, backgroundPosition: pos(t, 0, .6, 100, 0) + ", " + pos(t, .42, 1, 82, 18) }); }
   return out;
 }
 var IMPSH_FRAMES = impShFrames();

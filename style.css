@@ -1740,3 +1740,24 @@ html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-
     linear-gradient(105deg, rgba(255, 255, 255, 0) 45.5%, rgba(255, 255, 255, .22) 50%, rgba(255, 255, 255, 0) 54.5%);
   background-repeat: no-repeat, no-repeat; background-size: 260% 100%, 300% 100%; background-position: 140% 0, 140% 0;
 }
+
+/* =============================================================
+   v90
+   ============================================================= */
+/* 일정 추가 · 수정 창 (오리지널)
+   · MAJOR 칸: 테두리 획 없이 조금 더 또렷한 아이보리 금빛 + 왼쪽에 두꺼운 남색 띠 (날짜 화면 MAJOR 일정 카드의 띠와 같은 색) */
+html:not(.royale) #exKind[data-sel="imp"] .ex-ind {
+  background: linear-gradient(135deg, #fff7df 0%, #ffe9b3 100%);
+  box-shadow: 0 1px 2px rgba(30, 30, 60, .07), 0 4px 10px -6px rgba(190, 140, 30, .4); overflow: hidden; }
+html:not(.royale) .ex-ind::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #3c4182, #4b3f88); opacity: 0; transition: opacity .2s; }
+html:not(.royale) #exKind[data-sel="imp"] .ex-ind::before { opacity: 1; }
+/*  · TBD 칸: 날짜 화면 미정 일정처럼 흰 바탕 + 분홍 점선 테두리 */
+html:not(.royale) .ex-ind { box-sizing: border-box; border: 1.5px dashed transparent; }
+html:not(.royale) #exKind[data-sel="tbd"] .ex-ind { background: #fff; border-color: #f2a3b6; box-shadow: none; }
+
+/* TIMELINE 오늘 카드 중요 일정 줄 (오리지널): 라일락을 더 진하게 */
+.daycard.today .det.m-imp {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .36) 32%, rgba(255, 250, 255, .12) 62%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(90deg, rgba(198, 168, 255, .96) 0%, rgba(208, 182, 255, .8) 30%, rgba(230, 196, 246, .52) 62%, rgba(255, 200, 228, .2) 85%, rgba(255, 200, 228, 0) 100%);
+}
