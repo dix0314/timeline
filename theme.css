@@ -986,3 +986,22 @@ html.royale .daycard.today .det.m-imp:not(.done):not(.live) .dn { color: #fff; t
 /* TIMELINE 중요 일정 별 (아직 안 한 일정 · 다음 일정): 금색 별 테두리를 남색 → 흰색 (진행 중 별은 원래 흰 테 · 끝난 별은 그대로) */
 html.royale .daycard .dets .det.m-imp:not(.live):not(.done)::after, html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* =============================================================
+   v108 (로열)
+   ============================================================= */
+/* TIMELINE 오늘 카드 중요 일정 별 후광: 금빛 → 분홍
+   · 줄 바탕에서 별 둘레로 번지는 빛 + 별 자체가 숨 쉬듯 커졌다 작아지는 빛 모두 분홍 */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(255, 170, 215, .45) 0%, rgba(255, 140, 200, .2) 34%, rgba(255, 130, 195, .05) 64%, rgba(255, 130, 195, 0) 100%),
+    linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }
+html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRPink; }
+@keyframes starGlowRPink {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 170, 215, .9)) drop-shadow(0 0 2.5px rgba(255, 110, 190, .4)); }
+  50% { filter: drop-shadow(0 0 1px rgba(255, 170, 215, .9)) drop-shadow(0 0 6px rgba(255, 110, 190, .85)); }
+}
+
+/* TIMELINE 내일 이후 카드 중요 일정 별: 흰 테두리 → 분홍 테두리 (오늘 카드 별은 흰 테두리 그대로) */
+html.royale .daycard:not(.today) .dets .det.m-imp:not(.live):not(.done)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ff8fb0' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
