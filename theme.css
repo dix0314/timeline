@@ -1063,3 +1063,17 @@ html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { anima
   0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) drop-shadow(0 0 2.5px rgba(255, 255, 255, .4)); }
   50% { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .9)) drop-shadow(0 0 6px rgba(255, 255, 255, .85)); }
 }
+
+/* =============================================================
+   v112 (로열)
+   ============================================================= */
+/* TIMELINE 오늘 카드 중요 일정 별 후광: 흰색 → 살짝 어두운 은빛 라벤더 (번지는 빛 · 숨 쉬는 빛 모두) */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(214, 204, 232, .36) 0%, rgba(214, 204, 232, .16) 34%, rgba(214, 204, 232, .04) 64%, rgba(214, 204, 232, 0) 100%),
+    linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }
+html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRSilver; }
+@keyframes starGlowRSilver {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(214, 204, 232, .9)) drop-shadow(0 0 2.5px rgba(214, 204, 232, .4)); }
+  50% { filter: drop-shadow(0 0 1px rgba(214, 204, 232, .9)) drop-shadow(0 0 6px rgba(214, 204, 232, .8)); }
+}
