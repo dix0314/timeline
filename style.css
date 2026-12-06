@@ -1890,3 +1890,9 @@ html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-grad
    ============================================================= */
 /* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): v107 색을 소폭 밝게 */
 html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(176, 164, 240, .44) 0%, rgba(184, 174, 243, .23) 50%, rgba(184, 174, 243, 0) 100%); }
+
+/* =============================================================
+   v109
+   ============================================================= */
+/* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): v108 색을 한 번 더 소폭 밝게 */
+html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(190, 180, 245, .42) 0%, rgba(196, 188, 247, .22) 50%, rgba(196, 188, 247, 0) 100%); }
