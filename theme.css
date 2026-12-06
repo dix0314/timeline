@@ -1077,3 +1077,23 @@ html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { anima
   0%, 100% { filter: drop-shadow(0 0 1px rgba(214, 204, 232, .9)) drop-shadow(0 0 2.5px rgba(214, 204, 232, .4)); }
   50% { filter: drop-shadow(0 0 1px rgba(214, 204, 232, .9)) drop-shadow(0 0 6px rgba(214, 204, 232, .8)); }
 }
+
+/* =============================================================
+   v113 (로열)
+   ============================================================= */
+/* TIMELINE 오늘 카드 중요 일정 별 후광: v112 은빛 라벤더를 더 어둡게 (번지는 빛 · 숨 쉬는 빛 모두) */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(168, 152, 196, .36) 0%, rgba(168, 152, 196, .16) 34%, rgba(168, 152, 196, .04) 64%, rgba(168, 152, 196, 0) 100%),
+    linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }
+html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRDim; }
+@keyframes starGlowRDim {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(168, 152, 196, .9)) drop-shadow(0 0 2.5px rgba(168, 152, 196, .4)); }
+  50% { filter: drop-shadow(0 0 1px rgba(168, 152, 196, .9)) drop-shadow(0 0 6px rgba(168, 152, 196, .8)); }
+}
+
+/* TIMELINE 내일 이후 카드 중요 일정 별: 어두운 남색 바탕에서 분홍 빛이 번져 흰 부분이 작아 보이던 것
+   → 테두리를 가늘게(3 → 2.1) · 둘레 분홍 빛을 약하게 (숨 쉬는 움직임 없이) → 오리지널 테마 별과 같은 흰 면적으로 보이게 */
+html.royale .daycard:not(.today) .dets .det.m-imp:not(.live):not(.done)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23fff' stroke='%23ff5a7a' stroke-width='2.1' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 .5px rgba(255, 90, 122, .7)) drop-shadow(0 0 3px rgba(255, 90, 122, .35)); animation: none; }
