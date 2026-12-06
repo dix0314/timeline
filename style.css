@@ -1870,3 +1870,11 @@ html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-grad
 
 /* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 글자 — 노란 황토빛 없이 살짝 옅은 회색 (오늘 카드는 그대로) */
 html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #6f6b78; }
+
+/* =============================================================
+   v106
+   ============================================================= */
+/* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): 하늘빛 대신 살짝 짙은 보라 (너무 진하지 않게 · 오른쪽으로 옅어짐) */
+html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(160, 128, 228, .45) 0%, rgba(170, 140, 232, .24) 50%, rgba(170, 140, 232, 0) 100%); }
+/* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 회색을 살짝 짙게 */
+html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #5e5a68; }
