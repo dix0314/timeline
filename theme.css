@@ -883,3 +883,17 @@ html.royale .daycard .det.m-imp .impsh {
 /* 날짜 화면 핵심 일정 상자: 이름 글자 색 반전 — 흰 글자 + 아래로 옅은 남색 빛 (남색 글자 + 흰 빛 → 반대로) */
 html.royale body:not(.theme-lv) .daykey .evtitle, html.royale body:not(.theme-lv) .daykey.pbg.pbg-dark .evtitle {
   color: #fff; -webkit-text-stroke: 0; text-shadow: 0 1px 0 rgba(18, 20, 62, .45); }
+
+/* =============================================================
+   v93 (로열)
+   ============================================================= */
+/* TIMELINE 중요 일정 빛: 가늘고 자잘한 금빛 두 줄 */
+html.royale .daycard .det.m-imp .impsh {
+  background:
+    linear-gradient(105deg, rgba(255, 244, 200, 0.000) 42.00%, rgba(255, 244, 200, 0.055) 43.33%, rgba(255, 244, 200, 0.120) 44.67%, rgba(255, 244, 200, 0.220) 46.00%, rgba(255, 244, 200, 0.339) 47.33%, rgba(255, 244, 200, 0.440) 48.67%, rgba(255, 244, 200, 0.480) 50.00%, rgba(255, 244, 200, 0.440) 51.33%, rgba(255, 244, 200, 0.339) 52.67%, rgba(255, 244, 200, 0.220) 54.00%, rgba(255, 244, 200, 0.120) 55.33%, rgba(255, 244, 200, 0.055) 56.67%, rgba(255, 244, 200, 0.000) 58.00%),
+    linear-gradient(105deg, rgba(255, 244, 200, 0.000) 46.00%, rgba(255, 244, 200, 0.034) 46.67%, rgba(255, 244, 200, 0.075) 47.33%, rgba(255, 244, 200, 0.137) 48.00%, rgba(255, 244, 200, 0.212) 48.67%, rgba(255, 244, 200, 0.275) 49.33%, rgba(255, 244, 200, 0.300) 50.00%, rgba(255, 244, 200, 0.275) 50.67%, rgba(255, 244, 200, 0.212) 51.33%, rgba(255, 244, 200, 0.137) 52.00%, rgba(255, 244, 200, 0.075) 52.67%, rgba(255, 244, 200, 0.034) 53.33%, rgba(255, 244, 200, 0.000) 54.00%);
+  background-repeat: no-repeat, no-repeat; background-size: 260% 100%, 300% 100%; background-position: 140% 0, 140% 0; }
+
+/* 날짜 화면 핵심 일정 상자: 이름 글자 뒤에 상자 아래 입체 턱과 같은 진한 마젠타로 아래쪽 입체 — 예전 남색 빛은 뺌 */
+html.royale body:not(.theme-lv) .daykey .evtitle, html.royale body:not(.theme-lv) .daykey.pbg.pbg-dark .evtitle {
+  color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #8a0c72; }

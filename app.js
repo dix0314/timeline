@@ -3745,15 +3745,15 @@ var IMPSH_MS = 1000, IMPSH_GAPS = [1000, 2000, 3000];
 var impShMotion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function impShFrames() {
   // 빛 가운데 위치를 "카드 폭 기준(0 = 왼쪽 끝 · 1 = 오른쪽 끝)"으로 정하고 → 배경 위치(%)로 바꿈
-  //  · 큰 빛 (배경 260% · 빛 폭 약 1.0): 0 ~ 70% 동안 -0.5 → 1.5 (카드 밖에서 들어와 카드 밖으로)
-  //  · 작은 빛 (배경 300% · 빛 폭 약 0.6): 12 ~ 72% 동안 -0.3 → 1.3
+  //  · 큰 빛 (배경 260% · 빛 폭 약 0.42): 0 ~ 70% 동안 -0.25 → 1.25 (카드 밖에서 들어와 카드 밖으로)
+  //  · 작은 빛 (배경 300% · 빛 폭 약 0.24): 12 ~ 72% 동안 -0.15 → 1.15
   //  · (v90) 작은 빛이 큰 빛 바로 뒤(카드 폭의 약 1/4 뒤)에 거의 붙어서 · 속도는 소폭 다르게
   var out = [], N = 40;
   function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
   function x(t, a, b, x0, x1) { var k = Math.max(0, Math.min(1, (t - a) / (b - a))); return x0 + (x1 - x0) * ease(k); }
   for (var i = 0; i <= N; i++) {
     var t = i / N;
-    var big = (1.3 - x(t, 0, .7, -.5, 1.5)) / 1.6 * 100, small = (1.5 - x(t, .12, .72, -.3, 1.3)) / 2 * 100;   // (v92) 빛이 넓고 부드러워져서 시작 · 끝 위치도 넓힘
+    var big = (1.3 - x(t, 0, .7, -.25, 1.25)) / 1.6 * 100, small = (1.5 - x(t, .12, .72, -.15, 1.15)) / 2 * 100;   // (v93) 빛이 가늘어져서 시작 · 끝 위치도 좁힘
     out.push({ offset: t, backgroundPosition: big.toFixed(2) + "% 0, " + small.toFixed(2) + "% 0" });
   }
   return out;

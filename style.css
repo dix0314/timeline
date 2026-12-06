@@ -1776,3 +1776,26 @@ html:not(.royale) #exKind[data-sel="tbd"] .ex-ind { background: #fff; border-col
 }
 /* 일정 추가 · 수정 창: 오리지널 MAJOR 칸 왼쪽 남색 띠 뺌 (칸 색은 그대로) */
 html:not(.royale) #exKind[data-sel="imp"] .ex-ind::before { opacity: 0; }
+
+/* =============================================================
+   v93
+   ============================================================= */
+/* 일정 추가 · 수정 창 (오리지널)
+   · 칸의 투명 테두리 자리에 바탕 그라데이션이 한 번 더 깔려 MAJOR 칸 왼쪽 · 오른쪽 끝에 세로 줄처럼 보이던 것 → 테두리는 TBD 일 때만 */
+html:not(.royale) .ex-ind { border: 0; background-origin: border-box; }
+html:not(.royale) #exKind[data-sel="tbd"] .ex-ind { border: 1.5px dashed #f2a3b6; }
+/*  · TBD 글자: 조금 더 짙은 회색 */
+html:not(.royale) .ex-sb[data-kind="tbd"].on { color: #5d5d69; }
+html:not(.royale) .ex-sb[data-kind="tbd"].on small { color: #85858f; }
+
+/* TIMELINE 중요 일정 빛: 큰 빛 대신 가늘고 자잘한 빛 두 줄 (가장자리는 그대로 부드럽게) */
+.daycard .det.m-imp .impsh {
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.000) 42.00%, rgba(255, 255, 255, 0.039) 43.33%, rgba(255, 255, 255, 0.085) 44.67%, rgba(255, 255, 255, 0.156) 46.00%, rgba(255, 255, 255, 0.240) 47.33%, rgba(255, 255, 255, 0.312) 48.67%, rgba(255, 255, 255, 0.340) 50.00%, rgba(255, 255, 255, 0.312) 51.33%, rgba(255, 255, 255, 0.240) 52.67%, rgba(255, 255, 255, 0.156) 54.00%, rgba(255, 255, 255, 0.085) 55.33%, rgba(255, 255, 255, 0.039) 56.67%, rgba(255, 255, 255, 0.000) 58.00%),
+    linear-gradient(105deg, rgba(255, 255, 255, 0.000) 46.00%, rgba(255, 255, 255, 0.025) 46.67%, rgba(255, 255, 255, 0.055) 47.33%, rgba(255, 255, 255, 0.101) 48.00%, rgba(255, 255, 255, 0.155) 48.67%, rgba(255, 255, 255, 0.202) 49.33%, rgba(255, 255, 255, 0.220) 50.00%, rgba(255, 255, 255, 0.202) 50.67%, rgba(255, 255, 255, 0.155) 51.33%, rgba(255, 255, 255, 0.101) 52.00%, rgba(255, 255, 255, 0.055) 52.67%, rgba(255, 255, 255, 0.025) 53.33%, rgba(255, 255, 255, 0.000) 54.00%);
+  background-repeat: no-repeat, no-repeat; background-size: 260% 100%, 300% 100%; background-position: 140% 0, 140% 0;
+}
+
+/* 날짜 화면 핵심 일정 상자 (오리지널): 이름 글자 뒤에 상자의 진한 분홍(오른쪽 아래 색)으로 아래쪽 입체 — 예전 어두운 테두리는 뺌 */
+html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle {
+  color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #e2466f; }
