@@ -1024,3 +1024,17 @@ html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { anima
 /* TIMELINE 내일 이후 카드 중요 일정 별: 별 안쪽을 금색 → 흰색 (분홍 테두리는 그대로) */
 html.royale .daycard:not(.today) .dets .det.m-imp:not(.live):not(.done)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffffff' stroke='%23ff8fb0' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* =============================================================
+   v110 (로열)
+   ============================================================= */
+/* TIMELINE 오늘 카드 중요 일정 별 후광: 짙은 남색 → 검정 (번지는 빛 · 숨 쉬는 빛 모두) */
+html.royale .daycard.today .det.m-imp:not(.done) {
+  background-image:
+    radial-gradient(120px 64px at 16px 17px, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .22) 34%, rgba(0, 0, 0, .06) 64%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }
+html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRBlack; }
+@keyframes starGlowRBlack {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8)) drop-shadow(0 0 2.5px rgba(0, 0, 0, .4)); }
+  50% { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8)) drop-shadow(0 0 6px rgba(0, 0, 0, .75)); }
+}
