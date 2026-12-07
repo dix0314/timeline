@@ -1147,70 +1147,71 @@ html.royale .daycard.today .det.m-imp:not(.done) {
 html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRBlack; }
 
 /* =============================================================
-   v122 — 테마 고르기 창 다시 정리 (v119 · v121 대신)
-   · 줄마다 테마 색으로 칠하던 것을 없애고, 줄은 지금 테마의 차분한 같은 바탕으로 통일 → 테마 느낌은 왼쪽 작은 미리보기만
-   · 줄 = [미리보기 | 이름 + 작은 설명 | 동그라미] · 줄 사이 12px
-   · 동그라미: 안 고른 줄은 빈 테 / 고른 줄은 색이 차고 체크
-   · 테마 설명은 index.html TL_THEMES 의 desc
+   v122 · v123 — 테마 고르기 창: 가로로 세 칸 나란히
+   · 칸 = [미리보기(위) | 이름(아래)] · 고른 칸만 오른쪽 위에 체크
+   · 칸 바탕은 지금 테마의 차분한 같은 색으로 통일 → 테마 느낌은 미리보기에만 (줄마다 테마 색으로 칠하지 않음)
+   · 테마가 늘어나면 4칸 · 5칸 … (TL_THEMES 순서대로)
    ============================================================= */
-.thp-g { grid-template-columns: 1fr; gap: 12px; }
-.thp .tho, .thp .tho[data-theme] { display: flex; align-items: center; gap: 14px; height: 68px; padding: 10px 52px 10px 10px; text-align: left; border-radius: 14px; transform: none; }
-.thp .tho:active { transform: scale(.98); }
-.thp .tho .tpv { flex: 0 0 84px; height: 48px; padding: 8px 8px 0; border-radius: 9px; }
-.thp .tho .tpv .c { height: 14px; margin-bottom: 5px; padding: 3.5px 6px; border-radius: 4px; }
-.thp .tho .tpv .c::before { height: 3px; border-radius: 2px; }
-.thp .tho .tpv .c::after { height: 2.5px; margin-top: 2.5px; border-radius: 2px; }
-.thp .tho .tnm { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.thp .tho b, .thp .tho[data-theme] b { margin: 0; text-align: left; font: 400 14px/1 var(--font-cal); letter-spacing: .8px; color: inherit; text-shadow: none; }
-.thp .tho small { font: 500 11.5px/1.2 var(--font-body); opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.thp .tho .tck, .thp .tho[data-theme] .tck { display: flex; top: 50%; right: 16px; margin-top: -12px; width: 24px; height: 24px; background: transparent; color: transparent; }
-.thp .tho .tck svg { opacity: 0; }
-.thp .tho.on .tck svg { opacity: 1; }
-/* 원래 테마: 옅은 회색 줄 · 고른 줄 = 흰 바탕 + 분홍 테 */
+.thp-g { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 10px; }
+.thp .tho, .thp .tho[data-theme] { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: auto; padding: 7px 7px 12px; text-align: center; border-radius: 14px; transform: none; }
+.thp .tho:active { transform: scale(.97); }
+.thp .tho .tpv { flex: none; height: 66px; padding: 10px 8px 0; border-radius: 9px; }
+.thp .tho .tpv .c { height: 19px; margin-bottom: 6px; padding: 5px 6px; border-radius: 5px; }
+.thp .tho .tpv .c::before { height: 3.5px; border-radius: 2px; }
+.thp .tho .tpv .c::after { height: 3px; margin-top: 3px; border-radius: 2px; }
+.thp .tho b, .thp .tho[data-theme] b { display: block; margin: 0; text-align: center; font: 400 12.5px/1 var(--font-cal); letter-spacing: .6px; color: inherit; white-space: nowrap; }
+.thp .tho .tck, .thp .tho[data-theme] .tck { display: none; top: 2px; right: 2px; margin: 0; width: 22px; height: 22px; }
+.thp .tho.on .tck, .thp .tho[data-theme].on .tck { display: flex; }
+/* 원래 테마 */
 html.classic .thp .tho, html.classic .thp .tho[data-theme] { background: #f6f6f9; color: #2b2b33; box-shadow: inset 0 0 0 1.5px #ececf1; }
-html.classic .thp .tho.on, html.classic .thp .tho[data-theme].on { background: #fff; box-shadow: inset 0 0 0 2px #ff5a7a, 0 6px 14px -8px rgba(255, 90, 122, .5); }
-html.classic .thp .tho .tck, html.classic .thp .tho[data-theme] .tck { box-shadow: inset 0 0 0 2px #d6d6de; }
-html.classic .thp .tho.on .tck, html.classic .thp .tho[data-theme].on .tck { background: #ff5a7a; color: #fff; box-shadow: none; }
-/* 로열: 남색 홈 줄 · 고른 줄 = 금테 */
+html.classic .thp .tho.on, html.classic .thp .tho[data-theme].on { background: #fff; color: #d81e4e; box-shadow: inset 0 0 0 2px #ff5a7a, 0 6px 14px -8px rgba(255, 90, 122, .5); }
+html.classic .thp .tho .tck, html.classic .thp .tho[data-theme] .tck { background: #ff5a7a; color: #fff; box-shadow: 0 0 0 2px #fff; }
+/* 로열 */
 html.royale .thp .tho, html.royale .thp .tho[data-theme] { background: rgba(10, 12, 50, .38); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .08); }
-html.royale .thp .tho.on, html.royale .thp .tho[data-theme].on { background: rgba(10, 12, 50, .55); box-shadow: inset 0 0 0 2.5px #ffd23f, 0 0 14px rgba(255, 210, 63, .25); }
+html.royale .thp .tho.on, html.royale .thp .tho[data-theme].on { background: rgba(10, 12, 50, .55); color: #ffd23f; box-shadow: inset 0 0 0 2.5px #ffd23f, 0 0 14px rgba(255, 210, 63, .25); }
 html.royale .thp .tho b { text-shadow: 0 2px 0 #12143e; }
-html.royale .thp .tho .tck, html.royale .thp .tho[data-theme] .tck { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25); }
-html.royale .thp .tho.on .tck, html.royale .thp .tho[data-theme].on .tck { background: linear-gradient(#fff3b0, #ffd23f 50%, #e09400); color: #12143e; box-shadow: 0 0 0 2px #12143e; }
-/* 공항: 짙은 칸 줄 · 고른 줄 = 노란 테 */
+html.royale .thp .tho .tck, html.royale .thp .tho[data-theme] .tck { background: linear-gradient(#fff3b0, #ffd23f 50%, #e09400); color: #12143e; box-shadow: 0 0 0 2px #12143e; }
+/* 공항 */
 html.airport .thp .tho, html.airport .thp .tho[data-theme] { background: #17191d; color: #eeece6; box-shadow: inset 0 0 0 1px #2a2d33; }
-html.airport .thp .tho.on, html.airport .thp .tho[data-theme].on { background: #1a1b16; box-shadow: inset 0 0 0 1.5px #ffc61a, 0 0 14px -4px rgba(255, 198, 26, .35); }
-html.airport .thp .tho .tck, html.airport .thp .tho[data-theme] .tck { border-radius: 50%; box-shadow: inset 0 0 0 1.5px #44484f; }
-html.airport .thp .tho.on .tck, html.airport .thp .tho[data-theme].on .tck { background: #ffc61a; color: #0a0b0d; box-shadow: none; }
+html.airport .thp .tho.on, html.airport .thp .tho[data-theme].on { background: #1a1b16; color: #ffc61a; box-shadow: inset 0 0 0 1.5px #ffc61a, 0 0 14px -4px rgba(255, 198, 26, .35); }
+html.airport .thp .tho .tck, html.airport .thp .tho[data-theme] .tck { border-radius: 50%; background: #ffc61a; color: #0a0b0d; box-shadow: 0 0 0 2px #17191d; }
 
 /* =============================================================
-   v122 — 로열: 지금 시각 선
-   · 선을 굵게(3px) + 남색 테두리 → 분홍 진행 중 카드 위에서도 또렷
-   · 시각 알약을 선 한가운데에 놓고, 알약 오른쪽 끝에서 선이 그대로 이어져 나가게 (사이 테두리를 같은 색으로 덮음)
+   v122 · v123 — 로열: 지금 시각 선
+   · 선 3px · 시각 알약은 선 한가운데
+   · 알약 오른쪽 끝이 선 굵기까지 가늘어지며 이어짐 (::after 꼬리 — 알약과 같은 색)
+   · 테두리 · 빛은 알약 · 꼬리 · 선을 합친 모양에 한 번만 (filter) → 따로 노는 이음매 없이 한 몸
    ============================================================= */
-html.royale .nowline { --nlc: #ff4f86; height: 3px; margin-top: -1.5px; background: var(--nlc); box-shadow: 0 0 0 1.5px var(--ol), 0 0 12px rgba(255, 79, 134, .55); }
-html.royale body.theme-lv .nowline { --nlc: #8b6cff; box-shadow: 0 0 0 1.5px var(--ol), 0 0 12px rgba(139, 108, 255, .55); }
-html.royale .nowline > span { top: 50%; transform: translateY(-50%); }
-html.royale .nowline > span::after { content: ''; position: absolute; top: 50%; right: -6px; width: 10px; height: 3px; margin-top: -1.5px; background: var(--nlc); }
+html.royale .nowline { --nlc: #ff4f86; height: 3px; margin-top: -1.5px; background: var(--nlc); box-shadow: none;
+  filter: drop-shadow(1.5px 0 0 var(--ol)) drop-shadow(-1.5px 0 0 var(--ol)) drop-shadow(0 1.5px 0 var(--ol)) drop-shadow(0 -1.5px 0 var(--ol)) drop-shadow(0 0 6px rgba(255, 79, 134, .55)); }
+html.royale body.theme-lv .nowline { --nlc: #8b6cff;
+  filter: drop-shadow(1.5px 0 0 var(--ol)) drop-shadow(-1.5px 0 0 var(--ol)) drop-shadow(0 1.5px 0 var(--ol)) drop-shadow(0 -1.5px 0 var(--ol)) drop-shadow(0 0 6px rgba(139, 108, 255, .55)); }
+html.royale .nowline > span { top: 50%; transform: translateY(-50%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .4); }
+html.royale .nowline > span::after { content: ''; position: absolute; top: 0; bottom: 0; right: -12px; width: 16px; height: auto; margin: 0; background: inherit; box-shadow: inherit;
+  -webkit-clip-path: polygon(0 0, 30% 0, 100% calc(50% - 1.5px), 100% calc(50% + 1.5px), 30% 100%, 0 100%); clip-path: polygon(0 0, 30% 0, 100% calc(50% - 1.5px), 100% calc(50% + 1.5px), 30% 100%, 0 100%); }
 
 /* =============================================================
-   v122 — 로열: 진행 시간 바 = 엘릭서 바
-   · 10분마다 한 칸 (12칸 = 2시간) · 찬 칸은 분홍 · 보라 물약 + 윗면 광택
-   · 손잡이: 시계 대신 엘릭서 방울
+   v122 · v123 — 로열: 진행 시간 바 = 엘릭서 바
+   · 10분마다 한 칸 (12칸 = 2시간) · 칸 나눔 선은 빈 칸에만 (엘릭서 뒤 · 바 바탕에 그림)
+   · 엘릭서는 FROM 에서 0 · 2h 에서 바 끝까지 꽉 (손잡이 가운데가 아니라 바 전체 기준)
+   · 손잡이: 엘릭서 방울 — FROM 에서 왼쪽 끝 · 2h 에서 오른쪽 끝에 딱 붙음
    ============================================================= */
-html.royale .ex-slider { --cap: 28px; }
-html.royale .sl-track { height: 18px; margin-top: -9px; border-radius: 6px; -webkit-clip-path: none; clip-path: none; background: #12143e;
-  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .55), 0 0 0 2px var(--ol), 0 2px 0 2px rgba(8, 10, 40, .45); overflow: hidden; }
-html.royale .sl-track::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, transparent calc(100% - 2px), rgba(10, 12, 50, .85) calc(100% - 2px)) calc(var(--cap) / 2) 0 / calc((100% - var(--cap)) / 12) 100% repeat-x; }
-html.royale .sl-fill { background:
+html.royale .ex-slider { --cap: 28px; --capin: 5px; }   /* --capin: 방울 그림 양옆 빈 공간 (그만큼 바 밖으로 내보내 끝에 딱 붙임) */
+html.royale .sl-track { height: 18px; margin-top: -9px; border-radius: 6px; -webkit-clip-path: none; clip-path: none; overflow: hidden;
+  background: linear-gradient(90deg, transparent calc(100% - 2px), rgba(10, 12, 50, .9) calc(100% - 2px)) 0 0 / calc(100% / 12) 100% repeat-x, #1b1f5c;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .55), 0 0 0 2px var(--ol), 0 2px 0 2px rgba(8, 10, 40, .45); }
+html.royale .sl-track::after { content: none; }
+html.royale .sl-fill { width: calc(var(--x) * 100%);
+  background:
     linear-gradient(180deg, rgba(255, 255, 255, .45) 0 3px, rgba(255, 255, 255, 0) 3px),
     linear-gradient(180deg, #ff8ae6 0%, #e23fd0 45%, #a71fc0 70%, #c94ae0 100%);
   box-shadow: 0 0 10px rgba(226, 63, 208, .6); }
-html.royale .ex-slider.holding .sl-track { background: #1a1f55; }
-html.royale .sl-cap { border-radius: 0; box-shadow: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffa6ef'/%3E%3Cstop offset='.55' stop-color='%23e23fd0'/%3E%3Cstop offset='1' stop-color='%23a11cbb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5C9.5 6.2 3.5 11.6 3.5 17.4a8.5 8.5 0 0 0 17 0C20.5 11.6 14.5 6.2 12 1.5z' fill='url(%23g)' stroke='%2312143e' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cellipse cx='8.6' cy='16' rx='2' ry='3.4' fill='%23fff' opacity='.75' transform='rotate(18 8.6 16)'/%3E%3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(0 2px 0 rgba(8, 10, 40, .55)); }
+html.royale .ex-slider.holding .sl-track { background-color: #222770; }
+html.royale .sl-cap { left: calc(var(--x) * (100% - var(--cap) + 2 * var(--capin)) - var(--capin)); border-radius: 0; box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffa6ef'/%3E%3Cstop offset='.55' stop-color='%23e23fd0'/%3E%3Cstop offset='1' stop-color='%23a11cbb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5C9.5 6.2 3.5 11.6 3.5 17.4a8.5 8.5 0 0 0 17 0C20.5 11.6 14.5 6.2 12 1.5z' fill='url(%23g)' stroke='%2312143e' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cellipse cx='8.6' cy='16' rx='2' ry='3.4' fill='%23fff' opacity='.75' transform='rotate(18 8.6 16)'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 0 rgba(8, 10, 40, .55)); z-index: 3; }
 html.royale .sl-cap svg { display: none; }
 html.royale .ex-slider.from .sl-end.l, html.royale .ex-slider.max .sl-end.r { color: #ff8ae6; }
-html.royale .ex-slider.lock .sl-track::after { display: none; }
-html.royale .ex-slider.lock .sl-fill { box-shadow: none; }
+html.royale .ex-slider.lock .sl-track { background: repeating-linear-gradient(135deg, #262c70 0 4px, #1e2361 4px 8px); }
+/* 잠김(2시간 넘는 길이): 원래 회색 겹 칠하기 그대로 (위 엘릭서 규칙이 덮지 않게 되돌림) */
+html.royale .ex-slider.lock .sl-fill { width: calc(var(--l1) * 100%); box-shadow: none; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .18) 0 4px, rgba(255, 255, 255, 0) 4px 8px), #b1b1bb; }
