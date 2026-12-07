@@ -264,6 +264,12 @@ function addMin(key, min, plus) {
   if (plus > 0 && r.min === 0) { r.key = keyOf(new Date(d.getTime() - 864e5)); r.min = 1440; }
   return r;
 }
+// 일정 카드 길이 알약 글자: 공항 테마는 탑승권 비행시간처럼 영어 (1H 30M · 10M · 1D 2H) / 다른 테마는 한국어 그대로
+function lenChip(mins) {
+  if (!pal().lenEn) return lenText(mins).trim() || "30분";
+  var d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+  return ((d ? d + "D " : "") + (h ? h + "H " : "") + (m ? m + "M" : "")).trim() || "30M";
+}
 function lenText(mins) {
   var d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
   return (d ? d + "일 " : "") + (h ? h + "시간 " : "") + (m ? m + "분" : "");
@@ -962,7 +968,8 @@ $("tabs").addEventListener("click", function (e) {
 //  · 고르면 바로 바뀌고 이 기기에 기억 (index.html 맨 위에서 처음 그리기 전에 적용 → 깜빡이지 않음)
 //  · 배치 · 기능은 그대로, 색 · 테두리만 바뀜 (theme.css)
 var THEME_KEY = "tl_theme";
-var ICON_THEME = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2.8c-5.2 0-9.3 3.9-9.3 8.9 0 4.6 3.6 8.5 8.2 8.5 1.4 0 2-.9 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h2.2c2.8 0 5.3-2.1 5.3-5.1 0-4-4.1-6.2-9.2-6.2zM7.4 12.9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.6-4.4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4.6-.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.9 3.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill-rule="evenodd"/></svg>';
+// 테마 버튼: 페인트 롤러 (롤러 통 · 손잡이 철사 · 손잡이)
+var ICON_THEME = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="2.5" y="2.8" width="15.5" height="7" rx="2" fill="currentColor"/><path d="M18 6.3h1.6c.8 0 1.4.6 1.4 1.4v2.9c0 .7-.5 1.3-1.2 1.4l-7.4 1.3c-.7.1-1.2.7-1.2 1.4v1.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.4" y="15.2" width="3.6" height="6.4" rx="1.4" fill="currentColor"/></svg>';
 // 테마 목록은 index.html 맨 위 TL_THEMES 한 곳에 (이름 · 상태 표시줄 색) — 여기서는 그대로 읽어 씀
 var THEMES = Object.keys(TL_THEMES).map(function (id) { return { id: id, name: TL_THEMES[id].name }; });
 function themeNow() { var c = document.documentElement.classList; for (var i = 0; i < THEMES.length; i++) if (c.contains(THEMES[i].id)) return THEMES[i].id; return "classic"; }
@@ -1748,7 +1755,7 @@ var THEME_PAL = {
   classic: { year: YEAR_COL, mlPast: "#dcdce2", hd: HD_COL },
   royale: { year: YEAR_COL_R, mlPast: "#4a5199", hd: HD_COL_R },
   // 공항: 노란 안내판 글씨 · 빨간 날은 경고등 빨강 · 특별한 날은 초록 "ON TIME" 색 / 가운데 점은 흰색
-  airport: { year: ["#ffc61a", "#ff8a1f", "#4fd1ff"], mlPast: "#3a3d44",
+  airport: { year: ["#ffc61a", "#ff8a1f", "#4fd1ff"], mlPast: "#3a3d44", lenEn: true,   // lenEn: 일정 카드 길이를 영어로 (1H 30M)
     hd: { mag: ["#ffe27a", "#ffc61a", "#ffffff"], red: ["#ffb0a8", "#ff4b3e", "#ffffff"], lv: ["#b6ffd6", "#3ee08f", "#ffffff", .5] } }
 };
 function pal() { return THEME_PAL[themeNow()] || THEME_PAL.classic; }
@@ -2174,7 +2181,7 @@ function cardHtml(g, isToday, nm, list) {
   var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
     (kind !== "norm" && !list ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
-  var chip = kind === "norm" && !narrow ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenText(e.len).trim() || "30분") + "</span></span>"
+  var chip = kind === "norm" && !narrow ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenChip(e.len)) + "</span></span>"
     : list && kind === "out" ? '<i class="lb-stop"></i>' : "";                  // 요약 화면 UNTIL 상자: 오른쪽 끝 정지 마크
   // 중요 일정 별: 이름 바로 뒤에 (예전엔 카드 왼쪽 끝이라 "5:30 PM" 같은 긴 시각 글자를 밀어냈음)
   var body = pills + '<span class="evname">' + nm2 + "</span>" + (mark === "imp" ? '<span class="star evstar inl"></span>' : "") + chip;   // 한 줄 · 카드 세로 가운데

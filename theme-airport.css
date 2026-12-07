@@ -3,7 +3,7 @@
    · 검정 판 + 노란 안내판 글씨 · 글꼴은 앱 원래 글꼴 그대로 (Bungee · Exo 2 · 세방고딕 · 에스코어드림)
      단, 한글이 섞이지 않는 "시각 숫자"와 "상태 표시(BOARDING 등)"만 전광판 고정폭 글꼴(JetBrains Mono) — 맨 아래 v120
    · 입체 · 그림자 없이 납작하게 — 얇은 테두리 · 반으로 갈린 "플립 칸"
-   · 일정 상태를 안내판 말로: 진행 중 = BOARDING (깜빡임) / 지난 일정 = DEPARTED / 미정 = TBA / 다음 일정 = NEXT
+   · 일정 상태를 안내판 말로: 진행 중 = IN FLIGHT (깜빡임) / 지난 일정 = LANDED / 미정 = TBA / 다음 일정 = NEXT (화살표가 흐름)
    · 일정 · 메모 창 = 탑승권 (아래 절취선 + 양쪽 반달 홈)
    · 배치 · 크기 · 간격 · 움직임 · 글꼴은 style.css 와 같음 (색 · 테두리만 바꿈)
    · 이 파일을 고치면 index.html 의 theme-airport.css?v= 숫자도 같이 올려 주세요
@@ -193,7 +193,7 @@ html.airport .ev.k-out .elab { color: var(--aorange); }
 /* 미정: 점선 테두리만 */
 html.airport .ev.m-tbd .evcard { background: transparent; border-color: rgba(255, 198, 26, .5); box-shadow: none; }
 html.airport .ev.m-tbd .evname { color: #b9bcc2; border-left-color: rgba(255, 198, 26, .3); }
-/* 진행 중: 노란 칸 (= BOARDING) */
+/* 진행 중: 노란 칸 (= IN FLIGHT) */
 html.airport .ev.live .evcard { background: var(--acc); box-shadow: 0 0 18px -4px rgba(255, 198, 26, .55); }
 html.airport .ev.live .evcard::before { background: var(--acc-ink); }
 html.airport .ev.live .elab, html.airport .ev.live .evname { color: var(--acc-ink); }
@@ -214,10 +214,10 @@ html.airport .ev.past.m-tbd .evcard { background: transparent; border-color: #24
 html.airport .ev.past .star, html.airport .det.done .star { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.3 6.9L12 17.6l-6.3 3.3 1.3-6.9-5.1-4.9 7-.9z' fill='%2344484f' stroke='%2344484f' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
 html.airport .ev.saving .evcard { background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .25) 50%, rgba(255, 255, 255, 0) 65%) !important; }
 
-/* 안내판 상태 글자 (카드 오른쪽 끝): BOARDING · DEPARTED · TBA */
+/* 안내판 상태 글자 (카드 오른쪽 끝): IN FLIGHT · LANDED · TBA */
 html.airport .ev:not(.narrow):not(.saving) .evbody::after { flex: none; font: 800 9.5px/1 var(--font-board); letter-spacing: .6px; padding: 4px 5px 3px; border-radius: 3px; }
-html.airport .ev.live:not(.narrow):not(.saving) .evbody::after { content: 'BOARDING'; background: var(--acc-ink); color: var(--acc); animation: apBlink 1.1s steps(1) infinite; }
-html.airport .ev.past:not(.narrow):not(.saving) .evbody::after { content: 'DEPARTED'; color: var(--adim); box-shadow: inset 0 0 0 1px #24272c; }
+html.airport .ev.live:not(.narrow):not(.saving) .evbody::after { content: 'IN FLIGHT'; background: var(--acc-ink); color: var(--acc); animation: apBlink 1.1s steps(1) infinite; }
+html.airport .ev.past:not(.narrow):not(.saving) .evbody::after { content: 'LANDED'; color: var(--adim); box-shadow: inset 0 0 0 1px #24272c; }
 html.airport .ev.m-tbd:not(.live):not(.past):not(.narrow):not(.saving) .evbody::after { content: 'TBA'; color: var(--acc); box-shadow: inset 0 0 0 1px rgba(255, 198, 26, .5); }
 @keyframes apBlink { 0%, 62% { opacity: 1; } 63%, 100% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { html.airport .ev.live .evbody::after, html.airport .det.live .dt::after { animation: none !important; } }
@@ -341,8 +341,8 @@ html.airport .daycard.today .det.live .dn .flowt, html.airport .daycard.today .d
 @media (prefers-reduced-motion: reduce) { html.airport .daycard.today .det .flowt { color: var(--acc); -webkit-text-fill-color: var(--acc); } }
 /* 상태 글자: 시각 옆 작은 안내판 칸 */
 html.airport .det:not(.saving) .dt::after { font: 800 8.5px/1 var(--font-board); letter-spacing: .5px; padding: 3px 4px 2px; border-radius: 2px; }
-html.airport .det.live:not(.saving) .dt::after { content: 'BOARDING'; background: var(--acc); color: var(--acc-ink); animation: apBlink 1.1s steps(1) infinite; }
-html.airport .det.done:not(.saving) .dt::after { content: 'DEPARTED'; color: var(--adim); box-shadow: inset 0 0 0 1px #2a2d33; }
+html.airport .det.live:not(.saving) .dt::after { content: 'IN FLIGHT'; background: var(--acc); color: var(--acc-ink); animation: apBlink 1.1s steps(1) infinite; }
+html.airport .det.done:not(.saving) .dt::after { content: 'LANDED'; color: var(--adim); box-shadow: inset 0 0 0 1px #2a2d33; }
 html.airport .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after { content: 'NEXT'; color: var(--agreen); box-shadow: inset 0 0 0 1px rgba(62, 224, 143, .55); }
 html.airport .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { content: 'TBA'; color: var(--acc); box-shadow: inset 0 0 0 1px rgba(255, 198, 26, .5); }
 /* 미정 점: 점선 동그라미 (속은 카드 색) */
@@ -590,4 +590,71 @@ html.airport .daycard .dmemo .dm-ic { background: #f2efe6; }
    · 한글이 섞이는 곳(날짜 · 이름 · 창 안 글자)은 원래 글꼴 그대로 → 띄어쓰기가 벌어지지 않음
    ============================================================= */
 html.airport { --font-board: 'JetBrains Mono', 'Exo 2', monospace; }
-html.airport .dt, html.airport .gut, html.airport .elab, html.airport .tm, html.airport .nowline > span { font-family: var(--font-board); }
+html.airport .dt, html.airport .gut, html.airport .elab, html.airport .evbody .tm, html.airport .nowline > span { font-family: var(--font-board); }   /* (v121) .tm 은 일정 카드 안만 — 수정 창 시작 시간(.pk-v.tm)은 원래 글꼴 */
+
+/* =============================================================
+   v121
+   ============================================================= */
+/* NEXT: 초록 화살표 무늬가 오른쪽으로 계속 흘러감 (곧 출발하는 느낌) */
+html.airport .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after {
+  background: repeating-linear-gradient(115deg, rgba(62, 224, 143, 0) 0 5px, rgba(62, 224, 143, .28) 5px 8px, rgba(62, 224, 143, 0) 8px 12px) 0 0 / 24px 100%, rgba(62, 224, 143, .08);
+  animation: apNext 1.1s linear infinite; }
+@keyframes apNext { from { background-position: 0 0, 0 0; } to { background-position: 24px 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { html.airport .daycard.today .det.next .dt::after { animation: none; } }
+
+/* 진행 시간 바 = 활주로
+   · 바: 짙은 아스팔트 + 가운데 흰 점선 + 양옆 흰 활주로 등
+   · 지나온 구간: 노란 유도등이 켜지고 가운데 선도 노랑
+   · 손잡이: 시계 대신 비행기 (오른쪽으로 날아가는 모양) */
+html.airport .ex-slider { --cap: 28px; }
+html.airport .sl-track { height: 16px; margin-top: -8px; border-radius: 3px; -webkit-clip-path: none; clip-path: none;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .4) 0 1px, transparent 1.6px) 0 0 / 10px 4px repeat-x,
+    radial-gradient(circle, rgba(255, 255, 255, .4) 0 1px, transparent 1.6px) 0 100% / 10px 4px repeat-x,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .5) 0 7px, transparent 7px 14px) 0 50% / 100% 2px no-repeat,
+    #1c1e23;
+  box-shadow: inset 0 0 0 1px var(--aline2); }
+html.airport .sl-fill {
+  background:
+    radial-gradient(circle, #ffd84d 0 1.2px, transparent 2px) 0 0 / 10px 4px repeat-x,
+    radial-gradient(circle, #ffd84d 0 1.2px, transparent 2px) 0 100% / 10px 4px repeat-x,
+    repeating-linear-gradient(90deg, var(--acc) 0 7px, transparent 7px 14px) 0 50% / 100% 2px no-repeat,
+    color-mix(in srgb, var(--acc) 16%, transparent);
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--acc) 60%, transparent)); }
+html.airport .ex-slider.holding .sl-track { background-color: #24262c; }
+html.airport .sl-cap { border-radius: 0; background: transparent; box-shadow: none; color: var(--acc);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%23ffc61a' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 4px rgba(255, 198, 26, .55)); }
+html.airport body.theme-lv .sl-cap { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%233ee08f' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: drop-shadow(0 0 4px rgba(62, 224, 143, .55)); }
+html.airport .sl-cap svg { display: none; }
+html.airport .ex-slider.from .sl-end.l, html.airport .ex-slider.max .sl-end.r { color: var(--acc); }
+/* 잠김(2시간 넘는 길이): 활주로 무늬 없이 빗금 그대로 */
+html.airport .ex-slider.lock .sl-fill { filter: none; }
+
+/* 핵심 일정 사진 = 전광판 화면
+   · 사진을 작은 LED 점으로 보이게 (점 사이 틈은 살짝 어둡게) — TIMELINE 사진 · MORE KEY EVENTS · 날짜 화면 상자 모두
+   · TIMELINE 사진: 가로 줄무늬 + 위에서 아래로 한 번씩 훑는 화면 갱신 빛 */
+html.airport .kph img.thumb, html.airport .evrow img.thumb, html.airport .daykey img.thumb {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 1.1px, rgba(0, 0, 0, .62) 1.6px);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0 1.1px, rgba(0, 0, 0, .62) 1.6px);
+  -webkit-mask-size: 3px 3px; mask-size: 3px 3px; }
+html.airport .kph, html.airport .evrow .thumb, html.airport .daykey .thumb { background-color: #000; }
+html.airport .kph::after, html.airport .daycard.today .kph::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 230, 150, 0) 0%, rgba(255, 230, 150, .16) 48%, rgba(255, 255, 255, .28) 50%, rgba(255, 230, 150, 0) 52%) 0 0 / 100% 300% no-repeat,
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+  animation: apScan 4.5s linear infinite; }
+@keyframes apScan { 0% { background-position: 0 100%, 0 0; } 45%, 100% { background-position: 0 0%, 0 0; } }
+html.airport .evrow img.thumb, html.airport .daykey img.thumb { animation: apFlick 7s steps(1) infinite; }
+@keyframes apFlick { 0%, 93%, 96%, 100% { opacity: 1; } 94% { opacity: .78; } 95% { opacity: .92; } }
+@media (prefers-reduced-motion: reduce) { html.airport .kph::after, html.airport .evrow img.thumb, html.airport .daykey img.thumb { animation: none; } }
+
+/* 날짜 화면 핵심 일정 상자: 검은 플립 칸이 줄지어 있는 출발 안내판 무늬 + 왼쪽에서 노란빛 */
+html.airport .daykey, html.airport body .daykey.ptint, html.airport body .daykey.pbg {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 16%, transparent) 0%, color-mix(in srgb, var(--acc) 0%, transparent) 55%),
+    repeating-linear-gradient(90deg, transparent 0 14px, #060708 14px 16px),
+    repeating-linear-gradient(180deg, #1a1c21 0 8.5px, #060708 8.5px 9.5px, #15171b 9.5px 18px, #060708 18px 21px),
+    #121418;
+  box-shadow: inset 0 0 0 1.5px var(--acc), 0 0 22px -8px color-mix(in srgb, var(--acc) 60%, transparent); }
+html.airport .daykey .evtitle { text-shadow: 0 1px 0 #000, 0 0 6px #000; }
