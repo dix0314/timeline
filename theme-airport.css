@@ -1,6 +1,7 @@
 /* =============================================================
    ✈ 공항 테마 (AIRPORT) — 출발 안내판 느낌
    · 검정 판 + 노란 안내판 글씨 · 글꼴은 앱 원래 글꼴 그대로 (Bungee · Exo 2 · 세방고딕 · 에스코어드림)
+     단, 한글이 섞이지 않는 "시각 숫자"와 "상태 표시(BOARDING 등)"만 전광판 고정폭 글꼴(JetBrains Mono) — 맨 아래 v120
    · 입체 · 그림자 없이 납작하게 — 얇은 테두리 · 반으로 갈린 "플립 칸"
    · 일정 상태를 안내판 말로: 진행 중 = BOARDING (깜빡임) / 지난 일정 = DEPARTED / 미정 = TBA / 다음 일정 = NEXT
    · 일정 · 메모 창 = 탑승권 (아래 절취선 + 양쪽 반달 홈)
@@ -214,7 +215,7 @@ html.airport .ev.past .star, html.airport .det.done .star { background-image: ur
 html.airport .ev.saving .evcard { background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .25) 50%, rgba(255, 255, 255, 0) 65%) !important; }
 
 /* 안내판 상태 글자 (카드 오른쪽 끝): BOARDING · DEPARTED · TBA */
-html.airport .ev:not(.narrow):not(.saving) .evbody::after { flex: none; font: 800 9.5px/1 var(--font-num); letter-spacing: .6px; padding: 4px 5px 3px; border-radius: 3px; }
+html.airport .ev:not(.narrow):not(.saving) .evbody::after { flex: none; font: 800 9.5px/1 var(--font-board); letter-spacing: .6px; padding: 4px 5px 3px; border-radius: 3px; }
 html.airport .ev.live:not(.narrow):not(.saving) .evbody::after { content: 'BOARDING'; background: var(--acc-ink); color: var(--acc); animation: apBlink 1.1s steps(1) infinite; }
 html.airport .ev.past:not(.narrow):not(.saving) .evbody::after { content: 'DEPARTED'; color: var(--adim); box-shadow: inset 0 0 0 1px #24272c; }
 html.airport .ev.m-tbd:not(.live):not(.past):not(.narrow):not(.saving) .evbody::after { content: 'TBA'; color: var(--acc); box-shadow: inset 0 0 0 1px rgba(255, 198, 26, .5); }
@@ -339,7 +340,7 @@ html.airport .daycard.today .det.next { --c1: #eeece6; --c2: #ffe48a; --c3: #eee
 html.airport .daycard.today .det.live .dn .flowt, html.airport .daycard.today .det.live .dtt.flowt { filter: drop-shadow(0 0 4px rgba(255, 198, 26, .35)); }
 @media (prefers-reduced-motion: reduce) { html.airport .daycard.today .det .flowt { color: var(--acc); -webkit-text-fill-color: var(--acc); } }
 /* 상태 글자: 시각 옆 작은 안내판 칸 */
-html.airport .det:not(.saving) .dt::after { font: 800 8.5px/1 var(--font-num); letter-spacing: .5px; padding: 3px 4px 2px; border-radius: 2px; }
+html.airport .det:not(.saving) .dt::after { font: 800 8.5px/1 var(--font-board); letter-spacing: .5px; padding: 3px 4px 2px; border-radius: 2px; }
 html.airport .det.live:not(.saving) .dt::after { content: 'BOARDING'; background: var(--acc); color: var(--acc-ink); animation: apBlink 1.1s steps(1) infinite; }
 html.airport .det.done:not(.saving) .dt::after { content: 'DEPARTED'; color: var(--adim); box-shadow: inset 0 0 0 1px #2a2d33; }
 html.airport .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after { content: 'NEXT'; color: var(--agreen); box-shadow: inset 0 0 0 1px rgba(62, 224, 143, .55); }
@@ -581,3 +582,12 @@ html.airport .daycard.today .dmemo.done { color: var(--adim); }
 html.airport .daycard .dets .det.m-imp::after, html.airport .daycard .dets .det.m-tbd::after { background-color: transparent !important; border-color: transparent; }
 html.airport .daycard .dmemo.done .dm-ic, html.airport .daycard.today .dmemo.done .dm-ic { background: #2a2d33; }
 html.airport .daycard .dmemo .dm-ic { background: #f2efe6; }
+
+/* =============================================================
+   v120 — 전광판 글꼴은 딱 두 군데만
+   · 시각 숫자 (14:00 - 15:30 · 9 AM · 2:20 PM): 자릿수 폭이 같아 위아래 줄이 반듯하게 맞음 → 출발 시각표 느낌
+   · 상태 표시 (BOARDING · DEPARTED · NEXT · TBA): 위 상태 글자 규칙에서 --font-board
+   · 한글이 섞이는 곳(날짜 · 이름 · 창 안 글자)은 원래 글꼴 그대로 → 띄어쓰기가 벌어지지 않음
+   ============================================================= */
+html.airport { --font-board: 'JetBrains Mono', 'Exo 2', monospace; }
+html.airport .dt, html.airport .gut, html.airport .elab, html.airport .tm, html.airport .nowline > span { font-family: var(--font-board); }
