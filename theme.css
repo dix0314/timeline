@@ -5,7 +5,7 @@
      → 배치 · 크기 · 간격 · 움직임은 style.css 와 똑같음 (색 · 테두리 · 그림자만 바꿈)
    · 테마 고르기 창(.thp): 아래 메뉴 바의 [팔레트] 버튼 → 바 위로 펼쳐짐 (달력과 같은 자리)
    · 이 파일을 고치면 index.html 의 theme.css?v= 숫자도 같이 올려 주세요
-   · (v117~) 다른 테마는 파일을 따로: theme-airport.css (공항) · theme-subway.css (지하철) — 테마 목록은 index.html 맨 위 TL_THEMES
+   · (v117~) 다른 테마는 파일을 따로: theme-airport.css (공항) — 테마 목록은 index.html 맨 위 TL_THEMES
    · (v117) 원래 테마 전용 규칙은 html.classic 으로 씀 (예전 html:not(.royale) → 새 테마에 새어 들어가지 않게)
    ============================================================= */
 
@@ -1145,3 +1145,14 @@ html.royale .daycard.today .det.m-imp:not(.done) {
     radial-gradient(120px 64px at 16px 17px, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .22) 34%, rgba(0, 0, 0, .06) 64%, rgba(0, 0, 0, 0) 100%),
     linear-gradient(90deg, rgba(90, 10, 80, .5) 0%, rgba(90, 10, 80, .34) 30%, rgba(90, 10, 80, .16) 62%, rgba(90, 10, 80, .05) 85%, rgba(90, 10, 80, 0) 100%); }
 html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { animation-name: starGlowRBlack; }
+
+/* =============================================================
+   v119 — 테마 고르기 창: 한 줄에 하나씩 (1 × 3 → 세 줄)
+   · 상자 = [미리보기(왼쪽) | 테마 이름(오른쪽)] · 고른 테마 체크는 오른쪽 끝 가운데
+   · 테마가 늘어나도 아래로 한 줄씩 붙음
+   ============================================================= */
+.thp-g { grid-template-columns: 1fr; gap: 10px; }
+.tho { display: flex; align-items: center; gap: 4px; padding: 6px 40px 6px 6px; }
+.tho .tpv { flex: 0 0 58%; height: 58px; padding-top: 8px; }
+.tho b { flex: 1 1 auto; margin-top: 0; text-align: center; }
+.tho .tck { top: 50%; right: 12px; margin-top: -11px; }

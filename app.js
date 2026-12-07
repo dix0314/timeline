@@ -1749,10 +1749,7 @@ var THEME_PAL = {
   royale: { year: YEAR_COL_R, mlPast: "#4a5199", hd: HD_COL_R },
   // 공항: 노란 안내판 글씨 · 빨간 날은 경고등 빨강 · 특별한 날은 초록 "ON TIME" 색 / 가운데 점은 흰색
   airport: { year: ["#ffc61a", "#ff8a1f", "#4fd1ff"], mlPast: "#3a3d44",
-    hd: { mag: ["#ffe27a", "#ffc61a", "#ffffff"], red: ["#ffb0a8", "#ff4b3e", "#ffffff"], lv: ["#b6ffd6", "#3ee08f", "#ffffff", .5] } },
-  // 지하철: 노선 색 (올해 초록 → 내년 파랑 → 2년 뒤 주황) · 날짜 글씨는 진한 남색 / 빨간 날 빨강 / 특별한 날 보라 · 가운데 점은 초록
-  subway: { year: ["#1ba84a", "#2a63c9", "#f08a24"], mlPast: "#d5d8dd",
-    hd: { mag: ["#5b6577", "#1d2433", "#1ba84a"], red: ["#f08a80", "#e2372c", "#1ba84a"], lv: ["#c3a6e8", "#8b55c9", "#1ba84a", .5] } }
+    hd: { mag: ["#ffe27a", "#ffc61a", "#ffffff"], red: ["#ffb0a8", "#ff4b3e", "#ffffff"], lv: ["#b6ffd6", "#3ee08f", "#ffffff", .5] } }
 };
 function pal() { return THEME_PAL[themeNow()] || THEME_PAL.classic; }
 var hdSeq = 0;                              // 그라데이션 · 그림자 이름이 화면 안에서 겹치지 않게
