@@ -9,7 +9,7 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const SHELL = "timeline-shell-v" + V;
 const FONTS = "timeline-fonts-v1";
-const FILES = ["./", "index.html", "style.css?v=" + V, "theme.css?v=" + V, "app.js?v=" + V, "manifest.json",
+const FILES = ["./", "index.html", "style.css?v=" + V, "theme.css?v=" + V, "theme-airport.css?v=" + V, "app.js?v=" + V, "manifest.json",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 // 저장소에 올린 세방고딕: 설치할 때 글꼴 저장소에 미리 넣어 둠 (처음부터 인터넷 없이도 글꼴이 보이게) — 이미 있으면 다시 받지 않음
 const LOCAL_FONTS = ["SebangGothic2-Regular.woff2", "SebangGothic2-Bold.woff2"];

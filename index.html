@@ -14,8 +14,18 @@
 <meta name="theme-color" content="#ffffff">
 <!-- (v86) 다크 모드: 휴대폰 · 브라우저가 화면 색을 강제로 바꾸지 않게 (로열이면 아래에서 only dark 로 바꿈) -->
 <meta name="color-scheme" content="only light">
-<!-- 테마: 처음 그리기 전에 정함 (깜빡이지 않게) · classic = 원래 분홍 화면(기본) · royale = 클래시로얄 메뉴 느낌 -->
-<script>(function () { var t = null; try { t = localStorage.getItem("tl_theme"); } catch (e) {} if (t === "royale") { document.documentElement.classList.add("royale"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#1f2563"); document.querySelector('meta[name="color-scheme"]').setAttribute("content", "only dark"); } })();</script>
+<!-- 테마 목록 (여기 한 곳만 고치면 됨) — 고른 테마 이름이 <html> 의 class 가 됨 (html.classic / html.royale / html.airport …)
+     · name = 테마 창에 보이는 이름 · bar = 휴대폰 맨 위 상태 표시줄 색 · scheme = 다크 모드에서 색을 고정 (only light / only dark)
+     · 새 테마 추가: 여기 한 줄 + theme-이름.css 파일 하나 + (app.js) THEME_PAL 한 줄
+     · 처음 그리기 전에 정함 (깜빡이지 않게) -->
+<script>
+  var TL_THEMES = {
+    classic: { name: "ORIGINAL", bar: "#ffffff", scheme: "only light" },   // 원래 분홍 화면 (기본)
+    royale:  { name: "ROYAL",    bar: "#1f2563", scheme: "only dark" },    // 클래시로얄 메뉴 느낌
+    airport: { name: "AIRPORT",  bar: "#0a0b0d", scheme: "only dark" }     // 공항 출발 안내판
+  };
+  (function () { var t = null; try { t = localStorage.getItem("tl_theme"); } catch (e) {} if (!TL_THEMES[t]) t = "classic"; document.documentElement.classList.add(t); document.querySelector('meta[name="theme-color"]').setAttribute("content", TL_THEMES[t].bar); document.querySelector('meta[name="color-scheme"]').setAttribute("content", TL_THEMES[t].scheme); })();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -27,9 +37,10 @@
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=116">
-<link rel="stylesheet" href="theme.css?v=116">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=117">
+<link rel="stylesheet" href="theme.css?v=117">
+<link rel="stylesheet" href="theme-airport.css?v=117">
 </head>
 <body>
   <header><div class="tabs" id="tabs"></div><div class="cal" id="cal"></div><div class="thp" id="thp"></div></header>
@@ -109,6 +120,6 @@
     </div>
   </div>
 
-<script src="app.js?v=116"></script>
+<script src="app.js?v=117"></script>
 </body>
 </html>

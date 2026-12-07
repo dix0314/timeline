@@ -537,10 +537,10 @@ function placeMinis(hero) {
   if (hero._chipl !== left) { hero._chipl = left; hero.style.setProperty("--chipl", left + "px"); hero._fit = 0; }
   if (!hero._fit) { hero._fit = 1; fitMinis(hero); }
 }
-// 로열 테마: 위에 붙은 날짜 칸의 바탕 무늬를 페이지 바탕 무늬와 같은 자리로 밀어 둠 (스크롤해도 무늬가 이어져 보이게)
+// 바탕 무늬가 있는 테마(로열 · 공항): 위에 붙은 날짜 칸의 바탕 무늬를 페이지 바탕 무늬와 같은 자리로 밀어 둠 (스크롤해도 무늬가 이어져 보이게)
 function heroBgSync() {
   var hero = document.querySelector("#main .hero-day");
-  if (!hero || !isRoyale()) return;
+  if (!hero || themeNow() === "classic") return;
   var r = hero.getBoundingClientRect(), o = document.documentElement.getBoundingClientRect();
   hero.style.setProperty("--bgx", Math.round(o.left - r.left) + "px");
   hero.style.setProperty("--bgy", Math.round(o.top - r.top) + "px");
@@ -806,12 +806,12 @@ var MS_GAP = 62, MS_SIDE = 14;                                   // 역 간격(p
 var ML_START = new Date(2026, 10, 1);                            // 2026년 11월 — 이보다 앞 달은 회색
 var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"]; window.YEAR_COL_C = YEAR_COL;                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
 var YEAR_COL_R = ["#ff5a8a", "#ffd23f", "#5fd0ff"];               // 로열: 올해 분홍 → 내년 금색 → 2년 뒤 하늘색 (어두운 바탕에서도 보이게)
-function yearCol(y) { var YEAR_COL = isRoyale() ? YEAR_COL_R : window.YEAR_COL_C; return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
+function yearCol(y) { var YEAR_COL = pal().year; return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
 // 색을 어둡게 (f: 남길 밝기 비율)
 // 역 하나의 색: 2026년 11월 앞 = 회색 / 지난 달 = 그 해 색을 어둡게 / 이번 달부터 = 그 해 색
 function mlCol(p) {
   var mo = calMonth(p);
-  if (mo < ML_START || p < 0) return isRoyale() ? "#4a5199" : "#dcdce2";                 // 지난 달: 옅은 회색 (선은 점선)
+  if (mo < ML_START || p < 0) return pal().mlPast;                 // 지난 달: 옅은 회색 (선은 점선)
   return yearCol(mo.getFullYear());
 }
 // 지금 페이지(pg)를 가운데(0번)로 두고 앞뒤 MS_SIDE 개씩 · 역 위치 = 가운데 + 번호 × MS_GAP
@@ -963,12 +963,10 @@ $("tabs").addEventListener("click", function (e) {
 //  · 배치 · 기능은 그대로, 색 · 테두리만 바뀜 (theme.css)
 var THEME_KEY = "tl_theme";
 var ICON_THEME = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2.8c-5.2 0-9.3 3.9-9.3 8.9 0 4.6 3.6 8.5 8.2 8.5 1.4 0 2-.9 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h2.2c2.8 0 5.3-2.1 5.3-5.1 0-4-4.1-6.2-9.2-6.2zM7.4 12.9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.6-4.4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4.6-.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm2.9 3.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill-rule="evenodd"/></svg>';
-var THEMES = [
-  { id: "classic", name: "ORIGINAL" },
-  { id: "royale", name: "ROYAL" }
-];
-function isRoyale() { return document.documentElement.classList.contains("royale"); }
-function themeNow() { return isRoyale() ? "royale" : "classic"; }
+// 테마 목록은 index.html 맨 위 TL_THEMES 한 곳에 (이름 · 상태 표시줄 색) — 여기서는 그대로 읽어 씀
+var THEMES = Object.keys(TL_THEMES).map(function (id) { return { id: id, name: TL_THEMES[id].name }; });
+function themeNow() { var c = document.documentElement.classList; for (var i = 0; i < THEMES.length; i++) if (c.contains(THEMES[i].id)) return THEMES[i].id; return "classic"; }
+function isRoyale() { return themeNow() === "royale"; }
 function themePickHtml() {
   var cur = themeNow();
   return '<div class="thp-h">테마</div><div class="thp-g">' + THEMES.map(function (t) {
@@ -996,13 +994,14 @@ function setThemePick(open) {
 }
 function setTheme(t) {
   if (t === themeNow()) return;
+  if (!TL_THEMES[t]) return;
   var root = document.documentElement;
-  root.classList.toggle("royale", t === "royale");
+  THEMES.forEach(function (o) { root.classList.toggle(o.id, o.id === t); });   // <html> 에는 늘 테마 이름 하나만
   try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
   var tc = document.querySelector('meta[name="theme-color"]');
-  if (tc) tc.setAttribute("content", t === "royale" ? "#1f2563" : "#ffffff");
+  if (tc) tc.setAttribute("content", TL_THEMES[t].bar);
   var cs = document.querySelector('meta[name="color-scheme"]');   // (v86) 다크 모드에서 브라우저가 색을 바꾸지 않게: 테마마다 고정
-  if (cs) cs.setAttribute("content", t === "royale" ? "only dark" : "only light");
+  if (cs) cs.setAttribute("content", TL_THEMES[t].scheme);
   var el = $("thp"); if (el && state.thOpen) el.innerHTML = themePickHtml();
   state.heroDraw = true;                 // 위 날짜 글씨를 새 색으로 다시 그음
   renderTabs();
@@ -1741,6 +1740,18 @@ var HD_COL = { mag: ["#7a3a5c", "#2e0e1f", "#ff5a7a"], red: ["#c0485a", "#7a0b1d
 // 로열 테마(어두운 바탕): 흰 획 · 빨간 날은 밝은 다홍 · 연두·보라 날은 밝은 연두 → 라벤더 / 가운데 점은 금색
 var HD_COL_R = { mag: ["#ffe9a8", "#ffffff", "#ffd23f"], red: ["#ffd0d6", "#ff7a8c", "#ffd23f"],
   lv: ["#c8f59a", "#c9b8ff", "#a6e06a", .5] };
+// =============================================================
+// 테마마다 app.js 가 직접 칠하는 색 (CSS 로 못 바꾸는 것만) — 새 테마는 여기 한 줄
+//  · year: 달 줄(지하철) 해마다 색 [올해, 내년, 2년 뒤] · mlPast: 지난 달 역 색 · hd: 위 날짜 글씨 획 색 (HD_COL 과 같은 모양)
+// =============================================================
+var THEME_PAL = {
+  classic: { year: YEAR_COL, mlPast: "#dcdce2", hd: HD_COL },
+  royale: { year: YEAR_COL_R, mlPast: "#4a5199", hd: HD_COL_R },
+  // 공항: 노란 안내판 글씨 · 빨간 날은 경고등 빨강 · 특별한 날은 초록 "ON TIME" 색 / 가운데 점은 흰색
+  airport: { year: ["#ffc61a", "#ff8a1f", "#4fd1ff"], mlPast: "#3a3d44",
+    hd: { mag: ["#ffe27a", "#ffc61a", "#ffffff"], red: ["#ffb0a8", "#ff4b3e", "#ffffff"], lv: ["#b6ffd6", "#3ee08f", "#ffffff", .5] } }
+};
+function pal() { return THEME_PAL[themeNow()] || THEME_PAL.classic; }
 var hdSeq = 0;                              // 그라데이션 · 그림자 이름이 화면 안에서 겹치지 않게
 // 글자열 → 획으로 그린 SVG
 //  o.h: 화면 높이(px) / o.red: 일요일·빨간 날 색 / o.draw: 획이 그어지는 효과 / o.t: 이미 지난 시간(다시 그려져도 이어지게)
@@ -1762,7 +1773,7 @@ function hdLen(d) {
 }
 
 function heroDateSvg(txt, o) {
-  var col = (isRoyale() ? HD_COL_R : HD_COL)[o.lv ? "lv" : o.red ? "red" : "mag"], sid = "hd" + (hdSeq++);
+  var col = pal().hd[o.lv ? "lv" : o.red ? "red" : "mag"], sid = "hd" + (hdSeq++);
   var x = 1, h = "", n = 0, delay = o.d0 || 0, first = true, sp = o.speed || 1, seqK = 0, xs = [], SW = o.sw || HD_SW;
   txt.split("").forEach(function (ch, ci) {
     var h0 = h; h = ""; xs[ci] = x;                        // o.groups: 글자마다 <g> 로 묶어서 따로 움직일 수 있게

@@ -1622,18 +1622,18 @@ body .daykey.pbg.pbg-dark .evtitle { text-shadow: 0 0 1.5px color-mix(in srgb, v
    · 사진 색을 따라가지 않고, 아래 메뉴 바(분홍 유리)를 더 진하고 또렷하게 다듬은 분홍 상자 — 어느 날이든 같은 모양
    · 이름: 흰 글자 + 진분홍 그림자로 또렷하게 · 사진 · 링크 버튼에 흰 테
    ============================================================= */
-html:not(.royale) body .daykey {
+html.classic body .daykey {
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .22) 42%, rgba(255, 255, 255, 0) 54%),
     linear-gradient(135deg, #ffa6ba 0%, #ff7f9c 55%, #f45a80 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(255, 255, 255, .32), 0 10px 22px -12px rgba(232, 40, 90, .55);
 }
-html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle {
+html.classic body .daykey .evtitle, html.classic body .daykey.pbg.pbg-dark .evtitle {
   color: #fff; -webkit-text-stroke: 2.6px #cc1d57; paint-order: stroke fill;   /* (v79) 흰 글자 + 진분홍 테두리 → 분홍 바탕에서 또렷하게 */
   text-shadow: none;   /* (v82) 글자 뒤 그림자 없앰 */
 }
-html:not(.royale) body .daykey .thumb { background: rgba(255, 255, 255, .3); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 3px 8px -4px rgba(170, 20, 60, .45); }
-html:not(.royale) body .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 0 2px 6px -2px rgba(170, 20, 60, .45); }
+html.classic body .daykey .thumb { background: rgba(255, 255, 255, .3); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 3px 8px -4px rgba(170, 20, 60, .45); }
+html.classic body .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 0 2px 6px -2px rgba(170, 20, 60, .45); }
 
 /* v81 — 날짜 화면 중요 일정 별 (이름 뒤): 이름에 조금 더 붙이고 · 외곽선 없이 · 오라는 금색 대신 연분홍 */
 .evbody .evstar.inl { width: 13px; height: 13px; top: -.5px; margin-left: -4px;
@@ -1651,7 +1651,7 @@ html:not(.royale) body .daykey .lbtn { background: #fff; color: #e8336a; box-sha
    ============================================================= */
 /* 다크 모드: 휴대폰 · 브라우저가 화면을 강제로 어둡게 바꾸지 않게 (오리지널은 늘 밝은 화면) */
 :root { color-scheme: only light; }
-@media (prefers-color-scheme: dark) { :root:not(.royale) { color-scheme: only light; } }   /* 다크 모드를 아는 사이트로 인식 → 삼성 인터넷 등이 색을 뒤집지 않음 */
+@media (prefers-color-scheme: dark) { :root.classic { color-scheme: only light; } }   /* 다크 모드를 아는 사이트로 인식 → 삼성 인터넷 등이 색을 뒤집지 않음 */
 
 /* 일정 추가 · 수정 창: MAJOR 칸 — 금빛 · 파란 테두리 대신 옅은 아이보리 + 얇은 금색 테 (너무 튀지 않게) */
 #exKind[data-sel="imp"] .ex-ind { background: linear-gradient(135deg, #fffdf6 0%, #fff5dc 100%); box-shadow: inset 0 0 0 1px rgba(232, 190, 90, .55), 0 1px 2px rgba(30, 30, 60, .06), 0 4px 10px -6px rgba(190, 140, 30, .3); }
@@ -1669,7 +1669,7 @@ html:not(.royale) body .daykey .lbtn { background: #fff; color: #e8336a; box-sha
 }
 
 /* 날짜 화면 핵심 일정 상자 (오리지널): 이름 글자의 진분홍 획 없앰 */
-html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle { -webkit-text-stroke: 0; }
+html.classic body .daykey .evtitle, html.classic body .daykey.pbg.pbg-dark .evtitle { -webkit-text-stroke: 0; }
 
 /* 달력: 6줄이 되는 달은 넘친 날짜를 바로 위 칸 아래에 작게 (예: 24 칸 아래 31) → 달력은 늘 5줄 */
 .cday.dual { justify-content: flex-start; padding-top: 9px; }
@@ -1704,7 +1704,7 @@ html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-
 }
 
 /* 날짜 화면 핵심 일정 상자 (오리지널): 가운데 사선 흰 띠는 빼고, 같은 흰 빛을 오른쪽(링크 버튼 쪽)에만 둥글게 */
-html:not(.royale) body .daykey {
+html.classic body .daykey {
   background:
     radial-gradient(150px 120% at 100% 50%, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .2) 38%, rgba(255, 255, 255, .06) 68%, rgba(255, 255, 255, 0) 100%),
     linear-gradient(135deg, #ffa6ba 0%, #ff7f9c 55%, #f45a80 100%);
@@ -1725,7 +1725,7 @@ html:not(.royale) body .daykey {
 }
 
 /* 날짜 화면 핵심 일정 상자 (오리지널): 이름 글자 뒤에 아주 얇고 옅은 어두운 테 — 번지지 않게 글자 가장자리만 살짝 */
-html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-dark .evtitle {
+html.classic body .daykey .evtitle, html.classic body .daykey.pbg.pbg-dark .evtitle {
   -webkit-text-stroke: 1.4px rgba(70, 0, 30, .22); paint-order: stroke fill; text-shadow: none; }
 
 /* =============================================================
@@ -1746,14 +1746,14 @@ html:not(.royale) body .daykey .evtitle, html:not(.royale) body .daykey.pbg.pbg-
    ============================================================= */
 /* 일정 추가 · 수정 창 (오리지널)
    · MAJOR 칸: 테두리 획 없이 조금 더 또렷한 아이보리 금빛 + 왼쪽에 두꺼운 남색 띠 (날짜 화면 MAJOR 일정 카드의 띠와 같은 색) */
-html:not(.royale) #exKind[data-sel="imp"] .ex-ind {
+html.classic #exKind[data-sel="imp"] .ex-ind {
   background: linear-gradient(135deg, #fff7df 0%, #ffe9b3 100%);
   box-shadow: 0 1px 2px rgba(30, 30, 60, .07), 0 4px 10px -6px rgba(190, 140, 30, .4); overflow: hidden; }
-html:not(.royale) .ex-ind::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #3c4182, #4b3f88); opacity: 0; transition: opacity .2s; }
-html:not(.royale) #exKind[data-sel="imp"] .ex-ind::before { opacity: 1; }
+html.classic .ex-ind::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #3c4182, #4b3f88); opacity: 0; transition: opacity .2s; }
+html.classic #exKind[data-sel="imp"] .ex-ind::before { opacity: 1; }
 /*  · TBD 칸: 날짜 화면 미정 일정처럼 흰 바탕 + 분홍 점선 테두리 */
-html:not(.royale) .ex-ind { box-sizing: border-box; border: 1.5px dashed transparent; }
-html:not(.royale) #exKind[data-sel="tbd"] .ex-ind { background: #fff; border-color: #f2a3b6; box-shadow: none; }
+html.classic .ex-ind { box-sizing: border-box; border: 1.5px dashed transparent; }
+html.classic #exKind[data-sel="tbd"] .ex-ind { background: #fff; border-color: #f2a3b6; box-shadow: none; }
 
 /* TIMELINE 오늘 카드 중요 일정 줄 (오리지널): 라일락을 더 진하게 */
 .daycard.today .det.m-imp {
@@ -1775,18 +1775,18 @@ html:not(.royale) #exKind[data-sel="tbd"] .ex-ind { background: #fff; border-col
   background-repeat: no-repeat, no-repeat; background-size: 260% 100%, 300% 100%; background-position: 140% 0, 140% 0;
 }
 /* 일정 추가 · 수정 창: 오리지널 MAJOR 칸 왼쪽 남색 띠 뺌 (칸 색은 그대로) */
-html:not(.royale) #exKind[data-sel="imp"] .ex-ind::before { opacity: 0; }
+html.classic #exKind[data-sel="imp"] .ex-ind::before { opacity: 0; }
 
 /* =============================================================
    v93
    ============================================================= */
 /* 일정 추가 · 수정 창 (오리지널)
    · 칸의 투명 테두리 자리에 바탕 그라데이션이 한 번 더 깔려 MAJOR 칸 왼쪽 · 오른쪽 끝에 세로 줄처럼 보이던 것 → 테두리는 TBD 일 때만 */
-html:not(.royale) .ex-ind { border: 0; background-origin: border-box; }
-html:not(.royale) #exKind[data-sel="tbd"] .ex-ind { border: 1.5px dashed #f2a3b6; }
+html.classic .ex-ind { border: 0; background-origin: border-box; }
+html.classic #exKind[data-sel="tbd"] .ex-ind { border: 1.5px dashed #f2a3b6; }
 /*  · TBD 글자: 조금 더 짙은 회색 */
-html:not(.royale) .ex-sb[data-kind="tbd"].on { color: #5d5d69; }
-html:not(.royale) .ex-sb[data-kind="tbd"].on small { color: #85858f; }
+html.classic .ex-sb[data-kind="tbd"].on { color: #5d5d69; }
+html.classic .ex-sb[data-kind="tbd"].on small { color: #85858f; }
 
 /* TIMELINE 중요 일정 빛: 큰 빛 대신 가늘고 자잘한 빛 두 줄 (가장자리는 그대로 부드럽게) */
 .daycard .det.m-imp .impsh {
@@ -1853,46 +1853,46 @@ html:not(.royale) .ex-sb[data-kind="tbd"].on small { color: #85858f; }
    v103
    ============================================================= */
 /* TIMELINE 카드 메모 (오리지널): 글자를 더 짙게 (끝난 메모 색은 그대로) */
-html:not(.royale) .dmemo:not(.done) { color: #5a4512; }
-html:not(.royale) .daycard.today .dmemo:not(.done) { color: #8a0a33; }
+html.classic .dmemo:not(.done) { color: #5a4512; }
+html.classic .daycard.today .dmemo:not(.done) { color: #8a0a33; }
 
 /* =============================================================
    v104
    ============================================================= */
 /* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 글자를 살짝 옅게 (오늘 카드는 그대로) */
-html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #6b5520; }
+html.classic .daycard:not(.today) .dmemo:not(.done) { color: #6b5520; }
 
 /* =============================================================
    v105
    ============================================================= */
 /* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): 흰 · 라일락 대신 옅은 하늘빛으로 (지난 일은 차분한 푸른 계열) */
-html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(205, 226, 255, .82) 0%, rgba(205, 226, 255, .45) 50%, rgba(205, 226, 255, 0) 100%); }
+html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(205, 226, 255, .82) 0%, rgba(205, 226, 255, .45) 50%, rgba(205, 226, 255, 0) 100%); }
 
 /* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 글자 — 노란 황토빛 없이 살짝 옅은 회색 (오늘 카드는 그대로) */
-html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #6f6b78; }
+html.classic .daycard:not(.today) .dmemo:not(.done) { color: #6f6b78; }
 
 /* =============================================================
    v106
    ============================================================= */
 /* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): 하늘빛 대신 살짝 짙은 보라 (너무 진하지 않게 · 오른쪽으로 옅어짐) */
-html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(160, 128, 228, .45) 0%, rgba(170, 140, 232, .24) 50%, rgba(170, 140, 232, 0) 100%); }
+html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(160, 128, 228, .45) 0%, rgba(170, 140, 232, .24) 50%, rgba(170, 140, 232, 0) 100%); }
 /* TIMELINE 카드 메모 (오리지널): 내일 이후 카드의 메모 회색을 살짝 짙게 */
-html:not(.royale) .daycard:not(.today) .dmemo:not(.done) { color: #5e5a68; }
+html.classic .daycard:not(.today) .dmemo:not(.done) { color: #5e5a68; }
 
 /* =============================================================
    v107
    ============================================================= */
 /* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): v106 보라에서 정말 약간만 하늘빛 쪽으로 */
-html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(150, 136, 234, .45) 0%, rgba(160, 150, 238, .24) 50%, rgba(160, 150, 238, 0) 100%); }
+html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(150, 136, 234, .45) 0%, rgba(160, 150, 238, .24) 50%, rgba(160, 150, 238, 0) 100%); }
 
 /* =============================================================
    v108
    ============================================================= */
 /* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): v107 색을 소폭 밝게 */
-html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(176, 164, 240, .44) 0%, rgba(184, 174, 243, .23) 50%, rgba(184, 174, 243, 0) 100%); }
+html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(176, 164, 240, .44) 0%, rgba(184, 174, 243, .23) 50%, rgba(184, 174, 243, 0) 100%); }
 
 /* =============================================================
    v109
    ============================================================= */
 /* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): v108 색을 한 번 더 소폭 밝게 */
-html:not(.royale) .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(190, 180, 245, .42) 0%, rgba(196, 188, 247, .22) 50%, rgba(196, 188, 247, 0) 100%); }
+html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(190, 180, 245, .42) 0%, rgba(196, 188, 247, .22) 50%, rgba(196, 188, 247, 0) 100%); }
