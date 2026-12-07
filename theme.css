@@ -10,7 +10,7 @@
    ============================================================= */
 
 /* ---------- 테마 고르기 버튼 · 창 (두 테마 공통 · 클래식 모양이 기본) ---------- */
-.tabs .ibtn.thbtn { flex: none; margin-left: 6px; }
+.tabs .ibtn.thbtn { flex: none; margin-left: 0; margin-right: 6px; }   /* (v124) 테마 버튼이 TIMELINE 왼쪽으로 → 사이 여백은 오른쪽에 */
 .tabs .ibtn.thbtn svg { display: block; }
 .thp { display: none; position: absolute; left: 10px; right: 10px; bottom: 100%; max-width: calc(var(--maxw) - 20px); margin: 0 auto 8px; padding: 14px 14px 14px; border-radius: 22px; background: #fff;
   box-shadow: 0 -6px 30px -10px rgba(30, 20, 50, .3), 0 0 0 1px rgba(30, 20, 50, .06); pointer-events: auto; transform-origin: 50% 100%; translate: var(--shift, 0px) 0; }
@@ -1193,11 +1193,12 @@ html.royale .nowline > span::after { content: ''; position: absolute; top: 0; bo
 /* =============================================================
    v122 · v123 — 로열: 진행 시간 바 = 엘릭서 바
    · 10분마다 한 칸 (12칸 = 2시간) · 칸 나눔 선은 빈 칸에만 (엘릭서 뒤 · 바 바탕에 그림)
-   · 엘릭서는 FROM 에서 0 · 2h 에서 바 끝까지 꽉 (손잡이 가운데가 아니라 바 전체 기준)
-   · 손잡이: 엘릭서 방울 — FROM 에서 왼쪽 끝 · 2h 에서 오른쪽 끝에 딱 붙음
+   · (v124) 바 양 끝 = 손잡이 가운데 자리 (원래 테마 시계처럼 손잡이가 바 끝에 딱 걸림 — 바 모서리가 손잡이 옆으로 삐져나오지 않음)
+   · 엘릭서는 FROM 에서 0 · 2h 에서 바 끝까지 꽉 · 손잡이 가운데 = 엘릭서 끝
+   · 손잡이: 엘릭서 방울
    ============================================================= */
-html.royale .ex-slider { --cap: 28px; --capin: 5px; }   /* --capin: 방울 그림 양옆 빈 공간 (그만큼 바 밖으로 내보내 끝에 딱 붙임) */
-html.royale .sl-track { height: 18px; margin-top: -9px; border-radius: 6px; -webkit-clip-path: none; clip-path: none; overflow: hidden;
+html.royale .ex-slider { --cap: 28px; }
+html.royale .sl-track { left: calc(var(--cap) / 2); right: calc(var(--cap) / 2); height: 18px; margin-top: -9px; border-radius: 6px; -webkit-clip-path: none; clip-path: none; overflow: hidden;
   background: linear-gradient(90deg, transparent calc(100% - 2px), rgba(10, 12, 50, .9) calc(100% - 2px)) 0 0 / calc(100% / 12) 100% repeat-x, #1b1f5c;
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, .55), 0 0 0 2px var(--ol), 0 2px 0 2px rgba(8, 10, 40, .45); }
 html.royale .sl-track::after { content: none; }
@@ -1207,7 +1208,7 @@ html.royale .sl-fill { width: calc(var(--x) * 100%);
     linear-gradient(180deg, #ff8ae6 0%, #e23fd0 45%, #a71fc0 70%, #c94ae0 100%);
   box-shadow: 0 0 10px rgba(226, 63, 208, .6); }
 html.royale .ex-slider.holding .sl-track { background-color: #222770; }
-html.royale .sl-cap { left: calc(var(--x) * (100% - var(--cap) + 2 * var(--capin)) - var(--capin)); border-radius: 0; box-shadow: none;
+html.royale .sl-cap { border-radius: 0; box-shadow: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffa6ef'/%3E%3Cstop offset='.55' stop-color='%23e23fd0'/%3E%3Cstop offset='1' stop-color='%23a11cbb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5C9.5 6.2 3.5 11.6 3.5 17.4a8.5 8.5 0 0 0 17 0C20.5 11.6 14.5 6.2 12 1.5z' fill='url(%23g)' stroke='%2312143e' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cellipse cx='8.6' cy='16' rx='2' ry='3.4' fill='%23fff' opacity='.75' transform='rotate(18 8.6 16)'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 2px 0 rgba(8, 10, 40, .55)); z-index: 3; }
 html.royale .sl-cap svg { display: none; }
@@ -1215,3 +1216,11 @@ html.royale .ex-slider.from .sl-end.l, html.royale .ex-slider.max .sl-end.r { co
 html.royale .ex-slider.lock .sl-track { background: repeating-linear-gradient(135deg, #262c70 0 4px, #1e2361 4px 8px); }
 /* 잠김(2시간 넘는 길이): 원래 회색 겹 칠하기 그대로 (위 엘릭서 규칙이 덮지 않게 되돌림) */
 html.royale .ex-slider.lock .sl-fill { width: calc(var(--l1) * 100%); box-shadow: none; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .18) 0 4px, rgba(255, 255, 255, 0) 4px 8px), #b1b1bb; }
+
+/* =============================================================
+   v124
+   ============================================================= */
+/* 테마 창 이름: 예전 상자별 글자 그림자(로열 = 남색 그림자)가 원래 · 공항 테마에서 번져 보이던 것 없앰 */
+html.classic .thp .tho[data-theme] b, html.airport .thp .tho[data-theme] b { text-shadow: none; }
+/* 로열 메모 글자: 아이콘(+)보다 위로 떠 보여서 살짝 내림 */
+html.royale .memo:not(.empty) .mtext { transform: translateY(2px); }

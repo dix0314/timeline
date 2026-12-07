@@ -589,9 +589,9 @@ function renderTabs() {
   var onDay = v !== "TIMELINE", canPrev = onDay && v > tk;
   var shown = onDay ? v : tk, nextK = onDay ? addDays(v, 1) : tk;
   // [TIMELINE] ········ [요약 ‹ 날짜 ›] — 새로고침 버튼은 없앰 (동기화는 자동 + TIMELINE 화면에서 TIMELINE 을 한 번 더 누르면 바로)
-  var html = '<button class="tab tl' + (onDay ? "" : " active") + '" data-v="TIMELINE">TIMELINE</button>' +
-    // 테마 고르기: TIMELINE 바로 오른쪽 (누르면 바 위로 테마 창이 펼쳐짐)
-    '<button class="ibtn thbtn' + (state.thOpen ? " on" : "") + '" data-act="theme" title="테마" aria-label="테마 고르기">' + ICON_THEME + "</button>" +
+  // (v124) [테마] [TIMELINE] 순서 — 테마 고르기를 맨 왼쪽으로 (누르면 바 위로 테마 창이 펼쳐짐)
+  var html = '<button class="ibtn thbtn' + (state.thOpen ? " on" : "") + '" data-act="theme" title="테마" aria-label="테마 고르기">' + ICON_THEME + "</button>" +
+    '<button class="tab tl' + (onDay ? "" : " active") + '" data-v="TIMELINE">TIMELINE</button>' +
     '<div class="dnav">' +
       // 요약하기: 왼쪽 화살표 왼쪽 · TIMELINE 에서는 꺼진 상태
       '<button class="ibtn hidebtn' + (onDay && state.hideEmpty ? " on" : "") + '" data-act="hide"' + (onDay ? "" : " disabled") + ' title="' + (state.hideEmpty ? "전체보기" : "요약하기") + '">' + ICON_LIST + "</button>" +
@@ -2892,7 +2892,8 @@ function renderSlider(ed) {
 }
 var slDrag = null;
 function slVal(d, clientX) {                                   // 손가락 위치(바 기준) → 길이 (10분 단위)
-  var f = (clientX - d.box.left - 10) / (d.box.width - 20);   // 손잡이(20px) 가운데 기준
+  var cap = d.cap || (d.cap = parseFloat(getComputedStyle(d.el).getPropertyValue("--cap")) || 20);   // 손잡이 크기 (테마마다 다름: 기본 20px · 로열 · 공항 28px)
+  var f = (clientX - d.box.left - cap / 2) / (d.box.width - cap);   // 손잡이 가운데 기준
   f = Math.max(0, Math.min(1, f));
   return SL_MIN + Math.round(f * (SL_MAX - SL_MIN) / SL_STEP) * SL_STEP;
 }

@@ -1897,5 +1897,5 @@ html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(
 /* TIMELINE 오늘 카드 지난 중요 일정 줄 (오리지널): v108 색을 한 번 더 소폭 밝게 */
 html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(190, 180, 245, .42) 0%, rgba(196, 188, 247, .22) 50%, rgba(196, 188, 247, 0) 100%); }
 
-/* v122 — 날짜 버튼 요일(화 · 수 …) 글자가 동그라미 안에서 살짝 위로 치우쳐 보여서 1px 남짓 아래로 (모든 테마 공통) */
-.tabs .dbw { padding-top: 2.5px; box-sizing: border-box; }
+/* v122 · v124 — 날짜 버튼 요일(화 · 수 …) 글자가 동그라미 안에서 살짝 위로 치우쳐 보여서 아주 조금 아래로 (모든 테마 공통) */
+.tabs .dbw { padding-top: 1px; box-sizing: border-box; }   /* (v124) 2.5px 는 너무 내려가서 1px */

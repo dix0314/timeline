@@ -671,10 +671,10 @@ html.airport .kph::after, html.airport .daycard.today .kph::after {
 /* =============================================================
    v123
    ============================================================= */
-/* 진행 시간 바(활주로): 노란 불은 FROM 에서 0 · 2h 에서 끝까지 꽉 / 비행기는 양 끝에 딱 붙게 */
-html.airport .ex-slider { --capin: 3px; }   /* 비행기 그림 양옆 빈 공간 */
+/* 진행 시간 바(활주로): 노란 불은 FROM 에서 0 · 2h 에서 끝까지 꽉 · 비행기 가운데 = 불 끝 */
 html.airport .sl-fill { width: calc(var(--x) * 100%); }
-html.airport .sl-cap { left: calc(var(--x) * (100% - var(--cap) + 2 * var(--capin)) - var(--capin)); z-index: 3; }
+html.airport .sl-track { left: calc(var(--cap) / 2); right: calc(var(--cap) / 2); }   /* (v124) 바 양 끝 = 비행기 가운데 자리 → 비행기가 활주로 끝에 딱 걸림 */
+html.airport .sl-cap { z-index: 3; }
 /* 잠김(2시간 넘는 길이): 원래 회색 겹 칠하기 (활주로 불빛 규칙이 덮지 않게 되돌림) */
 html.airport .ex-slider.lock .sl-fill { width: calc(var(--l1) * 100%); filter: none; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .1) 0 4px, rgba(255, 255, 255, 0) 4px 8px), #3a3d44; }
 html.airport .ex-slider.lock .sl-f2 { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .08) 0 4px, rgba(255, 255, 255, 0) 4px 8px), #565a62; }
@@ -688,30 +688,6 @@ html.airport .nowline { height: 3px; margin-top: -1.5px; background: var(--acc);
 html.airport .nowline > span { top: 50%; transform: translateY(-50%); box-shadow: none; }
 html.airport .nowline > span::after { content: ''; position: absolute; top: 0; bottom: 0; right: -12px; width: 16px; background: inherit;
   -webkit-clip-path: polygon(0 0, 30% 0, 100% calc(50% - 1.5px), 100% calc(50% + 1.5px), 30% 100%, 0 100%); clip-path: polygon(0 0, 30% 0, 100% calc(50% - 1.5px), 100% calc(50% + 1.5px), 30% 100%, 0 100%); }
-
-/* 메모지 = 탑승권 (첨부 이미지 오른쪽 표처럼)
-   · 위에 노란 띠가 가로로 쭉 (본문 · 꼬리표 모두) · 오른쪽 꼬리표는 점선 절취선 + 위아래 반달 홈
-   · 꼬리표 아래에 아주 작은 바코드 · 끝낸 메모 = 회색 표 */
-html.airport .memo { --stub: 18px; --band: 8px; padding: calc(var(--band) + 5px) calc(var(--stub) + 6px) 5px 8px; border-radius: 5px; box-shadow: none;
-  background:
-    linear-gradient(180deg, var(--acc) 0 var(--band), transparent var(--band)),
-    repeating-linear-gradient(180deg, rgba(0, 0, 0, .32) 0 3px, transparent 3px 6px) calc(100% - var(--stub)) var(--band) / 1px calc(100% - var(--band)) no-repeat,
-    linear-gradient(180deg, #f4f0e6 0%, #e8e2d3 100%);
-  -webkit-mask: radial-gradient(circle 4.5px at calc(100% - var(--stub)) 0, transparent 4px, #000 4.5px), radial-gradient(circle 4.5px at calc(100% - var(--stub)) 100%, transparent 4px, #000 4.5px);
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle 4.5px at calc(100% - var(--stub)) 0, transparent 4px, #000 4.5px), radial-gradient(circle 4.5px at calc(100% - var(--stub)) 100%, transparent 4px, #000 4.5px);
-  mask-composite: intersect; }
-html.airport .memo::after { left: auto; right: 4px; top: auto; bottom: 9px; width: 10px; height: 7px; border-radius: 0; box-shadow: none; opacity: .75;
-  background: repeating-linear-gradient(90deg, #16171a 0 1px, transparent 1px 2px, #16171a 2px 2.6px, transparent 2.6px 3.6px, #16171a 3.6px 5px, transparent 5px 6px); }
-html.airport .pin { display: none; }
-html.airport .memo.done { box-shadow: none;
-  background:
-    linear-gradient(180deg, #44484f 0 var(--band), transparent var(--band)),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, .16) 0 3px, transparent 3px 6px) calc(100% - var(--stub)) var(--band) / 1px calc(100% - var(--band)) no-repeat,
-    linear-gradient(180deg, #2a2d33, #222429); }
-html.airport .memo.done::after { opacity: .5; background: repeating-linear-gradient(90deg, #7c818a 0 1px, transparent 1px 2px, #7c818a 2px 2.6px, transparent 2.6px 3.6px, #7c818a 3.6px 5px, transparent 5px 6px); }
-html.airport .daycard .dmemo .dm-ic { background: linear-gradient(180deg, #ffc61a 0 3px, #f2efe6 3px); border-radius: 1.5px; }
-html.airport .daycard .dmemo.done .dm-ic, html.airport .daycard.today .dmemo.done .dm-ic { background: linear-gradient(180deg, #44484f 0 3px, #2a2d33 3px); }
 
 /* 사진 전광판 효과 한 번 더 약하게 (TIMELINE 사진 · MORE KEY EVENTS · 날짜 화면 상자) — 움직임은 그대로 */
 html.airport .kph img.thumb, html.airport .evrow img.thumb, html.airport .daykey img.thumb {
@@ -732,3 +708,40 @@ html.airport .daykey .evtitle, html.airport body .daykey.pbg .evtitle, html.airp
   -webkit-mask-size: 2px 2px; mask-size: 2px 2px;
   animation: apFlick 7s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { html.airport .daykey::after, html.airport .daykey .evtitle { animation: none; } }
+
+/* =============================================================
+   v124
+   ============================================================= */
+/* 메모지 = 탑승권 (하늘색)
+   · 흰 표 + 위에 하늘색 띠 · 오른쪽 꼬리표 구분선은 옅은 점선만 (홈 없음 · 글자가 선 위로 지나가도 됨)
+   · 꼬리표 아래 아주 작은 바코드 · 끝낸 메모 = 회색 표
+   · 색은 아래 세 값만 바꾸면 됨 (--tkb 띠 · --tki 글자 · --tkl 구분선) */
+html.airport .memo { --tkb: linear-gradient(90deg, #5b7cfa, #7a95ff); --tki: #26368f; --tkl: rgba(91, 124, 250, .28); --stub: 18px; --band: 8px;
+  padding: calc(var(--band) + 5px) 8px 5px; border-radius: 6px; box-shadow: 0 8px 14px -10px rgba(0, 0, 0, .9); -webkit-mask: none; mask: none;
+  background:
+    var(--tkb) 0 0 / 100% var(--band) no-repeat,
+    repeating-linear-gradient(180deg, var(--tkl) 0 3px, transparent 3px 6px) calc(100% - var(--stub)) calc(var(--band) + 4px) / 1px calc(100% - var(--band) - 8px) no-repeat,
+    linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); }
+html.airport .memo .mtext { color: var(--tki); }
+html.airport .memo.empty .mtext { color: #9aa8e6; }
+html.airport .memo::after { left: auto; right: 4px; top: auto; bottom: 7px; width: 10px; height: 6px; border-radius: 0; box-shadow: none; opacity: .55;
+  background: repeating-linear-gradient(90deg, var(--tki) 0 1px, transparent 1px 2px, var(--tki) 2px 2.6px, transparent 2.6px 3.6px, var(--tki) 3.6px 5px, transparent 5px 6px); }
+html.airport .pin { display: none; }
+html.airport .memo.done { --tkb: linear-gradient(90deg, #44484f, #44484f); --tki: #7c818a; --tkl: rgba(255, 255, 255, .12); box-shadow: none;
+  background:
+    var(--tkb) 0 0 / 100% var(--band) no-repeat,
+    repeating-linear-gradient(180deg, var(--tkl) 0 3px, transparent 3px 6px) calc(100% - var(--stub)) calc(var(--band) + 4px) / 1px calc(100% - var(--band) - 8px) no-repeat,
+    linear-gradient(180deg, #2a2d33, #222429); }
+html.airport .memo.done .mtext { color: var(--tki); }
+html.airport .memo.done::after { opacity: .4; }
+html.airport .daycard .dmemo .dm-ic { background: linear-gradient(180deg, #5b7cfa 0 3px, #ffffff 3px); border-radius: 1.5px; }
+html.airport .daycard .dmemo.done .dm-ic, html.airport .daycard.today .dmemo.done .dm-ic { background: linear-gradient(180deg, #44484f 0 3px, #2a2d33 3px); }
+
+/* 날짜 화면 핵심 일정 상자 무늬 정리: 플립 칸 하나(14 × 18.5px)를 한 장의 무늬로 → 가로 · 세로 줄이 딱 맞고,
+   상자 높이(74px)에 칸 4줄이 꼭 맞게 · 좌우 끝 칸은 가운데 기준으로 똑같이 잘림 */
+html.airport .daykey, html.airport body .daykey.ptint, html.airport body .daykey.pbg {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--acc) 16%, transparent) 0%, color-mix(in srgb, var(--acc) 0%, transparent) 55%),
+    linear-gradient(90deg, transparent 0 12px, #060708 12px 14px) 50% 0 / 14px 18.5px,
+    linear-gradient(180deg, #1b1d22 0 8px, #0b0c0e 8px 9px, #15171b 9px 16.5px, #060708 16.5px 18.5px) 50% 0 / 14px 18.5px,
+    #121418; }
