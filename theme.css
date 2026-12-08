@@ -1177,18 +1177,15 @@ html.airport .thp .tho.on, html.airport .thp .tho[data-theme].on { background: #
 html.airport .thp .tho .tck, html.airport .thp .tho[data-theme] .tck { border-radius: 50%; background: #ffc61a; color: #0a0b0d; box-shadow: 0 0 0 2px #17191d; }
 
 /* =============================================================
-   v122 · v123 — 로열: 지금 시각 선
-   · 선 3px · 시각 알약은 선 한가운데
-   · 알약 오른쪽 끝이 선 굵기까지 가늘어지며 이어짐 (::after 꼬리 — 알약과 같은 색)
-   · 테두리 · 빛은 알약 · 꼬리 · 선을 합친 모양에 한 번만 (filter) → 따로 노는 이음매 없이 한 몸
+   v122 · v125 — 로열: 지금 시각 선
+   · 선 3px · 시각 알약은 선 한가운데 (뾰족한 꼬리는 없앰 — 로열 다른 버튼들처럼 둥근 알약 그대로)
+   · 남색 테두리(2px) · 아래 입체 그림자를 알약 + 선 합친 모양에 한 번만 (filter) → 로열 버튼과 같은 질감, 이음매 없이 한 몸
    ============================================================= */
 html.royale .nowline { --nlc: #ff4f86; height: 3px; margin-top: -1.5px; background: var(--nlc); box-shadow: none;
-  filter: drop-shadow(1.5px 0 0 var(--ol)) drop-shadow(-1.5px 0 0 var(--ol)) drop-shadow(0 1.5px 0 var(--ol)) drop-shadow(0 -1.5px 0 var(--ol)) drop-shadow(0 0 6px rgba(255, 79, 134, .55)); }
-html.royale body.theme-lv .nowline { --nlc: #8b6cff;
-  filter: drop-shadow(1.5px 0 0 var(--ol)) drop-shadow(-1.5px 0 0 var(--ol)) drop-shadow(0 1.5px 0 var(--ol)) drop-shadow(0 -1.5px 0 var(--ol)) drop-shadow(0 0 6px rgba(139, 108, 255, .55)); }
-html.royale .nowline > span { top: 50%; transform: translateY(-50%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .4); }
-html.royale .nowline > span::after { content: ''; position: absolute; top: 0; bottom: 0; right: -12px; width: 16px; height: auto; margin: 0; background: inherit; box-shadow: inherit;
-  -webkit-clip-path: polygon(0 0, 30% 0, 100% calc(50% - 1.5px), 100% calc(50% + 1.5px), 30% 100%, 0 100%); clip-path: polygon(0 0, 30% 0, 100% calc(50% - 1.5px), 100% calc(50% + 1.5px), 30% 100%, 0 100%); }
+  filter: drop-shadow(2px 0 0 var(--ol)) drop-shadow(-2px 0 0 var(--ol)) drop-shadow(0 2px 0 var(--ol)) drop-shadow(0 -2px 0 var(--ol)) drop-shadow(0 3px 0 rgba(8, 10, 40, .45)); }
+html.royale body.theme-lv .nowline { --nlc: #8b6cff; }
+html.royale .nowline > span { top: 50%; transform: translateY(-50%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(120, 0, 40, .25); }
+html.royale .nowline > span::after { content: none; }
 
 /* =============================================================
    v122 · v123 — 로열: 진행 시간 바 = 엘릭서 바
@@ -1222,5 +1219,5 @@ html.royale .ex-slider.lock .sl-fill { width: calc(var(--l1) * 100%); box-shadow
    ============================================================= */
 /* 테마 창 이름: 예전 상자별 글자 그림자(로열 = 남색 그림자)가 원래 · 공항 테마에서 번져 보이던 것 없앰 */
 html.classic .thp .tho[data-theme] b, html.airport .thp .tho[data-theme] b { text-shadow: none; }
-/* 로열 메모 글자: 아이콘(+)보다 위로 떠 보여서 살짝 내림 */
-html.royale .memo:not(.empty) .mtext { transform: translateY(2px); }
+/* (v125) 로열 메모 글자 내림은 style.css 의 모든 테마 공통 규칙으로 옮김 */
+

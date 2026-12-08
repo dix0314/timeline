@@ -1899,3 +1899,16 @@ html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(
 
 /* v122 · v124 — 날짜 버튼 요일(화 · 수 …) 글자가 동그라미 안에서 살짝 위로 치우쳐 보여서 아주 조금 아래로 (모든 테마 공통) */
 .tabs .dbw { padding-top: 1px; box-sizing: border-box; }   /* (v124) 2.5px 는 너무 내려가서 1px */
+
+/* =============================================================
+   v125 (모든 테마 공통)
+   ============================================================= */
+/* 진행 시간 FROM · 2h: 글자 폭만큼만 차지 → FROM 은 위 "진행 시간" 글자와 같은 왼쪽 줄, 2h 는 위 "2시간" 값과 같은 오른쪽 줄에 딱 맞춤
+   · 글자와 바(손잡이 끝) 사이는 양쪽 모두 10px 로 같게 */
+.ex-slider { padding: 0; }
+.sl-end, .sl-end.r { width: auto; padding-left: 0; }
+.sl-end.r { justify-content: flex-end; }
+/* 날짜 화면 메모 글자: 위쪽 핀(원래 · 로열) · 띠(공항) 때문에 눈에 보이는 빈 칸 가운데보다 위로 떠 보여서 아래로 */
+.memo .mtext { translate: 0 3px; }
+/* TIMELINE 버튼이 날짜 쪽 묶음 안으로 들어가서: 요약 버튼과 살짝 더 띄움 */
+.dnav .tab.tl { margin-right: 2px; }
