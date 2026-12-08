@@ -786,3 +786,12 @@ html.airport .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after { content: 'N
 @media (prefers-reduced-motion: reduce) { html.airport .daycard .det.nxt .dt::after { animation: none; } }
 /* v133 — 날짜 화면 스크롤 요약의 메모 칩: 글자 아주 살짝(1px) 아래로 */
 html.airport .mini.mm { padding-top: 4px; }
+
+/* v138 — 오늘 화면: 지난 시간 / 남은 시간을 훨씬 확실히 나눔
+   · 남은 시간: 바탕을 한 톤 밝게 (전광판이 켜진 영역) · 시각 글자 또렷하게
+   · 지난 시간: 거의 검정 + 굵은 사선 (닫힌 영역) · 시각 글자 · 지난 일정 더 흐리게 */
+html.airport .grid:has(.row.past) .row:not(.past) { background-color: #16181d; }
+html.airport .grid:has(.row.past) .row:not(.past) .gut { color: #a9adb6; }
+html.airport .row.past { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .055) 0 2px, transparent 2px 9px), #030304; }
+html.airport .row.past .gut { color: #2a2d33; }
+html.airport .ev.past .evcard, html.airport .ev.past.m-imp .evcard { opacity: .38; }
