@@ -22,11 +22,12 @@ html.airport {
   --adim: #44484f;
   --ared: #ff4b3e;
   --agreen: #3ee08f;
+  --alv: #4fd8ff;                   /* (v130) 특별한 날(연두·보라 날) = 하늘색 — 초록은 DEP · NEXT 와 겹쳐서 */
   --aorange: #ff8a1f;
   --hot: var(--acc); --pink: #c99a10; --soft: #1a1c21; --rose: var(--acc); --navy: var(--awhite);
   --orange: var(--aorange); --dotline: rgba(255, 198, 26, .45); --tlline: rgba(255, 198, 26, .7);
   --ink: var(--awhite); --sub: var(--agrey); --line: var(--aline); --grey: var(--atile);
-  --lvgrad: linear-gradient(120deg, #7dffb8 0%, #3ee08f 45%, #1fb6a6 100%);
+  --lvgrad: linear-gradient(120deg, #b5f2ff 0%, #4fd8ff 45%, #9b8cff 100%);
   color-scheme: only dark;
   /* 바탕: 아주 옅은 LED 점 무늬 (8px 칸) */
   --rtile: 8px;
@@ -37,7 +38,7 @@ html.airport body { color: var(--ink); background: transparent; }
 html.airport ::selection { background: rgba(255, 198, 26, .4); }
 html.airport .loading { color: var(--acc); }
 /* 연두·보라 날: 노랑 → 초록 (날짜 화면 · 그날 창) */
-html.airport body.theme-lv main, html.airport body.theme-lv .sheetbg, html.airport body.theme-lv .popbg { --acc: var(--agreen); --hot: var(--agreen); --tlline: rgba(62, 224, 143, .7); --dotline: rgba(62, 224, 143, .45); }
+html.airport body.theme-lv main, html.airport body.theme-lv .sheetbg, html.airport body.theme-lv .popbg { --acc: var(--alv); --hot: var(--alv); --tlline: rgba(79, 216, 255, .7); --dotline: rgba(79, 216, 255, .45); }
 
 /* 플립 칸 무늬: 위 반쪽 · 아래 반쪽 색이 살짝 다르고 가운데 검은 틈 */
 html.airport { --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px)); }
@@ -56,14 +57,14 @@ html.airport body.theme-plain .tabs .tab.dbtn.active, html.airport body.theme-re
   background: var(--flipy);
   box-shadow: 0 0 0 1px #ffc61a, 0 0 14px -2px rgba(255, 198, 26, .45); }
 html.airport body.theme-red .tabs .tab.dbtn.active { color: #fff; background: linear-gradient(180deg, #ff5a4e 0 50%, #f03e31 50%); box-shadow: 0 0 0 1px #ff4b3e, 0 0 14px -2px rgba(255, 75, 62, .45); }
-html.airport body.theme-lv .tabs .tab.dbtn.active { background: linear-gradient(180deg, #5cf0a5 0 50%, #36d585 50%); box-shadow: 0 0 0 1px var(--agreen), 0 0 14px -2px rgba(62, 224, 143, .45); }
+html.airport body.theme-lv .tabs .tab.dbtn.active { background: linear-gradient(180deg, #86e6ff 0 50%, #4fd8ff 50%); box-shadow: 0 0 0 1px var(--alv), 0 0 14px -2px rgba(79, 216, 255, .45); }
 html.airport .tabs .dbw { background: rgba(255, 255, 255, .08); color: var(--awhite); text-shadow: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); border-radius: 4px; }
 html.airport .tabs .tab.dbtn.active .dbw { background: var(--acc-ink); color: #ffc61a; box-shadow: none; }
 html.airport body.theme-red .tabs .tab.dbtn.active .dbw { color: #ff6a5e; }
-html.airport body.theme-lv .tabs .tab.dbtn.active .dbw { color: var(--agreen); -webkit-text-fill-color: var(--agreen); }
+html.airport body.theme-lv .tabs .tab.dbtn.active .dbw { color: var(--alv); -webkit-text-fill-color: var(--alv); }
 html.airport .tabs .arrow:not(:disabled):active, html.airport .tabs .ibtn:not(:disabled):active, html.airport .tabs .tab:active { transform: scaleY(.92); }
 html.airport .tabs .arrow.a-red { color: var(--ared); }
-html.airport .tabs .arrow.a-lv { color: var(--agreen); }
+html.airport .tabs .arrow.a-lv { color: var(--alv); }
 html.airport .tabs .arrow:disabled, html.airport .tabs .ibtn:disabled { opacity: .3; }
 html.airport .tabs::after { top: 0; background: linear-gradient(90deg, transparent, rgba(255, 198, 26, .7), transparent) 0 0 / 40% 100% no-repeat; }
 
@@ -101,12 +102,12 @@ html.airport .cday.sel .cdots i { background: var(--acc-ink); }
 html.airport .hl { background: rgba(255, 198, 26, .35); }
 html.airport .cday.sel .hl, html.airport .cday.today.sel .hl { background: rgba(0, 0, 0, .13); }
 html.airport .cday.sel .cmemo { background: var(--acc-ink); }
-html.airport .cday.lv .cmon { color: var(--agreen); }
-html.airport .cday .lvt { background: linear-gradient(135deg, #7dffb8 10%, #3ee08f 78%); -webkit-background-clip: text; background-clip: text; }
-html.airport .cday.lv.sel { background: var(--agreen); box-shadow: 0 0 12px -2px rgba(62, 224, 143, .5); }
+html.airport .cday.lv .cmon { color: var(--alv); }
+html.airport .cday .lvt { background: linear-gradient(135deg, #b5f2ff 10%, #9b8cff 85%); -webkit-background-clip: text; background-clip: text; }
+html.airport .cday.lv.sel { background: var(--alv); box-shadow: 0 0 12px -2px rgba(79, 216, 255, .5); }
 html.airport .cday.lv.sel .cnum, html.airport .cday.lv.sel .cmon { color: var(--acc-ink); -webkit-text-stroke: 0; text-shadow: none; }
-html.airport .cday.lv .hl { background: rgba(62, 224, 143, .35); }
-html.airport .cday.lv.today .cdots i { background: var(--agreen); }
+html.airport .cday.lv .hl { background: rgba(79, 216, 255, .35); }
+html.airport .cday.lv.today .cdots i { background: var(--alv); }
 html.airport .cday.lv.sel .cdots i { background: var(--acc-ink); }
 html.airport .cmini { color: #b9bcc2; -webkit-text-stroke: 0; }
 html.airport .cmini i { background: var(--agrey); }
@@ -139,7 +140,7 @@ html.airport .sec { color: var(--acc); text-shadow: none; }
 html.airport .sec::before { content: '▸ '; }
 html.airport .hero-pill { background: var(--flip); color: var(--acc); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--aline2); }
 html.airport .hero-pill.hot { background: var(--acc); color: var(--acc-ink); text-shadow: none; box-shadow: 0 0 12px -2px rgba(255, 198, 26, .55); }
-html.airport body.theme-lv .hero-pill.hot { background: var(--agreen); }
+html.airport body.theme-lv .hero-pill.hot { background: var(--alv); }
 /* 날짜 화면 위 날짜 · 고정 영역 */
 html.airport .hero.hero-day { background: var(--rbgimg), var(--abg); background-size: var(--rtile) var(--rtile), auto;
   background-position: var(--bgx, 0px) var(--bgy, 0px), 0 0; }
@@ -302,7 +303,7 @@ html.airport .wpill { background: var(--flip); color: var(--awhite); border-radi
 html.airport .wpill.w-today { background: var(--acc); color: var(--acc-ink); box-shadow: 0 0 10px -2px rgba(255, 198, 26, .6); }
 html.airport .wpill.w-tmr { color: var(--acc); }
 html.airport .wpill.w-red { color: #fff; background: var(--ared); box-shadow: none; }
-html.airport .wpill.w-lv { color: var(--acc-ink); background: var(--agreen); box-shadow: none; }
+html.airport .wpill.w-lv { color: var(--acc-ink); background: var(--alv); box-shadow: none; }
 html.airport .dets { border-top-color: rgba(255, 255, 255, .07); border-top-style: dashed; }
 html.airport .daycard.today .dets { border-top-color: rgba(255, 198, 26, .3); }
 html.airport .dets .none, html.airport .none { color: var(--adim); }
@@ -466,8 +467,8 @@ html.airport .ex-end .pk-l .ed2 { color: var(--adim); }
 html.airport .ex-end .ev2 { color: var(--aorange); }
 html.airport .ex-end .ev2.none { color: var(--adim); }
 html.airport .ex-end:not(.off):active { background: #1a1c21; }
-html.airport body.theme-lv .ex-pair.end .pk-f.on { box-shadow: inset 0 0 0 1.5px var(--agreen); }
-html.airport body.theme-lv .ex-pair.end .pk-f.on .pk-l, html.airport body.theme-lv .ex-end .ev2 { color: var(--agreen); }
+html.airport body.theme-lv .ex-pair.end .pk-f.on { box-shadow: inset 0 0 0 1.5px var(--alv); }
+html.airport body.theme-lv .ex-pair.end .pk-f.on .pk-l, html.airport body.theme-lv .ex-end .ev2 { color: var(--alv); }
 /* 진행 시간 바 */
 html.airport .sl-end { color: var(--agrey); }
 html.airport .sl-track { background: #0a0b0d; box-shadow: inset 0 0 0 1px var(--aline2); }
@@ -486,7 +487,7 @@ html.airport .b-trash.hot { color: #fff; }
 /* ---------- 날짜 · 시간 고르는 창 ---------- */
 html.airport .popbg { background: rgba(0, 0, 0, .65); --pa: #ffc61a; --pa-soft: #1a1c21; --pa-head: #121418; --pa-dim: rgba(255, 198, 26, .6); --pa-sh: rgba(255, 198, 26, .45); }
 html.airport .popbg[data-w="e"] { --pa: #ff8a1f; --pa-soft: #1a1c21; --pa-head: #121418; --pa-dim: rgba(255, 138, 31, .6); --pa-sh: rgba(255, 138, 31, .45); }
-html.airport body.theme-lv .popbg { --pa: #3ee08f; --pa-dim: rgba(62, 224, 143, .6); --pa-sh: rgba(62, 224, 143, .45); }
+html.airport body.theme-lv .popbg { --pa: #4fd8ff; --pa-dim: rgba(79, 216, 255, .6); --pa-sh: rgba(79, 216, 255, .45); }
 html.airport .pop { background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 24px 48px -16px rgba(0, 0, 0, .9); }
 html.airport .pop-t { color: var(--awhite); -webkit-text-stroke: 0; text-shadow: none; }
 html.airport .pop-tag { color: var(--acc-ink); background: var(--pa); text-shadow: none; border-radius: 3px; box-shadow: none; }
@@ -622,7 +623,7 @@ html.airport .ex-slider.holding .sl-track { background-color: #24262c; }
 html.airport .sl-cap { border-radius: 0; background: transparent; box-shadow: none; color: var(--acc);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%23ffc61a' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 0 4px rgba(255, 198, 26, .55)); }
-html.airport body.theme-lv .sl-cap { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%233ee08f' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: drop-shadow(0 0 4px rgba(62, 224, 143, .55)); }
+html.airport body.theme-lv .sl-cap { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%234fd8ff' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: drop-shadow(0 0 4px rgba(79, 216, 255, .55)); }
 html.airport .sl-cap svg { display: none; }
 html.airport .ex-slider.from .sl-end.l, html.airport .ex-slider.max .sl-end.r { color: var(--acc); }
 /* 잠김(2시간 넘는 길이): 활주로 무늬 없이 빗금 그대로 */

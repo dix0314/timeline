@@ -1919,3 +1919,5 @@ html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(
 
 /* v129 — 날짜 화면 위에 붙는 작은 알약(요일 · 핵심 일정 · 메모): 글자를 1.5px 아래로 (v127 · v128 에서 위로 올린 것은 되돌림) */
 .mini { padding-top: 3px; padding-bottom: 0; }
+/* (v130) 핵심 일정 알약 앞 점은 원래 자리 그대로 (글자만 내려감) */
+.mini.mk i { translate: 0 -1.5px; }

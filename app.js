@@ -1754,10 +1754,11 @@ var HD_COL_R = { mag: ["#ffe9a8", "#ffffff", "#ffd23f"], red: ["#ffd0d6", "#ff7a
 // =============================================================
 var THEME_PAL = {
   classic: { year: YEAR_COL, mlPast: "#dcdce2", hd: HD_COL },
-  royale: { year: YEAR_COL_R, mlPast: "#4a5199", hd: HD_COL_R },
+  // (v130) 로열 · 특별한 날(lv): 전설 카드 무지갯빛 (금 → 분홍 + 하늘색 점)
+  royale: { year: YEAR_COL_R, mlPast: "#4a5199", hd: { mag: HD_COL_R.mag, red: HD_COL_R.red, lv: ["#ffd36b", "#ff8ad8", "#7ef0ff", .5] } },
   // 공항: 노란 안내판 글씨 · 빨간 날은 경고등 빨강 · 특별한 날은 초록 "ON TIME" 색 / 가운데 점은 흰색
   airport: { year: ["#ffc61a", "#ff8a1f", "#4fd1ff"], mlPast: "#3a3d44", lenEn: true,   // lenEn: 일정 카드 길이를 영어로 (1H 30M)
-    hd: { mag: ["#ffe27a", "#ffc61a", "#ffffff"], red: ["#ffb0a8", "#ff4b3e", "#ffffff"], lv: ["#b6ffd6", "#3ee08f", "#ffffff", .5] } }
+    hd: { mag: ["#ffe27a", "#ffc61a", "#ffffff"], red: ["#ffb0a8", "#ff4b3e", "#ffffff"], lv: ["#c8f4ff", "#4fd8ff", "#ffffff", .5] } }   // (v130) 특별한 날: 하늘색 (일등석 · 새벽 하늘)
 };
 function pal() { return THEME_PAL[themeNow()] || THEME_PAL.classic; }
 var hdSeq = 0;                              // 그라데이션 · 그림자 이름이 화면 안에서 겹치지 않게
