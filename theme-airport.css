@@ -549,6 +549,9 @@ html.airport .daycard .dets .det.m-imp::after, html.airport .daycard .dets .det.
    ============================================================= */
 html.airport { --abg: #0a0b0d; --apanel: #121418; --atile: #1a1c21; --atile2: #15171b; --aline: #26292f; --aline2: #33363d; --acc-ink: #0a0b0d; --awhite: #eeece6; --agrey: #7c818a; --adim: #44484f; --ared: #ff4b3e; --agreen: #3ee08f; --alv: #4fd8ff; --aorange: #ff8a1f; --pink: #c99a10; --soft: #1a1c21; --rose: var(--acc); --navy: var(--awhite); --orange: var(--aorange); --ink: var(--awhite); --sub: var(--agrey); --line: var(--aline); --grey: var(--atile); --lvgrad: linear-gradient(120deg, #b5f2ff 0%, #4fd8ff 45%, #9b8cff 100%); --rtile: 8px; --rbgimg: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .035) 0 1px, transparent 1.3px); --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px)); --flipy: linear-gradient(180deg, #ffd23f 0 50%, #ffc61a 50%); --font-board: 'JetBrains Mono', 'Exo 2', monospace; }
 html.airport .dt, html.airport .gut, html.airport .elab, html.airport .evbody .tm, html.airport .nowline > span { font-family: var(--font-board); }   /* (v121) .tm 은 일정 카드 안만 — 수정 창 시작 시간(.pk-v.tm)은 원래 글꼴 */
+/* (v139) 고정폭 글꼴은 글자 · 빈칸이 모두 넓어 "10:30 PM" 같은 긴 시각이 시간 칸(--gut)을 넘쳐 카드 왼쪽 노란 띠에 걸림
+   → 빈칸 · 자간만 살짝 좁힘 (글자 크기 · 오른쪽 끝 위치는 그대로, 빈 칸 시간 글자 .gut 도 같이 맞춤) */
+html.airport .gut, html.airport .elab { letter-spacing: -.3px; word-spacing: -3px; }
 
 /* =============================================================
    v121
