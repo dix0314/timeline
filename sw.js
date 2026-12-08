@@ -9,8 +9,11 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const SHELL = "timeline-shell-v" + V;
 const FONTS = "timeline-fonts-v1";
-const FILES = ["./", "index.html", "style.css?v=" + V, "theme.css?v=" + V, "theme-airport.css?v=" + V, "app.js?v=" + V, "manifest.json",
-  "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
+// (v137) 꼭 있어야 하는 파일 / 없어도 되는 파일(아이콘 등: 하나 받다 실패해도 설치가 통째로 취소되지 않게)
+const CORE = ["style.css?v=" + V, "theme.css?v=" + V, "theme-airport.css?v=" + V, "app.js?v=" + V];
+const OPTIONAL = ["manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
+const PAGES = ["./", "index.html"];
+const ASSET_RE = /[\w-]+\.(?:css|js)\?v=[\w.]+/g;
 // 저장소에 올린 세방고딕: 설치할 때 글꼴 저장소에 미리 넣어 둠 (처음부터 인터넷 없이도 글꼴이 보이게) — 이미 있으면 다시 받지 않음
 const LOCAL_FONTS = ["SebangGothic2-Regular.woff2", "SebangGothic2-Bold.woff2"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
@@ -18,10 +21,29 @@ const LOCAL_FONT_RE = /\.(woff2?|ttf|otf)$/i;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(Promise.all([
-    caches.open(SHELL).then((c) => c.addAll(FILES)),
+    caches.open(SHELL).then((c) =>
+      c.addAll(CORE.map((u) => new Request(u, { cache: "reload" })))                     // 브라우저 HTTP 캐시 말고 서버에서 새로
+        .then(() => Promise.all(PAGES.map((u) => cachePage(c, u, u))))
+        .then(() => Promise.all(OPTIONAL.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))),
     caches.open(FONTS).then((c) => Promise.all(LOCAL_FONTS.map((f) => c.match(f).then((hit) => hit || c.add(f).catch(() => {})))))
   ]).then(() => self.skipWaiting()));
 });
+
+// (v137) 화면(index.html) 저장: 그 화면이 쓰는 ?v= 파일(CSS · JS)을 먼저 전부 받아 둔 뒤에만 화면을 바꿔 저장
+//  → 새 버전을 올린 직후 앱을 한 번 열고 바로 오프라인(비행기 · 지하철)이 돼도, 새 화면 + 옛 파일 조합으로 멈추지 않음
+//  · 파일 하나라도 못 받으면 화면도 옛것 그대로 둠 (옛 화면 + 옛 파일은 그대로 짝이 맞음)
+function cachePage(c, url, key) {
+  return fetch(url, { cache: "no-cache" }).then((res) => {
+    if (!res.ok) throw new Error("page " + res.status);
+    return res.clone().text().then((html) => {
+      const assets = [...new Set(html.match(ASSET_RE) || [])];
+      return Promise.all(assets.map((a) => c.match(a).then((hit) => hit || fetch(a, { cache: "reload" }).then((r) => {
+        if (!r.ok) throw new Error("asset " + r.status);
+        return c.put(a, r);
+      })))).then(() => c.put(key, res.clone())).then(() => res);
+    });
+  });
+}
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -50,12 +72,15 @@ self.addEventListener("fetch", (e) => {
   // 앱 파일: 저장본을 바로 주고, 뒤에서 새로 받아 저장 (인터넷이 없어도 열림)
   //  · 페이지 주소(./?...)는 뒤의 ?... 를 무시하고 찾음
   //  · style.css?v= · app.js?v= 는 숫자까지 맞아야 함 → 새 index.html 이 옛 app.js 와 섞이지 않음
+  //  · 화면(페이지)은 cachePage 로: 새 화면이 쓰는 파일을 다 받아 둔 다음에만 저장본을 바꿈
   if (url.origin === location.origin) {
-    const nav = req.mode === "navigate";
+    const nav = req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
     e.respondWith(
       caches.open(SHELL).then((c) => c.match(req, { ignoreSearch: nav }).then((hit) => {
-        const fresh = fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
-        if (hit) { e.waitUntil(fresh); return hit; }
+        const fresh = nav
+          ? cachePage(c, req.url, req).catch(() => hit || fetch(req))
+          : fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
+        if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
         return fresh;
       }))
     );

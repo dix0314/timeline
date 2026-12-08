@@ -9,29 +9,9 @@
    · 이 파일을 고치면 index.html 의 theme-airport.css?v= 숫자도 같이 올려 주세요
    ============================================================= */
 html.airport {
-  --abg: #0a0b0d;                   /* 바탕 */
-  --apanel: #121418;                /* 카드 · 창 */
-  --atile: #1a1c21;                 /* 플립 칸 (위 반쪽) */
-  --atile2: #15171b;                /* 플립 칸 (아래 반쪽) */
-  --aline: #26292f;                 /* 테두리 */
-  --aline2: #33363d;
-  --acc: #ffc61a;                   /* 안내판 노랑 (연두·보라 날 = 초록) */
-  --acc-ink: #0a0b0d;               /* 노랑 위 글자 */
-  --awhite: #eeece6;
-  --agrey: #7c818a;
-  --adim: #44484f;
-  --ared: #ff4b3e;
-  --agreen: #3ee08f;
-  --alv: #4fd8ff;                   /* (v130) 특별한 날(연두·보라 날) = 하늘색 — 초록은 DEP · NEXT 와 겹쳐서 */
-  --aorange: #ff8a1f;
-  --hot: var(--acc); --pink: #c99a10; --soft: #1a1c21; --rose: var(--acc); --navy: var(--awhite);
-  --orange: var(--aorange); --dotline: rgba(255, 198, 26, .45); --tlline: rgba(255, 198, 26, .7);
-  --ink: var(--awhite); --sub: var(--agrey); --line: var(--aline); --grey: var(--atile);
-  --lvgrad: linear-gradient(120deg, #b5f2ff 0%, #4fd8ff 45%, #9b8cff 100%);
+  --acc: #ffc61a;
+  --hot: var(--acc); --dotline: rgba(255, 198, 26, .45); --tlline: rgba(255, 198, 26, .7);
   color-scheme: only dark;
-  /* 바탕: 아주 옅은 LED 점 무늬 (8px 칸) */
-  --rtile: 8px;
-  --rbgimg: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .035) 0 1px, transparent 1.3px);
   background: var(--rbgimg), var(--abg); background-size: var(--rtile) var(--rtile), auto;
 }
 html.airport body { color: var(--ink); background: transparent; }
@@ -39,11 +19,6 @@ html.airport ::selection { background: rgba(255, 198, 26, .4); }
 html.airport .loading { color: var(--acc); }
 /* 연두·보라 날: 노랑 → 초록 (날짜 화면 · 그날 창) */
 html.airport body.theme-lv main, html.airport body.theme-lv .sheetbg, html.airport body.theme-lv .popbg { --acc: var(--alv); --hot: var(--alv); --tlline: rgba(79, 216, 255, .7); --dotline: rgba(79, 216, 255, .45); }
-
-/* 플립 칸 무늬: 위 반쪽 · 아래 반쪽 색이 살짝 다르고 가운데 검은 틈 */
-html.airport { --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px)); }
-/* 노란 칸: 위 · 아래 반쪽 색만 살짝 다르게 (틈 선은 글자 위로 지나가 취소선처럼 보여서 뺌) */
-html.airport { --flipy: linear-gradient(180deg, #ffd23f 0 50%, #ffc61a 50%); }
 
 /* ---------- 아래 메뉴 바: 검정 판 + 플립 칸 버튼 · 고른 것은 노랑 ---------- */
 html.airport .tabs { background: #0d0e11; -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -148,27 +123,22 @@ html.airport .pinned { background: transparent; }
 html.airport .hero.hero-day::after { background: linear-gradient(rgba(10, 11, 13, .96), rgba(10, 11, 13, .6) 45%, rgba(10, 11, 13, 0)); }
 html.airport .mini.more { background: #1a1c21; color: var(--acc); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--aline2); }
 html.airport .mini.mk { background: var(--acc); color: var(--acc-ink); text-shadow: none; border-radius: 3px; }
-html.airport .mini.mm { border-radius: 3px; }
 
 /* ---------- 메모지: 수하물 태그 (상아색 종이 + 검은 글씨 · 위에 구멍) ---------- */
-html.airport .memo { background: linear-gradient(180deg, #f2efe6 0%, #e6e1d3 100%); border-radius: 4px;
-  box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .8); }
-html.airport .memo::after { left: auto; right: 0; top: 0; bottom: auto; width: 100%; height: 6px; border-radius: 4px 4px 0 0;
-  background: repeating-linear-gradient(90deg, #ffc61a 0 10px, #0a0b0d 10px 20px); box-shadow: none; }
+
 html.airport .pin { top: 11px; left: 10px; margin-left: 0; width: 8px; height: 8px; background: var(--abg); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6), 0 0 0 2px #cfc9b8; }
 html.airport .mtext { color: #16171a; }
-html.airport .memo.done { background: linear-gradient(180deg, #2a2d33, #222429); box-shadow: inset 0 0 0 1px var(--aline2); }
+
 html.airport .memo.done::after { background: repeating-linear-gradient(90deg, #4a4d54 0 10px, #2a2d33 10px 20px); }
 html.airport .memo.done .pin { box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6), 0 0 0 2px #3a3d44; }
-html.airport .memo.done .mtext { color: var(--agrey); }
-html.airport .memo.empty .mtext { color: #8a8574; }
+
 html.airport .memo .msv { color: #a07500; }
 
 /* ---------- 시간표 ---------- */
 html.airport .grid { border-bottom-color: var(--aline); }
 html.airport .row { border-top-color: rgba(255, 255, 255, .045); }
 html.airport .row.hour { border-top-color: rgba(255, 255, 255, .1); }
-html.airport .row.past { background: rgba(0, 0, 0, .45); }
+
 html.airport .gut { color: var(--agrey); }
 html.airport .thumb.fail { color: var(--agrey); }
 
@@ -249,38 +219,31 @@ html.airport .ev.past.m-imp .evstar { filter: none; }
 html.airport .ev.past .evbody .evstar.inl { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%2344484f' stroke='%2344484f' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: none; }
 
 /* 지금 시각 선: 노란 선 + 플립 칸 시계 */
-html.airport .nowline { background: var(--acc); box-shadow: 0 0 8px rgba(255, 198, 26, .6); }
-html.airport .nowline > span { background: var(--acc); color: var(--acc-ink); text-shadow: none; border-radius: 3px;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .18) 0 50%, transparent 50%);
-  box-shadow: 0 0 0 1.5px var(--abg), 0 0 14px rgba(255, 198, 26, .55); }
+
+html.airport .nowline > span { background: var(--acc); color: var(--acc-ink); text-shadow: none;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .18) 0 50%, transparent 50%); }
 
 /* FROM = 출발(초록) · UNTIL = 마감(주황) 줄 */
-html.airport .ev.fromln { --fl: var(--agreen); --fll: rgba(62, 224, 143, .75); --flt: #9af5c6; }
+html.airport .ev.fromln { --fl: var(--agreen); --fll: rgba(62, 224, 143, .75); }
 html.airport .ev.fromln.live { --fl: var(--agreen); --fll: #7dffb8; }
-html.airport .ev.fromln.past { --fl: #2a2d33; --fll: #2a2d33; --flt: var(--adim); }
-html.airport .fl-dot { box-shadow: 0 0 0 2.5px var(--abg); }
-html.airport .fl-tag { background: var(--fl); border-radius: 2px; }
-html.airport .fl-tag b, html.airport .ul-tag b { color: var(--acc-ink); text-shadow: none; -webkit-text-stroke: 0; border-left-color: rgba(0, 0, 0, .35); }
-html.airport .ev.fromln.past .fl-tag b, html.airport .ev.untilln.past .ul-tag b { color: var(--agrey); border-left-color: rgba(124, 129, 138, .4); }
-html.airport .ev.untilln { --ul: var(--aorange); --ult: #ffb877; }
-html.airport .ev.untilln.past { --ul: #2a2d33; --ult: var(--adim); }
-html.airport .ul-tag { background: var(--ul); box-shadow: none; }
-html.airport .ul-dot { background: var(--abg); }
+html.airport .ev.fromln.past { --fl: #2a2d33; --fll: #2a2d33; }
+
+html.airport .fl-tag b, html.airport .ul-tag b { border-left-color: rgba(0, 0, 0, .35); }
+html.airport .ev.fromln.past .fl-tag b, html.airport .ev.untilln.past .ul-tag b { border-left-color: rgba(124, 129, 138, .4); }
+html.airport .ev.untilln { --ul: var(--aorange); }
+html.airport .ev.untilln.past { --ul: #2a2d33; }
+
 html.airport .ul-end { background: rgba(0, 0, 0, .2); border-color: var(--acc-ink); box-shadow: none; }
 html.airport .ul-end::after { background: var(--acc-ink); box-shadow: none; }
 html.airport .ev.untilln.past .ul-end { border-color: var(--agrey); background: transparent; }
 html.airport .ev.untilln.past .ul-end::after { background: var(--agrey); }
 html.airport .ev.fromln .elab.first .elt-s, html.airport .ev.untilln .elab.first .elt-s { color: var(--abg); -webkit-text-stroke: 4px var(--abg); }
 html.airport .ev.fromln .elab.first, html.airport .ev.untilln .elab.first { text-shadow: none; }
-html.airport .ev.fromln .elab.first { color: var(--agreen); }
-html.airport .ev.untilln .elab.first { color: var(--aorange); }
+
 html.airport .ev.fromln.past .elab.first, html.airport .ev.untilln.past .elab.first { color: var(--adim); }
 html.airport .ev.lnbox { --lbc: var(--agreen); }
 html.airport .ev.lnbox.k-out { --lbc: var(--aorange); }
-html.airport .ev.lnbox.past { --lbc: #1a1c20; }
-html.airport .ev.lnbox .evcard, html.airport .ev.lnbox.live .evcard, html.airport .ev.lnbox.k-out .evcard, html.airport .ev.lnbox.past .evcard { background-color: var(--lbc); }
-html.airport .ev.lnbox .evname { color: var(--acc-ink); }
-html.airport .ev.lnbox.past .evname, html.airport .ev.lnbox.past .elab { color: var(--adim); }
+
 html.airport .dwait { background: #0a0b0d; color: var(--acc); box-shadow: inset 0 0 0 1px rgba(255, 198, 26, .45); }
 html.airport .dwait i { border-color: rgba(255, 198, 26, .3); border-top-color: var(--acc); }
 html.airport .dwait.sv, html.airport .fl-tag .dwait.sv { color: var(--acc); }
@@ -296,8 +259,7 @@ html.airport .dch .sun { color: var(--ared); }
 html.airport .daycard .dch::before { background: var(--adim); }
 html.airport .daycard .dch:has(.sun)::before { background: var(--ared); }
 html.airport .daycard.tmr .dch::before { background: var(--agrey); }
-html.airport .daycard.today .dch { color: var(--acc); }
-html.airport .daycard.today .dch .sun { color: var(--ared); }
+
 html.airport .daycard.today .dch::before { background: var(--acc); }
 html.airport .wpill { background: var(--flip); color: var(--awhite); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--aline2); }
 html.airport .wpill.w-today { background: var(--acc); color: var(--acc-ink); box-shadow: 0 0 10px -2px rgba(255, 198, 26, .6); }
@@ -311,7 +273,7 @@ html.airport .dets .none::before { background: var(--adim); }
 /* 일정 줄: 시각 = 노란 고정폭 · 이름 = 흰 글씨 */
 html.airport .dt { color: var(--acc); }
 html.airport .dn { color: #c9cbcf; }
-html.airport .daycard.today .dn { color: var(--awhite); }
+
 html.airport .det.done .dt, html.airport .daycard.today .det.done .dt { color: var(--adim); }
 html.airport .det.done .dn, html.airport .daycard.today .det.done .dn { color: #3e4148; }
 /* 세로 타임라인 점 · 선 */
@@ -401,9 +363,9 @@ html.airport .dmemo.done .dm-ic { background: #2a2d33; }
 html.airport .dmemo.done .dm-ic::after { background: #3a3d44; }
 
 /* ---------- 날짜 화면 위 핵심 일정 상자: 검은 판 + 노란 테두리 ---------- */
-html.airport .daykey { background: #121418; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--acc), 0 0 22px -8px rgba(255, 198, 26, .5); }
+html.airport .daykey { border-radius: 8px; }
 html.airport .daykey .thumb { background: #1a1c21; border-radius: 5px; box-shadow: none; }
-html.airport .daykey .evtitle, html.airport body .daykey.pbg.pbg-dark .evtitle { color: var(--awhite); -webkit-text-stroke: 0; text-shadow: none; }
+html.airport .daykey .evtitle, html.airport body .daykey.pbg.pbg-dark .evtitle { -webkit-text-stroke: 0; }
 html.airport .daykey .lbtn { background: var(--acc); color: var(--acc-ink); box-shadow: none; }
 
 /* ---------- 일정 · 메모 창: 탑승권 ---------- */
@@ -471,9 +433,9 @@ html.airport body.theme-lv .ex-pair.end .pk-f.on { box-shadow: inset 0 0 0 1.5px
 html.airport body.theme-lv .ex-pair.end .pk-f.on .pk-l, html.airport body.theme-lv .ex-end .ev2 { color: var(--alv); }
 /* 진행 시간 바 */
 html.airport .sl-end { color: var(--agrey); }
-html.airport .sl-track { background: #0a0b0d; box-shadow: inset 0 0 0 1px var(--aline2); }
+
 html.airport .ex-slider.holding .sl-track { background: #121418; }
-html.airport .sl-cap { background: var(--awhite); box-shadow: 0 0 0 1.5px var(--abg), inset 0 0 0 1.8px var(--clk); }
+
 html.airport .ex-slider.lock .sl-track { background: repeating-linear-gradient(135deg, #1a1c21 0 4px, #121418 4px 8px); }
 html.airport .ex-lenval.lock { color: var(--agrey); }
 /* 아래 버튼: 저장 = 노란 칸 · 휴지통 = 검은 칸에 빨간 휴지통 */
@@ -578,8 +540,6 @@ html.airport .daycard.today .dmemo { color: #f2e6bd; }
 html.airport .daycard.today .dmemo.done { color: var(--adim); }
 /* 중요 · 미정 점은 그림(별 · 점선 원)이라 바탕색을 칠하지 않음 (끝난 일정 회색 바탕이 네모로 비치던 것) */
 html.airport .daycard .dets .det.m-imp::after, html.airport .daycard .dets .det.m-tbd::after { background-color: transparent !important; border-color: transparent; }
-html.airport .daycard .dmemo.done .dm-ic, html.airport .daycard.today .dmemo.done .dm-ic { background: #2a2d33; }
-html.airport .daycard .dmemo .dm-ic { background: #f2efe6; }
 
 /* =============================================================
    v120 — 전광판 글꼴은 딱 두 군데만
@@ -587,7 +547,7 @@ html.airport .daycard .dmemo .dm-ic { background: #f2efe6; }
    · 상태 표시 (BOARDING · DEPARTED · NEXT · TBA): 위 상태 글자 규칙에서 --font-board
    · 한글이 섞이는 곳(날짜 · 이름 · 창 안 글자)은 원래 글꼴 그대로 → 띄어쓰기가 벌어지지 않음
    ============================================================= */
-html.airport { --font-board: 'JetBrains Mono', 'Exo 2', monospace; }
+html.airport { --abg: #0a0b0d; --apanel: #121418; --atile: #1a1c21; --atile2: #15171b; --aline: #26292f; --aline2: #33363d; --acc-ink: #0a0b0d; --awhite: #eeece6; --agrey: #7c818a; --adim: #44484f; --ared: #ff4b3e; --agreen: #3ee08f; --alv: #4fd8ff; --aorange: #ff8a1f; --pink: #c99a10; --soft: #1a1c21; --rose: var(--acc); --navy: var(--awhite); --orange: var(--aorange); --ink: var(--awhite); --sub: var(--agrey); --line: var(--aline); --grey: var(--atile); --lvgrad: linear-gradient(120deg, #b5f2ff 0%, #4fd8ff 45%, #9b8cff 100%); --rtile: 8px; --rbgimg: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .035) 0 1px, transparent 1.3px); --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px)); --flipy: linear-gradient(180deg, #ffd23f 0 50%, #ffc61a 50%); --font-board: 'JetBrains Mono', 'Exo 2', monospace; }
 html.airport .dt, html.airport .gut, html.airport .elab, html.airport .evbody .tm, html.airport .nowline > span { font-family: var(--font-board); }   /* (v121) .tm 은 일정 카드 안만 — 수정 창 시작 시간(.pk-v.tm)은 원래 글꼴 */
 
 /* =============================================================
@@ -605,7 +565,7 @@ html.airport .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after {
    · 지나온 구간: 노란 유도등이 켜지고 가운데 선도 노랑
    · 손잡이: 시계 대신 비행기 (오른쪽으로 날아가는 모양) */
 html.airport .ex-slider { --cap: 28px; }
-html.airport .sl-track { height: 16px; margin-top: -8px; border-radius: 3px; -webkit-clip-path: none; clip-path: none;
+html.airport .sl-track { border-radius: 3px;
   background:
     radial-gradient(circle, rgba(255, 255, 255, .4) 0 1px, transparent 1.6px) 0 0 / 10px 4px repeat-x,
     radial-gradient(circle, rgba(255, 255, 255, .4) 0 1px, transparent 1.6px) 0 100% / 10px 4px repeat-x,
@@ -620,27 +580,18 @@ html.airport .sl-fill {
     color-mix(in srgb, var(--acc) 16%, transparent);
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--acc) 60%, transparent)); }
 html.airport .ex-slider.holding .sl-track { background-color: #24262c; }
-html.airport .sl-cap { border-radius: 0; background: transparent; box-shadow: none; color: var(--acc);
+html.airport .sl-cap { box-shadow: none; color: var(--acc);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%23ffc61a' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 0 4px rgba(255, 198, 26, .55)); }
 html.airport body.theme-lv .sl-cap { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%234fd8ff' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: drop-shadow(0 0 4px rgba(79, 216, 255, .55)); }
 html.airport .sl-cap svg { display: none; }
 html.airport .ex-slider.from .sl-end.l, html.airport .ex-slider.max .sl-end.r { color: var(--acc); }
-/* 잠김(2시간 넘는 길이): 활주로 무늬 없이 빗금 그대로 */
-html.airport .ex-slider.lock .sl-fill { filter: none; }
-
 /* 핵심 일정 사진 = 전광판 화면
    · 사진을 작은 LED 점으로 보이게 (점 사이 틈은 살짝 어둡게) — TIMELINE 사진 · MORE KEY EVENTS · 날짜 화면 상자 모두
    · TIMELINE 사진: 가로 줄무늬 + 위에서 아래로 한 번씩 훑는 화면 갱신 빛 */
-html.airport .kph img.thumb, html.airport .evrow img.thumb, html.airport .daykey img.thumb {
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 1.1px, rgba(0, 0, 0, .62) 1.6px);
-  mask-image: radial-gradient(circle at 50% 50%, #000 0 1.1px, rgba(0, 0, 0, .62) 1.6px);
-  -webkit-mask-size: 3px 3px; mask-size: 3px 3px; }
+
 html.airport .kph, html.airport .evrow .thumb, html.airport .daykey .thumb { background-color: #000; }
-html.airport .kph::after, html.airport .daycard.today .kph::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(255, 230, 150, 0) 0%, rgba(255, 230, 150, .16) 48%, rgba(255, 255, 255, .28) 50%, rgba(255, 230, 150, 0) 52%) 0 0 / 100% 300% no-repeat,
-    repeating-linear-gradient(180deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+html.airport .kph::after, html.airport .daycard.today .kph::after { inset: 0; z-index: 1;
   animation: apScan 4.5s linear infinite; }
 @keyframes apScan { 0% { background-position: 0 100%, 0 0; } 45%, 100% { background-position: 0 0%, 0 0; } }
 html.airport .evrow img.thumb, html.airport .daykey img.thumb { animation: apFlick 7s steps(1) infinite; }
@@ -649,43 +600,28 @@ html.airport .evrow img.thumb, html.airport .daykey img.thumb { animation: apFli
 
 /* 날짜 화면 핵심 일정 상자: 검은 플립 칸이 줄지어 있는 출발 안내판 무늬 + 왼쪽에서 노란빛 */
 html.airport .daykey, html.airport body .daykey.ptint, html.airport body .daykey.pbg {
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--acc) 16%, transparent) 0%, color-mix(in srgb, var(--acc) 0%, transparent) 55%),
-    repeating-linear-gradient(90deg, transparent 0 14px, #060708 14px 16px),
-    repeating-linear-gradient(180deg, #1a1c21 0 8.5px, #060708 8.5px 9.5px, #15171b 9.5px 18px, #060708 18px 21px),
-    #121418;
   box-shadow: inset 0 0 0 1.5px var(--acc), 0 0 22px -8px color-mix(in srgb, var(--acc) 60%, transparent); }
-html.airport .daykey .evtitle { text-shadow: 0 1px 0 #000, 0 0 6px #000; }
 
 /* =============================================================
    v122
    ============================================================= */
-/* 사진 전광판 효과 조금 약하게: 점 사이 틈을 덜 어둡게 · 가로 줄무늬도 옅게 (움직임은 그대로) */
-html.airport .kph img.thumb, html.airport .evrow img.thumb, html.airport .daykey img.thumb {
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 1.2px, rgba(0, 0, 0, .84) 1.7px);
-  mask-image: radial-gradient(circle at 50% 50%, #000 0 1.2px, rgba(0, 0, 0, .84) 1.7px); }
-html.airport .kph::after, html.airport .daycard.today .kph::after {
-  background:
-    linear-gradient(180deg, rgba(255, 230, 150, 0) 0%, rgba(255, 230, 150, .14) 48%, rgba(255, 255, 255, .24) 50%, rgba(255, 230, 150, 0) 52%) 0 0 / 100% 300% no-repeat,
-    repeating-linear-gradient(180deg, rgba(0, 0, 0, .1) 0 1px, transparent 1px 3px); }
-
 /* =============================================================
    v123
    ============================================================= */
 /* 진행 시간 바(활주로): 노란 불은 FROM 에서 0 · 2h 에서 끝까지 꽉 · 비행기 가운데 = 불 끝 */
 html.airport .sl-fill { width: calc(var(--x) * 100%); }
-html.airport .sl-track { left: calc(var(--cap) / 2); right: calc(var(--cap) / 2); }   /* (v124) 바 양 끝 = 비행기 가운데 자리 → 비행기가 활주로 끝에 딱 걸림 */
-html.airport .sl-cap { z-index: 3; }
+html.airport .sl-track { height: 16px; margin-top: -8px; -webkit-clip-path: none; clip-path: none; left: calc(var(--cap) / 2); right: calc(var(--cap) / 2); }   /* (v124) 바 양 끝 = 비행기 가운데 자리 → 비행기가 활주로 끝에 딱 걸림 */
+html.airport .sl-cap { border-radius: 0; z-index: 3; }
 /* 잠김(2시간 넘는 길이): 원래 회색 겹 칠하기 (활주로 불빛 규칙이 덮지 않게 되돌림) */
 html.airport .ex-slider.lock .sl-fill { width: calc(var(--l1) * 100%); filter: none; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .1) 0 4px, rgba(255, 255, 255, 0) 4px 8px), #3a3d44; }
 html.airport .ex-slider.lock .sl-f2 { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .08) 0 4px, rgba(255, 255, 255, 0) 4px 8px), #565a62; }
 html.airport .ex-slider.lock .sl-f3 { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .06) 0 4px, rgba(255, 255, 255, 0) 4px 8px), #767a82; }
 
 /* 사진 전광판 효과 한 번 더 약하게 (TIMELINE 사진 · MORE KEY EVENTS · 날짜 화면 상자) — 움직임은 그대로 */
-html.airport .kph img.thumb, html.airport .evrow img.thumb, html.airport .daykey img.thumb {
+html.airport .kph img.thumb, html.airport .evrow img.thumb, html.airport .daykey img.thumb { -webkit-mask-size: 3px 3px; mask-size: 3px 3px;
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 1.3px, rgba(0, 0, 0, .93) 1.8px);
   mask-image: radial-gradient(circle at 50% 50%, #000 0 1.3px, rgba(0, 0, 0, .93) 1.8px); }
-html.airport .kph::after, html.airport .daycard.today .kph::after {
+html.airport .kph::after, html.airport .daycard.today .kph::after { content: ''; position: absolute; pointer-events: none;
   background:
     linear-gradient(180deg, rgba(255, 230, 150, 0) 0%, rgba(255, 230, 150, .14) 48%, rgba(255, 255, 255, .24) 50%, rgba(255, 230, 150, 0) 52%) 0 0 / 100% 300% no-repeat,
     repeating-linear-gradient(180deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px); }
@@ -695,10 +631,9 @@ html.airport .daykey::after { content: ''; position: absolute; inset: 0; z-index
   background: linear-gradient(180deg, rgba(255, 230, 150, 0) 0%, rgba(255, 230, 150, .1) 47%, rgba(255, 255, 255, .2) 50%, rgba(255, 230, 150, 0) 53%) 0 0 / 100% 300% no-repeat;
   animation: apScan 4.5s linear infinite; }
 html.airport .daykey .evtitle, html.airport body .daykey.pbg .evtitle, html.airport body .daykey.pbg.pbg-dark .evtitle {
-  color: var(--acc); text-shadow: 0 0 8px color-mix(in srgb, var(--acc) 55%, transparent);
+  color: var(--acc);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 .8px, rgba(0, 0, 0, .55) 1.15px); mask-image: radial-gradient(circle at 50% 50%, #000 0 .8px, rgba(0, 0, 0, .55) 1.15px);
-  -webkit-mask-size: 2px 2px; mask-size: 2px 2px;
-  animation: apFlick 7s steps(1) infinite; }
+  -webkit-mask-size: 2px 2px; mask-size: 2px 2px; }
 @media (prefers-reduced-motion: reduce) { html.airport .daykey::after, html.airport .daykey .evtitle { animation: none; } }
 
 /* =============================================================
@@ -750,9 +685,9 @@ html.airport .nowline > span::after { content: none; }
 /* TIMELINE 카드 메모 아이콘: 접힌 귀퉁이 없이 반듯한 탑승권 */
 html.airport .daycard .dmemo .dm-ic::after { display: none; }
 /* 날짜 화면에서 아래로 내렸을 때 위에 붙는 작은 메모(알약)도 탑승권 모양 */
-html.airport .mini.mm { border-radius: 3px; color: #26368f; box-shadow: none; background: linear-gradient(180deg, #5b7cfa 0 3px, #ffffff 3px, #eef2ff 100%); padding-top: 2px; }
+html.airport .mini.mm { border-radius: 3px; color: #26368f; box-shadow: none; background: linear-gradient(180deg, #5b7cfa 0 3px, #ffffff 3px, #eef2ff 100%); }
 /* 날짜 화면 핵심 일정 제목: 살짝살짝 깜빡임 (전광판 불이 미세하게 떨리는 느낌) */
-html.airport .daykey .evtitle, html.airport body .daykey.pbg .evtitle, html.airport body .daykey.pbg.pbg-dark .evtitle { animation: apSoft 3.6s steps(1) infinite; }
+html.airport .daykey .evtitle, html.airport body .daykey.pbg .evtitle, html.airport body .daykey.pbg.pbg-dark .evtitle { text-shadow: 0 0 8px color-mix(in srgb, var(--acc) 55%, transparent); animation: apSoft 3.6s steps(1) infinite; }
 @keyframes apSoft { 0%, 100% { opacity: 1; } 14% { opacity: .78; } 16% { opacity: 1; } 47% { opacity: .88; } 49% { opacity: 1; } 51% { opacity: .8; } 53% { opacity: 1; } 82% { opacity: .9; } 84% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { html.airport .daykey .evtitle { animation: none; } }
 /* 달 줄 깃발 글자: 노랑 · 주황 깃발 위라 검은 글자 (흰 글자는 잘 안 보여서) */
@@ -798,7 +733,7 @@ html.airport .ul-end { display: none; }
 /* 요약 화면 상자 */
 html.airport .ev.lnbox { --fc: var(--agreen); }
 html.airport .ev.lnbox.k-out { --fc: var(--aorange); }
-html.airport .ev.lnbox.past { --fc: #44484f; }
+html.airport .ev.lnbox.past { --lbc: #1a1c20; --fc: #44484f; }
 html.airport .ev.lnbox .evcard, html.airport .ev.lnbox.live .evcard, html.airport .ev.lnbox.k-out .evcard, html.airport .ev.lnbox.past .evcard, html.airport .ev.lnbox.k-in .evcard {
   -webkit-mask: none; mask: none; border-radius: 2px 6px 6px 2px; background: var(--flip); box-shadow: inset 0 0 0 1px var(--fc); }
 html.airport .ev.lnbox.live .evcard { box-shadow: inset 0 0 0 1.5px var(--fc), 0 0 16px -4px var(--fc); }
@@ -808,8 +743,7 @@ html.airport .ev.lnbox .evbody, html.airport .ev.lnbox.k-in .evbody, html.airpor
 html.airport .ev.lnbox .elab, html.airport .ev.lnbox.k-out .elab { color: var(--fc); }
 html.airport .ev.lnbox .evname, html.airport .ev.lnbox.k-out .evname { color: var(--awhite); border-left-color: color-mix(in srgb, var(--fc) 60%, transparent); }
 html.airport .ev.lnbox.past .evname, html.airport .ev.lnbox.past .elab { color: var(--adim); }
-html.airport .ev.lnbox .evbody::before { content: 'DEP'; flex: none; align-self: center; margin-right: 8px; font: 800 9.5px/1 var(--font-board); letter-spacing: .5px; padding: 3px 4px 2px; border-radius: 2px; background: var(--fc); color: var(--acc-ink); }
-html.airport .ev.lnbox.k-out .evbody::before { content: 'ARR'; }
+html.airport .ev.lnbox .evbody::before { content: 'DEP'; font: 800 9.5px/1 var(--font-board); padding: 3px 4px 2px; color: var(--acc-ink); }
 
 /* 진행 시간 FROM · 2h: 바가 비행기 가운데부터 시작해서(14px 안쪽) 글자를 바 쪽으로 더 당김 */
 html.airport .sl-end.l { margin-right: -8px; }
@@ -822,8 +756,8 @@ html.airport .mflag.ys b { color: #e2e3e6; }
    v127
    ============================================================= */
 /* 요약 화면 FROM · UNTIL: 코드 칸에 비행기 아이콘 (이륙 ✈ DEP · 착륙 ✈ ARR) + 이름 줄을 조금 더 굵게 */
-html.airport .ev.lnbox .evbody::before { padding-left: 19px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49L21 11.49c.81-.23 1.28-1.05 1.07-1.85z' fill='%230a0b0d'/%3E%3C/svg%3E") 4px 50% / 12px no-repeat, var(--fc); }
-html.airport .ev.lnbox.k-out .evbody::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm7.18-5.73l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z' fill='%230a0b0d'/%3E%3C/svg%3E") 4px 50% / 12px no-repeat, var(--fc); }
+html.airport .ev.lnbox .evbody::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49L21 11.49c.81-.23 1.28-1.05 1.07-1.85z' fill='%230a0b0d'/%3E%3C/svg%3E") 4px 50% / 12px no-repeat, var(--fc); }
+html.airport .ev.lnbox.k-out .evbody::before { content: 'ARR'; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm7.18-5.73l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z' fill='%230a0b0d'/%3E%3C/svg%3E") 4px 50% / 12px no-repeat, var(--fc); }
 html.airport .ev.lnbox .evcard::before { width: 5px; }
 /* 날짜 화면 일정 길이(1H · 30M): 왼쪽 시각(3 AM)과 같은 전광판 글꼴 */
 html.airport .lenchip, html.airport .lenchip .lct { font-family: var(--font-board); }
@@ -833,7 +767,7 @@ html.airport .lenchip, html.airport .lenchip .lct { font-family: var(--font-boar
    ============================================================= */
 /* 요약 화면 FROM · UNTIL: ✈ DEP / ✈ ARR 칸을 상자 오른쪽 끝으로 (상태 글자가 있으면 그 앞) */
 html.airport .ev.lnbox .evname { order: 1; }
-html.airport .ev.lnbox .evbody::before { order: 2; margin-left: auto; margin-right: 0; }
+html.airport .ev.lnbox .evbody::before { flex: none; align-self: center; letter-spacing: .5px; border-radius: 2px; padding-left: 19px; order: 2; margin-left: auto; margin-right: 0; }
 html.airport .ev.lnbox .evbody::after { order: 3; }
 /* 오늘 날짜 화면: 지난 시간 티가 확실히 나게
    · 지난 시간 줄: 더 어둡게 + 옅은 빗금 · 왼쪽 시각 글자도 흐리게

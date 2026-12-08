@@ -11,11 +11,16 @@ var KEY_STORE = "timeline_key";
 function apiKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
 function apiReady() { return /^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL); }
 function authErr(msg) { var e = new Error(msg); e.auth = true; return e; }
+var API_TIMEOUT_MS = 25000;
 function callApi(fn, args) {
   if (!apiReady()) return Promise.reject(authErr("index.html 맨 위 API_URL 에 웹앱 주소를 넣어 주세요."));
   if (!apiKey()) return Promise.reject(authErr(""));
-  return fetch(API_URL, { method: "POST", redirect: "follow", body: JSON.stringify({ key: apiKey(), fn: fn, args: args }) })
-    .then(function (r) { if (!r.ok) throw new Error("서버 응답 " + r.status); return r.json(); })
+  // (v137) 서버가 응답 없이 멈추면 25초 뒤 실패로 처리 — "저장 중" 이 안 풀리거나 자동 갱신이 영영 멈추지 않게
+  var ctl = typeof AbortController === "function" ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function () { ctl.abort(); }, API_TIMEOUT_MS) : 0;
+  return fetch(API_URL, { method: "POST", redirect: "follow", body: JSON.stringify({ key: apiKey(), fn: fn, args: args }), signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error("서버 응답 " + r.status); return r.json(); },
+          function (e) { clearTimeout(timer); throw e && e.name === "AbortError" ? new Error("서버 응답이 없어요 (시간 초과)") : e; })
     .then(function (res) {
       if (!res || !res.ok) throw res && res.auth ? authErr(res.error) : new Error((res && res.error) || "서버 오류");
       return res.data;
@@ -225,6 +230,8 @@ function timelineKeys() {
   return out;
 }
 function validView(v) { return v === "TIMELINE" || isDayKey(v); }
+// (v137) 보던 날짜가 지나가면(자정) TIMELINE 으로 튕기지 않고 새 오늘로 넘어감
+function fallbackView(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? todayKey() : "TIMELINE"; }
 
 function saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(state.all)); } catch (e) {} }
 
@@ -415,7 +422,16 @@ function dataSig(all) {
   return JSON.stringify([all.sched, all.memos, all.holidays, all.lvdays, all.events, all.durations]);
 }
 
+// (v137) 서버 · 저장본 데이터가 온전한지 (목록이 빠진 이상한 응답이면 화면을 덮지 않음)
+function okAll(all) {
+  return !!all && typeof all === "object" && ["sched", "memos", "events"].every(function (k) { return Array.isArray(all[k]); }) &&
+    ["holidays", "lvdays", "durations"].every(function (k) { return all[k] == null || Array.isArray(all[k]); });
+}
 function onAll(all, fromCache) {
+  if (!okAll(all)) {
+    if (!fromCache) { state.err = "서버 응답이 이상해요 · 잠시 뒤 다시 불러올게요"; updateStatus(); }
+    return;
+  }
   var sig = dataSig(all);
   // 서버에서 받은 내용이 지금 화면과 똑같으면 다시 그리지 않음 (애니메이션 · 스크롤 그대로, 배터리 절약)
   //  · 날짜가 바뀐 경우는 오늘 표시가 달라지므로 다시 그림
@@ -430,7 +446,7 @@ function onAll(all, fromCache) {
     saveCache();
   }
   if (same && validView(state.view)) { updateStatus(); return; }
-  if (!validView(state.view)) state.view = "TIMELINE";
+  if (!validView(state.view)) state.view = fallbackView(state.view);
   renderTabs();
   renderPage();
 }
@@ -1256,7 +1272,7 @@ function holidaySend(k, on) {
   state.pending++;
   state.seq++;
   google.script.run
-    .withSuccessHandler(function () { state.pending--; saveCache(); })
+    .withSuccessHandler(function () { state.pending--; saveCache(); settle(false); })
     .withFailureHandler(function (err) {
       state.pending--;
       var list = state.all.holidays || (state.all.holidays = []), j = list.indexOf(k);
@@ -1272,7 +1288,7 @@ function holidaySend(k, on) {
 //  · 켜면 그날 빨간 날 지정은 풀림 → 끄면 검정 (일요일이면 빨강)
 function setLv(k, on) {
   var lv = state.all.lvdays || (state.all.lvdays = []), hol = state.all.holidays || (state.all.holidays = []);
-  var snapL = lv.slice(), snapH = hol.slice();
+  var wasL = lv.indexOf(k) >= 0, wasH = hol.indexOf(k) >= 0;   // (v137) 실패하면 이 날짜 하나만 되돌림
   var i = lv.indexOf(k);
   if (on && i < 0) lv.push(k);
   if (!on && i >= 0) lv.splice(i, 1);
@@ -1284,10 +1300,14 @@ function setLv(k, on) {
   state.pending++;
   state.seq++;
   google.script.run
-    .withSuccessHandler(function () { state.pending--; saveCache(); })
+    .withSuccessHandler(function () { state.pending--; saveCache(); settle(false); })
     .withFailureHandler(function (err) {
       state.pending--;
-      state.all.lvdays = snapL; state.all.holidays = snapH;
+      var L = state.all.lvdays || (state.all.lvdays = []), H = state.all.holidays || (state.all.holidays = []);
+      var li = L.indexOf(k), hi = H.indexOf(k);
+      if (wasL && li < 0) L.push(k); else if (!wasL && li >= 0) L.splice(li, 1);
+      if (wasH && hi < 0) H.push(k); else if (!wasH && hi >= 0) H.splice(hi, 1);
+      settle(false);
       renderTabs();
       renderPage();
       toast(saveErr(err));
@@ -2608,7 +2628,7 @@ function toggleMemoDone(slot) {
   state.pending++;
   state.seq++;                   // 진행 중인 갱신 결과로 덮어쓰지 않게
   google.script.run
-    .withSuccessHandler(function () { state.pending--; saveCache(); })
+    .withSuccessHandler(function () { state.pending--; saveCache(); settle(false); })
     .withFailureHandler(function (err) {   // 실패하면 되돌림
       state.pending--;
       m.done = !done;
@@ -3326,6 +3346,7 @@ function closeSheet() {
   bg.classList.remove("open");
   state.edit = null;
   lockScroll(false);
+  if (!ed || !ed.killing) setTimeout(function () { settle(false); }, 0);
 }
 
 // ---------- 일정 수정 창: 카드에서 촥 펼쳐지기 / 접히기 ----------
@@ -3531,13 +3552,14 @@ function submit(mode) {
   google.script.run
     .withSuccessHandler(function (all) {
       state.pending--;
-      if (my === state.seq) onAll(all, false);
-      else { if (mode === "delete") { renderTabs(); renderPage(); } if (!state.pending) load(); }
+      if (my === state.seq) { onAll(all, false); if (!state.pending) state.needSync = false; }
+      else { if (mode === "delete") { renderTabs(); renderPage(); } settle(true); }
       toast(mode === "delete" ? "삭제 완료" : "저장 완료");
     })
     .withFailureHandler(function (err) {
       state.pending--;
       undoLocalEvent(mode, mine, prev, prevIdx);
+      settle(false);
       schedRev++;
       renderTabs();
       renderPage();
@@ -3604,7 +3626,7 @@ function openMemo(slot) {
   $("memobg").classList.add("open");
   lockScroll(true);
 }
-function closeMemo() { $("memobg").classList.remove("open"); state.memo = null; lockScroll(false); }
+function closeMemo() { $("memobg").classList.remove("open"); state.memo = null; lockScroll(false); setTimeout(function () { settle(false); }, 0); }
 function setMemoBusy(b) { if (state.memo) state.memo.busy = b; $("mmDel").disabled = b; updateMemoSave(); }
 // 메모: 내용이 처음과 같으면 저장 버튼을 끔 (새 메모는 빈칸이면 끔)
 function updateMemoSave() {
@@ -3643,11 +3665,12 @@ function saveMemoText(text) {
   google.script.run
     .withSuccessHandler(function (all) {
       state.pending--;
-      if (my === state.seq) onAll(all, false); else if (!state.pending) load();
+      if (my === state.seq) { onAll(all, false); if (!state.pending) state.needSync = false; } else settle(true);
       toast(t ? "메모 저장 완료" : "메모 삭제 완료");
     })
     .withFailureHandler(function (err) {
       state.pending--;
+      settle(false);
       var ms = state.all.memos, cur = ms.filter(function (x) { return x.date === mm.date && x.slot === mm.slot; })[0];
       if (prev) { if (cur) { Object.keys(cur).forEach(function (k) { delete cur[k]; }); Object.assign(cur, prev); } else ms.push(prev); }
       else if (cur && cur.saving) state.all.memos = ms.filter(function (x) { return x !== cur; });
@@ -3659,6 +3682,15 @@ function saveMemoText(text) {
 }
 
 // ---------- 자동 갱신 ----------
+// (v137) 연달아 저장할 때: 앞 요청의 결과를 화면에 안 쓰고 넘겼으면(뒤 요청을 기다리느라) 표시해 두고,
+//  모든 요청이 끝났는데 마지막 결과로 화면을 맞추지 못했으면 서버에서 다시 읽음 → "저장 중" 에 갇히는 일정 · 메모 없게
+function settle(skipped) {
+  if (skipped) state.needSync = true;
+  if (state.pending || !state.needSync) return;
+  if (state.edit || state.memo) return;                 // 창이 열려 있으면 닫을 때 (closeSheet · closeMemo)
+  state.needSync = false;
+  load(true);
+}
 function canRefresh() { return document.visibilityState === "visible" && state.pending === 0 && !state.edit && !state.memo; }
 
 setInterval(function () { if (canRefresh()) load(); }, REFRESH_MS);
@@ -3718,7 +3750,7 @@ document.addEventListener("keydown", function (e) {
 setInterval(function () {
   if (!canRefresh() || !state.all) return;
   if (nowMin() === state.drawnMin && todayKey() === state.drawnDay) return;
-  if (!validView(state.view)) { state.view = "TIMELINE"; renderTabs(); }
+  if (!validView(state.view)) { state.view = fallbackView(state.view); renderTabs(); }
   else if (state.calOpen) renderCal();
   renderPage();
 }, 15000);
@@ -3745,7 +3777,7 @@ window.addEventListener("pageshow", function (e) {
   window.scrollTo(0, 0);
   var cached = null;
   try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) {}
-  if (cached && cached.sched) { state.loading = true; onAll(cached, true); }
+  if (cached && okAll(cached)) { state.loading = true; onAll(cached, true); }
   else renderTabs();
   // 링크 끝에 #key=앱키 를 붙여 열면 키를 자동으로 저장 (주소창에서는 바로 지움)
   var hk = /[#&]key=([0-9a-f]{32})/i.exec(location.hash);
@@ -3794,7 +3826,10 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!hadSw || swReload) return;
     swReload = true;
-    (function tryReload() { if (canRefresh()) location.reload(); else setTimeout(tryReload, 3000); })();
+  });
+  // (v137) 새 버전 적용: 보는 도중엔 새로고침하지 않고, 앱이 뒤로 내려갈 때(다른 앱 · 홈 화면) 조용히 — 입력 중인 창 · 저장 중이면 다음 기회에
+  document.addEventListener("visibilitychange", function () {
+    if (swReload && document.visibilityState === "hidden" && !state.pending && !state.edit && !state.memo) location.reload();
   });
   navigator.serviceWorker.register("sw.js?v=" + appVer).catch(function () {});
 }
