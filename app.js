@@ -828,8 +828,8 @@ function mlineHtml(pg) {
     // 역 사이 선: 앞 역 색 → 70% 지점부터 다음 역 색으로
     // 지난 달 → 이번 달까지(이번 달로 들어오는 선 포함)는 촘촘한 점선
     if (i > -MS_SIDE) h += '<i class="ln' + (p <= 0 ? " dash" : "") + '" style="left:calc(50% + ' + (x - MS_GAP) + "px);width:" + MS_GAP + "px;background:linear-gradient(90deg," + mlCol(p - 1) + " 70%," + c + ')"></i>';
-    // 깃발: 1월(해가 바뀌는 곳 · 2027 — 그 역의 선 색) + 기록을 시작한 달 앞(ML_START · 10월과 11월 사이 · 2026 — 살짝 어두운 회색 .ys)
-    var ys = +mo === +ML_START && mo.getMonth() !== 0;
+    // 깃발: 1월(해가 바뀌는 곳 · 2027 — 그 역의 선 색) + 이번 달 기준 지난달 앞(지금 12월이면 10월과 11월 사이 · 그 해 2026 — 살짝 어두운 회색 .ys)
+    var ys = p === -1 && mo.getMonth() !== 0;
     var flag = (mo.getMonth() === 0 || ys) ? '<i class="mflag' + (ys ? " ys" : "") + '"><b>' + mo.getFullYear() + "</b></i>" : "";
     h += '<button class="ms' + (p === 0 ? " now" : "") + (p < 0 ? " off" : "") + (i === 0 ? " on" : "") + '" data-pg="' + p + '" data-i="' + i + '" style="left:calc(50% + ' + x + "px);--c:" + c + '">' + flag + '<i class="dot"></i><span>' + (mo.getMonth() + 1) + "월</span></button>";
   }

@@ -1275,3 +1275,54 @@ html.royale .sl-end.l { margin-right: -8px; }
 html.royale .sl-end.r { margin-left: -8px; }
 /* 달 줄 2026 깃발: 살짝 어두운 회색 */
 html.royale .mflag.ys { --c: #737ab9; }
+
+/* =============================================================
+   v127 — 로열: FROM · UNTIL 다듬기
+   · 킹 타워를 돌 느낌으로 (회색 돌 + 벽돌 줄 + 위 팀 색 띠 · 깃발) — FROM 파랑 · UNTIL 빨강
+   · FROM: 타워에서 출발 → 다리가 오른쪽으로 뻗어 나감
+   · UNTIL: 왼쪽에서 다리를 건너 → 표지판 → 오른쪽 끝 타워로 돌아감 (타워가 표지판 끝에)
+   · 다리 밑에 흐르는 강 (파란 물 + 물결이 천천히 흐름) · 다리는 난간 + 판자
+   · 요약 화면: FROM 은 이름 앞에 타워 · UNTIL 은 오른쪽 끝에 타워
+   ============================================================= */
+html.royale { --tw-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d6dbe5'/%3E%3Cstop offset='1' stop-color='%238e96aa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 22.3V11H3.8V5.6h3v2h2.3v-2h2.5v2h2.8v-2h2.5v2h2.3v-2h3V11H19v11.3z' fill='url%28%23s%29' stroke='%2312143e' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M4.6 9.8h14.8' stroke='%233d8bff' stroke-width='2.2'/%3E%3Cpath d='M5.7 14.2h12.6M5.7 17.8h12.6M8.6 11.3v2.9M15.4 11.3v2.9M7.2 14.2v3.6M12 14.2v3.6M16.8 14.2v3.6M9.6 17.8v4M14.4 17.8v4' stroke='%236b7388' stroke-width='.8' fill='none'/%3E%3Cpath d='M10 22.3v-3.2a2 2 0 0 1 4 0v3.2z' fill='%233a2a1a' stroke='%2312143e' stroke-width='1.1'/%3E%3Cpath d='M12 5.6V.9' stroke='%2312143e' stroke-width='1.1'/%3E%3Cpath d='M12.5 1l4.2 1.4-4.2 1.4z' fill='%233d8bff' stroke='%2312143e' stroke-width='.7' stroke-linejoin='round'/%3E%3C/svg%3E"); --tw-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d6dbe5'/%3E%3Cstop offset='1' stop-color='%238e96aa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 22.3V11H3.8V5.6h3v2h2.3v-2h2.5v2h2.8v-2h2.5v2h2.3v-2h3V11H19v11.3z' fill='url%28%23s%29' stroke='%2312143e' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M4.6 9.8h14.8' stroke='%23ff4a55' stroke-width='2.2'/%3E%3Cpath d='M5.7 14.2h12.6M5.7 17.8h12.6M8.6 11.3v2.9M15.4 11.3v2.9M7.2 14.2v3.6M12 14.2v3.6M16.8 14.2v3.6M9.6 17.8v4M14.4 17.8v4' stroke='%236b7388' stroke-width='.8' fill='none'/%3E%3Cpath d='M10 22.3v-3.2a2 2 0 0 1 4 0v3.2z' fill='%233a2a1a' stroke='%2312143e' stroke-width='1.1'/%3E%3Cpath d='M12 5.6V.9' stroke='%2312143e' stroke-width='1.1'/%3E%3Cpath d='M12.5 1l4.2 1.4-4.2 1.4z' fill='%23ff4a55' stroke='%2312143e' stroke-width='.7' stroke-linejoin='round'/%3E%3C/svg%3E"); --tw-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237a82b8'/%3E%3Cstop offset='1' stop-color='%235a62a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 22.3V11H3.8V5.6h3v2h2.3v-2h2.5v2h2.8v-2h2.5v2h2.3v-2h3V11H19v11.3z' fill='url%28%23s%29' stroke='%2312143e' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M4.6 9.8h14.8' stroke='%236a72b0' stroke-width='2.2'/%3E%3Cpath d='M5.7 14.2h12.6M5.7 17.8h12.6M8.6 11.3v2.9M15.4 11.3v2.9M7.2 14.2v3.6M12 14.2v3.6M16.8 14.2v3.6M9.6 17.8v4M14.4 17.8v4' stroke='%234a5090' stroke-width='.8' fill='none'/%3E%3Cpath d='M10 22.3v-3.2a2 2 0 0 1 4 0v3.2z' fill='%233a2a1a' stroke='%2312143e' stroke-width='1.1'/%3E%3Cpath d='M12 5.6V.9' stroke='%2312143e' stroke-width='1.1'/%3E%3Cpath d='M12.5 1l4.2 1.4-4.2 1.4z' fill='%236a72b0' stroke='%2312143e' stroke-width='.7' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html.royale .fl-dot { left: 0; top: 1px; width: 26px; height: 26px; }
+/* 다리: 난간(위아래 짙은 갈색) + 판자 */
+html.royale .fl-line, html.royale .ul-line { top: 10px; height: 9px; border-radius: 1px;
+  background:
+    linear-gradient(180deg, #5a3816 0 1.6px, transparent 1.6px calc(100% - 1.6px), #5a3816 calc(100% - 1.6px)),
+    repeating-linear-gradient(90deg, #e3ab6b 0 5px, #b57d42 5px 6px, #7a4f22 6px 7px);
+  box-shadow: 0 0 0 1.5px var(--ol), 0 2px 0 1.5px rgba(8, 10, 40, .35); }
+html.royale .fl-line { left: 22px; }
+/* 강: 다리 밑 파란 물 + 흐르는 물결 */
+html.royale .fl-line::before, html.royale .ul-line::before { content: ''; position: absolute; left: -10px; right: 0; top: -6px; bottom: -6px; z-index: -1; border-radius: 5px;
+  background:
+    radial-gradient(ellipse 5px 1.4px at 50% 50%, rgba(255, 255, 255, .75) 0 55%, transparent 62%) 0 2px / 16px 5px repeat-x,
+    radial-gradient(ellipse 5px 1.4px at 50% 50%, rgba(255, 255, 255, .6) 0 55%, transparent 62%) 8px calc(100% - 2px) / 16px 5px repeat-x,
+    linear-gradient(180deg, #6fd0ff, #2b8ae8 55%, #2373d0);
+  box-shadow: inset 0 0 0 1.5px rgba(18, 20, 62, .55);
+  animation: rvFlow 2.4s linear infinite; }
+@keyframes rvFlow { to { background-position: 16px 2px, 24px calc(100% - 2px), 0 0; } }
+@media (prefers-reduced-motion: reduce) { html.royale .fl-line::before, html.royale .ul-line::before { animation: none; } }
+html.royale .ev.fromln.past .fl-line, html.royale .ev.untilln.past .ul-line { background: repeating-linear-gradient(90deg, #4a5199 0 6px, #3a4088 6px 7px); box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .ev.fromln.past .fl-line::before, html.royale .ev.untilln.past .ul-line::before { background: #2c3278; animation: none; }
+/* UNTIL: 다리 → 표지판 → 타워로 돌아감 */
+html.royale .ul-dot { display: none; }
+html.royale .ul-line { left: 4px; width: calc((100% - var(--gut) - 6px) * .75 + var(--gut) + 14px); }
+html.royale .ul-tag { padding-right: 12px; }
+html.royale .ul-end { display: block; right: -30px; top: 50%; width: 26px; height: 26px; margin-top: -15px; border: 0; border-radius: 0; background: var(--tw-r) center / contain no-repeat; filter: drop-shadow(0 2px 0 rgba(8, 10, 40, .5)); }
+html.royale .ul-end::after { content: none; }
+html.royale .ev.untilln.past .ul-end { background-image: var(--tw-g); filter: none; }
+html.royale .ev.untilln.lng .ul-line { left: 4px; }
+/* 요약 화면: FROM 이름 앞 타워 · UNTIL 오른쪽 끝 타워 */
+html.royale .ev.lnbox .evbody::before { width: 22px; height: 22px; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .45)); }
+html.royale .ev.lnbox.k-out .evbody::before { content: none; }
+html.royale .ev.lnbox.k-out .evbody::after { content: ''; flex: none; margin-left: auto; width: 26px; height: 26px; background: var(--tw) center / contain no-repeat; filter: drop-shadow(0 2px 0 rgba(8, 10, 40, .45)); }
+/* TIMELINE 카드 메모: 조금만 위로 */
+html.royale .daycard .dmemo { translate: 0 -1.5px; }
+html.royale .fl-line { -webkit-mask: none; mask: none; }   /* (v127) 끝으로 흐려지던 것 없앰 → 다리 · 강이 화면 끝까지 */
+/* (v127) 타워: 조금 크게 · 테두리 얇게 · 그림자 옅게 (작게 그리면 테두리 · 그림자 때문에 네모 덩어리처럼 보여서) / UNTIL 타워의 예전 네모 테두리 없앰 */
+html.royale .fl-dot { left: -2px; top: -1px; width: 30px; height: 30px; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .3)); }
+html.royale .ul-end { right: -32px; width: 30px; height: 30px; margin-top: -16px; box-shadow: none; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .3)); }
+html.royale .ev.lnbox.k-out .evbody::after { width: 28px; height: 28px; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .3)); }
+html.royale .ev.lnbox .evbody::before { width: 24px; height: 24px; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .3)); }
+html.royale .fl-line::before { left: 6px; }   /* (v127) 강은 타워 뒤가 아니라 타워 다음부터 */

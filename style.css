@@ -1909,10 +1909,13 @@ html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(
 .sl-end.l { justify-content: flex-end; }
 .sl-end.r { justify-content: flex-start; }
 /* 날짜 화면 메모 글자: 위쪽 핀(원래 · 로열) · 띠(공항) 때문에 눈에 보이는 빈 칸 가운데보다 위로 떠 보여서 아래로 */
-.memo .mtext { translate: 0 3px; }
+.memo .mtext { translate: 0 1px; }   /* (v127) 3px 는 너무 내려가서 1px */
 /* (v126) TIMELINE: 테마 버튼과 요약 버튼 사이 한가운데 (양옆 남는 공간을 똑같이) */
 .tabs > .tab.tl { margin-left: auto; margin-right: auto; }
 .tabs > .dnav { margin-left: 0; }
 .tabs .ibtn.thbtn { margin-right: 0; }
 /* (v126) 달 줄 2026 깃발 (기록 시작 달 앞): 살짝 어두운 회색 */
 .mflag.ys { --c: #a2a2ad; }
+
+/* v127 — 날짜 화면 위에 붙는 작은 알약(요일 · 핵심 일정 · 메모): 한글이 수치상 가운데여도 아래로 보여서 0.5px 위로 */
+.mini { padding-bottom: 1px; }
