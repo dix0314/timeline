@@ -10,7 +10,7 @@
    ============================================================= */
 
 /* ---------- 테마 고르기 버튼 · 창 (두 테마 공통 · 클래식 모양이 기본) ---------- */
-.tabs .ibtn.thbtn { flex: none; margin-left: 0; margin-right: 6px; }   /* (v124) 테마 버튼이 TIMELINE 왼쪽으로 → 사이 여백은 오른쪽에 */
+.tabs .ibtn.thbtn { flex: none; margin-left: 0; margin-right: 0; }   /* (v126) TIMELINE 이 가운데로 가서 사이 여백은 TIMELINE 쪽 auto 로 */
 .tabs .ibtn.thbtn svg { display: block; }
 .thp { display: none; position: absolute; left: 10px; right: 10px; bottom: 100%; max-width: calc(var(--maxw) - 20px); margin: 0 auto 8px; padding: 14px 14px 14px; border-radius: 22px; background: #fff;
   box-shadow: 0 -6px 30px -10px rgba(30, 20, 50, .3), 0 0 0 1px rgba(30, 20, 50, .06); pointer-events: auto; transform-origin: 50% 100%; translate: var(--shift, 0px) 0; }
@@ -1221,3 +1221,57 @@ html.royale .ex-slider.lock .sl-fill { width: calc(var(--l1) * 100%); box-shadow
 html.classic .thp .tho[data-theme] b, html.airport .thp .tho[data-theme] b { text-shadow: none; }
 /* (v125) 로열 메모 글자 내림은 style.css 의 모든 테마 공통 규칙으로 옮김 */
 
+
+/* =============================================================
+   v126 — 로열: FROM · UNTIL = 타워 & 다리
+   · FROM = 파란 킹 타워(내 쪽 · 시작) / UNTIL = 빨간 킹 타워(상대 쪽 · 마감) — 점 자리에 타워 아이콘
+   · 선 = 아레나 강 위 나무 다리 (갈색 판자 + 남색 테두리 + 양옆 파란 물빛)
+   · 이름 = 금테 표지판 (FROM 파랑 · UNTIL 빨강 · 아래 입체 그림자) — 뾰족 날개 · 정지 마크 없앰
+   · 요약 화면 상자도 같은 표지판 + 이름 앞 작은 타워
+   ============================================================= */
+html.royale { --tw-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 21.5V10.5H3.8V4.5h3v2h2.3v-2h2.5v2h2.8v-2h2.5v2h2.3v-2h3v6H19v11z' fill='%233d8bff' stroke='%2312143e' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M5.6 11h12.8' stroke='%23ffffff' stroke-opacity='.45' stroke-width='1.2'/%3E%3Cpath d='M10 21.5v-3.6a2 2 0 0 1 4 0v3.6z' fill='%2312143e' stroke='%2312143e' stroke-width='1.2'/%3E%3Cpath d='M12 1.2l1 1.9 2-.7-.6 2.1H9.6L9 2.4l2 .7z' fill='%23ffd23f' stroke='%2312143e' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E"); --tw-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 21.5V10.5H3.8V4.5h3v2h2.3v-2h2.5v2h2.8v-2h2.5v2h2.3v-2h3v6H19v11z' fill='%23ff4a55' stroke='%2312143e' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M5.6 11h12.8' stroke='%23ffffff' stroke-opacity='.45' stroke-width='1.2'/%3E%3Cpath d='M10 21.5v-3.6a2 2 0 0 1 4 0v3.6z' fill='%2312143e' stroke='%2312143e' stroke-width='1.2'/%3E%3Cpath d='M12 1.2l1 1.9 2-.7-.6 2.1H9.6L9 2.4l2 .7z' fill='%23ffd23f' stroke='%2312143e' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E"); --tw-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 21.5V10.5H3.8V4.5h3v2h2.3v-2h2.5v2h2.8v-2h2.5v2h2.3v-2h3v6H19v11z' fill='%235a62ad' stroke='%2312143e' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M5.6 11h12.8' stroke='%23ffffff' stroke-opacity='.45' stroke-width='1.2'/%3E%3Cpath d='M10 21.5v-3.6a2 2 0 0 1 4 0v3.6z' fill='%232a3080' stroke='%2312143e' stroke-width='1.2'/%3E%3Cpath d='M12 1.2l1 1.9 2-.7-.6 2.1H9.6L9 2.4l2 .7z' fill='%23ffd23f' stroke='%2312143e' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html.royale .ev.fromln { --tb1: #5aa2ff; --tb2: #2d63db; --flt: #9cc7ff; }
+html.royale .ev.untilln { --tb1: #ff6b6b; --tb2: #d0263a; --ult: #ffa3a3; }
+html.royale .ev.fromln.past, html.royale .ev.untilln.past { --tb1: #3d4494; --tb2: #343a85; --flt: #6f76b8; --ult: #6f76b8; }
+/* 타워 (점 자리) */
+html.royale .fl-dot, html.royale .ul-dot { left: 2px; top: 3px; width: 22px; height: 22px; border: 0; border-radius: 0; box-shadow: none; background: var(--tw-b) center / contain no-repeat;
+  filter: drop-shadow(0 2px 0 rgba(8, 10, 40, .5)); }
+html.royale .ul-dot { background-image: var(--tw-r); }
+html.royale .ev.fromln.past .fl-dot, html.royale .ev.untilln.past .ul-dot { background-image: var(--tw-g); filter: none; }
+html.royale .ev.fromln.live .fl-dot { animation: twBeat 1.4s ease-in-out infinite; }
+@keyframes twBeat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+/* 나무 다리 (선) */
+html.royale .fl-line, html.royale .ul-line { top: 11px; height: 7px; border-radius: 1px;
+  background: repeating-linear-gradient(90deg, #d39a5a 0 6px, #8a5a2b 6px 7.5px);
+  box-shadow: 0 0 0 1.5px var(--ol), 0 0 0 4.5px rgba(90, 175, 255, .28); }
+html.royale .fl-line { left: 20px; -webkit-mask: linear-gradient(90deg, #000 70%, transparent); mask: linear-gradient(90deg, #000 70%, transparent); }
+html.royale .ul-line { left: 20px; width: calc(var(--gut) - 14px); }
+html.royale .ev.fromln.past .fl-line, html.royale .ev.untilln.past .ul-line { background: repeating-linear-gradient(90deg, #4a5199 0 6px, #3a4088 6px 7.5px); box-shadow: 0 0 0 1.5px var(--ol); }
+/* 시각 글자 */
+html.royale .ev.fromln .elab.first { color: var(--flt); }
+html.royale .ev.untilln .elab.first { color: var(--ult); }
+/* 금테 표지판 (이름) */
+html.royale .fl-tag, html.royale .ul-tag { -webkit-mask: none; mask: none; border-radius: 6px; padding: 0 10px 0 9px;
+  background: linear-gradient(180deg, var(--tb1), var(--tb2));
+  box-shadow: inset 0 0 0 1.5px #ffd23f, inset 0 3px 0 rgba(255, 255, 255, .25), 0 0 0 1.5px var(--ol), 0 3px 0 1.5px rgba(8, 10, 40, .5); }
+html.royale .ev.fromln.past .fl-tag, html.royale .ev.untilln.past .ul-tag { background: linear-gradient(180deg, var(--tb1), var(--tb2)); box-shadow: inset 0 0 0 1.5px #5a62ad, 0 0 0 1.5px var(--ol); }
+html.royale .fl-tag b, html.royale .ul-tag b { color: #fff; border-left-color: rgba(255, 255, 255, .7); text-shadow: 0 1.5px 0 rgba(8, 10, 40, .55); }
+html.royale .ul-end { display: none; }
+/* 요약 화면 상자: 같은 표지판 + 이름 앞 작은 타워 */
+html.royale .ev.lnbox { --tb1: #5aa2ff; --tb2: #2d63db; --tw: var(--tw-b); }
+html.royale .ev.lnbox.k-out { --tb1: #ff6b6b; --tb2: #d0263a; --tw: var(--tw-r); }
+html.royale .ev.lnbox.past { --tb1: #3d4494; --tb2: #343a85; --tw: var(--tw-g); }
+html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-out .evcard, html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.k-in .evcard {
+  -webkit-mask: none; mask: none; border-radius: 8px; background: linear-gradient(180deg, var(--tb1), var(--tb2));
+  box-shadow: inset 0 0 0 2px #ffd23f, inset 0 3px 0 rgba(255, 255, 255, .25), 0 0 0 2px var(--ol), 0 4px 0 2px rgba(8, 10, 40, .5); }
+html.royale .ev.lnbox.past .evcard { box-shadow: inset 0 0 0 2px #5a62ad, 0 0 0 2px var(--ol); }
+html.royale .ev.lnbox .evcard::before { background: transparent; }
+html.royale .ev.lnbox .lb-stop { display: none; }
+html.royale .ev.lnbox .evbody, html.royale .ev.lnbox.k-in .evbody, html.royale .ev.lnbox.k-out .evbody { padding-right: 10px; }
+html.royale .ev.lnbox .elab { color: #fff; }
+html.royale .ev.lnbox .evbody::before { content: ''; flex: none; align-self: center; width: 18px; height: 18px; margin-right: 6px; background: var(--tw) center / contain no-repeat; }
+/* 진행 시간 FROM · 2h: 바가 손잡이 가운데부터 시작해서(14px 안쪽) 글자를 바 쪽으로 더 당김 */
+html.royale .sl-end.l { margin-right: -8px; }
+html.royale .sl-end.r { margin-left: -8px; }
+/* 달 줄 2026 깃발: 살짝 어두운 회색 */
+html.royale .mflag.ys { --c: #737ab9; }

@@ -589,10 +589,10 @@ function renderTabs() {
   var onDay = v !== "TIMELINE", canPrev = onDay && v > tk;
   var shown = onDay ? v : tk, nextK = onDay ? addDays(v, 1) : tk;
   // [TIMELINE] ········ [요약 ‹ 날짜 ›] — 새로고침 버튼은 없앰 (동기화는 자동 + TIMELINE 화면에서 TIMELINE 을 한 번 더 누르면 바로)
-  // (v125) [테마] ······ [TIMELINE 요약 ‹ 날짜 ›] — 테마 고르기는 맨 왼쪽 혼자, TIMELINE 은 요약 바로 왼쪽 (누르면 바 위로 테마 창이 펼쳐짐)
+  // (v126) [테마] ··· [TIMELINE] ··· [요약 ‹ 날짜 ›] — TIMELINE 은 테마 버튼과 요약 버튼 사이 한가운데 (누르면 바 위로 테마 창이 펼쳐짐)
   var html = '<button class="ibtn thbtn' + (state.thOpen ? " on" : "") + '" data-act="theme" title="테마" aria-label="테마 고르기">' + ICON_THEME + "</button>" +
+    '<button class="tab tl' + (onDay ? "" : " active") + '" data-v="TIMELINE">TIMELINE</button>' +
     '<div class="dnav">' +
-      '<button class="tab tl' + (onDay ? "" : " active") + '" data-v="TIMELINE">TIMELINE</button>' +
       // 요약하기: 왼쪽 화살표 왼쪽 · TIMELINE 에서는 꺼진 상태
       '<button class="ibtn hidebtn' + (onDay && state.hideEmpty ? " on" : "") + '" data-act="hide"' + (onDay ? "" : " disabled") + ' title="' + (state.hideEmpty ? "전체보기" : "요약하기") + '">' + ICON_LIST + "</button>" +
       '<button class="arrow' + arrowTint(canPrev ? addDays(v, -1) : null) + '" data-step="-1"' + (canPrev ? "" : " disabled") + ' aria-label="이전 날">' + ICON_CHEV_L + "</button>" +
@@ -828,8 +828,9 @@ function mlineHtml(pg) {
     // 역 사이 선: 앞 역 색 → 70% 지점부터 다음 역 색으로
     // 지난 달 → 이번 달까지(이번 달로 들어오는 선 포함)는 촘촘한 점선
     if (i > -MS_SIDE) h += '<i class="ln' + (p <= 0 ? " dash" : "") + '" style="left:calc(50% + ' + (x - MS_GAP) + "px);width:" + MS_GAP + "px;background:linear-gradient(90deg," + mlCol(p - 1) + " 70%," + c + ')"></i>';
-    // 깃발: 1월(해가 바뀌는 곳 · 2027) + 이번 달 앞(지난달과 이번 달 사이 · 올해 2026) — 색은 그 역의 선 색
-    var flag = (mo.getMonth() === 0 || p === 0) ? '<i class="mflag"><b>' + mo.getFullYear() + "</b></i>" : "";
+    // 깃발: 1월(해가 바뀌는 곳 · 2027 — 그 역의 선 색) + 기록을 시작한 달 앞(ML_START · 10월과 11월 사이 · 2026 — 살짝 어두운 회색 .ys)
+    var ys = +mo === +ML_START && mo.getMonth() !== 0;
+    var flag = (mo.getMonth() === 0 || ys) ? '<i class="mflag' + (ys ? " ys" : "") + '"><b>' + mo.getFullYear() + "</b></i>" : "";
     h += '<button class="ms' + (p === 0 ? " now" : "") + (p < 0 ? " off" : "") + (i === 0 ? " on" : "") + '" data-pg="' + p + '" data-i="' + i + '" style="left:calc(50% + ' + x + "px);--c:" + c + '">' + flag + '<i class="dot"></i><span>' + (mo.getMonth() + 1) + "월</span></button>";
   }
   return '<div class="cbot"><div class="mline"><div class="mtrack">' + h + "</div></div></div>";
