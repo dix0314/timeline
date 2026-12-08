@@ -826,3 +826,18 @@ html.airport .ev.lnbox.k-out .evbody::before { background: url("data:image/svg+x
 html.airport .ev.lnbox .evcard::before { width: 5px; }
 /* 날짜 화면 일정 길이(1H · 30M): 왼쪽 시각(3 AM)과 같은 전광판 글꼴 */
 html.airport .lenchip, html.airport .lenchip .lct { font-family: var(--font-board); }
+
+/* =============================================================
+   v128
+   ============================================================= */
+/* 요약 화면 FROM · UNTIL: ✈ DEP / ✈ ARR 칸을 상자 오른쪽 끝으로 (상태 글자가 있으면 그 앞) */
+html.airport .ev.lnbox .evname { order: 1; }
+html.airport .ev.lnbox .evbody::before { order: 2; margin-left: auto; margin-right: 0; }
+html.airport .ev.lnbox .evbody::after { order: 3; }
+/* 오늘 날짜 화면: 지난 시간 티가 확실히 나게
+   · 지난 시간 줄: 더 어둡게 + 옅은 빗금 · 왼쪽 시각 글자도 흐리게
+   · 지난 일정 카드: 전체를 반투명 + 흑백 */
+html.airport .row.past { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .035) 0 5px, transparent 5px 10px), rgba(0, 0, 0, .62); }
+html.airport .row.past .gut { color: #33363c; }
+html.airport .ev.past .evcard, html.airport .ev.past.m-imp .evcard { opacity: .5; filter: grayscale(1); }
+html.airport .ev.past.m-imp::before, html.airport .ev.past.m-imp::after { opacity: .5; }
