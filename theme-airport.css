@@ -551,7 +551,8 @@ html.airport { --abg: #0a0b0d; --apanel: #121418; --atile: #1a1c21; --atile2: #1
 html.airport .dt, html.airport .gut, html.airport .elab, html.airport .evbody .tm, html.airport .nowline > span { font-family: var(--font-board); }   /* (v121) .tm 은 일정 카드 안만 — 수정 창 시작 시간(.pk-v.tm)은 원래 글꼴 */
 /* (v139) 고정폭 글꼴은 글자 · 빈칸이 모두 넓어 "10:30 PM" 같은 긴 시각이 시간 칸(--gut)을 넘쳐 카드 왼쪽 노란 띠에 걸림
    → 빈칸 · 자간만 살짝 좁힘 (글자 크기 · 오른쪽 끝 위치는 그대로, 빈 칸 시간 글자 .gut 도 같이 맞춤) */
-html.airport .gut, html.airport .elab { letter-spacing: -.3px; word-spacing: -3px; }
+html.airport .gut, html.airport .elab { letter-spacing: -.3px; word-spacing: -4px; }
+html.airport .gut .n, html.airport .elab .n { width: .58em; }   /* 숫자 한 칸 상자(.n, 기본 .62em)도 이 글꼴 글자폭(.6em)에 맞게 살짝 좁힘 */
 
 /* =============================================================
    v121
