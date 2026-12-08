@@ -850,3 +850,5 @@ html.airport .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after { content: 'N
   background: repeating-linear-gradient(115deg, rgba(62, 224, 143, 0) 0 5px, rgba(62, 224, 143, .28) 5px 8px, rgba(62, 224, 143, 0) 8px 12px) 0 0 / 24px 100%, rgba(62, 224, 143, .08);
   animation: apNext 1.1s linear infinite; }
 @media (prefers-reduced-motion: reduce) { html.airport .daycard .det.nxt .dt::after { animation: none; } }
+/* v133 — 날짜 화면 스크롤 요약의 메모 칩: 글자 아주 살짝(1px) 아래로 */
+html.airport .mini.mm { padding-top: 4px; }
