@@ -1607,3 +1607,12 @@ html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.past.k-out .evcard, ht
 html.royale .ev.lnbox:not(.k-out) .evbody::after { content: none; }
 html.royale .ev.lnbox:not(.k-out) .evcard::before { content: ''; position: absolute; left: 2px; top: 7px; width: 26px; height: 26px; border-radius: 0; box-shadow: none; animation: none;
   background: var(--tw) center / contain no-repeat; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .35)); z-index: 1; }
+
+/* v136 — 요약 상자: 판자 무늬는 물 위쪽까지만 그리고, 바탕색을 물 밑바닥 색으로 → 물 아래로 나무가 비칠 틈 자체를 없앰 */
+html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-in .evcard { background-color: #1d62c0; background-size: 100% 2.5px, 16px 3px, 16px 3px, 100% 14.5px, 100% calc(100% - 13px); background-repeat: no-repeat, repeat-x, repeat-x, no-repeat, repeat-x; }
+html.royale .ev.lnbox.k-out .evcard { background-color: #3b2fa6; background-size: 100% 2.5px, 22px 3px, 22px 3px, 100% 14.5px, 100% calc(100% - 13px); background-repeat: no-repeat, repeat-x, repeat-x, no-repeat, repeat-x; }
+html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.past.k-out .evcard, html.royale .ev.lnbox.past.k-in .evcard { background-color: #2c3278; background-size: 100% 14.5px, 100% calc(100% - 13px); background-repeat: no-repeat, repeat-x; }
+/* 요약 FROM 성: 더 왼쪽으로 (시각 글자와 간격) */
+html.royale .ev.lnbox:not(.k-out) .evcard::before { left: -2px; top: 8px; width: 24px; height: 24px; }
+/* 일반 UNTIL 보물 상자: 조금 위로 */
+html.royale .ul-end { top: -6.5px; }
