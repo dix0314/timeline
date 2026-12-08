@@ -1539,26 +1539,71 @@ html.royale .ev.lnbox .evcard::before, html.royale .ev.lnbox.k-out .evcard::befo
 html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-in .evcard {
   background:
     linear-gradient(#5a3816, #5a3816) 0 0 / 100% 2.5px no-repeat,
-    linear-gradient(#5a3816, #5a3816) 0 calc(100% - 12px) / 100% 2.5px no-repeat,
-    linear-gradient(rgba(255, 255, 255, .75), rgba(255, 255, 255, .75)) 0 calc(100% - 11px) / 100% 1px no-repeat,
+    linear-gradient(#5a3816, #5a3816) 0 calc(100% - 11px) / 100% 3px no-repeat,
+    linear-gradient(rgba(255, 255, 255, .75), rgba(255, 255, 255, .75)) 0 calc(100% - 10px) / 100% 1px no-repeat,
     radial-gradient(ellipse 5px 1.3px at 50% 50%, rgba(255, 255, 255, .9) 0 55%, transparent 65%) 0 calc(100% - 6.5px) / 16px 3px repeat-x,
     radial-gradient(ellipse 4px 1.1px at 50% 50%, rgba(255, 255, 255, .55) 0 55%, transparent 65%) 8px calc(100% - 2.5px) / 16px 3px repeat-x,
     linear-gradient(180deg, #8fe0ff, #3aa0f0 45%, #1d62c0) 0 100% / 100% 12px no-repeat,
     repeating-linear-gradient(90deg, #dca466 0 10px, #b57d42 10px 11px, #7a4f22 11px 12px);
   animation: lbFromR 2s linear infinite; }
-@keyframes lbFromR { to { background-position: 0 0, 0 calc(100% - 12px), 0 calc(100% - 11px), 16px calc(100% - 6.5px), 24px calc(100% - 2.5px), 0 100%, 0 0; } }
+@keyframes lbFromR { to { background-position: 0 0, 0 calc(100% - 11px), 0 calc(100% - 10px), 16px calc(100% - 6.5px), 24px calc(100% - 2.5px), 0 100%, 0 0; } }
 html.royale .ev.lnbox.k-out .evcard {
   background:
     linear-gradient(#5a3816, #5a3816) 0 0 / 100% 2.5px no-repeat,
-    linear-gradient(#5a3816, #5a3816) 0 calc(100% - 12px) / 100% 2.5px no-repeat,
-    linear-gradient(rgba(226, 214, 255, .8), rgba(226, 214, 255, .8)) 0 calc(100% - 11px) / 100% 1px no-repeat,
+    linear-gradient(#5a3816, #5a3816) 0 calc(100% - 11px) / 100% 3px no-repeat,
+    linear-gradient(rgba(226, 214, 255, .8), rgba(226, 214, 255, .8)) 0 calc(100% - 10px) / 100% 1px no-repeat,
     radial-gradient(circle 1.3px at 50% 50%, #ffe68a 0 60%, transparent 75%) 0 calc(100% - 6.5px) / 22px 3px repeat-x,
     radial-gradient(circle 1px at 50% 50%, #fff6c8 0 60%, transparent 75%) 11px calc(100% - 2.5px) / 22px 3px repeat-x,
     linear-gradient(180deg, #b9a8ff, #6f5ee6 45%, #3b2fa6) 0 100% / 100% 12px no-repeat,
     repeating-linear-gradient(90deg, #dca466 0 10px, #b57d42 10px 11px, #7a4f22 11px 12px);
   animation: lbUntilL 2.4s linear infinite; }
-@keyframes lbUntilL { to { background-position: 0 0, 0 calc(100% - 12px), 0 calc(100% - 11px), -22px calc(100% - 6.5px), -11px calc(100% - 2.5px), 0 100%, 0 0; } }
+@keyframes lbUntilL { to { background-position: 0 0, 0 calc(100% - 11px), 0 calc(100% - 10px), -22px calc(100% - 6.5px), -11px calc(100% - 2.5px), 0 100%, 0 0; } }
 html.royale .ev.lnbox .evbody, html.royale .ev.lnbox .elab { bottom: 12px; }
 html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.past.k-out .evcard, html.royale .ev.lnbox.past.k-in .evcard { animation: none;
-  background: linear-gradient(#2f3478, #2f3478) 0 calc(100% - 12px) / 100% 2.5px no-repeat, linear-gradient(#2c3278, #2c3278) 0 100% / 100% 12px no-repeat, repeating-linear-gradient(90deg, #4a5199 0 10px, #3d4490 10px 12px); }
+  background: linear-gradient(#2f3478, #2f3478) 0 calc(100% - 11px) / 100% 3px no-repeat, linear-gradient(#2c3278, #2c3278) 0 100% / 100% 12px no-repeat, repeating-linear-gradient(90deg, #4a5199 0 10px, #3d4490 10px 12px); }
 @media (prefers-reduced-motion: reduce) { html.royale .ev.lnbox .evcard, html.royale .ev.untilln .ul-line { animation: none !important; } }
+
+/* =============================================================
+   v135 (ROYAL)
+   ============================================================= */
+html.royale .fl-dot { top: -1px; }   /* 성 조금 더 아래로 */
+/* 보물 상자: 다리 판자 위(오른쪽 끝)에 확실히 얹음 · 이름 글자가 상자 밑으로 안 들어가게 오른쪽 여백 */
+html.royale .ul-end { right: 8px; bottom: 1px; width: 26px; height: 26px; filter: drop-shadow(0 2px 0 rgba(60, 30, 0, .55)); }
+html.royale .ul-tag { padding-right: 40px; }
+/* 요약: FROM 성은 왼쪽 아래, 물이 시작되는 곳에 (물이 성에서 오른쪽으로 흘러 나감) · UNTIL 상자는 오른쪽 그대로 */
+html.royale .ev.lnbox:not(.k-out) .evbody::after { content: none; }
+html.royale .ev.lnbox:not(.k-out) .evcard::before { content: ''; position: absolute; left: 3px; top: auto; bottom: 0; width: 28px; height: 28px; z-index: 1;
+  border-radius: 0; box-shadow: none; animation: none; background: var(--tw) center / contain no-repeat; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .4)); }
+
+/* =============================================================
+   v135 (ROYAL FROM · UNTIL)
+   ============================================================= */
+html.royale .fl-dot { top: -1px; }                     /* 성 1px 더 아래로 */
+/* 보물 상자: 다리 판자 위, 오른쪽 끝에 올려 둠 (다리 높이 안에 들어오게) */
+html.royale .ul-end { top: -4px; bottom: auto; right: 7px; width: 26px; height: 26px; }
+html.royale .ev.untilln .ul-tag { padding-right: 38px; }
+/* 요약 상자: 레일 + 거품 줄 + 물을 한 겹으로 그려서, 상자 위치(소수점 픽셀)에 따라 레일과 물 사이로 판자가 비치던 틈을 없앰 */
+html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-in .evcard {
+  background:
+    linear-gradient(#5a3816, #5a3816) 0 0 / 100% 2.5px no-repeat,
+    radial-gradient(ellipse 5px 1.3px at 50% 50%, rgba(255, 255, 255, .9) 0 55%, transparent 65%) 0 calc(100% - 6.5px) / 16px 3px repeat-x,
+    radial-gradient(ellipse 4px 1.1px at 50% 50%, rgba(255, 255, 255, .55) 0 55%, transparent 65%) 8px calc(100% - 2.5px) / 16px 3px repeat-x,
+    linear-gradient(180deg, #5a3816 0 2.5px, rgba(232, 248, 255, .95) 2.5px 3.5px, #8fe0ff 3.5px, #3aa0f0 55%, #1d62c0) 0 100% / 100% 14.5px no-repeat,
+    repeating-linear-gradient(90deg, #dca466 0 10px, #b57d42 10px 11px, #7a4f22 11px 12px);
+  animation: lbFromR2 2s linear infinite; }
+@keyframes lbFromR2 { to { background-position: 0 0, 16px calc(100% - 6.5px), 24px calc(100% - 2.5px), 0 100%, 0 0; } }
+html.royale .ev.lnbox.k-out .evcard {
+  background:
+    linear-gradient(#5a3816, #5a3816) 0 0 / 100% 2.5px no-repeat,
+    radial-gradient(circle 1.3px at 50% 50%, #ffe68a 0 60%, transparent 75%) 0 calc(100% - 6.5px) / 22px 3px repeat-x,
+    radial-gradient(circle 1px at 50% 50%, #fff6c8 0 60%, transparent 75%) 11px calc(100% - 2.5px) / 22px 3px repeat-x,
+    linear-gradient(180deg, #5a3816 0 2.5px, rgba(226, 214, 255, .9) 2.5px 3.5px, #b9a8ff 3.5px, #6f5ee6 55%, #3b2fa6) 0 100% / 100% 14.5px no-repeat,
+    repeating-linear-gradient(90deg, #dca466 0 10px, #b57d42 10px 11px, #7a4f22 11px 12px);
+  animation: lbUntilL2 2.4s linear infinite; }
+@keyframes lbUntilL2 { to { background-position: 0 0, -22px calc(100% - 6.5px), -11px calc(100% - 2.5px), 0 100%, 0 0; } }
+html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.past.k-out .evcard, html.royale .ev.lnbox.past.k-in .evcard { animation: none;
+  background: linear-gradient(180deg, #2f3478 0 2.5px, #2c3278 2.5px) 0 100% / 100% 14.5px no-repeat, repeating-linear-gradient(90deg, #4a5199 0 10px, #3d4490 10px 12px); }
+/* 요약 FROM: 성을 왼쪽(출발점)에 — 물은 성에서 오른쪽으로 흘러 나감 · UNTIL 상자는 그대로 오른쪽 끝 */
+html.royale .ev.lnbox:not(.k-out) .evbody::after { content: none; }
+html.royale .ev.lnbox:not(.k-out) .evcard::before { content: ''; position: absolute; left: 2px; top: 7px; width: 26px; height: 26px; border-radius: 0; box-shadow: none; animation: none;
+  background: var(--tw) center / contain no-repeat; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .35)); z-index: 1; }
