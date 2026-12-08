@@ -1331,7 +1331,7 @@ html.royale .fl-line::before { left: 6px; }   /* (v127) 강은 타워 뒤가 아
    v128 — 로열
    ============================================================= */
 /* TIMELINE 카드 메모: 아이콘은 조금 더 위로(아래 입체 그림자 때문에 낮아 보임) · 글자는 조금 아래로 → 눈으로 가운데가 맞게 */
-html.royale .daycard .dmemo .dm-ic { translate: 0 -2.5px; }
+html.royale .daycard .dmemo .dm-ic { translate: 0 -1px; }   /* (v129) -2.5px 은 너무 올라가서 아이콘만 조금 내림 */
 html.royale .daycard .dmemo .dm-t { translate: 0 -.5px; }
 
 /* FROM · UNTIL 선 = 물길 (다리 · 강 대신)
@@ -1367,3 +1367,45 @@ html.royale .ev.lnbox.k-out .evcard::before { animation: none;
   background: linear-gradient(90deg, #5a3816 0 1.5px, transparent 1.5px calc(100% - 1.5px), #5a3816 calc(100% - 1.5px)), repeating-linear-gradient(180deg, #e3ab6b 0 5px, #b57d42 5px 6px, #7a4f22 6px 7px); }
 html.royale .ev.lnbox.past .evcard::before { animation: none; background: #3a4088; }
 @media (prefers-reduced-motion: reduce) { html.royale .ev.lnbox .evcard::before { animation: none; } }
+
+/* =============================================================
+   v129 — 로열: FROM · UNTIL = 물길 위를 건너는 나무 다리
+   · 물길은 표지판보다 조금 아래에 깔림 (표지판 아래쪽 반에 걸쳐 흐름)
+   · 일정 이름표 = 나무 다리 (판자 + 위아래 짙은 난간) · FROM 은 왼쪽 끝 파란 띠 / UNTIL 은 오른쪽 끝 빨간 띠
+   · 요약 상자 = 다리 (위 판자 바닥 + 아래 흐르는 물) · 오른쪽 끝 타워
+   ============================================================= */
+html.royale .fl-line, html.royale .ul-line { top: 15px; }
+html.royale .fl-tag, html.royale .ul-tag { border-radius: 3px;
+  background:
+    linear-gradient(180deg, #5a3816 0 2px, transparent 2px calc(100% - 2px), #5a3816 calc(100% - 2px)),
+    repeating-linear-gradient(90deg, #dca466 0 8px, #b57d42 8px 9px, #7a4f22 9px 10px);
+  box-shadow: inset 5px 0 0 #3d8bff, 0 0 0 1.5px var(--ol), 0 3px 0 1.5px rgba(8, 10, 40, .45); }
+html.royale .ul-tag { box-shadow: inset -5px 0 0 #ff4a55, 0 0 0 1.5px var(--ol), 0 3px 0 1.5px rgba(8, 10, 40, .45); }
+html.royale .fl-tag b, html.royale .ul-tag b { color: #fff; border-left-color: rgba(255, 244, 220, .75); text-shadow: 0 1.5px 0 #4a2a0e, 0 0 3px rgba(60, 30, 0, .6); }
+html.royale .ev.fromln.past .fl-tag, html.royale .ev.untilln.past .ul-tag {
+  background: linear-gradient(180deg, #2f3478 0 2px, transparent 2px calc(100% - 2px), #2f3478 calc(100% - 2px)), repeating-linear-gradient(90deg, #4a5199 0 8px, #3d4490 8px 10px);
+  box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .ev.fromln.past .fl-tag b, html.royale .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; }
+
+html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-out .evcard, html.royale .ev.lnbox.k-in .evcard {
+  border-radius: 8px;
+  background:
+    linear-gradient(#5a3816, #5a3816) 0 0 / 100% 2.5px no-repeat,
+    linear-gradient(#5a3816, #5a3816) 0 calc(100% - 13px) / 100% 2.5px no-repeat,
+    radial-gradient(ellipse 4.5px 1.2px at 50% 50%, rgba(255, 255, 255, .85) 0 55%, transparent 65%) 0 calc(100% - 6px) / 15px 3px repeat-x,
+    linear-gradient(180deg, #7fdaff, #2f95ef 55%, #1f74d6) 0 100% / 100% 13px no-repeat,
+    repeating-linear-gradient(90deg, #dca466 0 10px, #b57d42 10px 11px, #7a4f22 11px 12px);
+  box-shadow: 0 0 0 2px var(--ol), 0 4px 0 2px rgba(8, 10, 40, .5);
+  animation: lbWave 1.8s linear infinite; }
+@keyframes lbWave { to { background-position: 0 0, 0 calc(100% - 13px), 15px calc(100% - 6px), 0 100%, 0 0; } }
+html.royale .ev.lnbox .evcard::before { width: 6px; border-radius: 8px 0 0 8px; background: #3d8bff; box-shadow: none; animation: none; }
+html.royale .ev.lnbox.k-out .evcard::before { background: #ff4a55; }
+html.royale .ev.lnbox .evbody, html.royale .ev.lnbox .elab { bottom: 13px; }
+html.royale .ev.lnbox .elab, html.royale .ev.lnbox .evname { color: #fff; text-shadow: 0 1.5px 0 #4a2a0e, 0 0 3px rgba(60, 30, 0, .6); }
+html.royale .ev.lnbox .evname { border-left-color: rgba(255, 244, 220, .75); }
+html.royale .ev.lnbox.past .evcard { animation: none;
+  background: linear-gradient(#2f3478, #2f3478) 0 calc(100% - 13px) / 100% 2.5px no-repeat, linear-gradient(#2c3278, #2c3278) 0 100% / 100% 13px no-repeat, repeating-linear-gradient(90deg, #4a5199 0 10px, #3d4490 10px 12px);
+  box-shadow: 0 0 0 2px var(--ol); }
+html.royale .ev.lnbox.past .evcard::before { background: #5a62ad; }
+html.royale .ev.lnbox.past .elab, html.royale .ev.lnbox.past .evname { color: #8d94d6; text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { html.royale .ev.lnbox .evcard { animation: none; } }

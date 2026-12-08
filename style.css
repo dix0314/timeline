@@ -1917,5 +1917,5 @@ html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(
 /* (v126) 달 줄 2026 깃발 (기록 시작 달 앞): 살짝 어두운 회색 */
 .mflag.ys { --c: #a2a2ad; }
 
-/* v127 · v128 — 날짜 화면 위에 붙는 작은 알약(요일 · 핵심 일정 · 메모): 한글(받침 · ㅠ 같은 아래 획)이 수치상 가운데여도 아래로 보여서 1.5px 위로 */
-.mini { padding-bottom: 3px; }
+/* v129 — 날짜 화면 위에 붙는 작은 알약(요일 · 핵심 일정 · 메모): 글자를 1.5px 아래로 (v127 · v128 에서 위로 올린 것은 되돌림) */
+.mini { padding-top: 3px; padding-bottom: 0; }
