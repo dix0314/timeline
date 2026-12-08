@@ -1894,6 +1894,8 @@ function renderTimeline(all) {
   h += '<div class="sec">SCHEDULE</div>';
   var tmrK = addDays(tk, 1);   // 다음 날 카드: 옅은 핑크 바탕 · 선
   var tks = timelineKeys();
+  // 오늘 남은 일정(진행 중 · 앞으로)이 없으면 → 다음 날 첫 일정이 NEXT (공항 테마 상태 글자)
+  var todayAhead = segsFor(tk).some(function (g) { return g.le > nm; });
   tks.forEach(function (k) {
     var ms = keyMs(k), p = dateParts(ms), isToday = k === tk;
     var majors = all.events.filter(function (e) { return e.view && e.time === ms; });
@@ -1921,7 +1923,7 @@ function renderTimeline(all) {
       var live = isToday && !done && nm >= g.ls && nm < g.le;   // 지금 진행 중인 일정: 점 주위에 링
       var isNext = !done && !live && !nextGiven;
       var soon = isNext && isToday && !anyLive;                 // 진행 중이 없을 때 다음 일정: 점에 물결
-      var step = done ? " done" : live ? " live" : isNext ? " next" + (soon ? " soon" : "") : " later";
+      var step = done ? " done" : live ? " live" : isNext ? " next" + (soon ? " soon" : "") + (k === tmrK && !todayAhead ? " nxt" : "") : " later";
       if (!done && !live) nextGiven = true;
       // 오늘 카드의 진행 중 · 다음 일정: 시간과 이름 글자에 색이 흐름 (다시 그려도 이어지게 지금 시각에 맞춘 시작점)
       var fl = isToday && (live || isNext);
