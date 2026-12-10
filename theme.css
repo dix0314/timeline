@@ -232,18 +232,10 @@ html.royale .ev.saving .evcard { background-image: linear-gradient(110deg, rgba(
 
 html.royale .nowline > span { background: linear-gradient(180deg, #ff7aa6, #ff4f86 55%, #e8336a); color: #fff; text-shadow: 0 1.5px 0 rgba(90, 0, 30, .7); }
 
-/* FROM · UNTIL 시각 줄: 시간 글자 뒤 오라 · 점 둘레를 남색 바탕으로 */
-
-html.royale .ev.fromln .elab.first, html.royale .ev.untilln .elab.first { text-shadow: none; }
-
-html.royale .ev.lnbox { --lbc: #ff5a8a; }
-html.royale .ev.lnbox.k-out { --lbc: #c9286b; }
-html.royale .ev.lnbox.live { --lbc: var(--hot); }
-
 html.royale .dwait { background: rgba(10, 12, 50, .55); color: #ff8fb0; box-shadow: inset 0 0 0 1px rgba(255, 143, 176, .5); }
 html.royale .dwait i { border-color: rgba(255, 143, 176, .35); border-top-color: #ff8fb0; }
 html.royale .dwait.sv { color: #ff8fb0; }
-html.royale .fl-tag .dwait.sv { color: #fff; }
+
 html.royale .det.saving .dt::after { background: var(--ol); color: #ff8fb0; }
 
 /* ---------- TIMELINE 날짜 카드: 남색 칸 + 외곽선 · 오늘 = 분홍 → 보라 칸 + 금테 · 내일 = 밝은 파랑 ---------- */
@@ -565,36 +557,6 @@ html.royale .daycard.today .dets .det.m-imp.done::after { background-image: url(
 html.royale .ev.past .star, html.royale .det.done .star { filter: none; }
 
 /* =============================================================
-   로열: FROM(시작) · UNTIL(종료) 줄 — 다른 칸처럼 외곽선 · 입체 · 두꺼운 글씨
-   · FROM 태그는 깃발 모양으로 잘려 있어(mask) 테두리를 못 그림 → 줄 전체에 외곽선 그림자를 둘러서
-     깃발 모양 · 선 · 점이 모두 남색 외곽선으로 감싸짐
-   · 색: 시작 = 밝은 분홍 / 종료 = 짙은 자홍 (같은 계열이지만 확실히 구분)
-   ============================================================= */
-html.royale .ev.fromln { --fl: #ff4f86; --fll: #ff8fb0;
-  filter: drop-shadow(1.5px 0 0 var(--ol)) drop-shadow(-1.5px 0 0 var(--ol)) drop-shadow(0 1.5px 0 var(--ol)) drop-shadow(0 -1.5px 0 var(--ol)) drop-shadow(0 2.5px 0 rgba(8, 10, 40, .55)); }
-html.royale .ev.fromln.live { --fl: #ff3d7a; --fll: #ff9ab8; }
-html.royale .ev.fromln.past { --fl: #3d4494; --fll: #3d4494; filter: none; }
-html.royale body.theme-lv .ev.fromln:not(.past) { --fl: #8a62ff; --fll: #b9a2ff; --flt: #d6caff; }
-
-html.royale .fl-tag b, html.royale .ul-tag b { font-weight: 700; -webkit-text-stroke: 0; }
-
-html.royale .ev.fromln.past .fl-tag b, html.royale .ev.untilln.past .ul-tag b { border-left-color: rgba(141, 148, 214, .6); }
-html.royale .ev.fromln .elab.first, html.royale .ev.untilln .elab.first { font-weight: 700; }
-
-html.royale .ev.untilln { --ul: #c81d6e; }
-html.royale .ev.untilln.past { --ul: #3d4494; }
-html.royale body.theme-lv .ev.untilln:not(.past) { --ul: #1f9e83; --ult: #7fe3c6; }
-
-/* 종료 마크: 흰 테 · 흰 네모 → 남색 외곽선이 있는 작은 게임 버튼 */
-
-html.royale .ul-end::after { box-shadow: 0 1px 0 rgba(40, 0, 25, .5); }
-html.royale .ev.untilln.past .ul-end { border-color: #8d94d6; background: transparent; box-shadow: none; }
-html.royale .ev.untilln.past .ul-end::after { background: #8d94d6; box-shadow: none; }
-/* 시각 글자(2 PM 등) 뒤 오라: 바탕색 대신 외곽선 색 → 외곽선과 하나로 이어져 깔끔한 테두리 글씨 */
-
-html.royale .ev.fromln.past .elab.first .elt-s, html.royale .ev.untilln.past .elab.first .elt-s { color: var(--rbg); -webkit-text-stroke: 4px var(--rbg); }
-
-/* =============================================================
    v73 추가 (로열)
    ============================================================= */
 /* 오늘 카드 진행 중 일정 글자: 흰색 ↔ 진한 금색이 또렷하게 흐름 (예전보다 대비 크게) */
@@ -736,9 +698,6 @@ html.royale .evrow .thumb { position: relative; top: 2px; }
 html.royale .evrow img.thumb { outline: 2px solid var(--kst, rgba(255, 255, 255, .35)); outline-offset: -2px; }
 
 /* =============================================================
-   v90 (로열)
-   ============================================================= */
-/* =============================================================
    v91 (로열)
    ============================================================= */
 /* TIMELINE 중요 일정 줄 (내일부터): 청록 대신 카드보다 한 톤 깊은 남색으로 살짝 파인 칸
@@ -747,30 +706,12 @@ html.royale .evrow img.thumb { outline: 2px solid var(--kst, rgba(255, 255, 255,
 html.royale .daycard:not(.today) .det.m-imp.done { background-image: linear-gradient(90deg, rgba(14, 16, 58, .22) 0%, rgba(14, 16, 58, 0) 100%); }
 
 /* =============================================================
-   v92 (로열)
-   ============================================================= */
-/* =============================================================
    v93 (로열)
    ============================================================= */
 /* 날짜 화면 핵심 일정 상자: 이름 글자 뒤에 상자 아래 입체 턱과 같은 진한 마젠타로 아래쪽 입체 — 예전 남색 빛은 뺌 */
 html.royale body:not(.theme-lv) .daykey .evtitle, html.royale body:not(.theme-lv) .daykey.pbg.pbg-dark .evtitle {
   color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #8a0c72; }
 
-/* =============================================================
-   v94 (로열)
-   ============================================================= */
-/* =============================================================
-   v95 (로열)
-   ============================================================= */
-/* =============================================================
-   v97 (로열)
-   ============================================================= */
-/* =============================================================
-   v99 (로열)
-   ============================================================= */
-/* =============================================================
-   v100 (로열)
-   ============================================================= */
 /* =============================================================
    v102 (로열)
    ============================================================= */
@@ -779,9 +720,6 @@ html.royale .daycard .det.m-imp .impsh {
   background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .22) 45%, transparent 60%) no-repeat;
   background-size: 250% 100%; background-position: 150% 0; }
 
-/* =============================================================
-   v103 (로열)
-   ============================================================= */
 /* =============================================================
    v104 (로열)
    ============================================================= */
@@ -807,12 +745,6 @@ html.royale .daycard .dets .det.m-imp:not(.live):not(.done)::after, html.royale 
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* =============================================================
-   v108 (로열)
-   ============================================================= */
-/* =============================================================
-   v109 (로열)
-   ============================================================= */
-/* =============================================================
    v110 (로열)
    ============================================================= */
 /* TIMELINE 오늘 카드 중요 일정 별 후광: 짙은 남색 → 검정 (번지는 빛 · 숨 쉬는 빛 모두) */
@@ -822,15 +754,6 @@ html.royale .daycard .dets .det.m-imp:not(.live):not(.done)::after, html.royale 
   50% { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8)) drop-shadow(0 0 6px rgba(0, 0, 0, .75)); }
 }
 
-/* =============================================================
-   v111 (로열)
-   ============================================================= */
-/* =============================================================
-   v112 (로열)
-   ============================================================= */
-/* =============================================================
-   v113 (로열)
-   ============================================================= */
 /* =============================================================
    v114 (로열) — 내일 이후 카드(남색 칸) 타임라인을 로열 테마 색(금색 + 남색 외곽선)으로 통일
    · 오늘 카드(흰 선 · 흰 점)는 그대로
@@ -953,74 +876,14 @@ html.classic .thp .tho[data-theme] b, html.airport .thp .tho[data-theme] b { tex
 /* (v125) 로열 메모 글자 내림은 style.css 의 모든 테마 공통 규칙으로 옮김 */
 
 /* =============================================================
-   v126 — 로열: FROM · UNTIL = 타워 & 다리
-   · FROM = 파란 킹 타워(내 쪽 · 시작) / UNTIL = 빨간 킹 타워(상대 쪽 · 마감) — 점 자리에 타워 아이콘
-   · 선 = 아레나 강 위 나무 다리 (갈색 판자 + 남색 테두리 + 양옆 파란 물빛)
-   · 이름 = 금테 표지판 (FROM 파랑 · UNTIL 빨강 · 아래 입체 그림자) — 뾰족 날개 · 정지 마크 없앰
-   · 요약 화면 상자도 같은 표지판 + 이름 앞 작은 타워
+   v126 — 로열
    ============================================================= */
 
-html.royale .ev.fromln { --tb1: #5aa2ff; --tb2: #2d63db; --flt: #9cc7ff; }
-html.royale .ev.untilln { --tb1: #ff6b6b; --tb2: #d0263a; --ult: #ffa3a3; }
-html.royale .ev.fromln.past, html.royale .ev.untilln.past { --tb1: #3d4494; --tb2: #343a85; --flt: #6f76b8; --ult: #6f76b8; }
-/* 타워 (점 자리) */
-html.royale .fl-dot, html.royale .ul-dot { left: 2px; top: 3px; width: 22px; height: 22px; border: 0; border-radius: 0; box-shadow: none; background: var(--tw-b) center / contain no-repeat;
-  filter: drop-shadow(0 2px 0 rgba(8, 10, 40, .5)); }
-html.royale .ul-dot { background-image: var(--tw-r); }
-html.royale .ev.fromln.past .fl-dot, html.royale .ev.untilln.past .ul-dot { background-image: var(--tw-g); filter: none; }
-html.royale .ev.fromln.live .fl-dot { animation: twBeat 1.4s ease-in-out infinite; }
-@keyframes twBeat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-/* 금테 표지판 (이름) */
-html.royale .fl-tag, html.royale .ul-tag { -webkit-mask: none; mask: none; padding: 0 10px 0 9px; }
-
-/* 요약 화면 상자: 같은 표지판 + 이름 앞 작은 타워 */
-html.royale .ev.lnbox { --tb1: #5aa2ff; --tb2: #2d63db; --tw: var(--tw-b); }
-html.royale .ev.lnbox.k-out { --tb1: #ff6b6b; --tb2: #d0263a; }
-html.royale .ev.lnbox.past { --lbc: #3d4494; --tb1: #3d4494; --tb2: #343a85; --tw: var(--tw-g); }
-html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-out .evcard, html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.k-in .evcard {
-  -webkit-mask: none; mask: none; border-radius: 8px; }
-
-html.royale .ev.lnbox .lb-stop { display: none; }
-html.royale .ev.lnbox .evbody, html.royale .ev.lnbox.k-in .evbody, html.royale .ev.lnbox.k-out .evbody { padding-right: 10px; }
-
-html.royale .ev.lnbox .evbody::before { margin-right: 6px; background: var(--tw) center / contain no-repeat; }
 /* 진행 시간 FROM · 2h: 바가 손잡이 가운데부터 시작해서(14px 안쪽) 글자를 바 쪽으로 더 당김 */
 html.royale .sl-end.l { margin-right: -8px; }
 html.royale .sl-end.r { margin-left: -8px; }
 /* 달 줄 2026 깃발: 살짝 어두운 회색 */
 html.royale .mflag.ys { --c: #737ab9; }
-
-/* 강: 다리 밑 파란 물 + 흐르는 물결 */
-html.royale .fl-line::before, html.royale .ul-line::before { left: -10px; right: 0; top: -6px; bottom: -6px; border-radius: 5px;
-  background:
-    radial-gradient(ellipse 5px 1.4px at 50% 50%, rgba(255, 255, 255, .75) 0 55%, transparent 62%) 0 2px / 16px 5px repeat-x,
-    radial-gradient(ellipse 5px 1.4px at 50% 50%, rgba(255, 255, 255, .6) 0 55%, transparent 62%) 8px calc(100% - 2px) / 16px 5px repeat-x,
-    linear-gradient(180deg, #6fd0ff, #2b8ae8 55%, #2373d0);
-  box-shadow: inset 0 0 0 1.5px rgba(18, 20, 62, .55);
-  animation: rvFlow 2.4s linear infinite; }
-@keyframes rvFlow { to { background-position: 16px 2px, 24px calc(100% - 2px), 0 0; } }
-@media (prefers-reduced-motion: reduce) { html.royale .fl-line::before, html.royale .ul-line::before { animation: none; } }
-
-html.royale .ev.fromln.past .fl-line::before, html.royale .ev.untilln.past .ul-line::before { background: #2c3278; animation: none; }
-/* UNTIL: 다리 → 표지판 → 타워로 돌아감 */
-html.royale .ul-dot { display: none; }
-html.royale .ul-line { left: 4px; }
-
-html.royale .ul-end { border: 0; border-radius: 0; background: var(--tw-r) center / contain no-repeat; }
-html.royale .ul-end::after { content: none; }
-html.royale .ev.untilln.past .ul-end { filter: none; }
-html.royale .ev.untilln.lng .ul-line { left: 4px; }
-/* 요약 화면: FROM 이름 앞 타워 · UNTIL 오른쪽 끝 타워 */
-
-html.royale .ev.lnbox.k-out .evbody::before { content: none; }
-
-/* (v127) 끝으로 흐려지던 것 없앰 → 다리 · 강이 화면 끝까지 */
-/* (v127) 타워: 조금 크게 · 테두리 얇게 · 그림자 옅게 (작게 그리면 테두리 · 그림자 때문에 네모 덩어리처럼 보여서) / UNTIL 타워의 예전 네모 테두리 없앰 */
-html.royale .fl-dot { filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .3)); }
-html.royale .ul-end { box-shadow: none; }
-
-html.royale .ev.lnbox .evbody::before { height: 24px; }
-html.royale .fl-line::before { left: 6px; }   /* (v127) 강은 타워 뒤가 아니라 타워 다음부터 */
 
 /* =============================================================
    v128 — 로열
@@ -1029,73 +892,9 @@ html.royale .fl-line::before { left: 6px; }   /* (v127) 강은 타워 뒤가 아
 html.royale .daycard .dmemo .dm-ic { translate: 0 -1px; }   /* (v129) -2.5px 은 너무 올라가서 아이콘만 조금 내림 */
 html.royale .daycard .dmemo .dm-t { translate: 0 -.5px; }
 
-/* FROM · UNTIL 선 = 물길 (다리 · 강 대신)
-   · 돌 둑(밝은 회색) 사이로 파란 물이 흐름 · 물결이 오른쪽으로 천천히 — 표지판 뒤에 묻히지 않게 또렷하게
-   · FROM: 타워에서 물길이 오른쪽으로 흘러 나감 / UNTIL: 물길이 오른쪽 끝 타워로 흘러 들어감 */
-html.royale .fl-line, html.royale .ul-line { height: 10px;
-  background:
-    radial-gradient(ellipse 4.5px 1.2px at 50% 50%, rgba(255, 255, 255, .85) 0 55%, transparent 65%) 0 2.2px / 15px 3px repeat-x,
-    radial-gradient(ellipse 4.5px 1.2px at 50% 50%, rgba(255, 255, 255, .6) 0 55%, transparent 65%) 7px 5.6px / 15px 3px repeat-x,
-    linear-gradient(180deg, #7fdaff 0%, #2f95ef 50%, #1f74d6 100%);
-  box-shadow: 0 0 0 2px #c9cfdc, 0 0 0 3.5px var(--ol), 0 3px 0 2.5px rgba(8, 10, 40, .35);
-  animation: cnFlow 1.8s linear infinite; }
-@keyframes cnFlow { to { background-position: 15px 2.2px, 22px 5.6px, 0 0; } }
-html.royale .fl-line::before, html.royale .ul-line::before { position: absolute; z-index: -1; content: none; }
-
-html.royale .ev.fromln.past .fl-line, html.royale .ev.untilln.past .ul-line { animation: none; }
-@media (prefers-reduced-motion: reduce) { html.royale .fl-line, html.royale .ul-line { animation: none; } }
-
-/* 요약 화면 상자
-   · 타워는 FROM · UNTIL 모두 상자 오른쪽 끝에 붙음
-   · 왼쪽 띠: FROM = 아래로 흐르는 물길(출발) / UNTIL = 나무 다리 판자(건너서 도착) — 시작 · 끝 느낌을 다르게 */
-html.royale .ev.lnbox .evbody::before { flex: none; align-self: center; width: 24px; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .3)); content: none; }
-html.royale .ev.lnbox .evbody::after, html.royale .ev.lnbox.k-out .evbody::after { content: ''; flex: none; margin-left: auto; margin-right: -4px; width: 30px; height: 30px; background: var(--tw) center / contain no-repeat; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .3)); }
-html.royale .ev.lnbox .evbody { padding-right: 6px; }
-
-html.royale .ev.lnbox.k-out .evcard::before { animation: none; }
-html.royale .ev.lnbox.past .evcard::before { animation: none; }
-
-/* =============================================================
-   v129 — 로열: FROM · UNTIL = 물길 위를 건너는 나무 다리
-   · 물길은 표지판보다 조금 아래에 깔림 (표지판 아래쪽 반에 걸쳐 흐름)
-   · 일정 이름표 = 나무 다리 (판자 + 위아래 짙은 난간) · FROM 은 왼쪽 끝 파란 띠 / UNTIL 은 오른쪽 끝 빨간 띠
-   · 요약 상자 = 다리 (위 판자 바닥 + 아래 흐르는 물) · 오른쪽 끝 타워
-   ============================================================= */
-
-html.royale .fl-tag, html.royale .ul-tag { border-radius: 3px;
-  background:
-    linear-gradient(180deg, #5a3816 0 2px, transparent 2px calc(100% - 2px), #5a3816 calc(100% - 2px)),
-    repeating-linear-gradient(90deg, #dca466 0 8px, #b57d42 8px 9px, #7a4f22 9px 10px);
-  box-shadow: inset 5px 0 0 #3d8bff, 0 0 0 1.5px var(--ol), 0 3px 0 1.5px rgba(8, 10, 40, .45); }
-html.royale .ul-tag { box-shadow: inset -5px 0 0 #ff4a55, 0 0 0 1.5px var(--ol), 0 3px 0 1.5px rgba(8, 10, 40, .45); }
-html.royale .fl-tag b, html.royale .ul-tag b { color: #fff; border-left-color: rgba(255, 244, 220, .75); text-shadow: 0 1.5px 0 #4a2a0e, 0 0 3px rgba(60, 30, 0, .6); }
-html.royale .ev.fromln.past .fl-tag, html.royale .ev.untilln.past .ul-tag {
-  background: linear-gradient(180deg, #2f3478 0 2px, transparent 2px calc(100% - 2px), #2f3478 calc(100% - 2px)), repeating-linear-gradient(90deg, #4a5199 0 8px, #3d4490 8px 10px);
-  box-shadow: 0 0 0 1.5px var(--ol); }
-html.royale .ev.fromln.past .fl-tag b, html.royale .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; }
-
-html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-out .evcard, html.royale .ev.lnbox.k-in .evcard {
-  border-radius: 8px;
-  box-shadow: 0 0 0 2px var(--ol), 0 4px 0 2px rgba(8, 10, 40, .5); }
-
-html.royale .ev.lnbox .evcard::before { width: 6px; border-radius: 8px 0 0 8px; background: #3d8bff; box-shadow: none; animation: none; }
-html.royale .ev.lnbox.k-out .evcard::before { background: #ff4a55; }
-
-html.royale .ev.lnbox .elab, html.royale .ev.lnbox .evname { color: #fff; text-shadow: 0 1.5px 0 #4a2a0e, 0 0 3px rgba(60, 30, 0, .6); }
-html.royale .ev.lnbox .evname { border-left-color: rgba(255, 244, 220, .75); }
-html.royale .ev.lnbox.past .evcard {
-  box-shadow: 0 0 0 2px var(--ol); }
-html.royale .ev.lnbox.past .evcard::before { background: #5a62ad; }
-html.royale .ev.lnbox.past .elab, html.royale .ev.lnbox.past .evname { color: #8d94d6; text-shadow: none; }
-
 /* =============================================================
    v130 — 로열
    ============================================================= */
-/* 물길: 다시 가운데 (다리 이름표 높이 한가운데) · FROM 은 타워 발밑(가운데)에서 시작 */
-html.royale .fl-line, html.royale .ul-line { top: 9.5px; }
-
-/* 타워: 물길 위에 올라선 모양 — 타워 아랫단이 물길 아래 둑에 닿게 조금 올림 */
-html.royale .fl-dot { z-index: 2; }
 
 /* 특별한 날(연두·보라 날) = 전설 카드 무지갯빛 (분홍 · 금 · 하늘 · 보라가 천천히 흐름) — 원래 테마의 연두 · 보라와 다르게 */
 
@@ -1106,9 +905,6 @@ html.royale body.theme-lv .tabs .tab.dbtn.active, html.royale .tabs .arrow.a-lv,
 html.royale body.theme-lv .nowline > span { background: var(--lvgrad); }
 
 @media (prefers-reduced-motion: reduce) { html.royale body.theme-lv .tabs .tab.dbtn.active, html.royale .tabs .arrow.a-lv, html.royale body.theme-lv .daykey, html.royale body.theme-lv .hero-pill.hot, html.royale .wpill.w-lv, html.royale .cday.lv.sel { animation: none; } }
-/* (v130) 타워 26px · 아랫단이 물길 아래 둑에 살짝 걸치게 (너무 올리면 바로 위 일정 카드 밑으로 숨어서) */
-
-html.royale .ev.fromln { z-index: 3; }   /* (v130) 타워가 바로 위 일정 카드 밑으로 숨지 않게 (UNTIL 과 같은 층) */
 
 /* =============================================================
    v131 — 로열
@@ -1129,108 +925,10 @@ html.royale body.theme-lv .popbg[data-w="e"] { --pa: #f0a000; --pa-dim: #ffd36b;
 html.royale body.theme-lv .pk-f .pk-v.tm, html.royale body.theme-lv .pd.today .pn, html.royale body.theme-lv .ex-end .ev2, html.royale body.theme-lv .ex-pair.end .pk-f.on .pk-l { color: #ffd23f; }
 html.royale body.theme-lv .ex-pair.end .pk-f.on { box-shadow: inset 0 0 0 1.5px #ffd23f; }
 
-/* FROM: 성 수문 가운데 높이 = 물길 가운데 높이 → 물이 성문에서 그대로 흘러나옴 */
-html.royale .fl-dot { left: 0; width: 26px; height: 26px; }
-html.royale .fl-line { left: 12px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); border-radius: 5px 0 0 5px; }
-/* UNTIL: 왼쪽에서 물이 스며 나와(흐려짐) → 다리 → 보물 상자로 */
-html.royale .ul-line { border-radius: 0 5px 5px 0; }
-html.royale .ul-end { background-image: var(--chest); }
-html.royale .ev.untilln.past .ul-end { background-image: var(--chest-g); }
-/* 물길 위 시각 글자: 둥근 칸 없이 남색 테두리 획만 */
-html.royale .ev.fromln .elab.first .elt-s, html.royale .ev.untilln .elab.first .elt-s, html.royale .ev.fromln:not(.past) .elab.first .elt-s, html.royale .ev.untilln:not(.past) .elab.first .elt-s {
-  background: none; box-shadow: none; color: var(--ol); }
-html.royale .ev.fromln .elab.first, html.royale .ev.untilln .elab.first { color: #fff; }
-
-/* 요약 상자: 물을 더 살아 있게 + FROM · UNTIL 확실히 구분
-   · 물: 위 거품 줄 + 물결 두 줄 + 깊이 (아래로 갈수록 진함) — FROM 은 왼쪽으로(성에서 떠나감) · UNTIL 은 오른쪽으로(상자로 다가감) 흐름
-   · 오른쪽 끝: FROM = 파란 성 / UNTIL = 보물 상자 · 왼쪽 띠: FROM 파랑 / UNTIL 빨강 */
-
-html.royale .ev.lnbox.k-out { --tw: var(--chest); }
-html.royale .ev.lnbox.k-out.past { --tw: var(--chest-g); }
-
-/* v133 — 성 = 킹 타워 (오른쪽을 살짝 바라보는 입체: 왼쪽 옆면 · 성가퀴 윗면 보임, 금 왕관 · 금 징 받침, 물 문 없음) · 상자 = 매직 럭키 박스 (왼쪽을 살짝 바라보는 입체: 오른쪽 둥근 옆면, 금 모서리 · 보라 징 · 주황 잠금판에 ?) */
+/* v133 — 로열 색 · 바탕 무늬 (예전 타워 · 보물 상자 그림은 v148 에서 지움) */
 html.royale { --ol: #12143e; --rbg: #1f2563; --rpanel: #2a3189; --gold: #ffd23f; --navy: #ffffff; --orange: #ffa45a; --ink: #ffffff; --sub: #9aa1e0; --line: #343b93; --grey: #262c78; --rtile: 48px; --rbgimg:
     linear-gradient(45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)),
-    linear-gradient(-45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)); --lvgrad: linear-gradient(120deg, #fff3b0 0%, #ffd23f 40%, #f0a000 100%); --lvgrad2: linear-gradient(120deg, #fff3b0 0%, #ffd23f 16%, #f0a000 33%, #ffd23f 50%, #fff3b0 66%, #ffd23f 83%, #f0a000 100%); --tw-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23eef0fb'/%3E%3Cstop offset='1' stop-color='%23c9cbe8'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe68a'/%3E%3Cstop offset='1' stop-color='%23f7b928'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L5.40 16.00 L4.60 21.40Z M8.40 17.60 L21.20 17.60 L18.20 16.00 L5.40 16.00Z M7.60 23.00 L8.40 17.60 L21.20 17.60 L22.00 23.00Z M9.60 17.60 L9.60 5.60 L6.60 4.00 L6.60 16.00Z M9.60 5.60 L13.00 5.60 L10.00 4.00 L6.60 4.00Z M13.00 7.40 L17.20 7.40 L14.20 5.80 L10.00 5.80Z M17.20 7.40 L17.20 5.60 L14.20 4.00 L14.20 5.80Z M17.20 5.60 L20.60 5.60 L17.60 4.00 L14.20 4.00Z M9.60 17.60 L9.60 5.60 L13.00 5.60 L13.00 7.40 L17.20 7.40 L17.20 5.60 L20.60 5.60 L20.60 17.60Z' fill='%2312143e' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L5.40 16.00 L4.60 21.40Z' fill='%2333353f'/%3E%3Cpath d='M8.40 17.60 L21.20 17.60 L18.20 16.00 L5.40 16.00Z' fill='%236c6e7c'/%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L21.20 17.60 L22.00 23.00Z' fill='%234c4e5a'/%3E%3Cpath d='M8.4 17.6h12.799999999999999' stroke='%2312143e' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M9.60 17.60 L9.60 5.60 L6.60 4.00 L6.60 16.00Z' fill='%239a9ed0' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M9.60 5.60 L13.00 5.60 L10.00 4.00 L6.60 4.00Z' fill='%23ffffff' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M13.00 7.40 L17.20 7.40 L14.20 5.80 L10.00 5.80Z' fill='%23ffffff' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M17.20 7.40 L17.20 5.60 L14.20 4.00 L14.20 5.80Z' fill='%239a9ed0' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M17.20 5.60 L20.60 5.60 L17.60 4.00 L14.20 4.00Z' fill='%23ffffff' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M9.60 17.60 L9.60 5.60 L13.00 5.60 L13.00 7.40 L17.20 7.40 L17.20 5.60 L20.60 5.60 L20.60 17.60Z' fill='url%28%23s%29' stroke='%2312143e' stroke-opacity='.55' stroke-width='.5' stroke-linejoin='round'/%3E%3Cpath d='M7.4 9.4l1.3-.7v1.6l-1.3.7zM7.5 14l1.3-.7v1.6l-1.3.7z' fill='%23b4b8de' opacity='.8'/%3E%3Crect x='10.3' y='9.2' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Crect x='19.0' y='10.6' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Crect x='10.6' y='15.3' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Crect x='18.6' y='15.0' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Cpath d='M12.9 13.1V9.7l1.25 1.15L15.1 8.9l.95 1.95 1.25-1.15v3.4z' fill='url%28%23g%29' stroke='%238a5a08' stroke-width='.5' stroke-linejoin='round'/%3E%3Crect x='12.8' y='13.9' width='4.6' height='1.15' rx='.3' fill='url%28%23g%29' stroke='%238a5a08' stroke-width='.45'/%3E%3Cpath d='M9.6 18.7h3v3h-3z' fill='%23f7b928'/%3E%3Cpath d='M9.6 18.7h3L11.1 20.2z' fill='%23ffe68a'/%3E%3Cpath d='M9.6 18.7v3L11.1 20.2z' fill='%23ffe68a' opacity='.7'/%3E%3Cpath d='M9.6 21.7h3L11.1 20.2z' fill='%23d08a10'/%3E%3Cpath d='M9.6 18.7h3v3h-3z' fill='none' stroke='%238a5a08' stroke-width='.4'/%3E%3Cpath d='M17.6 18.7h3v3h-3z' fill='%23f7b928'/%3E%3Cpath d='M17.6 18.7h3L19.1 20.2z' fill='%23ffe68a'/%3E%3Cpath d='M17.6 18.7v3L19.1 20.2z' fill='%23ffe68a' opacity='.7'/%3E%3Cpath d='M17.6 21.7h3L19.1 20.2z' fill='%23d08a10'/%3E%3Cpath d='M17.6 18.7h3v3h-3z' fill='none' stroke='%238a5a08' stroke-width='.4'/%3E%3Cpath d='M5.8 19.1l1.4-.7v2.2l-1.4.7z' fill='%23d08a10' stroke='%238a5a08' stroke-width='.35'/%3E%3C/svg%3E"); --tw-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23eef0fb'/%3E%3Cstop offset='1' stop-color='%23c9cbe8'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe68a'/%3E%3Cstop offset='1' stop-color='%23f7b928'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L5.40 16.00 L4.60 21.40Z M8.40 17.60 L21.20 17.60 L18.20 16.00 L5.40 16.00Z M7.60 23.00 L8.40 17.60 L21.20 17.60 L22.00 23.00Z M9.60 17.60 L9.60 5.60 L6.60 4.00 L6.60 16.00Z M9.60 5.60 L13.00 5.60 L10.00 4.00 L6.60 4.00Z M13.00 7.40 L17.20 7.40 L14.20 5.80 L10.00 5.80Z M17.20 7.40 L17.20 5.60 L14.20 4.00 L14.20 5.80Z M17.20 5.60 L20.60 5.60 L17.60 4.00 L14.20 4.00Z M9.60 17.60 L9.60 5.60 L13.00 5.60 L13.00 7.40 L17.20 7.40 L17.20 5.60 L20.60 5.60 L20.60 17.60Z' fill='%2312143e' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L5.40 16.00 L4.60 21.40Z' fill='%2333353f'/%3E%3Cpath d='M8.40 17.60 L21.20 17.60 L18.20 16.00 L5.40 16.00Z' fill='%236c6e7c'/%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L21.20 17.60 L22.00 23.00Z' fill='%234c4e5a'/%3E%3Cpath d='M8.4 17.6h12.799999999999999' stroke='%2312143e' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M9.60 17.60 L9.60 5.60 L6.60 4.00 L6.60 16.00Z' fill='%239a9ed0' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M9.60 5.60 L13.00 5.60 L10.00 4.00 L6.60 4.00Z' fill='%23ffffff' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M13.00 7.40 L17.20 7.40 L14.20 5.80 L10.00 5.80Z' fill='%23ffffff' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M17.20 7.40 L17.20 5.60 L14.20 4.00 L14.20 5.80Z' fill='%239a9ed0' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M17.20 5.60 L20.60 5.60 L17.60 4.00 L14.20 4.00Z' fill='%23ffffff' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M9.60 17.60 L9.60 5.60 L13.00 5.60 L13.00 7.40 L17.20 7.40 L17.20 5.60 L20.60 5.60 L20.60 17.60Z' fill='url%28%23s%29' stroke='%2312143e' stroke-opacity='.55' stroke-width='.5' stroke-linejoin='round'/%3E%3Cpath d='M7.4 9.4l1.3-.7v1.6l-1.3.7zM7.5 14l1.3-.7v1.6l-1.3.7z' fill='%23b4b8de' opacity='.8'/%3E%3Crect x='10.3' y='9.2' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Crect x='19.0' y='10.6' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Crect x='10.6' y='15.3' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Crect x='18.6' y='15.0' width='1.6' height='1.5' rx='.25' fill='%23ffffff' stroke='%23b4b8de' stroke-width='.45'/%3E%3Cpath d='M12.9 13.1V9.7l1.25 1.15L15.1 8.9l.95 1.95 1.25-1.15v3.4z' fill='url%28%23g%29' stroke='%238a5a08' stroke-width='.5' stroke-linejoin='round'/%3E%3Crect x='12.8' y='13.9' width='4.6' height='1.15' rx='.3' fill='url%28%23g%29' stroke='%238a5a08' stroke-width='.45'/%3E%3Cpath d='M9.6 18.7h3v3h-3z' fill='%23f7b928'/%3E%3Cpath d='M9.6 18.7h3L11.1 20.2z' fill='%23ffe68a'/%3E%3Cpath d='M9.6 18.7v3L11.1 20.2z' fill='%23ffe68a' opacity='.7'/%3E%3Cpath d='M9.6 21.7h3L11.1 20.2z' fill='%23d08a10'/%3E%3Cpath d='M9.6 18.7h3v3h-3z' fill='none' stroke='%238a5a08' stroke-width='.4'/%3E%3Cpath d='M17.6 18.7h3v3h-3z' fill='%23f7b928'/%3E%3Cpath d='M17.6 18.7h3L19.1 20.2z' fill='%23ffe68a'/%3E%3Cpath d='M17.6 18.7v3L19.1 20.2z' fill='%23ffe68a' opacity='.7'/%3E%3Cpath d='M17.6 21.7h3L19.1 20.2z' fill='%23d08a10'/%3E%3Cpath d='M17.6 18.7h3v3h-3z' fill='none' stroke='%238a5a08' stroke-width='.4'/%3E%3Cpath d='M5.8 19.1l1.4-.7v2.2l-1.4.7z' fill='%23d08a10' stroke='%238a5a08' stroke-width='.35'/%3E%3C/svg%3E"); --tw-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%238f96c8'/%3E%3Cstop offset='1' stop-color='%23767db4'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238d94d6'/%3E%3Cstop offset='1' stop-color='%23767db8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L5.40 16.00 L4.60 21.40Z M8.40 17.60 L21.20 17.60 L18.20 16.00 L5.40 16.00Z M7.60 23.00 L8.40 17.60 L21.20 17.60 L22.00 23.00Z M9.60 17.60 L9.60 5.60 L6.60 4.00 L6.60 16.00Z M9.60 5.60 L13.00 5.60 L10.00 4.00 L6.60 4.00Z M13.00 7.40 L17.20 7.40 L14.20 5.80 L10.00 5.80Z M17.20 7.40 L17.20 5.60 L14.20 4.00 L14.20 5.80Z M17.20 5.60 L20.60 5.60 L17.60 4.00 L14.20 4.00Z M9.60 17.60 L9.60 5.60 L13.00 5.60 L13.00 7.40 L17.20 7.40 L17.20 5.60 L20.60 5.60 L20.60 17.60Z' fill='%2312143e' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L5.40 16.00 L4.60 21.40Z' fill='%23262a60'/%3E%3Cpath d='M8.40 17.60 L21.20 17.60 L18.20 16.00 L5.40 16.00Z' fill='%233d4384'/%3E%3Cpath d='M7.60 23.00 L8.40 17.60 L21.20 17.60 L22.00 23.00Z' fill='%232f3470'/%3E%3Cpath d='M8.4 17.6h12.799999999999999' stroke='%2312143e' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M9.60 17.60 L9.60 5.60 L6.60 4.00 L6.60 16.00Z' fill='%235a6098' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M9.60 5.60 L13.00 5.60 L10.00 4.00 L6.60 4.00Z' fill='%23a5abd8' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M13.00 7.40 L17.20 7.40 L14.20 5.80 L10.00 5.80Z' fill='%23a5abd8' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M17.20 7.40 L17.20 5.60 L14.20 4.00 L14.20 5.80Z' fill='%235a6098' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M17.20 5.60 L20.60 5.60 L17.60 4.00 L14.20 4.00Z' fill='%23a5abd8' stroke='%2312143e' stroke-opacity='.35' stroke-width='.4' stroke-linejoin='round'/%3E%3Cpath d='M9.60 17.60 L9.60 5.60 L13.00 5.60 L13.00 7.40 L17.20 7.40 L17.20 5.60 L20.60 5.60 L20.60 17.60Z' fill='url%28%23s%29' stroke='%2312143e' stroke-opacity='.55' stroke-width='.5' stroke-linejoin='round'/%3E%3Cpath d='M7.4 9.4l1.3-.7v1.6l-1.3.7zM7.5 14l1.3-.7v1.6l-1.3.7z' fill='%236a71a8' opacity='.8'/%3E%3Crect x='10.3' y='9.2' width='1.6' height='1.5' rx='.25' fill='%23a5abd8' stroke='%236a71a8' stroke-width='.45'/%3E%3Crect x='19.0' y='10.6' width='1.6' height='1.5' rx='.25' fill='%23a5abd8' stroke='%236a71a8' stroke-width='.45'/%3E%3Crect x='10.6' y='15.3' width='1.6' height='1.5' rx='.25' fill='%23a5abd8' stroke='%236a71a8' stroke-width='.45'/%3E%3Crect x='18.6' y='15.0' width='1.6' height='1.5' rx='.25' fill='%23a5abd8' stroke='%236a71a8' stroke-width='.45'/%3E%3Cpath d='M12.9 13.1V9.7l1.25 1.15L15.1 8.9l.95 1.95 1.25-1.15v3.4z' fill='url%28%23g%29' stroke='%234a5090' stroke-width='.5' stroke-linejoin='round'/%3E%3Crect x='12.8' y='13.9' width='4.6' height='1.15' rx='.3' fill='url%28%23g%29' stroke='%234a5090' stroke-width='.45'/%3E%3Cpath d='M9.6 18.7h3v3h-3z' fill='%23767db8'/%3E%3Cpath d='M9.6 18.7h3L11.1 20.2z' fill='%238d94d6'/%3E%3Cpath d='M9.6 18.7v3L11.1 20.2z' fill='%238d94d6' opacity='.7'/%3E%3Cpath d='M9.6 21.7h3L11.1 20.2z' fill='%235a62a0'/%3E%3Cpath d='M9.6 18.7h3v3h-3z' fill='none' stroke='%234a5090' stroke-width='.4'/%3E%3Cpath d='M17.6 18.7h3v3h-3z' fill='%23767db8'/%3E%3Cpath d='M17.6 18.7h3L19.1 20.2z' fill='%238d94d6'/%3E%3Cpath d='M17.6 18.7v3L19.1 20.2z' fill='%238d94d6' opacity='.7'/%3E%3Cpath d='M17.6 21.7h3L19.1 20.2z' fill='%235a62a0'/%3E%3Cpath d='M17.6 18.7h3v3h-3z' fill='none' stroke='%234a5090' stroke-width='.4'/%3E%3Cpath d='M5.8 19.1l1.4-.7v2.2l-1.4.7z' fill='%235a62a0' stroke='%234a5090' stroke-width='.35'/%3E%3C/svg%3E"); --chest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23c3ccff'/%3E%3Cstop offset='1' stop-color='%237f8fea'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4f8ff'/%3E%3Cstop offset='1' stop-color='%23b8c8ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd37a'/%3E%3Cstop offset='1' stop-color='%23f29a1e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M15 21.6L20.2 19.6V8.6c0-1.6-.9-2.6-2.5-2.6c-1.5 0-2.7 2-2.7 4.6z' fill='%234d5fc8' stroke='%2312143e' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M2 10.6c0-2.6 1.1-4.6 2.6-4.6H17.7c-1.5 0-2.7 2-2.7 4.6z' fill='url%28%23l%29' stroke='%2312143e' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M4.4 7.4H15.6' stroke='%23fff' stroke-opacity='.85' stroke-width='.9' stroke-linecap='round'/%3E%3Crect x='2' y='10.6' width='13' height='11' fill='url%28%23f%29' stroke='%2312143e' stroke-width='.9'/%3E%3Cpath d='M15 10.6c0-2.6 1.2-4.6 2.7-4.6c1.6 0 2.5 1 2.5 2.6' fill='none' stroke='%23f29a1e' stroke-width='1.3'/%3E%3Cpath d='M2 10.6c0-2.6 1.1-4.6 2.6-4.6' fill='none' stroke='%23f29a1e' stroke-width='1.3'/%3E%3Cpath d='M2 12.6h13v1.5H2zM15 12.6l5.2-2v1.5L15 14.1z' fill='url%28%23g%29' stroke='%2312143e' stroke-width='.55' stroke-linejoin='round'/%3E%3Cpath d='M2 10.6h1.5v11H2zM13.5 10.6H15v11h-1.5zM18.9 9.1l1.3-.5v11l-1.3.5z' fill='url%28%23g%29' stroke='%2312143e' stroke-width='.5' stroke-linejoin='round'/%3E%3Cpath d='M3.5 20.6h10M15 20.6l3.9-1.5' stroke='%23a85a08' stroke-width='.9'/%3E%3Cpath d='M5.2 16.6l.9 1.1-.9 1.1-.9-1.1zM11.8 16.6l.9 1.1-.9 1.1-.9-1.1zM17 14.8l.8 1-.8 1-.8-1z' fill='%23c99bff' stroke='%236a2fd0' stroke-width='.45' stroke-linejoin='round'/%3E%3Cpath d='M7.6 11h1.8l1.3 1.3v2.4L9.4 16H7.6l-1.3-1.3v-2.4z' fill='url%28%23g%29' stroke='%2312143e' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M7.75 12.6a.8.8 0 1 1 1.1.75c-.3.15-.35.35-.35.65' fill='none' stroke='%2336e0d0' stroke-width='.7' stroke-linecap='round'/%3E%3Ccircle cx='8.5' cy='14.85' r='.4' fill='%2336e0d0'/%3E%3C/svg%3E"); --chest-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237a82c0'/%3E%3Cstop offset='1' stop-color='%235a62a8'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238d94d6'/%3E%3Cstop offset='1' stop-color='%236a72b0'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238d94d6'/%3E%3Cstop offset='1' stop-color='%236a72b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M15 21.6L20.2 19.6V8.6c0-1.6-.9-2.6-2.5-2.6c-1.5 0-2.7 2-2.7 4.6z' fill='%233d4490' stroke='%2312143e' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M2 10.6c0-2.6 1.1-4.6 2.6-4.6H17.7c-1.5 0-2.7 2-2.7 4.6z' fill='url%28%23l%29' stroke='%2312143e' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M4.4 7.4H15.6' stroke='%23fff' stroke-opacity='.85' stroke-width='.9' stroke-linecap='round'/%3E%3Crect x='2' y='10.6' width='13' height='11' fill='url%28%23f%29' stroke='%2312143e' stroke-width='.9'/%3E%3Cpath d='M15 10.6c0-2.6 1.2-4.6 2.7-4.6c1.6 0 2.5 1 2.5 2.6' fill='none' stroke='%236a72b0' stroke-width='1.3'/%3E%3Cpath d='M2 10.6c0-2.6 1.1-4.6 2.6-4.6' fill='none' stroke='%236a72b0' stroke-width='1.3'/%3E%3Cpath d='M2 12.6h13v1.5H2zM15 12.6l5.2-2v1.5L15 14.1z' fill='url%28%23g%29' stroke='%2312143e' stroke-width='.55' stroke-linejoin='round'/%3E%3Cpath d='M2 10.6h1.5v11H2zM13.5 10.6H15v11h-1.5zM18.9 9.1l1.3-.5v11l-1.3.5z' fill='url%28%23g%29' stroke='%2312143e' stroke-width='.5' stroke-linejoin='round'/%3E%3Cpath d='M3.5 20.6h10M15 20.6l3.9-1.5' stroke='%233a4080' stroke-width='.9'/%3E%3Cpath d='M5.2 16.6l.9 1.1-.9 1.1-.9-1.1zM11.8 16.6l.9 1.1-.9 1.1-.9-1.1zM17 14.8l.8 1-.8 1-.8-1z' fill='%235a62a0' stroke='%233a4080' stroke-width='.45' stroke-linejoin='round'/%3E%3Cpath d='M7.6 11h1.8l1.3 1.3v2.4L9.4 16H7.6l-1.3-1.3v-2.4z' fill='url%28%23g%29' stroke='%2312143e' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M7.75 12.6a.8.8 0 1 1 1.1.75c-.3.15-.35.35-.35.65' fill='none' stroke='%233d4490' stroke-width='.7' stroke-linecap='round'/%3E%3Ccircle cx='8.5' cy='14.85' r='.4' fill='%233d4490'/%3E%3C/svg%3E"); }
-
-/* =============================================================
-   v134 (ROYAL FROM · UNTIL)
-   ============================================================= */
-/* 보물 상자: 다리 오른쪽 끝 위에 올려 둠 · 다리 뒤 짧은 물길은 다리 밑에서 끝남 */
-html.royale .ul-end { z-index: 2; }
-html.royale .ul-line { -webkit-mask: linear-gradient(90deg, transparent, #000 40px); mask: linear-gradient(90deg, transparent, #000 40px); width: calc((100% - var(--gut) - 6px) * .75 + var(--gut) - 6px); }
-/* 끝난 물길: 위아래 남색 획 (진행 중 FROM 처럼) — 테두리 그림자는 흐려짐 처리(mask)에 잘려서 안쪽 획으로 그림 */
-html.royale .ev.fromln.past .fl-line, html.royale .ev.untilln.past .ul-line, html.royale .ev.untilln .ul-line {
-  top: 7.5px; height: 15px; }
-html.royale .ev.untilln:not(.past) .ul-line { box-shadow: inset 0 2px 0 var(--ol), inset 0 -3px 0 var(--ol);
-  background:
-    radial-gradient(ellipse 4.5px 1.2px at 50% 50%, rgba(255, 255, 255, .85) 0 55%, transparent 65%) 0 4.2px / 15px 3px repeat-x,
-    radial-gradient(ellipse 4.5px 1.2px at 50% 50%, rgba(255, 255, 255, .6) 0 55%, transparent 65%) 7px 7.6px / 15px 3px repeat-x,
-    linear-gradient(180deg, #7fdaff 0%, #2f95ef 50%, #1f74d6 100%) 0 2px / 100% 10px no-repeat; animation-name: cnFlowU; }
-@keyframes cnFlowU { to { background-position: 15px 4.2px, 22px 7.6px, 0 2px; } }
-html.royale .ev.fromln.past .fl-line, html.royale .ev.untilln.past .ul-line { background: linear-gradient(#3a4088, #3a4088) 0 2px / 100% 10px no-repeat; box-shadow: inset 0 2px 0 var(--ol), inset 0 -3px 0 var(--ol); }
-/* 물길 위 시각 글자: 획 더 두껍게 */
-html.royale .ev.fromln .elab.first .elt-s, html.royale .ev.untilln .elab.first .elt-s, html.royale .ev.fromln:not(.past) .elab.first .elt-s, html.royale .ev.untilln:not(.past) .elab.first .elt-s { border-radius: 0; -webkit-text-stroke: 4px var(--ol); }
-
-/* 요약 상자: 왼쪽 빨강 · 파랑 띠 없앰 · 물 방향 서로 바꿈 + 물빛으로도 구분
-   · FROM (성) : 맑은 파란 물 + 흰 물거품 → 오른쪽으로 흘러 나감
-   · UNTIL (상자) : 보랏빛 마법 물 + 금빛 반짝이 → 왼쪽으로 흘러 다리 밑 상자 쪽으로 모임
-   · 다리 아래 레일을 물 바로 위에 붙임 (전에는 레일과 물 사이로 판자가 1~2px 보였음) */
-html.royale .ev.lnbox .evcard::before, html.royale .ev.lnbox.k-out .evcard::before, html.royale .ev.lnbox.past .evcard::before { content: none; }
-
-html.royale .ev.lnbox .evbody, html.royale .ev.lnbox .elab { bottom: 12px; }
-
-@media (prefers-reduced-motion: reduce) { html.royale .ev.lnbox .evcard, html.royale .ev.untilln .ul-line { animation: none !important; } }
-
-/* 성 조금 더 아래로 */
-/* 보물 상자: 다리 판자 위(오른쪽 끝)에 확실히 얹음 · 이름 글자가 상자 밑으로 안 들어가게 오른쪽 여백 */
-html.royale .ul-end { filter: drop-shadow(0 2px 0 rgba(60, 30, 0, .55)); }
-html.royale .ul-tag { padding-right: 40px; }
-/* 요약: FROM 성은 왼쪽 아래, 물이 시작되는 곳에 (물이 성에서 오른쪽으로 흘러 나감) · UNTIL 상자는 오른쪽 그대로 */
-
-html.royale .ev.lnbox:not(.k-out) .evcard::before { bottom: 0; }
-
-/* =============================================================
-   v135 (ROYAL FROM · UNTIL)
-   ============================================================= */
-html.royale .fl-dot { top: -1px; }                     /* 성 1px 더 아래로 */
-/* 보물 상자: 다리 판자 위, 오른쪽 끝에 올려 둠 (다리 높이 안에 들어오게) */
-html.royale .ul-end { bottom: auto; right: 7px; width: 26px; height: 26px; }
-html.royale .ev.untilln .ul-tag { padding-right: 38px; }
-/* 요약 상자: 레일 + 거품 줄 + 물을 한 겹으로 그려서, 상자 위치(소수점 픽셀)에 따라 레일과 물 사이로 판자가 비치던 틈을 없앰 */
-html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-in .evcard {
-  background:
-    linear-gradient(#5a3816, #5a3816) 0 0 / 100% 2.5px no-repeat,
-    radial-gradient(ellipse 5px 1.3px at 50% 50%, rgba(255, 255, 255, .9) 0 55%, transparent 65%) 0 calc(100% - 6.5px) / 16px 3px repeat-x,
-    radial-gradient(ellipse 4px 1.1px at 50% 50%, rgba(255, 255, 255, .55) 0 55%, transparent 65%) 8px calc(100% - 2.5px) / 16px 3px repeat-x,
-    linear-gradient(180deg, #5a3816 0 2.5px, rgba(232, 248, 255, .95) 2.5px 3.5px, #8fe0ff 3.5px, #3aa0f0 55%, #1d62c0) 0 100% / 100% 14.5px no-repeat,
-    repeating-linear-gradient(90deg, #dca466 0 10px, #b57d42 10px 11px, #7a4f22 11px 12px);
-  animation: lbFromR2 2s linear infinite; }
-@keyframes lbFromR2 { to { background-position: 0 0, 16px calc(100% - 6.5px), 24px calc(100% - 2.5px), 0 100%, 0 0; } }
-html.royale .ev.lnbox.k-out .evcard {
-  background:
-    linear-gradient(#5a3816, #5a3816) 0 0 / 100% 2.5px no-repeat,
-    radial-gradient(circle 1.3px at 50% 50%, #ffe68a 0 60%, transparent 75%) 0 calc(100% - 6.5px) / 22px 3px repeat-x,
-    radial-gradient(circle 1px at 50% 50%, #fff6c8 0 60%, transparent 75%) 11px calc(100% - 2.5px) / 22px 3px repeat-x,
-    linear-gradient(180deg, #5a3816 0 2.5px, rgba(226, 214, 255, .9) 2.5px 3.5px, #b9a8ff 3.5px, #6f5ee6 55%, #3b2fa6) 0 100% / 100% 14.5px no-repeat,
-    repeating-linear-gradient(90deg, #dca466 0 10px, #b57d42 10px 11px, #7a4f22 11px 12px);
-  animation: lbUntilL2 2.4s linear infinite; }
-@keyframes lbUntilL2 { to { background-position: 0 0, -22px calc(100% - 6.5px), -11px calc(100% - 2.5px), 0 100%, 0 0; } }
-html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.past.k-out .evcard, html.royale .ev.lnbox.past.k-in .evcard {
-  background: linear-gradient(180deg, #2f3478 0 2.5px, #2c3278 2.5px) 0 100% / 100% 14.5px no-repeat, repeating-linear-gradient(90deg, #4a5199 0 10px, #3d4490 10px 12px); }
-/* 요약 FROM: 성을 왼쪽(출발점)에 — 물은 성에서 오른쪽으로 흘러 나감 · UNTIL 상자는 그대로 오른쪽 끝 */
-html.royale .ev.lnbox:not(.k-out) .evbody::after { content: none; }
-html.royale .ev.lnbox:not(.k-out) .evcard::before {
-  background: var(--tw) center / contain no-repeat; }
-
-/* v136 — 요약 상자: 판자 무늬는 물 위쪽까지만 그리고, 바탕색을 물 밑바닥 색으로 → 물 아래로 나무가 비칠 틈 자체를 없앰 */
-html.royale .ev.lnbox .evcard, html.royale .ev.lnbox.live .evcard, html.royale .ev.lnbox.k-in .evcard { background-color: #1d62c0; background-size: 100% 2.5px, 16px 3px, 16px 3px, 100% 14.5px, 100% calc(100% - 13px); background-repeat: no-repeat, repeat-x, repeat-x, no-repeat, repeat-x; }
-html.royale .ev.lnbox.k-out .evcard { background-color: #3b2fa6; background-size: 100% 2.5px, 22px 3px, 22px 3px, 100% 14.5px, 100% calc(100% - 13px); background-repeat: no-repeat, repeat-x, repeat-x, no-repeat, repeat-x; }
-html.royale .ev.lnbox.past .evcard, html.royale .ev.lnbox.past.k-out .evcard, html.royale .ev.lnbox.past.k-in .evcard { animation: none; background-color: #2c3278; background-size: 100% 14.5px, 100% calc(100% - 13px); background-repeat: no-repeat, repeat-x; }
-/* 요약 FROM 성: 더 왼쪽으로 (시각 글자와 간격) */
-html.royale .ev.lnbox:not(.k-out) .evcard::before { content: ''; position: absolute; border-radius: 0; box-shadow: none; animation: none; filter: drop-shadow(0 1.5px 0 rgba(8, 10, 40, .35)); z-index: 1; left: -2px; top: 8px; width: 24px; height: 24px; }
-/* 일반 UNTIL 보물 상자: 조금 위로 */
-html.royale .ul-end { display: block; margin-top: 0; top: -6.5px; }
+    linear-gradient(-45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)); --lvgrad: linear-gradient(120deg, #fff3b0 0%, #ffd23f 40%, #f0a000 100%); --lvgrad2: linear-gradient(120deg, #fff3b0 0%, #ffd23f 16%, #f0a000 33%, #ffd23f 50%, #fff3b0 66%, #ffd23f 83%, #f0a000 100%); }
 
 /* =============================================================
    v142 — 로열: 겹친 날짜(24 칸 아래 작은 31)의 핵심 일정 표시
@@ -1245,25 +943,23 @@ html.royale .cday.dual > .cnum .hl { height: 2px; bottom: -1.5px; }
 html.royale .cday.dual > .cnum .hl::after { width: 9px; height: 9px; right: -5px; top: -3.5px; }
 
 /* =============================================================
-   v145 · v146 — 핵심 일정 사진 크게 보기 (로열): 파란 게임 창 + 금색 액자 + 마젠타 이름 칸
-   · 이름 칸 = 날짜 화면 핵심 일정 상자(마젠타 게임 칸 · 가끔 지나가는 빛)와 같고, 이름 글자도 같은 진한 마젠타 입체 그림자
+   v148 — 핵심 일정 사진 크게 보기 (로열) · v145 ~ v147 을 이 한 곳으로 합침
+   · 파란 게임 창 · 머리 = 날짜 화면과 같은 획 글씨 날짜 + 요일 알약 + 빨간 X
+   · 몸통: 금색 액자 안에 사진 + 마젠타 이름 칸 (날짜 화면 핵심 일정 상자와 같은 바탕 · 가끔 지나가는 빛 · 진한 마젠타 입체 글자)
    ============================================================= */
-html.royale .kvbg { background: rgba(6, 8, 30, calc(.7 * var(--kvdim, 1))); -webkit-backdrop-filter: none; backdrop-filter: none; }
-html.royale .kv { border-radius: 18px; color: #fff; background: linear-gradient(180deg, #2e3594 0%, #252b7c 100%);
+html.royale .kvbg { background: rgba(6, 8, 30, calc(.62 * var(--kvdim, 1))); }
+html.royale .kv { border-radius: 16px; color: #fff; background: linear-gradient(180deg, #2e3594 0%, #252b7c 100%);
   box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .12), 0 6px 0 rgba(8, 10, 40, .45), 0 28px 56px -18px rgba(0, 0, 0, .7); }
-html.royale .kv-head { padding: 12px 12px 14px 16px; }
-html.royale .kv-date b { color: #fff; font-size: 18px; -webkit-text-stroke: 1.4px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
-html.royale .kv-date small { padding: 4px 7px 3px; border-radius: 6px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
-  -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1px 0 var(--ol);
-  box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .5), inset 0 -2px 0 #d07f00; align-self: center; }
-html.royale .kv-x { border-radius: 9px; color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%);
+html.royale .kv-head { padding: 10px 10px 12px 15px; }
+html.royale .kv-x { border-radius: 8px; color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%);
   box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 0, 20, .35), 0 2.5px 0 2px var(--ol); }
-html.royale .kv-x svg { stroke-width: 3; filter: drop-shadow(0 1.5px 0 var(--ol)); }
+html.royale .kv-x svg { width: 14px; height: 14px; stroke-width: 3; filter: drop-shadow(0 1.5px 0 var(--ol)); }
 html.royale .kv-x:active { transform: translateY(2px); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), 0 .5px 0 2px var(--ol); }
-html.royale .kv-ph { margin: 0 14px; border-radius: 12px; background: #1b2068;
-  box-shadow: 0 0 0 2.5px var(--ol), 0 0 0 5px #ffc72b, 0 0 0 7px var(--ol), 0 8px 18px -6px rgba(0, 0, 0, .6); overflow: hidden; }
+html.royale .kv-card { margin: 0 14px 16px; border-radius: 12px;
+  box-shadow: 0 0 0 2.5px var(--ol), 0 0 0 5px #ffc72b, 0 0 0 7px var(--ol), 0 9px 16px -6px rgba(0, 0, 0, .6); }
+html.royale .kv-ph { background: #1b2068; }
 html.royale .kv-blur { opacity: .4; }
-html.royale .kv-info { margin: 18px 14px 18px; border-radius: 14px;
+html.royale .kv-info { padding: 11px 10px 11px 14px;
   background:
     linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .2) 48%, rgba(255, 255, 255, 0) 58%),
     radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, .32) 0%, rgba(255, 255, 255, 0) 40%),
@@ -1274,116 +970,105 @@ html.royale .kv-info { margin: 18px 14px 18px; border-radius: 14px;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-position: 150% 0, 0 0, 0 0, 0 0, 0 0;
   animation: dkShineR 6s ease-in-out infinite;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 4px 0 #8a0c72, 0 7px 6px -3px rgba(8, 10, 40, .55), 0 0 22px -4px rgba(255, 60, 180, .55); }
-html.royale .kv-title { color: #fff; font-size: 19px; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #8a0c72; }
-html.royale .kv-dd { height: 28px; border-radius: 8px; color: #fff; background: #3b47c9; -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
+  box-shadow: inset 0 2.5px 0 var(--ol), inset 0 4px 0 rgba(255, 255, 255, .3); }
+html.royale .kv-title { font-size: 15.5px; letter-spacing: 0; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #8a0c72; }
+html.royale .kv-dd { height: 24px; border-radius: 7px; color: #fff; background: #3b47c9; -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
   box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .25); }
-html.royale .kv-dd.now { background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%); }
 html.royale .kv-dd.del { background: #262c78; color: #9aa1e0; }
-html.royale .kv-link { width: 36px; height: 36px; padding: 0; border-radius: 50%; background: #fff; color: #d4148f; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
-html.royale .kv-link span { display: none; }
-html.royale .kv-link svg { width: 17px; height: 17px; stroke-width: 2.5; }
+html.royale .kv-link { background: #fff; color: #d4148f; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
+html.royale .kv-link svg { stroke-width: 2.5; }
 html.royale .kv-link:active { transform: translateY(2px); }
 html.royale .daykey.kvable:focus-visible { outline-color: #ffd23f; }
 @media (prefers-reduced-motion: reduce) { html.royale .kv-info { animation: none; } }
-/* v146 — 종료 칸: 종료 시간 휠이 열려 있는 동안 */
+/* 일정 창 (v148) */
 html.royale .ex-end.on { background: #2f3a9e; box-shadow: 0 0 0 1.5px var(--ol), inset 0 0 0 2px #ff6f9a; }
 html.royale .ex-end.on .pk-l { color: #ff6f9a; }
 html.royale body.theme-lv .ex-end.on { box-shadow: 0 0 0 1.5px var(--ol), inset 0 0 0 1.5px #ffd23f; }
 html.royale body.theme-lv .ex-end.on .pk-l { color: #ffd23f; }
-
-/* =============================================================
-   v147 (로열) — 사진 크게 보기: 글자 작고 단정하게 · 종료 시간 휠 회색
-   ============================================================= */
-html.royale .kv { border-radius: 16px; }
-html.royale .kv-head { padding: 9px 10px 11px 15px; }
-html.royale .kv-date b { font-size: 15px; -webkit-text-stroke: 1.2px var(--ol); text-shadow: 0 1.5px 0 var(--ol); }
-html.royale .kv-date small { padding: 3px 6px 2px; border-radius: 5px; font: 400 9px/1 var(--font-cal); letter-spacing: .6px; -webkit-text-stroke: .9px var(--ol); }
-html.royale .kv-x { width: 30px; height: 30px; border-radius: 8px; }
-html.royale .kv-x svg { width: 14px; height: 14px; }
-html.royale .kv-info { margin: 16px 14px 16px; padding: 9px 9px 9px 14px; border-radius: 12px; }
-html.royale .kv-title { font-size: 15.5px; letter-spacing: 0; }
-html.royale .kv-dd { height: 24px; padding: 1px 8px 0; border-radius: 7px; font-size: 10.5px; }
-html.royale .kv-link { width: 30px; height: 30px; }
-html.royale .kv-link svg { width: 15px; height: 15px; }
 html.royale .wi.dis, html.royale .wi.dis.on { color: #333b8e; -webkit-text-stroke: 0; text-shadow: none; }
-html.royale .wi .wnd { color: #8d94d0; -webkit-text-stroke: 0; text-shadow: none; }
+html.royale .wi .wnd { color: #fff; background: #ff4f86; box-shadow: 0 0 0 1.5px var(--ol); text-shadow: none; }
 
 /* =============================================================
-   v147 (로열) — FROM · UNTIL 새 디자인: 나무 다리 · 물길 · 타워 · 보물 상자 → 단정한 게임 배너
-   · FROM = 파랑 팀 배너 (오른쪽 끝 흰 ›› = 여기서부터 쭉) · 왼쪽 파란 보석 + 파란 선이 오른쪽으로 옅어짐
-   · UNTIL = 빨강 팀 배너 (오른쪽 끝 금 왕관 = 여기까지) · 왼쪽에서 진해지며 들어오는 빨간 선
-   · 배너 공통: 남색 테 + 위쪽 광택 + 아래 입체 턱 + 흰 글자 남색 그림자 / 지난 일정: 납작한 남색 · 글자 흐리게
-   · 예전 v127 ~ v135 규칙이 여러 겹이라 #main 으로 확실히 덮어씀 (요약 화면 상자 포함)
+   v148 (로열) — FROM · UNTIL: 팀 색 화살 배너
+   · 배너 양 끝이 > > 모양 (왼쪽은 파이고 오른쪽은 뾰족) · 남색 테 + 아래 입체 턱 + 위쪽 광택
+   · FROM = 파랑 / UNTIL = 빨강 + 오른쪽 금 왕관 / 지난 일정 = 납작한 남색 · 흐린 글자 · 취소선
+   · 시각 글자: 남색 덩어리 배경 없이 깔끔하게 · 시각 → 배너는 얇은 선 한 줄 (FROM 은 배너 뒤로 옅어지며 계속)
+   · 이름 글자 시작 위치 = 기본 일정 이름과 같은 자리
+   · 배너 모양: ::before = 남색 테(턱 포함) · ::after = 색 (둘 다 clip-path 화살 모양)
+   · 요약 화면 상자도 같은 화살 모양
+   · 예전(v127 ~ v135) 나무 다리 · 물길 · 타워 · 보물 상자 규칙은 지움
    ============================================================= */
-html.royale { --rb-blue: linear-gradient(180deg, #7ab9ff 0%, #4a8cf5 48%, #2f6ad8 52%, #2a5cc4 100%);
-  --rb-red: linear-gradient(180deg, #ff8a8a 0%, #f2505e 48%, #dc3346 52%, #c42a3c 100%);
-  --rb-past: linear-gradient(180deg, #3a418e 0%, #333a84 100%);
-  --rb-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M2 1.5l4.5 4.5L2 10.5M8.5 1.5l4.5 4.5-4.5 4.5' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+html.royale {
   --rb-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.2 15.2L2 5.2l5.6 4.4L12 2.6l4.4 7 5.6-4.4-1.2 10z' fill='%23ffd23f' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5 6.8l3 2.4M12 4.4v4' stroke='%23fff3b0' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='3' y='14.6' width='18' height='3.6' rx='1.2' fill='%23f5a915' stroke='%2312143e' stroke-width='1.6'/%3E%3C/svg%3E");
-  --rb-crown-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.2 15.2L2 5.2l5.6 4.4L12 2.6l4.4 7 5.6-4.4-1.2 10z' fill='%236f76b8' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='3' y='14.6' width='18' height='3.6' rx='1.2' fill='%23565ea6' stroke='%2312143e' stroke-width='1.6'/%3E%3C/svg%3E"); }
+  --rb-crown-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.2 15.2L2 5.2l5.6 4.4L12 2.6l4.4 7 5.6-4.4-1.2 10z' fill='%236f76b8' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='3' y='14.6' width='18' height='3.6' rx='1.2' fill='%23565ea6' stroke='%2312143e' stroke-width='1.6'/%3E%3C/svg%3E");
+  --rb-gloss: linear-gradient(180deg, rgba(255, 255, 255, .5) 0 1.5px, rgba(255, 255, 255, 0) 1.5px);
+  --rb-blue: linear-gradient(180deg, #7ab9ff 0%, #4a8cf5 48%, #2f6ad8 52%, #2a5cc4 100%);
+  --rb-red: linear-gradient(180deg, #ff8a8a 0%, #f2505e 48%, #dc3346 52%, #c42a3c 100%);
+  --rb-lv: linear-gradient(180deg, #b49bff 0%, #8a62ff 48%, #6f47e8 52%, #6440d6 100%); }
 
-/* --- 시간표 줄: 배너 --- */
+/* 시각 글자 + 연결선 */
+html.royale #main .ev.fromln .elab.first .elt-s, html.royale #main .ev.untilln .elab.first .elt-s { display: none; }
+html.royale #main .ev.fromln .elab.first, html.royale #main .ev.untilln .elab.first { font-weight: 700; text-shadow: 0 1.5px 0 var(--ol); }
+html.royale #main .ev.fromln .elab.first { color: #a9d0ff; }
+html.royale #main .ev.untilln .elab.first { color: #ffb3b3; }
+html.royale #main .ev.fromln.past .elab.first, html.royale #main .ev.untilln.past .elab.first { color: #6f76b8; text-shadow: none; }
+html.royale #main .ev.fromln .fl-dot, html.royale #main .ev.untilln .ul-dot { display: none; }
+html.royale #main .ev.fromln .fl-line, html.royale #main .ev.untilln .ul-line {
+  top: 13.5px; height: 2px; border-radius: 1px; box-shadow: none; animation: none; filter: none; }
+html.royale #main .ev.fromln .fl-line { left: calc(var(--gut) - 10px); right: 2px; width: auto; background: #4a8cf5;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 90px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 90px), transparent); }
+html.royale #main .ev.untilln .ul-line { left: calc(var(--gut) - 10px); width: 10px; background: #f2505e; -webkit-mask: none; mask: none; }
+html.royale #main .ev.fromln .fl-line::before, html.royale #main .ev.untilln .ul-line::before { content: none; }
+html.royale #main .ev.fromln.past .fl-line, html.royale #main .ev.untilln.past .ul-line { background: #3d4494; }
+
+/* 배너 */
 html.royale #main .ev.fromln .fl-tag, html.royale #main .ev.untilln .ul-tag {
-  top: 3px; height: 23px; padding: 0 26px 0 10px; border-radius: 7px; -webkit-mask: none; mask: none;
-  background: var(--rb-blue);
-  box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(10, 30, 110, .35), 0 2.5px 0 1.5px var(--ol); }
-html.royale #main .ev.untilln .ul-tag { background: var(--rb-red); box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(110, 10, 30, .35), 0 2.5px 0 1.5px var(--ol); }
+  top: 3px; height: 23px; padding: 0 16px 0 19px; border-radius: 0; background: none; box-shadow: none; filter: none; isolation: isolate;
+  -webkit-mask: none; mask: none; }
+html.royale #main .ev.untilln .ul-tag { padding-right: 36px; }
+html.royale #main .ev.fromln .fl-tag::before, html.royale #main .ev.untilln .ul-tag::before {
+  content: ''; position: absolute; z-index: -2; top: -1.5px; bottom: -4px; left: -2px; right: -2.5px; background: var(--ol); opacity: 1; filter: none;
+  -webkit-clip-path: polygon(0 0, calc(100% - 10.5px) 0, 100% 13px, calc(100% - 10.5px) 100%, 0 100%, 7.5px 13px);
+  clip-path: polygon(0 0, calc(100% - 10.5px) 0, 100% 13px, calc(100% - 10.5px) 100%, 0 100%, 7.5px 13px); }
+html.royale #main .ev.fromln .fl-tag::after, html.royale #main .ev.untilln .ul-tag::after {
+  content: ''; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; margin: 0; right: 0; top: 0; opacity: 1; filter: none;
+  background: var(--rb-gloss), var(--rb-blue);
+  -webkit-clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%); }
+html.royale #main .ev.untilln .ul-tag::after { background: var(--rb-gloss), var(--rb-red); }
+html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-tag::after { background: var(--rb-gloss), var(--rb-lv); }
+html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-line { background: #8a62ff; }
 html.royale #main .ev.fromln .fl-tag b, html.royale #main .ev.untilln .ul-tag b {
   padding-left: 0; border-left: 0; color: #fff; font: 700 12.5px/16px var(--font-body); -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 var(--ol); text-decoration: none; }
-/* 오른쪽 끝 표시: FROM = 흰 ›› / UNTIL = 금 왕관 */
-html.royale #main .ev.fromln .fl-tag::after { content: ''; position: absolute; right: 8px; top: 50%; width: 13px; height: 10px; margin-top: -5px; opacity: .85;
-  background: var(--rb-chev) center / contain no-repeat; filter: drop-shadow(0 1px 0 var(--ol)); }
-html.royale #main .ev.untilln .ul-end { top: 50%; right: 5px; bottom: auto; width: 20px; height: 17px; margin-top: -9.5px; border: 0; border-radius: 0; box-shadow: none; filter: none;
+html.royale #main .ev.untilln .ul-end { top: 50%; right: 13px; bottom: auto; width: 20px; height: 17px; margin-top: -9px; border: 0; border-radius: 0; box-shadow: none; filter: none;
   background: var(--rb-crown) center / contain no-repeat; }
 html.royale #main .ev.untilln .ul-end::after { content: none; }
-/* 왼쪽: FROM = 파란 보석 + 오른쪽으로 옅어지는 선 / UNTIL = 왼쪽에서 진해지며 배너로 들어오는 선 */
-html.royale #main .ev.fromln .fl-dot { display: block; left: 7.5px; top: 8.5px; width: 11px; height: 11px; border: 0; border-radius: 2.5px; transform: rotate(45deg); filter: none; animation: none;
-  background: linear-gradient(135deg, #bfe0ff 0%, #4a8cf5 45%, #2350b8 100%); box-shadow: 0 0 0 1.5px var(--ol), inset 1.5px 1.5px 0 rgba(255, 255, 255, .55); }
-html.royale #main .ev.fromln.lng .fl-dot { display: none; }
-html.royale #main .ev.fromln .fl-line, html.royale #main .ev.untilln .ul-line {
-  top: 12.5px; height: 4px; border-radius: 2px; animation: none; background: #4a8cf5; box-shadow: 0 0 0 1.5px var(--ol); }
-html.royale #main .ev.fromln .fl-line { left: 13px; right: 2px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); }
-html.royale #main .ev.fromln.lng .fl-line { left: calc(var(--gut) - 10px); }
-html.royale #main .ev.fromln .fl-line::before, html.royale #main .ev.untilln .ul-line::before { content: none; }
-html.royale #main .ev.untilln .ul-dot { display: none; }
-html.royale #main .ev.untilln .ul-line { left: 6px; width: calc(var(--gut) - 4px); background: #f2505e;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 34px); mask: linear-gradient(90deg, transparent, #000 34px); }
-html.royale #main .ev.untilln.lng .ul-line { left: calc(var(--gut) - 14px); width: 14px; -webkit-mask: none; mask: none; }
-/* 진행 중 FROM: 보석이 은은하게 빛남 */
-html.royale #main .ev.fromln.live .fl-dot { animation: rbGem 1.6s ease-in-out infinite; }
-@keyframes rbGem { 0%, 100% { box-shadow: 0 0 0 1.5px var(--ol), inset 1.5px 1.5px 0 rgba(255, 255, 255, .55), 0 0 0 0 rgba(122, 185, 255, 0); }
-  50% { box-shadow: 0 0 0 1.5px var(--ol), inset 1.5px 1.5px 0 rgba(255, 255, 255, .55), 0 0 10px 3px rgba(122, 185, 255, .7); } }
-/* 지난 일정: 납작한 남색 */
-html.royale #main .ev.fromln.past .fl-tag, html.royale #main .ev.untilln.past .ul-tag { background: var(--rb-past); box-shadow: 0 0 0 1.5px var(--ol); }
+/* 지난 일정 */
+html.royale #main .ev.fromln.past .fl-tag::after, html.royale #main .ev.untilln.past .ul-tag::after { background: #3a418e; }
 html.royale #main .ev.fromln.past .fl-tag b, html.royale #main .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; text-decoration: line-through; text-decoration-color: rgba(141, 148, 214, .6); }
-html.royale #main .ev.fromln.past .fl-tag::after { opacity: .35; filter: none; }
 html.royale #main .ev.untilln.past .ul-end { background-image: var(--rb-crown-g); }
-html.royale #main .ev.fromln.past .fl-dot { background: #4a5199; box-shadow: 0 0 0 1.5px var(--ol); animation: none; }
-html.royale #main .ev.fromln.past .fl-line, html.royale #main .ev.untilln.past .ul-line { background: #3d4494; box-shadow: 0 0 0 1.5px var(--ol); }
-/* 연두 · 보라 날: 파랑 → 보라 */
-html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-tag { background: linear-gradient(180deg, #b49bff 0%, #8a62ff 48%, #6f47e8 52%, #6440d6 100%); }
-html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-line { background: #8a62ff; }
-html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-dot { background: linear-gradient(135deg, #e6dcff 0%, #8a62ff 45%, #5a36c8 100%); }
 
-/* --- 요약 화면 상자: 같은 배너 모양 (다리 · 물 · 타워 · 상자 없음) --- */
-html.royale #main .ev.lnbox .evcard, html.royale #main .ev.lnbox.live .evcard, html.royale #main .ev.lnbox.k-in .evcard {
-  animation: none; border-radius: 10px; -webkit-mask: none; mask: none;
-  background: linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%); background-size: auto; background-repeat: no-repeat;
-  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(10, 30, 110, .35), 0 3.5px 0 2px var(--ol); }
-html.royale #main .ev.lnbox.k-out .evcard { animation: none; border-radius: 10px; -webkit-mask: none; mask: none;
-  background: linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); background-size: auto; background-repeat: no-repeat;
-  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 10, 30, .35), 0 3.5px 0 2px var(--ol); }
-html.royale #main .ev.lnbox .evcard::before, html.royale #main .ev.lnbox:not(.k-out) .evcard::before, html.royale #main .ev.lnbox.k-out .evcard::before { content: none; }
-html.royale #main .ev.lnbox .evbody, html.royale #main .ev.lnbox .elab { bottom: auto; }
-html.royale #main .ev.lnbox .evbody::before { content: none; }
-html.royale #main .ev.lnbox .evbody::after, html.royale #main .ev.lnbox:not(.k-out) .evbody::after { content: ''; flex: none; margin-left: auto; margin-right: 2px; width: 15px; height: 12px; filter: drop-shadow(0 1px 0 var(--ol)); opacity: .85;
-  background: var(--rb-chev) center / contain no-repeat; }
-html.royale #main .ev.lnbox.k-out .evbody::after { width: 24px; height: 20px; margin-right: 0; opacity: 1; filter: none; background: var(--rb-crown) center / contain no-repeat; }
+/* 요약 화면 상자: 같은 화살 모양 (높이가 커서 끝은 12px) */
+html.royale #main .ev.lnbox .evcard, html.royale #main .ev.lnbox.live .evcard, html.royale #main .ev.lnbox.k-in .evcard, html.royale #main .ev.lnbox.k-out .evcard, html.royale #main .ev.lnbox.past .evcard {
+  animation: none; border-radius: 0; background: none; box-shadow: none; filter: none; isolation: isolate; -webkit-mask: none; mask: none; }
+html.royale #main .ev.lnbox .evcard::before, html.royale #main .ev.lnbox.k-out .evcard::before, html.royale #main .ev.lnbox:not(.k-out) .evcard::before {
+  content: ''; display: block; position: absolute; z-index: -2; top: -2px; bottom: -5px; left: -2.5px; right: -3px; width: auto; height: auto; border-radius: 0;
+  background: var(--ol); box-shadow: none; filter: none; animation: none;
+  -webkit-clip-path: polygon(0 0, calc(100% - 14.5px) 0, 100% calc(50% - 1.5px), calc(100% - 14.5px) 100%, 0 100%, 11px calc(50% - 1.5px));
+  clip-path: polygon(0 0, calc(100% - 14.5px) 0, 100% calc(50% - 1.5px), calc(100% - 14.5px) 100%, 0 100%, 11px calc(50% - 1.5px)); }
+html.royale #main .ev.lnbox .evcard::after, html.royale #main .ev.lnbox.live .evcard::after {
+  content: ''; display: block; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; animation: none; opacity: 1; pointer-events: none;
+  background: var(--rb-gloss), linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);
+  -webkit-clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+html.royale #main .ev.lnbox.k-out .evcard::after { background: var(--rb-gloss), linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); }
+html.royale body.theme-lv #main .ev.lnbox:not(.past):not(.k-out) .evcard::after { background: var(--rb-gloss), linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }
+html.royale #main .ev.lnbox.past .evcard::after { background: #3a418e; }
+html.royale #main .ev.lnbox .lb-stop { display: none; }
+html.royale #main .ev.lnbox .evbody { padding-right: 18px; }
+html.royale #main .ev.lnbox .evbody::before, html.royale #main .ev.lnbox .evbody::after, html.royale #main .ev.lnbox:not(.k-out) .evbody::after { content: none; }
+html.royale #main .ev.lnbox.k-out .evbody::after { content: ''; flex: none; margin-left: auto; width: 24px; height: 20px; background: var(--rb-crown) center / contain no-repeat; filter: none; opacity: 1; }
+html.royale #main .ev.lnbox.past.k-out .evbody::after { background-image: var(--rb-crown-g); }
 html.royale #main .ev.lnbox .elab, html.royale #main .ev.lnbox .evname { color: #fff; text-shadow: 0 1.5px 0 var(--ol); -webkit-text-stroke: 0; }
 html.royale #main .ev.lnbox .evname { border-left-color: rgba(255, 255, 255, .55); }
-html.royale #main .ev.lnbox.past .evcard, html.royale #main .ev.lnbox.past.k-out .evcard, html.royale #main .ev.lnbox.past.k-in .evcard { background: var(--rb-past); box-shadow: 0 0 0 2px var(--ol); }
 html.royale #main .ev.lnbox.past .elab, html.royale #main .ev.lnbox.past .evname { color: #8d94d6; text-shadow: none; }
-html.royale #main .ev.lnbox.past .evbody::after { opacity: .35; filter: none; }
-html.royale #main .ev.lnbox.past.k-out .evbody::after { opacity: 1; background-image: var(--rb-crown-g); }
-html.royale body.theme-lv #main .ev.lnbox:not(.past):not(.k-out) .evcard { background: linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }

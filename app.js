@@ -2697,11 +2697,12 @@ function kvFlip(from, toward) {
   kv.style.transformOrigin = (b.left - k.left + b.width / 2) + "px " + (b.top - k.top + b.height / 2) + "px";
   return "translate(" + ((a.left + a.width / 2) - (b.left + b.width / 2)) + "px," + ((a.top + a.height / 2) - (b.top + b.height / 2)) + "px) scale(" + s + ")";
 }
-// 날짜: "12. 13" + 요일 (올해가 아니면 연도도) — 단촐하게
+// 머리 날짜: 날짜 화면 위와 같은 획 글씨 "12. 13" + 요일 알약 (올해가 아니면 연도도) · 열 때 획이 그어짐
 function kvDateHtml(e) {
-  if (e.time === null || e.time === undefined) return "<b>" + esc(e.dateText || "") + "</b>";
-  var p = dateParts(e.time), y = p.y !== new Date().getFullYear() ? p.y + ". " : "";
-  return "<b>" + y + p.m + ". " + p.d + "</b><small>" + DAYS_EN[p.dow] + "</small>";
+  if (e.time === null || e.time === undefined) return '<b class="kv-dtx">' + esc(e.dateText || "") + "</b>";
+  var p = dateParts(e.time), k = keyOf(new Date(e.time)), y = p.y !== new Date().getFullYear() ? p.y + ". " : "";
+  var svg = heroDateSvg(y + p.m + ". " + p.d, { h: 22, red: isRed(k), lv: isLv(k), draw: true, t: 0, d0: 120, uniform: HD_CHAR_MS, seq: HD_STEP_MS }).svg;
+  return svg + '<span class="wpill ' + dowCls(k) + '">' + DAYS_EN[p.dow] + "</span>";
 }
 function openKeyView(i, box) {
   var e = state.all && state.all.events[i];
@@ -2712,7 +2713,7 @@ function openKeyView(i, box) {
   state.kv = { i: i };
   $("kvTitle").textContent = e.title || "";
   $("kvDate").innerHTML = kvDateHtml(e);
-  var dd = e.dday ? ddayText(e.dday) : "";
+  var dd = e.dday && ddayClass(e.dday) !== "now" ? ddayText(e.dday) : "";   // LIVE(당일 · 진행 중)는 표시 안 함
   $("kvDd").textContent = dd;
   $("kvDd").className = "kv-dd bng " + (dd ? ddayClass(e.dday) : "none");
   var ln = $("kvLink");
@@ -3066,8 +3067,7 @@ $("exLens").addEventListener("pointerdown", function (e) {
   if (!ed || (ed.kind !== "norm" && ed.kind !== "in")) return;
   var el = this;
   var rail = el.querySelector(".sl-rail").getBoundingClientRect(), lab = el.querySelector(".sl-end.r"), lr = lab && lab.getBoundingClientRect();
-  // (v147) 2h 넘겨 끌기: 손가락이 오른쪽 "2h" 글자에 닿으면 바로 진행 시간 창 (모든 테마 같은 규칙)
-  //  · 예전(v146까지): 바 끝 + 48px → 휴대폰에서는 화면 끝 6px 안까지 끌어야 열려서 거의 안 됐음
+  // 2h 넘겨 끌기: 손가락이 오른쪽 "2h" 글자에 닿은 채 1.5초 있으면 진행 시간 창 (모든 테마 같은 규칙 · 아래 pointermove)
   var over = lr && lr.width ? Math.max(rail.right + 2, lr.left + lr.width * .3) : rail.right + 16;
   slDrag = { box: rail, over: over, x0: e.clientX, moved: false, held: false, el: el,
     snap: { kind: ed.kind, mark: ed.mark, len: ed.len, dur: ed.dur, markKeep: ed.markKeep, e: { key: ed.e.key, min: ed.e.min } } };
@@ -3084,14 +3084,25 @@ $("exLens").addEventListener("pointerdown", function (e) {
 $("exLens").addEventListener("pointermove", function (e) {
   var d = slDrag, ed = state.edit;
   if (!d || d.held || !ed) return;
-  // 바 오른쪽 끝을 넘어서 한참(48px) 더 끌면 → 진행 시간 창 (2시간보다 길게 고르고 싶다는 뜻)
+  // "2h" 글자에 닿은 채 1.5초 → 진행 시간 창 (2시간보다 길게 고르고 싶다는 뜻)
+  //  · 닿으면 바는 2시간에 붙고 "2h" 아래 줄이 1.5초 동안 차오름 → 다 차면 열림 / 그 전에 왼쪽으로 돌아오거나 손을 떼면 취소
   if (!ed.custom && e.clientX > d.over) {
-    clearTimeout(d.t); d.held = true; state.slHeldAt = Date.now();
-    d.el.classList.remove("drag");
-    vib(20);
-    openPop("du");
+    clearTimeout(d.t);
+    if (!d.moved) { d.moved = true; d.el.classList.add("drag"); }
+    if ((ed.kind === "in" ? 0 : ed.len) !== SL_MAX) slPreview(SL_MAX);
+    if (!d.ot) {
+      d.el.classList.add("overhold"); vib(8);
+      d.ot = setTimeout(function () {
+        if (slDrag !== d) return;
+        d.ot = null; d.held = true; state.slHeldAt = Date.now();
+        d.el.classList.remove("drag", "overhold");
+        vib(20);
+        openPop("du");
+      }, 1500);
+    }
     return;
   }
+  if (d.ot) { clearTimeout(d.ot); d.ot = null; d.el.classList.remove("overhold"); }
   if (!d.moved && Math.abs(e.clientX - d.x0) < 6) return;
   if (ed.custom) return;                                       // 잠겨 있으면 끌리지 않음
   if (!d.moved) { d.moved = true; clearTimeout(d.t); d.el.classList.add("drag"); }
@@ -3102,8 +3113,8 @@ function slEnd(e, cancel) {
   var d = slDrag, ed = state.edit;
   if (!d) return;
   slDrag = null;
-  clearTimeout(d.t);
-  d.el.classList.remove("drag", "holding");
+  clearTimeout(d.t); clearTimeout(d.ot);
+  d.el.classList.remove("drag", "holding", "overhold");
   if (!ed || d.held) return;
   function restore() { var o = d.snap; ed.kind = o.kind; ed.mark = o.mark; ed.len = o.len; ed.dur = o.dur; ed.markKeep = o.markKeep; setEnd(o.e); }
   if (cancel) { if (d.moved) { restore(); renderEditor(); } return; }
@@ -3410,10 +3421,10 @@ function durEndTag() {
   var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
   $("popTag").innerHTML = ICON_STOP + (en.key !== ed.s.key ? p[1] + ". " + p[2] + " " : "") + koTime(en.min);
 }
-// (v147) 종료 시간 휠: [오전·오후 + 시] 한 칸 : [분]
-//  · 시 칸은 그 일정 날 오전 12시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
+// 종료 시간 휠: [시 (24시간 · 00 ~ 23)] : [분]
+//  · 시 칸은 그 일정 날 00시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
 //  · 시작 시각(또는 지금) 이전 · 24시간 넘는 시각은 회색 → 고를 수 없음 (멈추면 가장 가까운 고를 수 있는 시각으로 돌아감)
-//  · 다음 날 시각은 앞에 작게 "다음날"
+//  · 다음 날 시각은 숫자 앞에 작은 "+1" 표시
 //  · 값은 모두 "시작 날 0시부터 몇 분" (rel)
 function etRange() {
   var ed = state.edit, nowRel = Math.floor((nowAbs() - keyMs(ed.s.key)) / 60000);
@@ -3425,7 +3436,7 @@ function buildEndWheel() {
   var ed = state.edit, r = etRange(), cur = etCur(ed), last = Math.floor(r.hi / 60), rows = [];
   for (var h = 0; h <= last; h++) {
     var hh = h % 24;
-    rows.push((h >= 24 ? '<em class="wnd">다음날</em>' : "") + (hh < 12 ? "오전 " : "오후 ") + (hh % 12 || 12));
+    rows.push((h >= 24 ? '<em class="wnd">+1</em>' : "") + pad(hh));
   }
   var mins = ed.wm = minList(((cur % 60) + 60) % 60);
   wheelCols([{ n: "eh", items: rows }, ":", { n: "mi", items: mins.map(pad), loop: true }]);
