@@ -2739,13 +2739,14 @@ function openKeyView(i, box) {
   };
   if (img.decode) img.decode().then(go, go); else requestAnimationFrame(go);
 }
-function closeKeyView() {
+function closeKeyView(fly) {
   if (!state.kv) return;
   var i = state.kv.i, bg = $("kvbg"), kv = $("kv");
   state.kv = null;
   kv.classList.remove("in");
   kv.style.transition = "";
-  var t = kv.classList.contains("hide") ? null : kvFlip(kvThumb(i));
+  // fly: 위로 밀어 올려 닫음 → 손가락 방향 그대로 위로 날아가며 사라짐 / 그 밖: 누른 사진 자리로 줄어듦
+  var t = fly ? "translateY(" + Math.round(-Math.max(260, innerHeight * .6)) + "px) scale(.96)" : kv.classList.contains("hide") ? null : kvFlip(kvThumb(i));
   kv.style.transform = t || "scale(.94) translateY(10px)";
   kv.style.opacity = "0";
   bg.classList.remove("open");
@@ -2758,41 +2759,43 @@ function closeKeyView() {
   }, 340);
   if (box && document.activeElement && bg.contains(document.activeElement)) { try { box.focus({ preventScroll: true }); } catch (x) {} }
 }
-$("kvClose").onclick = closeKeyView;
+$("kvClose").onclick = function () { closeKeyView(); };
 $("kvbg").addEventListener("click", function (e) {
   if (e.target.closest("a.kv-link")) return;
   if (!e.target.closest(".kv") && !kvDrag.moved) closeKeyView();   // 창 바깥을 누르면 닫힘 (끌어내리던 중이면 무시)
 });
-// 사진을 아래로 끌어내리면 닫힘 (휴대폰 사진 앱처럼)
-var kvDrag = { y: null, dy: 0, moved: false };
-$("kvbg").addEventListener("touchstart", function (e) {
-  if (!state.kv || e.touches.length !== 1) { kvDrag.y = null; return; }
-  kvDrag.y = e.touches[0].clientY; kvDrag.dy = 0; kvDrag.moved = false;
-}, { passive: true });
-$("kvbg").addEventListener("touchmove", function (e) {
-  if (kvDrag.y === null || !state.kv) return;
-  var dy = e.touches[0].clientY - kvDrag.y;
+// (v149) 창을 위로 밀어 올리면 닫힘 (손가락 · 마우스 모두) — 아래로는 살짝만 끌리고 놓으면 제자리
+//  · 110px 넘게 올리거나, 짧아도 빠르게 휙 올리면 닫힘
+var kvDrag = { y: null, dy: 0, t: 0, moved: false, id: null };
+$("kvbg").addEventListener("pointerdown", function (e) {
+  if (!state.kv || !e.isPrimary || e.button > 0 || e.target.closest("a.kv-link, .kv-x")) { kvDrag.y = null; return; }
+  kvDrag.y = e.clientY; kvDrag.dy = 0; kvDrag.t = Date.now(); kvDrag.moved = false; kvDrag.id = e.pointerId;
+});
+$("kvbg").addEventListener("pointermove", function (e) {
+  if (kvDrag.y === null || !state.kv || e.pointerId !== kvDrag.id) return;
+  var dy = e.clientY - kvDrag.y;
   if (!kvDrag.moved && Math.abs(dy) < 8) return;
-  kvDrag.moved = true;
-  kvDrag.dy = Math.max(0, dy);
-  var kv = $("kv");
+  if (!kvDrag.moved) { kvDrag.moved = true; try { this.setPointerCapture(e.pointerId); } catch (x) {} }
+  kvDrag.dy = dy < 0 ? dy : dy / 5;                            // 위로는 그대로 따라오고, 아래로는 버티듯 조금만
+  var kv = $("kv"), up = Math.max(0, -kvDrag.dy);
   kv.style.transition = "none";
-  kv.style.transform = "translateY(" + kvDrag.dy + "px) scale(" + (1 - Math.min(kvDrag.dy, 400) / 2000) + ")";
-  $("kvbg").style.setProperty("--kvdim", String(Math.max(0, 1 - kvDrag.dy / 360)));
-  if (e.cancelable) e.preventDefault();
-}, { passive: false });
-function kvDragEnd() {
+  kv.style.transform = "translateY(" + kvDrag.dy + "px) scale(" + (1 - Math.min(up, 400) / 2400) + ")";
+  kv.style.opacity = String(Math.max(.35, 1 - up / 520));
+  $("kvbg").style.setProperty("--kvdim", String(Math.max(0, 1 - up / 360)));
+});
+function kvDragEnd(e) {
   if (kvDrag.y === null) return;
   kvDrag.y = null;
   $("kvbg").style.removeProperty("--kvdim");
   if (!kvDrag.moved) return;
   setTimeout(function () { kvDrag.moved = false; }, 60);
-  if (kvDrag.dy > 110) { closeKeyView(); return; }
+  var fast = kvDrag.dy < -40 && Date.now() - kvDrag.t < 260;
+  if (kvDrag.dy < -110 || fast) { closeKeyView(true); return; }
   var kv = $("kv");
-  kv.style.transition = ""; kv.style.transform = "";
+  kv.style.transition = ""; kv.style.transform = ""; kv.style.opacity = "";
 }
-$("kvbg").addEventListener("touchend", kvDragEnd, { passive: true });
-$("kvbg").addEventListener("touchcancel", kvDragEnd, { passive: true });
+$("kvbg").addEventListener("pointerup", kvDragEnd);
+$("kvbg").addEventListener("pointercancel", kvDragEnd);
 // 키보드: 핵심 일정 상자에서 Enter · Space 로도 열림
 $("main").addEventListener("keydown", function (e) {
   if (e.key !== "Enter" && e.key !== " ") return;
@@ -3031,7 +3034,7 @@ function renderSlider(ed) {
   var sl = $("exLens"), on = ed.kind === "norm" || ed.kind === "in", from = ed.kind === "in", lock = ed.kind === "norm" && ed.custom;
   if (!sl.querySelector(".sl-rail")) {                        // 처음 한 번만 만들고 그 뒤로는 값만 바꿈 → 부드럽게 움직임
     sl.innerHTML = '<span class="sl-end l">FROM</span><div class="sl-rail"><div class="sl-track"><div class="sl-fill"></div><div class="sl-f2"></div><div class="sl-f3"></div></div><i class="sl-cap">' +
-      ICON_HANDS + '</i><i class="sl-lk">' + ICON_LOCK_BAR + '</i></div><span class="sl-end r">2h</span>';
+      ICON_HANDS + '</i><i class="sl-lk">' + ICON_LOCK_BAR + '</i></div><span class="sl-end r"><span class="sl-t">2h</span></span>';
   }
   sl.className = "ex-slider" + (on ? "" : " off") + (lock ? " lock" : "") + (from ? " from" : "") + (ed.kind === "norm" && !lock && ed.len === SL_MAX ? " max" : "");
   sl.style.setProperty("--x", from ? 0 : slFrac(ed.len));
@@ -3419,12 +3422,14 @@ function durEndTag() {
   var ed = state.edit;
   if (!ed || !ed.s || !colEl("dh")) return;
   var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
-  $("popTag").innerHTML = ICON_STOP + (en.key !== ed.s.key ? p[1] + ". " + p[2] + " " : "") + koTime(en.min);
+  $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // (v149) 진행 시간 창도 다음 날이면 날짜 대신 초승달
 }
+// (v149) 다음 날 표시: 작은 초승달 (휠 숫자 앞 · 창 오른쪽 위 길이 앞)
+var ICON_NEXTNIGHT = '<svg class="moon" viewBox="0 0 16 16" aria-label="다음 날"><path d="M10.6 1.6a6.6 6.6 0 1 0 3.8 10.9A5.4 5.4 0 0 1 10.6 1.6z" fill="currentColor"/><circle cx="12.6" cy="3.4" r=".9" fill="currentColor" opacity=".7"/></svg>';
 // 종료 시간 휠: [시 (24시간 · 00 ~ 23)] : [분]
 //  · 시 칸은 그 일정 날 00시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
 //  · 시작 시각(또는 지금) 이전 · 24시간 넘는 시각은 회색 → 고를 수 없음 (멈추면 가장 가까운 고를 수 있는 시각으로 돌아감)
-//  · 다음 날 시각은 숫자 앞에 작은 "+1" 표시
+//  · 다음 날 시각은 숫자 앞에 작은 초승달
 //  · 값은 모두 "시작 날 0시부터 몇 분" (rel)
 function etRange() {
   var ed = state.edit, nowRel = Math.floor((nowAbs() - keyMs(ed.s.key)) / 60000);
@@ -3436,7 +3441,7 @@ function buildEndWheel() {
   var ed = state.edit, r = etRange(), cur = etCur(ed), last = Math.floor(r.hi / 60), rows = [];
   for (var h = 0; h <= last; h++) {
     var hh = h % 24;
-    rows.push((h >= 24 ? '<em class="wnd">+1</em>' : "") + pad(hh));
+    rows.push((h >= 24 ? '<em class="wnd">' + ICON_NEXTNIGHT + "</em>" : "") + pad(hh));
   }
   var mins = ed.wm = minList(((cur % 60) + 60) % 60);
   wheelCols([{ n: "eh", items: rows }, ":", { n: "mi", items: mins.map(pad), loop: true }]);
@@ -3483,7 +3488,7 @@ function etTag() {
   var v = etVal();
   if (!etOk(v)) { $("popTag").innerHTML = '<span class="pt-dim">고를 수 없는 시간</span>'; return; }
   var len = v - ed.s.min, en = addMin(ed.s.key, ed.s.min, len), p = en.key.split("-");
-  $("popTag").innerHTML = (en.key !== ed.s.key ? p[1] + ". " + p[2] + " · " : "") + esc(lenText(len).trim());
+  $("popTag").innerHTML = (v >= 1440 ? ICON_NEXTNIGHT : "") + esc(lenText(len).trim());   // 다음 날(자정 포함)로 넘어가면 초승달 — 휠의 초승달과 같은 기준
 }
 // 분 목록: 10분 단위 (10분 단위가 아닌 시간이 이미 있으면 그 분도 넣어 둠)
 function minList(m) {

@@ -20,24 +20,17 @@
 .thp-h { display: flex; align-items: center; gap: 9px; height: 24px; margin: 0 2px 12px; font: 700 17px/1 var(--font-title); color: var(--ink); }
 .thp-h::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: var(--hot); }
 .thp-g { display: grid; }
-.tho { position: relative; padding: 6px 6px 10px; border: 0; border-radius: 16px; background: #f5f5f8; color: var(--ink); text-align: center; box-shadow: inset 0 0 0 1.5px #ececf1; transition: transform .12s, box-shadow .2s; }
+.tho { position: relative; border: 0; transition: transform .12s, box-shadow .2s; }
 .tho:active { transform: scale(.97); }
-.tho.on { background: #fff; box-shadow: inset 0 0 0 2px #ff5a7a, 0 6px 14px -8px rgba(255, 90, 122, .55); }
-/* 상자 모양은 지금 테마와 상관없이 늘 그 테마 모양: ORIGINAL = 흰 상자 · 분홍 테 / ROYAL = 남색 게임 상자 · 금테 */
-.tho[data-theme="classic"] { color: #2b2b33; }
-.tho[data-theme="royale"] { background: linear-gradient(180deg, #333b9c, #282e84); color: #fff; box-shadow: 0 0 0 2px #12143e, inset 0 2px 0 rgba(255, 255, 255, .14), 0 4px 0 2px rgba(8, 10, 40, .45); }
-.tho[data-theme="royale"].on { background: linear-gradient(180deg, #333b9c, #282e84); box-shadow: 0 0 0 2px #12143e, inset 0 0 0 3px #ffd23f, 0 0 14px rgba(255, 210, 63, .35), 0 4px 0 2px rgba(8, 10, 40, .45); }
-.tho[data-theme="royale"] b { text-shadow: 0 2px 0 #12143e; }
-.tho[data-theme="royale"] .tck { background: linear-gradient(#fff3b0, #ffd23f 50%, #e09400); color: #12143e; box-shadow: 0 0 0 2px #12143e; }
-.tho b { display: block; margin-top: 9px; font: 400 13px/1 var(--font-cal); letter-spacing: .8px; }
-.tho .tck { position: absolute; top: 12px; right: 12px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; color: #fff; display: none; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff; background: #ff5a7a; }
-.tho.on .tck { display: flex; }
+
+.tho .tck { position: absolute; z-index: 2; border-radius: 50%; align-items: center; justify-content: center; }
+
 /* 미리보기: 지금 테마와 상관없이 늘 그 테마 모양 (작은 날짜 카드 2장 + 아래 메뉴 바) */
-.tpv { position: relative; display: block; height: 84px; padding: 10px 9px 0; border-radius: 11px; overflow: hidden; text-align: left; }
+.tpv { position: relative; display: block; overflow: hidden; text-align: left; }
 .tpv i { display: block; font-style: normal; }
-.tpv .c { height: 30px; margin-bottom: 7px; border-radius: 7px; padding: 6px 7px; }
-.tpv .c::before { content: ''; display: block; width: 44%; height: 5px; border-radius: 3px; }
-.tpv .c::after { content: ''; display: block; width: 66%; height: 4px; margin-top: 5px; border-radius: 2px; }
+
+.tpv .c::before { content: ''; display: block; width: 44%; }
+.tpv .c::after { content: ''; display: block; width: 66%; }
 .tpv.classic { background: #fff; box-shadow: inset 0 0 0 1px #ececf0; }
 .tpv.classic .c { background: #fff; box-shadow: inset 0 0 0 1px #ececf0; }
 .tpv.classic .c.t { background: #ffbccb; box-shadow: inset 0 0 0 1.5px #ff5a7a; }
@@ -143,7 +136,7 @@ html.royale .cday.lv.sel .cdots i { background: #fff; }
 /* 달 줄 (지하철) */
 html.royale .cbot { border-top-color: #343b93; }
 html.royale .ms .dot { background: var(--rpanel); }
-html.royale .ms.now .dot { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 3px var(--rpanel), 0 0 0 4.2px var(--c); }
+
 html.royale .ms span { color: color-mix(in srgb, var(--c) 55%, #8d94e0); }
 html.royale .ms.on .dot { background: var(--c); box-shadow: none; }
 html.royale .ms.on span { color: color-mix(in srgb, var(--c) 45%, #fff); }
@@ -160,7 +153,7 @@ html.royale .cb-today.here .cbt-dot { background: #6a71b5; box-shadow: none; }
 /* ---------- 제목 · 구역 글자 ---------- */
 html.royale .hero::before { background: linear-gradient(180deg, #ffe768, #f5a915); box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .sec { color: #c3c7f5; text-shadow: 0 2px 0 rgba(10, 12, 40, .65); }
-html.royale .hero-pill { background: #2f3794; color: #ffc2d2; box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .hero-pill { background: #2f3794; }
 html.royale .hero-pill.hot { background: linear-gradient(180deg, #ff7aa6, #ff4f86 55%, #e8336a); color: #fff; text-shadow: 0 1px 0 rgba(90, 0, 30, .7);
   box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .4); }
 
@@ -201,16 +194,13 @@ html.royale .ev.past .evcard::before { background: #4a5199; }
 html.royale .elab { color: #ffe1ea; text-shadow: 0 1px 0 var(--ol); }
 html.royale .eline { border-top-color: rgba(255, 255, 255, .09); }
 html.royale .evname { color: #fff; text-shadow: 0 1.5px 0 var(--ol); border-left-color: rgba(255, 255, 255, .55); }
-html.royale .xpill { background: rgba(10, 12, 50, .4); color: #dfe2ff; }
+
 html.royale .ev.past .xpill { background: rgba(10, 12, 50, .3); color: #6f76b8; }
 html.royale .lenchip { background: rgba(10, 12, 50, .45); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
 html.royale .ev.live .lenchip { background: #fff; color: #e8336a; box-shadow: 0 0 0 1px var(--ol); }
 html.royale .ev.m-tbd .lenchip { background: transparent; color: #ffc2d2; box-shadow: inset 0 0 0 1px rgba(255, 194, 210, .55); }
 html.royale .ev.past .lenchip { background: transparent; color: #6f76b8; box-shadow: inset 0 0 0 1px #3d4494; }
-/* UNTIL: 차분한 보라 */
-html.royale .ev.k-out .evcard { background-color: #6b5a9a; }
-html.royale .ev.k-out .elab { color: #eadcff; }
-html.royale .ev.k-out .evname { color: #fff; border-left-color: rgba(255, 255, 255, .5); }
+
 /* 미정: 점선 테두리만 */
 html.royale .ev.m-tbd .evcard { background: rgba(255, 255, 255, .04); border-color: #ff8fb0; box-shadow: none; }
 html.royale .ev.m-tbd .evname { color: #d6d9ff; text-shadow: none; border-left-color: rgba(255, 194, 210, .6); }
@@ -225,7 +215,6 @@ html.royale .tm { color: #ffc2d2; }
 html.royale .ev.past .tm, html.royale .ev.past .elab { color: #6f76b8; text-shadow: none; }
 html.royale .ev.past .evname { color: #6f76b8; text-shadow: none; border-left-color: #3d4494; }
 
-html.royale .ev.past .star, html.royale .det.done .star { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.3 6.9L12 17.6l-6.3 3.3 1.3-6.9-5.1-4.9 7-.9z' fill='%234a5199' stroke='%234a5199' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 html.royale .ev.past.m-tbd .evcard { background: transparent; border-color: #3d4494; }
 html.royale .ev.saving .evcard { background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .45) 50%, rgba(255, 255, 255, 0) 65%) !important; }
 /* 지금 시각 선 */
@@ -273,22 +262,18 @@ html.royale .dt { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .dn { color: #c9cdff; }
 html.royale .daycard.today .dt, html.royale .daycard.today .dn { color: #fff; text-shadow: 0 1.5px 0 rgba(70, 0, 60, .7); }
 html.royale .daycard.today .det.done .dt, html.royale .daycard.today .det.done .dn { color: rgba(255, 255, 255, .55); text-shadow: none; }
-html.royale .det.done .dt { color: #6f76b8; text-shadow: none; }
-html.royale .det.done .dn { color: #5a62a8; }
+
 /* 세로 타임라인 점 · 선 */
 html.royale .det::after { background: var(--cbg); border-color: var(--hot); }
 html.royale .det.later::after { background: var(--hot); }
 html.royale .det.later.k-out::after { background: #c2a6e6; }
 html.royale .det.k-out::after { border-color: #c2a6e6; }
 html.royale .det.live.k-out::after { background: #c2a6e6; }
-html.royale .det.done::after { background: #3e4596; border-color: #3e4596; }
-html.royale .det.done::before { background: #353c8f; }
-html.royale .daycard .det .tl-in { background: linear-gradient(rgba(255, 122, 160, 0), var(--tlline)); }
+
 html.royale .daycard .det.cont:last-child::before { background: linear-gradient(var(--tlline), rgba(255, 122, 160, 0)); }
 html.royale .daycard .det.done .tl-in { background: linear-gradient(rgba(53, 60, 143, 0), #353c8f); }
 html.royale .daycard .det.done.cont:last-child::before { background: linear-gradient(#353c8f, rgba(53, 60, 143, 0)); }
-/* 오늘 카드 (분홍 → 보라): 흰 점 · 흰 선 · 진행 중은 금빛 점에 흰 물결 */
-html.royale .daycard.today .det::before { background: #fff; }
+
 html.royale .daycard.today .det:not(.m-tbd):not(.m-imp)::after { background: #c43aa8; border-color: #fff; }
 html.royale .daycard.today .det:not(.m-tbd):not(.m-imp).later::after { background: #c43aa8; border-color: #fff; }
 html.royale .daycard.today .det:not(.m-tbd):not(.m-imp).later.k-out::after, html.royale .daycard.today .det:not(.m-tbd):not(.m-imp).k-out::after { border-color: #e6d6ff; }
@@ -315,28 +300,27 @@ html.royale .daycard.today .det.done.cont:last-child::before { background: linea
 html.royale .daycard.today .det.next { --c1: #ffffff; --c2: #ffe9f5; --c3: #ffffff; --c4: #ffd6ec; }
 html.royale .daycard.today .det .flowt { text-shadow: none; filter: drop-shadow(0 1.5px 0 rgba(70, 0, 60, .7)); }
 @media (prefers-reduced-motion: reduce) { html.royale .daycard.today .det .flowt { color: #fff; -webkit-text-fill-color: #fff; } }
-/* 미정 점: 점선 동그라미 (남색 / 오늘 카드 색으로 속을 채움) */
-html.royale .daycard .dets .det.m-tbd::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%232a3189' stroke='%23b9adf0' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
+
 html.royale .daycard.tmr .dets .det.m-tbd::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%233541be' stroke='%23d6ccff' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
 html.royale .daycard.today .dets .det.m-tbd::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%23c43aa8' stroke='%23ffe9f3' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
 html.royale .daycard .dets .det.m-tbd.live::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%232a3189' stroke='%23e6dcff' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
 html.royale .daycard.today .dets .det.m-tbd.live::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%23c43aa8' stroke='%23ffffff' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
 html.royale .daycard .dets .det.m-tbd.done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%233e4596' stroke='%233e4596' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
 html.royale .daycard.today .dets .det.m-tbd.done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%23d36cc0' stroke='%23e9a0dd' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
-html.royale .daycard .det.m-tbd:not(.done) .dtt, html.royale .daycard .det.m-tbd:not(.done) .dn { color: #b9adf0; }
+
 html.royale .daycard.today .det.m-tbd:not(.done) .dtt, html.royale .daycard.today .det.m-tbd:not(.done) .dn { color: #ffe9f3; }
 
 /* ---------- 핵심 일정 (왕관 줄 · 사진 띠) ---------- */
 html.royale .kln { color: #ff8fb0; }
-html.royale .kln-t { text-shadow: 0 1.5px 0 var(--ol); }
+
 html.royale .daycard.today .kln { color: #ffe36a; }
 html.royale .daycard.today .kln-t { text-shadow: none; filter: drop-shadow(0 1.5px 0 rgba(70, 0, 60, .7)); }
 html.royale .daycard.today .kln::before, html.royale .daycard.today .kln::after { background: #fff; }
-html.royale .kband .kb-dd { color: #ff8fb0; }
+
 html.royale .daycard.today .kband .kb-dd { color: #ffe36a; }
 html.royale .kc-rule { background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 14px), #ff8fb0 calc(100% - 14px)); }
 html.royale .daycard.today .kc-rule { background: linear-gradient(90deg, rgba(255, 255, 255, .75) calc(100% - 14px), #ffe36a calc(100% - 14px)); }
-html.royale .kband .kc-rule { --kc: #ff8fb0; --kg: rgba(255, 120, 170, .9); background: linear-gradient(90deg, rgba(255, 255, 255, .7) calc(100% - 44px), #fff calc(100% - 20px), #ffe3ec calc(100% - 15px), #ffb0c8 calc(100% - 12px), var(--kc) calc(100% - 7px)); }
+html.royale .kband .kc-rule { background: linear-gradient(90deg, rgba(255, 255, 255, .7) calc(100% - 44px), #fff calc(100% - 20px), #ffe3ec calc(100% - 15px), #ffb0c8 calc(100% - 12px), var(--kc) calc(100% - 7px)); }
 html.royale .daycard.today .kband .kc-rule { --kc: #ffe36a; --kg: rgba(255, 220, 90, .9); }
 html.royale .kph { box-shadow: 0 0 0 2px var(--ol), 0 4px 0 1px rgba(8, 10, 40, .5); }
 html.royale .kph div.thumb { background: #3a4190; }
@@ -362,7 +346,7 @@ html.royale .klink .lbtn { background: #fff; color: #e8336a; box-shadow: 0 0 0 2
 
 html.royale .daykey .thumb { background: rgba(255, 255, 255, .2); }
 html.royale .daykey .evtitle { color: #fff; paint-order: stroke fill; }
-html.royale .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
+html.royale .daykey .lbtn { background: #fff; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
 
 /* ---------- 연두·보라 날: 분홍 포인트 → 보라 (어두운 바탕에 맞게 밝게) ---------- */
 html.royale body.theme-lv main, html.royale body.theme-lv .dbtn, html.royale body.theme-lv .sheetbg, html.royale body.theme-lv .popbg { --soft: #3d3796;
@@ -470,12 +454,11 @@ html.royale .pk-head .sun { color: #ff7a8c; }
 html.royale .pd .pn { color: #fff; --cbg: #262c80; }
 html.royale .pd.inr .pn { --cbg: var(--bg); }
 html.royale .pd.sun .pn { color: #ff7a8c; }
-html.royale .pd.s .pn, html.royale .pd.e .pn { --cbg: #1d2260; background: #1d2260; color: var(--pa); box-shadow: inset 0 0 0 1.5px var(--pa-dim); }
+html.royale .pd.s .pn, html.royale .pd.e .pn { background: #1d2260; }
 html.royale .popbg[data-w="s"] .pd.s .pn, html.royale .popbg[data-w="e"] .pd.e .pn { --cbg: var(--pa); background: var(--pa); color: #fff; box-shadow: 0 0 0 2px var(--ol), 0 3px 0 1px rgba(8, 10, 40, .5); }
 html.royale .popbg[data-w="s"] .pk-cal { --bg: #30378f; }
 html.royale .popbg[data-w="s"] .pd.e:not(.s) .pn { --cbg: #3a3f9c; background: #3a3f9c; color: #fff; box-shadow: none; }
-html.royale .pd.old .pn { color: #4a5199; }
-html.royale .pd.today .pn { color: #ff8fb0; }
+
 html.royale .pd:disabled .pn { color: #343b8a; }
 /* 시간 휠 */
 html.royale .wheel .wsel { box-shadow: 0 0 0 1.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .1); }
@@ -519,7 +502,7 @@ html.royale .ev.m-imp .elab { color: #ffe9a8; text-shadow: 0 1px 0 var(--ol); }
 html.royale .ev.m-imp .eline { border-top-color: rgba(255, 255, 255, .1); }
 html.royale .ev.m-imp .evname { color: #fff; text-shadow: 0 1.5px 0 var(--ol); border-left-color: rgba(255, 210, 63, .85); }
 html.royale .ev.m-imp .lenchip { background: rgba(20, 8, 60, .45); color: #ffe36a; box-shadow: inset 0 0 0 1px rgba(255, 210, 63, .75); }
-html.royale .ev.m-imp .evstar { filter: drop-shadow(0 0 3px rgba(255, 210, 63, .9)) drop-shadow(0 1px 0 var(--ol)); }
+
 html.royale .ev.m-imp .elab, html.royale .ev.m-imp .evbody { z-index: 2; }
 html.royale .ev.m-imp:not(.past):not(.live) .evcard::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .22) 45%, transparent 60%) no-repeat; background-size: 250% 100%; animation: impShineR 4.2s ease-in-out infinite; }
@@ -531,7 +514,6 @@ html.royale .ev.past.m-imp::after { background: #4a4596; box-shadow: none; }
 html.royale .ev.past.m-imp .evname, html.royale .ev.past.m-imp .elab { color: #6f76b8; text-shadow: none; border-left-color: #3d4494; }
 html.royale .ev.past.m-imp .lenchip { color: #6f76b8; box-shadow: inset 0 0 0 1px #3d4494; background: transparent; }
 html.royale .ev.past.m-imp .eline { border-top-color: rgba(255, 255, 255, .04); }
-html.royale .ev.past.m-imp .evstar { filter: none; }
 
 /* TIMELINE 카드 안 중요 줄: 보라 띠 + 금색 점선 테두리 + 금색 별 (오늘 카드 · 다른 날 모두 같은 모양) */
 html.royale .daycard .det.m-imp, html.royale .daycard.today .det.m-imp {
@@ -541,10 +523,7 @@ html.royale .daycard .det.m-imp:not(.done) .impfx { display: block; position: ab
   mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .7) 35%, rgba(0, 0, 0, .25) 70%, rgba(0, 0, 0, .04) 100%); }
 html.royale .daycard .det.m-imp:not(.done) .dn { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .daycard .det.m-imp:not(.done) .dt { color: #ffe9a8; text-shadow: 0 1.5px 0 var(--ol); }
-html.royale .daycard .det.m-imp.done, html.royale .daycard.today .det.m-imp.done { background-image: linear-gradient(90deg, rgba(130, 84, 245, .22) 0%, rgba(130, 84, 245, 0) 100%); }
-html.royale .daycard .dets .det.m-imp::after, html.royale .daycard.today .dets .det.m-imp::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%2312143e' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");
-  animation-name: starGlowR; }
+
 @keyframes starGlowR {
   0%, 100% { filter: drop-shadow(0 0 1px rgba(255, 230, 120, .9)) drop-shadow(0 0 2.5px rgba(255, 210, 63, .35)); }
   50% { filter: drop-shadow(0 0 1px rgba(255, 230, 120, .9)) drop-shadow(0 0 6px rgba(255, 210, 63, .8)); }
@@ -552,9 +531,8 @@ html.royale .daycard .dets .det.m-imp::after, html.royale .daycard.today .dets .
 html.royale .daycard .dets .det.m-imp.live::after, html.royale .daycard.today .dets .det.m-imp.live::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23fff' stroke-width='6' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E"); animation: none; filter: none; }
 html.royale .daycard .srip, html.royale .daycard.today .srip { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ffd23f' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-html.royale .daycard .dets .det.m-imp.done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%233e4596' stroke='%233e4596' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"); animation: none; filter: none; }
+html.royale .daycard .dets .det.m-imp.done::after { animation: none; filter: none; }
 html.royale .daycard.today .dets .det.m-imp.done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23eba2d9' stroke='%23eba2d9' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-html.royale .ev.past .star, html.royale .det.done .star { filter: none; }
 
 /* =============================================================
    v73 추가 (로열)
@@ -570,27 +548,20 @@ html.royale .dmemos { border-top-color: rgba(255, 210, 63, .38); }
 html.royale .dmemo { color: #ffe9a8; text-shadow: 0 1px 0 var(--ol); }
 html.royale .dmemo .dm-ic { background: linear-gradient(135deg, #fff3b0 0%, #ffd23f 100%); box-shadow: 0 0 0 1.2px var(--ol), 0 1.5px 0 1px rgba(8, 10, 40, .5); }
 html.royale .dmemo .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #d89400 50%); }
-html.royale .dmemo.done { color: #6f76b8; text-shadow: none; }
-html.royale .dmemo.done .dm-ic { background: #3e4596; box-shadow: none; }
-html.royale .dmemo.done .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #343a80 50%); }
+
+html.royale .dmemo.done .dm-ic { box-shadow: none; }
+
 html.royale .daycard.tmr .dmemos { border-top-color: rgba(255, 210, 63, .45); }
 html.royale .daycard.today .dmemos { border-top-color: rgba(255, 255, 255, .42); }
 html.royale .daycard.today .dmemo { color: #fff3c4; text-shadow: 0 1px 0 rgba(70, 0, 60, .7); }
 html.royale .daycard.today .dmemo.done { color: rgba(255, 255, 255, .55); text-shadow: none; }
 html.royale .daycard.today .dmemo.done .dm-ic { background: #eba2d9; }
 html.royale .daycard.today .dmemo.done .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #d886c4 50%); }
-/* 테마 고르기 상자
-   · ORIGINAL 상자도 ROYAL 상자처럼 아래 입체 그림자 (흰색) · 글자는 진한 마젠타
-   · 안쪽 미리보기 카드는 살짝 흐리게 (두 상자 모두) */
 
-.tho[data-theme="classic"] b { color: #a3125a; }
 .tpv .c { filter: blur(.6px); }
 
 /* v74 */
 html.royale .dmemo .dm-ic { margin-top: 4px; }                     /* 로열 메모 아이콘 자리는 그대로 */
-/* 테마 고르기: ORIGINAL 상자 아래 입체 그림자 = 진한 분홍 (흰 판 · 남색 판 모두에서 보이게) */
-.tho[data-theme="classic"] { box-shadow: inset 0 0 0 1.5px #ececf1, 0 4px 0 2px #ef8aa6, 0 8px 16px -8px rgba(216, 30, 78, .4); }
-.tho[data-theme="classic"].on { box-shadow: inset 0 0 0 2px #ff5a7a, 0 4px 0 2px #ef8aa6, 0 8px 16px -8px rgba(216, 30, 78, .45); }
 
 /* (v79) 사진을 조금 작게 · 아래 입체 테두리(4px)를 뺀 앞면의 세로 가운데 */
 
@@ -617,7 +588,6 @@ html.royale .daykey {
   100% { background-position: -60% 0, 0 0, 0 0, 0 0, 0 0; }
 }
    /* 라벤더 테마는 원래 상자 그대로 */
-@media (prefers-reduced-motion: reduce) { html.royale .daykey { animation: none; } }
 html.royale body:not(.theme-lv) .daykey .lbtn { color: #d4148f; }
 
 /* v83 — 날짜 화면 중요 일정 별 (로열): 진남색 얇은 획 다시 (오라는 흰빛 그대로) */
@@ -635,11 +605,8 @@ html.royale .ex-ind::after { content: ''; position: absolute; inset: 4px 5px 6px
 
 html.royale .ex-sb[data-kind="tbd"].on { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 
-/* TIMELINE 중요 일정 줄: 사선 흰 광택 줄 없이 보라가 오른쪽으로 자연스럽게 옅어짐 */
-html.royale .daycard .det.m-imp, html.royale .daycard.today .det.m-imp {
-  background-image: linear-gradient(90deg, rgba(130, 84, 245, .92) 0%, rgba(122, 76, 236, .7) 30%, rgba(112, 68, 226, .4) 62%, rgba(110, 66, 225, .14) 85%, rgba(110, 66, 225, 0) 100%); }
 /* 달력: 작게 겹쳐 적은 넘친 날짜 */
-html.royale .cmini { color: #c9cdf5; -webkit-text-stroke: .4px var(--cbg, #2a3189); }
+html.royale .cmini { -webkit-text-stroke: .4px var(--cbg, #2a3189); }
 html.royale .cmini i { background: #8d94e0; }
 html.royale .cmini.sun { color: #ff7a8c; }
 html.royale .cmini.today { color: #fff; background: linear-gradient(180deg, #4d5ae6, #3a46cc); --cbg: #3f4bd6; box-shadow: 0 0 0 1.2px var(--ol); }
@@ -670,11 +637,6 @@ html.royale .daykey .thumb { box-shadow: 0 0 0 1.2px var(--ol), 0 2px 5px -2px r
 /* =============================================================
    v88 (로열)
    ============================================================= */
-/* TIMELINE 중요 일정 줄: 보라 바탕을 조금 차분하게 (진하기 · 채도 소폭 낮춤) */
-html.royale .daycard .det.m-imp:not(.done), html.royale .daycard.today .det.m-imp:not(.done) {
-  background-image:
-    radial-gradient(120px 64px at 16px 17px, rgba(255, 244, 205, .4) 0%, rgba(255, 232, 170, .18) 34%, rgba(255, 220, 150, .05) 64%, rgba(255, 220, 150, 0) 100%),
-    linear-gradient(90deg, rgba(120, 84, 225, .8) 0%, rgba(114, 78, 218, .58) 30%, rgba(106, 72, 210, .32) 62%, rgba(104, 70, 208, .1) 85%, rgba(104, 70, 208, 0) 100%); }
 
 /* TIMELINE MORE KEY EVENTS: v87 마젠타 칸은 되돌리고, 사진에만 TIMELINE 핵심 사진(.kph)과 같은 남색 테두리 + 아래 입체 그림자 */
 html.royale .evrow .thumb { box-shadow: 0 0 0 2px var(--ol), 0 4px 0 1px rgba(8, 10, 40, .5); }
@@ -736,13 +698,6 @@ html.royale .daycard.today .det.m-imp.live { --c1: #ffffff; --c2: #ffe36a; --c3:
 html.royale .daycard.today .det.m-imp.live .flowt { filter: drop-shadow(0 1.5px 0 rgba(60, 0, 50, .5)) drop-shadow(0 0 6px rgba(255, 220, 110, .45)); }
 html.royale .daycard.today .det.m-imp:not(.done):not(.live) .dt { color: #fff1bf; text-shadow: 0 1.5px 0 rgba(40, 0, 40, .45); }
 html.royale .daycard.today .det.m-imp:not(.done):not(.live) .dn { color: #fff; text-shadow: 0 1.5px 0 rgba(40, 0, 40, .45); }
-
-/* =============================================================
-   v107 (로열)
-   ============================================================= */
-/* TIMELINE 중요 일정 별 (아직 안 한 일정 · 다음 일정): 금색 별 테두리를 남색 → 흰색 (진행 중 별은 원래 흰 테 · 끝난 별은 그대로) */
-html.royale .daycard .dets .det.m-imp:not(.live):not(.done)::after, html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z' fill='%23ffd23f' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* =============================================================
    v110 (로열)
@@ -950,7 +905,7 @@ html.royale .cday.dual > .cnum .hl::after { width: 9px; height: 9px; right: -5px
 html.royale .kvbg { background: rgba(6, 8, 30, calc(.62 * var(--kvdim, 1))); }
 html.royale .kv { border-radius: 16px; color: #fff; background: linear-gradient(180deg, #2e3594 0%, #252b7c 100%);
   box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .12), 0 6px 0 rgba(8, 10, 40, .45), 0 28px 56px -18px rgba(0, 0, 0, .7); }
-html.royale .kv-head { padding: 10px 10px 12px 15px; }
+html.royale .kv-head { padding: 14px 10px 15px 15px; }
 html.royale .kv-x { border-radius: 8px; color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%);
   box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 0, 20, .35), 0 2.5px 0 2px var(--ol); }
 html.royale .kv-x svg { width: 14px; height: 14px; stroke-width: 3; filter: drop-shadow(0 1.5px 0 var(--ol)); }
@@ -959,7 +914,7 @@ html.royale .kv-card { margin: 0 14px 16px; border-radius: 12px;
   box-shadow: 0 0 0 2.5px var(--ol), 0 0 0 5px #ffc72b, 0 0 0 7px var(--ol), 0 9px 16px -6px rgba(0, 0, 0, .6); }
 html.royale .kv-ph { background: #1b2068; }
 html.royale .kv-blur { opacity: .4; }
-html.royale .kv-info { padding: 11px 10px 11px 14px;
+html.royale .kv-info { min-height: 44px; padding: 8px 8px 8px 13px;
   background:
     linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .2) 48%, rgba(255, 255, 255, 0) 58%),
     radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, .32) 0%, rgba(255, 255, 255, 0) 40%),
@@ -972,7 +927,7 @@ html.royale .kv-info { padding: 11px 10px 11px 14px;
   animation: dkShineR 6s ease-in-out infinite;
   box-shadow: inset 0 2.5px 0 var(--ol), inset 0 4px 0 rgba(255, 255, 255, .3); }
 html.royale .kv-title { font-size: 15.5px; letter-spacing: 0; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #8a0c72; }
-html.royale .kv-dd { height: 24px; border-radius: 7px; color: #fff; background: #3b47c9; -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
+html.royale .kv-dd { height: 23px; border-radius: 7px; color: #fff; background: #3b47c9; -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
   box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .25); }
 html.royale .kv-dd.del { background: #262c78; color: #9aa1e0; }
 html.royale .kv-link { background: #fff; color: #d4148f; box-shadow: 0 0 0 2px var(--ol), inset 0 -2px 0 #e3e3f0; }
@@ -991,7 +946,8 @@ html.royale .wi .wnd { color: #fff; background: #ff4f86; box-shadow: 0 0 0 1.5px
 /* =============================================================
    v148 (로열) — FROM · UNTIL: 팀 색 화살 배너
    · 배너 양 끝이 > > 모양 (왼쪽은 파이고 오른쪽은 뾰족) · 남색 테 + 아래 입체 턱 + 위쪽 광택
-   · FROM = 파랑 / UNTIL = 빨강 + 오른쪽 금 왕관 / 지난 일정 = 납작한 남색 · 흐린 글자 · 취소선
+   · FROM = 파랑 (양 끝 > >) / UNTIL = 빨강 (왼쪽 > · 오른쪽 반듯한 끝 + 체크무늬 결승선 띠, v149) / 지난 일정 = 납작한 남색 · 흐린 글자 · 취소선
+   · 이름 앞 점점점 세로줄 = 기본 일정과 같음 (v149)
    · 시각 글자: 남색 덩어리 배경 없이 깔끔하게 · 시각 → 배너는 얇은 선 한 줄 (FROM 은 배너 뒤로 옅어지며 계속)
    · 이름 글자 시작 위치 = 기본 일정 이름과 같은 자리
    · 배너 모양: ::before = 남색 테(턱 포함) · ::after = 색 (둘 다 clip-path 화살 모양)
@@ -999,8 +955,8 @@ html.royale .wi .wnd { color: #fff; background: #ff4f86; box-shadow: 0 0 0 1.5px
    · 예전(v127 ~ v135) 나무 다리 · 물길 · 타워 · 보물 상자 규칙은 지움
    ============================================================= */
 html.royale {
-  --rb-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.2 15.2L2 5.2l5.6 4.4L12 2.6l4.4 7 5.6-4.4-1.2 10z' fill='%23ffd23f' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5 6.8l3 2.4M12 4.4v4' stroke='%23fff3b0' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='3' y='14.6' width='18' height='3.6' rx='1.2' fill='%23f5a915' stroke='%2312143e' stroke-width='1.6'/%3E%3C/svg%3E");
-  --rb-crown-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.2 15.2L2 5.2l5.6 4.4L12 2.6l4.4 7 5.6-4.4-1.2 10z' fill='%236f76b8' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='3' y='14.6' width='18' height='3.6' rx='1.2' fill='%23565ea6' stroke='%2312143e' stroke-width='1.6'/%3E%3C/svg%3E");
+  --rb-flag: conic-gradient(#ffffff 0 25%, #12143e 0 50%, #ffffff 0 75%, #12143e 0);
+  --rb-flag-g: conic-gradient(#6f76b8 0 25%, #2c3278 0 50%, #6f76b8 0 75%, #2c3278 0);
   --rb-gloss: linear-gradient(180deg, rgba(255, 255, 255, .5) 0 1.5px, rgba(255, 255, 255, 0) 1.5px);
   --rb-blue: linear-gradient(180deg, #7ab9ff 0%, #4a8cf5 48%, #2f6ad8 52%, #2a5cc4 100%);
   --rb-red: linear-gradient(180deg, #ff8a8a 0%, #f2505e 48%, #dc3346 52%, #c42a3c 100%);
@@ -1023,9 +979,9 @@ html.royale #main .ev.fromln.past .fl-line, html.royale #main .ev.untilln.past .
 
 /* 배너 */
 html.royale #main .ev.fromln .fl-tag, html.royale #main .ev.untilln .ul-tag {
-  top: 3px; height: 23px; padding: 0 16px 0 19px; border-radius: 0; background: none; box-shadow: none; filter: none; isolation: isolate;
+  top: 3px; height: 23px; padding: 0 16px 0 9px; border-radius: 0; background: none; box-shadow: none; filter: none; isolation: isolate;
   -webkit-mask: none; mask: none; }
-html.royale #main .ev.untilln .ul-tag { padding-right: 36px; }
+html.royale #main .ev.untilln .ul-tag { padding-right: 20px; }
 html.royale #main .ev.fromln .fl-tag::before, html.royale #main .ev.untilln .ul-tag::before {
   content: ''; position: absolute; z-index: -2; top: -1.5px; bottom: -4px; left: -2px; right: -2.5px; background: var(--ol); opacity: 1; filter: none;
   -webkit-clip-path: polygon(0 0, calc(100% - 10.5px) 0, 100% 13px, calc(100% - 10.5px) 100%, 0 100%, 7.5px 13px);
@@ -1035,18 +991,21 @@ html.royale #main .ev.fromln .fl-tag::after, html.royale #main .ev.untilln .ul-t
   background: var(--rb-gloss), var(--rb-blue);
   -webkit-clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%);
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%); }
-html.royale #main .ev.untilln .ul-tag::after { background: var(--rb-gloss), var(--rb-red); }
+/* UNTIL: 왼쪽은 > 로 파이고, 오른쪽은 반듯한 끝 + 체크무늬 결승선 띠 (왕관 · 뾰족 끝 없음) */
+html.royale #main .ev.untilln .ul-tag::before {
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7.5px 13px); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7.5px 13px); }
+html.royale #main .ev.untilln .ul-tag::after {
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%);
+  background: var(--rb-gloss), linear-gradient(var(--ol), var(--ol)) right 10px top / 1.5px 100% no-repeat, var(--rb-flag) right top / 10px 11.5px repeat-y, var(--rb-red); }
 html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-tag::after { background: var(--rb-gloss), var(--rb-lv); }
 html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-line { background: #8a62ff; }
 html.royale #main .ev.fromln .fl-tag b, html.royale #main .ev.untilln .ul-tag b {
-  padding-left: 0; border-left: 0; color: #fff; font: 700 12.5px/16px var(--font-body); -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 var(--ol); text-decoration: none; }
-html.royale #main .ev.untilln .ul-end { top: 50%; right: 13px; bottom: auto; width: 20px; height: 17px; margin-top: -9px; border: 0; border-radius: 0; box-shadow: none; filter: none;
-  background: var(--rb-crown) center / contain no-repeat; }
-html.royale #main .ev.untilln .ul-end::after { content: none; }
+  padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .6); color: #fff; font: 700 12.5px/16px var(--font-body); -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 var(--ol); text-decoration: none; }
+html.royale #main .ev.untilln .ul-end { display: none; }
 /* 지난 일정 */
-html.royale #main .ev.fromln.past .fl-tag::after, html.royale #main .ev.untilln.past .ul-tag::after { background: #3a418e; }
-html.royale #main .ev.fromln.past .fl-tag b, html.royale #main .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; text-decoration: line-through; text-decoration-color: rgba(141, 148, 214, .6); }
-html.royale #main .ev.untilln.past .ul-end { background-image: var(--rb-crown-g); }
+html.royale #main .ev.fromln.past .fl-tag::after { background: #3a418e; }
+html.royale #main .ev.untilln.past .ul-tag::after { background: linear-gradient(var(--ol), var(--ol)) right 10px top / 1.5px 100% no-repeat, var(--rb-flag-g) right top / 10px 11.5px repeat-y, #3a418e; }
+html.royale #main .ev.fromln.past .fl-tag b, html.royale #main .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; text-decoration: line-through; text-decoration-color: rgba(141, 148, 214, .6); border-left-color: rgba(141, 148, 214, .45); }
 
 /* 요약 화면 상자: 같은 화살 모양 (높이가 커서 끝은 12px) */
 html.royale #main .ev.lnbox .evcard, html.royale #main .ev.lnbox.live .evcard, html.royale #main .ev.lnbox.k-in .evcard, html.royale #main .ev.lnbox.k-out .evcard, html.royale #main .ev.lnbox.past .evcard {
@@ -1061,14 +1020,19 @@ html.royale #main .ev.lnbox .evcard::after, html.royale #main .ev.lnbox.live .ev
   background: var(--rb-gloss), linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);
   -webkit-clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
-html.royale #main .ev.lnbox.k-out .evcard::after { background: var(--rb-gloss), linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); }
+html.royale #main .ev.lnbox.k-out .evcard::before {
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px calc(50% - 1.5px)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px calc(50% - 1.5px)); }
+html.royale #main .ev.lnbox.k-out .evcard::after {
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);
+  background: var(--rb-gloss), linear-gradient(var(--ol), var(--ol)) right 12px top / 2px 100% no-repeat, var(--rb-flag) right top / 12px 14px repeat-y, linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); }
+html.royale #main .ev.lnbox.past.k-out .evcard::after { background: linear-gradient(var(--ol), var(--ol)) right 12px top / 2px 100% no-repeat, var(--rb-flag-g) right top / 12px 14px repeat-y, #3a418e; }
+html.royale #main .ev.lnbox.k-out .evbody { padding-right: 26px; }
 html.royale body.theme-lv #main .ev.lnbox:not(.past):not(.k-out) .evcard::after { background: var(--rb-gloss), linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }
 html.royale #main .ev.lnbox.past .evcard::after { background: #3a418e; }
 html.royale #main .ev.lnbox .lb-stop { display: none; }
 html.royale #main .ev.lnbox .evbody { padding-right: 18px; }
 html.royale #main .ev.lnbox .evbody::before, html.royale #main .ev.lnbox .evbody::after, html.royale #main .ev.lnbox:not(.k-out) .evbody::after { content: none; }
-html.royale #main .ev.lnbox.k-out .evbody::after { content: ''; flex: none; margin-left: auto; width: 24px; height: 20px; background: var(--rb-crown) center / contain no-repeat; filter: none; opacity: 1; }
-html.royale #main .ev.lnbox.past.k-out .evbody::after { background-image: var(--rb-crown-g); }
+
 html.royale #main .ev.lnbox .elab, html.royale #main .ev.lnbox .evname { color: #fff; text-shadow: 0 1.5px 0 var(--ol); -webkit-text-stroke: 0; }
 html.royale #main .ev.lnbox .evname { border-left-color: rgba(255, 255, 255, .55); }
 html.royale #main .ev.lnbox.past .elab, html.royale #main .ev.lnbox.past .evname { color: #8d94d6; text-shadow: none; }
