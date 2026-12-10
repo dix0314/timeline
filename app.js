@@ -814,7 +814,7 @@ function calMiniHtml(k, tk) {
   var key = !past && state.all && state.all.events.some(function (e) { return e.view && e.time === keyMs(k); });
   var cls = "cmini" + (past ? " past" : "") + (k === tk ? " today" : "") + (k === state.view ? " sel" : "") +
     (isRed(k) ? " sun" : "") + (!past && isLv(k) ? " lv" : "") + (key ? " haskey" : "");
-  return '<span class="' + cls + '"' + (past ? "" : ' data-k="' + k + '"') + ">" + d.getDate() + (has ? "<i></i>" : "") + "</span>";
+  return '<span class="' + cls + '"' + (past ? "" : ' data-k="' + k + '"') + '><span class="mn">' + d.getDate() + (key ? '<b class="hl"></b>' : "") + "</span>" + (has ? "<i></i>" : "") + "</span>";   // (v142) 핵심 일정 = 작은 숫자 밑에만 (칸 바닥 전체 줄 대신)
 }
 
 // =============================================================

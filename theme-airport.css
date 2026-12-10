@@ -95,7 +95,6 @@ html.airport .cmini.sun { color: var(--ared); }
 html.airport .cmini.today { color: var(--acc); background: #1a1c21; box-shadow: inset 0 0 0 1px var(--acc); }
 html.airport .cmini.sel { color: var(--acc-ink); background: #ffc61a; -webkit-text-stroke: 0; box-shadow: none; }
 html.airport .cmini.sel i { background: var(--acc-ink); }
-html.airport .cmini.haskey:not(.sel) { box-shadow: inset 0 -2px 0 rgba(255, 198, 26, .6); }
 html.airport .cmini.past { color: #3a3d44; }
 html.airport .cday.sel .cmini:not(.sel) { color: var(--acc-ink); }
 html.airport .cday.sel .cmini:not(.sel) i { background: var(--acc-ink); }
@@ -805,3 +804,17 @@ html.airport .grid:has(.row.past) .row:not(.past) .gut { color: #a9adb6; }
 html.airport .row.past { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .055) 0 2px, transparent 2px 9px), #030304; }
 html.airport .row.past .gut { color: #2a2d33; }
 html.airport .ev.past .evcard, html.airport .ev.past.m-imp .evcard { opacity: .38; }
+
+/* =============================================================
+   v142 — 공항: 겹친 날짜(24 칸 아래 작은 31)의 핵심 일정 표시
+   · 작은 숫자 밑에 작은 비행운 + 작은 비행기 (칸 바닥 전체 줄 대신)
+   · 작은 날짜는 자기 상태(오늘 · 선택 · 특별한 날)를 따름 — 위 칸의 특별한 날 색이 번지지 않게
+   ============================================================= */
+html.airport .cmini .hl { width: calc(100% + 4px); height: 1.5px; bottom: -2px; transform: translateX(calc(-50% - 3px)); }
+html.airport .cmini .hl::after { width: 8px; height: 8px; right: -7.5px; top: -3.25px; }
+html.airport .cday.lv:not(.sel) .cmini:not(.lv) .hl { --pl: #ffc61a; background: linear-gradient(90deg, rgba(238, 236, 230, 0), rgba(238, 236, 230, .9)); }
+html.airport .cmini.lv:not(.sel) .hl { --pl: var(--alv); background: linear-gradient(90deg, rgba(79, 216, 255, 0), var(--alv)); }
+html.airport .cmini.today .hl { background: linear-gradient(90deg, rgba(255, 198, 26, 0), #ffc61a); }
+html.airport .cmini.sel .hl { --pl: #0a0b0d; background: linear-gradient(90deg, rgba(10, 11, 13, 0), #0a0b0d); }
+html.airport .cday.dual > .cnum .hl { bottom: -1.5px; }
+html.airport .cday.dual > .cnum .hl::after { width: 10px; height: 10px; right: -9.5px; top: -4px; }

@@ -1770,3 +1770,17 @@ html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(
 .mini { padding-top: 3px; padding-bottom: 0; }
 /* (v130) 핵심 일정 알약 앞 점은 원래 자리 그대로 (글자만 내려감) */
 .mini.mk i { translate: 0 -1.5px; }
+
+/* =============================================================
+   v142 — 겹친 날짜(예: 24 칸 아래 작은 31)의 핵심 일정 표시
+   · 예전: 작은 날짜 칸 바닥 전체에 줄(box-shadow) → 위 24 의 표시인지 31 의 표시인지 애매
+   · 이제: 작은 숫자(.mn)에만 큰 칸과 같은 표시를 작게 (app.js calMiniHtml 의 <b class="hl">)
+   ============================================================= */
+.cmini .mn { position: relative; z-index: 0; }
+.cmini.haskey { box-shadow: none; }
+/* 원래 테마만 (로열 · 공항은 theme.css · theme-airport.css 맨 아래) */
+html.classic .cmini .hl { width: calc(100% + 5px); height: 4px; bottom: -1px; background: #ffc4d0; }
+html.classic .cday.today .cmini .hl, html.classic .cmini.today .hl { background: #ffb0c1; }
+html.classic .cmini.lv .hl { background: #d6ccfa; }
+html.classic .cday.sel .cmini .hl, html.classic .cmini.sel .hl { background: rgba(150, 0, 40, .28); }
+html.classic .cday.lv.sel .cmini .hl { background: rgba(40, 20, 110, .28); }
