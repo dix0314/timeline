@@ -496,7 +496,6 @@ html.airport .mvh .grip { background: var(--aline2); }
    ============================================================= */
 html.airport .daycard.today .dch, html.airport .daycard.today .none { color: var(--acc); }
 html.airport .daycard.today .dch .sun, html.airport .daycard.today .dch .dd8.sun { color: var(--ared); }
-html.airport .daycard.today .dch .sep { color: rgba(255, 198, 26, .35); }
 html.airport .daycard.today .dt { color: var(--acc); }
 html.airport .daycard.today .dn { color: var(--awhite); }
 html.airport .daycard.today .det.done .dt { color: var(--adim); }
