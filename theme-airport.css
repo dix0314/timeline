@@ -869,3 +869,16 @@ html.airport .ex-end.on { box-shadow: inset 0 0 0 1.5px var(--aorange); }
 html.airport .ex-end.on .pk-l { color: var(--aorange); }
 html.airport body.theme-lv .ex-end.on { box-shadow: inset 0 0 0 1.5px var(--alv); }
 html.airport body.theme-lv .ex-end.on .pk-l { color: var(--alv); }
+
+/* v147 — 사진 크게 보기: 글자 작게 · 종료 시간 휠 회색 */
+html.airport .kv-head { min-height: 42px; padding: 6px 7px 6px 14px; }
+html.airport .kv-date b { font-size: 13px; }
+html.airport .kv-date small { font-size: 11px; color: var(--acc-ink); letter-spacing: 1.5px; }
+html.airport .kv-x { width: 28px; height: 28px; }
+html.airport .kv-info { margin: 28px 12px 12px; padding: 9px 9px 9px 13px; }
+html.airport .kv-title { font-size: 14.5px; letter-spacing: 0; }
+html.airport .kv-dd { height: 24px; padding: 0 7px; font-size: 11px; }
+html.airport .kv-link { width: 28px; height: 28px; border-radius: 5px; }
+html.airport .kv-link svg { width: 14px; height: 14px; stroke-width: 2.5; }
+html.airport .wi.dis, html.airport .wi.dis.on { color: #24272d; }
+html.airport .wi .wnd { color: var(--agrey); font-family: var(--font-body); }

@@ -3065,10 +3065,10 @@ $("exLens").addEventListener("pointerdown", function (e) {
   var ed = state.edit;
   if (!ed || (ed.kind !== "norm" && ed.kind !== "in")) return;
   var el = this;
-  var rail = el.querySelector(".sl-rail").getBoundingClientRect(), lab = el.querySelector(".sl-end.r");
-  // (v146) 2h 넘겨 끌기: 바 끝 + 48px 와 "2h" 글자 끝 + 4px 중 가까운 곳 → 테마마다 손잡이 크기(바 길이)가 달라도 같은 자리에서 열림
-  //  · 예전: 로열 · 공항은 바가 8px 더 길어서 화면 끝 4px 안까지 끌어야 했음 (휴대폰 가장자리라 잘 안 됨)
-  var over = Math.min(rail.right + 48, (lab ? lab.getBoundingClientRect().right : rail.right + 44) + 4);
+  var rail = el.querySelector(".sl-rail").getBoundingClientRect(), lab = el.querySelector(".sl-end.r"), lr = lab && lab.getBoundingClientRect();
+  // (v147) 2h 넘겨 끌기: 손가락이 오른쪽 "2h" 글자에 닿으면 바로 진행 시간 창 (모든 테마 같은 규칙)
+  //  · 예전(v146까지): 바 끝 + 48px → 휴대폰에서는 화면 끝 6px 안까지 끌어야 열려서 거의 안 됐음
+  var over = lr && lr.width ? Math.max(rail.right + 2, lr.left + lr.width * .3) : rail.right + 16;
   slDrag = { box: rail, over: over, x0: e.clientX, moved: false, held: false, el: el,
     snap: { kind: ed.kind, mark: ed.mark, len: ed.len, dur: ed.dur, markKeep: ed.markKeep, e: { key: ed.e.key, min: ed.e.min } } };
   try { el.setPointerCapture(e.pointerId); } catch (err) {}
@@ -3183,7 +3183,7 @@ function openPop(which) {
   var m = mainPt(ed);
   if (which === "st") buildWheel(m.min);             // 휠 위치를 잡으려면 먼저 화면에 있어야 함
   else if (which === "du") { buildDurWheel(ed.len); durEndTag(); }
-  else if (which === "et") { buildWheel(ed.e.min % 1440); etTag(); }
+  else if (which === "et") { buildEndWheel(); etTag(); }
   else { ed.pv = m.key; ed.vm = monthPage(ed.pv); renderPop(); }
   renderEditor();
 }
@@ -3201,6 +3201,7 @@ $("popOk").onclick = function () {
   if (!ed || !ed.pop) return;
   var m = mainPt(ed), ok;
   if (ed.pop === "et") {                                      // 종료 시간 → 진행 시간 = 종료 - 시작
+    if (!etOk(etVal())) { toast("고를 수 없는 시간이에요"); etSnap(); return; }
     ok = lenTo(etLen());
     if (ok) ed.custom = !isSliderLen(ed.len);
   }
@@ -3385,9 +3386,9 @@ function wheelCols(cols) {
   }).join("");
   $("pkWheel").querySelectorAll(".wcol").forEach(function (c) {
     c.addEventListener("scroll", function () {
-      if (!c._raf) c._raf = requestAnimationFrame(function () { c._raf = 0; markCol(c); if (state.edit && state.edit.pop === "du") { durEndTag(); durLock(); } if (state.edit && state.edit.pop === "et") etTag(); });
+      if (!c._raf) c._raf = requestAnimationFrame(function () { c._raf = 0; markCol(c); if (state.edit && state.edit.pop === "du") { durEndTag(); durLock(); } if (state.edit && state.edit.pop === "et") { etMark(); etTag(); } });
       clearTimeout(c._end);
-      c._end = setTimeout(function () { wrapCol(c); durSnap(); }, 160);
+      c._end = setTimeout(function () { wrapCol(c); durSnap(); etSnap(); }, 160);
     }, { passive: true });
   });
 }
@@ -3409,16 +3410,68 @@ function durEndTag() {
   var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
   $("popTag").innerHTML = ICON_STOP + (en.key !== ed.s.key ? p[1] + ". " + p[2] + " " : "") + koTime(en.min);
 }
-// (v146) 종료 시간 휠: 고른 시각까지의 길이 (시작보다 이르거나 같으면 다음 날 → 최대 24시간)
-function etLen() {
-  var ed = state.edit, d = ((wheelValue() - ed.s.min) % 1440 + 1440) % 1440;
-  return d || 1440;
+// (v147) 종료 시간 휠: [오전·오후 + 시] 한 칸 : [분]
+//  · 시 칸은 그 일정 날 오전 12시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
+//  · 시작 시각(또는 지금) 이전 · 24시간 넘는 시각은 회색 → 고를 수 없음 (멈추면 가장 가까운 고를 수 있는 시각으로 돌아감)
+//  · 다음 날 시각은 앞에 작게 "다음날"
+//  · 값은 모두 "시작 날 0시부터 몇 분" (rel)
+function etRange() {
+  var ed = state.edit, nowRel = Math.floor((nowAbs() - keyMs(ed.s.key)) / 60000);
+  return { lo: Math.max(ed.s.min, nowRel), hi: ed.s.min + DUR_MAX };   // 고를 수 있는 끝: lo 보다 늦고 hi 까지
+}
+function etOk(v, r) { r = r || etRange(); return v > r.lo && v <= r.hi; }
+function etCur(ed) { return Math.round((keyMs(ed.e.key) - keyMs(ed.s.key)) / 864e5) * 1440 + ed.e.min; }
+function buildEndWheel() {
+  var ed = state.edit, r = etRange(), cur = etCur(ed), last = Math.floor(r.hi / 60), rows = [];
+  for (var h = 0; h <= last; h++) {
+    var hh = h % 24;
+    rows.push((h >= 24 ? '<em class="wnd">다음날</em>' : "") + (hh < 12 ? "오전 " : "오후 ") + (hh % 12 || 12));
+  }
+  var mins = ed.wm = minList(((cur % 60) + 60) % 60);
+  wheelCols([{ n: "eh", items: rows }, ":", { n: "mi", items: mins.map(pad), loop: true }]);
+  setCol("eh", Math.max(0, Math.min(last, Math.floor(cur / 60)))); setCol("mi", mins.indexOf(((cur % 60) + 60) % 60));
+  etMark();
+  if (!etOk(etVal(), r)) etSnap(true);
+}
+function etVal() { return colRaw(colEl("eh")) * 60 + state.edit.wm[colIdx(colEl("mi"))]; }
+function etLen() { return etVal() - state.edit.s.min; }
+// 회색 표시: 시 칸 = 그 시간 안에 고를 수 있는 분이 하나도 없으면 / 분 칸 = 지금 고른 시간에서 안 되는 분
+function etMark() {
+  var ed = state.edit, eh = colEl("eh"), mi = colEl("mi");
+  if (!ed || !eh || !mi) return;
+  var r = etRange(), wm = ed.wm, h0 = colRaw(eh);
+  [].forEach.call(eh.children, function (el, h) {
+    el.classList.toggle("dis", !wm.some(function (m) { return etOk(h * 60 + m, r); }));
+  });
+  [].forEach.call(mi.children, function (el) { el.classList.toggle("dis", !etOk(h0 * 60 + wm[+el.getAttribute("data-i")], r)); });
+}
+// 고를 수 없는 곳에서 멈추면 → 가장 가까운 고를 수 있는 시각으로 (같은 시간 안 → 없으면 처음 / 마지막 시각)
+function etSnap(now) {
+  var ed = state.edit;
+  if (!ed || ed.pop !== "et" || !colEl("eh")) return;
+  var r = etRange(), v = etVal();
+  if (etOk(v, r)) return;
+  var wm = ed.wm, h = colRaw(colEl("eh")), best = null;
+  wm.forEach(function (m) { var x = h * 60 + m; if (etOk(x, r) && (best === null || Math.abs(x - v) < Math.abs(best - v))) best = x; });
+  if (best === null) {                                         // 그 시간 전체가 안 됨 → 처음(이른 쪽) / 마지막(늦은 쪽)
+    var all = [];
+    for (var hh = 0; hh <= Math.floor(r.hi / 60); hh++) wm.forEach(function (m) { if (etOk(hh * 60 + m, r)) all.push(hh * 60 + m); });
+    if (!all.length) return;
+    best = v <= r.lo ? all[0] : all[all.length - 1];
+  }
+  var eh = colEl("eh"), mi = colEl("mi"), n = +mi.getAttribute("data-n"), mr = colRaw(mi), mIdx = wm.indexOf(best % 60);
+  var mTo = mr - (mr % n) + mIdx;
+  if (now) { eh.scrollTop = Math.floor(best / 60) * WH; mi.scrollTop = mTo * WH; markCol(eh); markCol(mi); }
+  else { eh.scrollTo({ top: Math.floor(best / 60) * WH, behavior: "smooth" }); mi.scrollTo({ top: mTo * WH, behavior: "smooth" }); }
+  vib(6);
 }
 // 종료 시간 창 오른쪽 위: 진행 시간 (다음 날로 넘어가면 그 날짜도)
 function etTag() {
   var ed = state.edit;
-  if (!ed || !ed.s || !colEl("ap")) return;
-  var len = etLen(), en = addMin(ed.s.key, ed.s.min, len), p = en.key.split("-");
+  if (!ed || !ed.s || !colEl("eh")) return;
+  var v = etVal();
+  if (!etOk(v)) { $("popTag").innerHTML = '<span class="pt-dim">고를 수 없는 시간</span>'; return; }
+  var len = v - ed.s.min, en = addMin(ed.s.key, ed.s.min, len), p = en.key.split("-");
   $("popTag").innerHTML = (en.key !== ed.s.key ? p[1] + ". " + p[2] + " · " : "") + esc(lenText(len).trim());
 }
 // 분 목록: 10분 단위 (10분 단위가 아닌 시간이 이미 있으면 그 분도 넣어 둠)
@@ -3473,6 +3526,7 @@ function wrapCol(c) {
 }
 $("pkWheel").addEventListener("click", function (e) {
   var it = e.target.closest(".wi");
+  if (it && it.classList.contains("dis")) { vib(6); return; }
   if (it) it.parentNode.scrollTo({ top: +it.getAttribute("data-r") * WH, behavior: "smooth" });
 });
 

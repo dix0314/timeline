@@ -1291,3 +1291,99 @@ html.royale .ex-end.on { background: #2f3a9e; box-shadow: 0 0 0 1.5px var(--ol),
 html.royale .ex-end.on .pk-l { color: #ff6f9a; }
 html.royale body.theme-lv .ex-end.on { box-shadow: 0 0 0 1.5px var(--ol), inset 0 0 0 1.5px #ffd23f; }
 html.royale body.theme-lv .ex-end.on .pk-l { color: #ffd23f; }
+
+/* =============================================================
+   v147 (로열) — 사진 크게 보기: 글자 작고 단정하게 · 종료 시간 휠 회색
+   ============================================================= */
+html.royale .kv { border-radius: 16px; }
+html.royale .kv-head { padding: 9px 10px 11px 15px; }
+html.royale .kv-date b { font-size: 15px; -webkit-text-stroke: 1.2px var(--ol); text-shadow: 0 1.5px 0 var(--ol); }
+html.royale .kv-date small { padding: 3px 6px 2px; border-radius: 5px; font: 400 9px/1 var(--font-cal); letter-spacing: .6px; -webkit-text-stroke: .9px var(--ol); }
+html.royale .kv-x { width: 30px; height: 30px; border-radius: 8px; }
+html.royale .kv-x svg { width: 14px; height: 14px; }
+html.royale .kv-info { margin: 16px 14px 16px; padding: 9px 9px 9px 14px; border-radius: 12px; }
+html.royale .kv-title { font-size: 15.5px; letter-spacing: 0; }
+html.royale .kv-dd { height: 24px; padding: 1px 8px 0; border-radius: 7px; font-size: 10.5px; }
+html.royale .kv-link { width: 30px; height: 30px; }
+html.royale .kv-link svg { width: 15px; height: 15px; }
+html.royale .wi.dis, html.royale .wi.dis.on { color: #333b8e; -webkit-text-stroke: 0; text-shadow: none; }
+html.royale .wi .wnd { color: #8d94d0; -webkit-text-stroke: 0; text-shadow: none; }
+
+/* =============================================================
+   v147 (로열) — FROM · UNTIL 새 디자인: 나무 다리 · 물길 · 타워 · 보물 상자 → 단정한 게임 배너
+   · FROM = 파랑 팀 배너 (오른쪽 끝 흰 ›› = 여기서부터 쭉) · 왼쪽 파란 보석 + 파란 선이 오른쪽으로 옅어짐
+   · UNTIL = 빨강 팀 배너 (오른쪽 끝 금 왕관 = 여기까지) · 왼쪽에서 진해지며 들어오는 빨간 선
+   · 배너 공통: 남색 테 + 위쪽 광택 + 아래 입체 턱 + 흰 글자 남색 그림자 / 지난 일정: 납작한 남색 · 글자 흐리게
+   · 예전 v127 ~ v135 규칙이 여러 겹이라 #main 으로 확실히 덮어씀 (요약 화면 상자 포함)
+   ============================================================= */
+html.royale { --rb-blue: linear-gradient(180deg, #7ab9ff 0%, #4a8cf5 48%, #2f6ad8 52%, #2a5cc4 100%);
+  --rb-red: linear-gradient(180deg, #ff8a8a 0%, #f2505e 48%, #dc3346 52%, #c42a3c 100%);
+  --rb-past: linear-gradient(180deg, #3a418e 0%, #333a84 100%);
+  --rb-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M2 1.5l4.5 4.5L2 10.5M8.5 1.5l4.5 4.5-4.5 4.5' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --rb-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.2 15.2L2 5.2l5.6 4.4L12 2.6l4.4 7 5.6-4.4-1.2 10z' fill='%23ffd23f' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5 6.8l3 2.4M12 4.4v4' stroke='%23fff3b0' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='3' y='14.6' width='18' height='3.6' rx='1.2' fill='%23f5a915' stroke='%2312143e' stroke-width='1.6'/%3E%3C/svg%3E");
+  --rb-crown-g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3.2 15.2L2 5.2l5.6 4.4L12 2.6l4.4 7 5.6-4.4-1.2 10z' fill='%236f76b8' stroke='%2312143e' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='3' y='14.6' width='18' height='3.6' rx='1.2' fill='%23565ea6' stroke='%2312143e' stroke-width='1.6'/%3E%3C/svg%3E"); }
+
+/* --- 시간표 줄: 배너 --- */
+html.royale #main .ev.fromln .fl-tag, html.royale #main .ev.untilln .ul-tag {
+  top: 3px; height: 23px; padding: 0 26px 0 10px; border-radius: 7px; -webkit-mask: none; mask: none;
+  background: var(--rb-blue);
+  box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(10, 30, 110, .35), 0 2.5px 0 1.5px var(--ol); }
+html.royale #main .ev.untilln .ul-tag { background: var(--rb-red); box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(110, 10, 30, .35), 0 2.5px 0 1.5px var(--ol); }
+html.royale #main .ev.fromln .fl-tag b, html.royale #main .ev.untilln .ul-tag b {
+  padding-left: 0; border-left: 0; color: #fff; font: 700 12.5px/16px var(--font-body); -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 var(--ol); text-decoration: none; }
+/* 오른쪽 끝 표시: FROM = 흰 ›› / UNTIL = 금 왕관 */
+html.royale #main .ev.fromln .fl-tag::after { content: ''; position: absolute; right: 8px; top: 50%; width: 13px; height: 10px; margin-top: -5px; opacity: .85;
+  background: var(--rb-chev) center / contain no-repeat; filter: drop-shadow(0 1px 0 var(--ol)); }
+html.royale #main .ev.untilln .ul-end { top: 50%; right: 5px; bottom: auto; width: 20px; height: 17px; margin-top: -9.5px; border: 0; border-radius: 0; box-shadow: none; filter: none;
+  background: var(--rb-crown) center / contain no-repeat; }
+html.royale #main .ev.untilln .ul-end::after { content: none; }
+/* 왼쪽: FROM = 파란 보석 + 오른쪽으로 옅어지는 선 / UNTIL = 왼쪽에서 진해지며 배너로 들어오는 선 */
+html.royale #main .ev.fromln .fl-dot { display: block; left: 7.5px; top: 8.5px; width: 11px; height: 11px; border: 0; border-radius: 2.5px; transform: rotate(45deg); filter: none; animation: none;
+  background: linear-gradient(135deg, #bfe0ff 0%, #4a8cf5 45%, #2350b8 100%); box-shadow: 0 0 0 1.5px var(--ol), inset 1.5px 1.5px 0 rgba(255, 255, 255, .55); }
+html.royale #main .ev.fromln.lng .fl-dot { display: none; }
+html.royale #main .ev.fromln .fl-line, html.royale #main .ev.untilln .ul-line {
+  top: 12.5px; height: 4px; border-radius: 2px; animation: none; background: #4a8cf5; box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale #main .ev.fromln .fl-line { left: 13px; right: 2px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 70px), transparent); }
+html.royale #main .ev.fromln.lng .fl-line { left: calc(var(--gut) - 10px); }
+html.royale #main .ev.fromln .fl-line::before, html.royale #main .ev.untilln .ul-line::before { content: none; }
+html.royale #main .ev.untilln .ul-dot { display: none; }
+html.royale #main .ev.untilln .ul-line { left: 6px; width: calc(var(--gut) - 4px); background: #f2505e;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 34px); mask: linear-gradient(90deg, transparent, #000 34px); }
+html.royale #main .ev.untilln.lng .ul-line { left: calc(var(--gut) - 14px); width: 14px; -webkit-mask: none; mask: none; }
+/* 진행 중 FROM: 보석이 은은하게 빛남 */
+html.royale #main .ev.fromln.live .fl-dot { animation: rbGem 1.6s ease-in-out infinite; }
+@keyframes rbGem { 0%, 100% { box-shadow: 0 0 0 1.5px var(--ol), inset 1.5px 1.5px 0 rgba(255, 255, 255, .55), 0 0 0 0 rgba(122, 185, 255, 0); }
+  50% { box-shadow: 0 0 0 1.5px var(--ol), inset 1.5px 1.5px 0 rgba(255, 255, 255, .55), 0 0 10px 3px rgba(122, 185, 255, .7); } }
+/* 지난 일정: 납작한 남색 */
+html.royale #main .ev.fromln.past .fl-tag, html.royale #main .ev.untilln.past .ul-tag { background: var(--rb-past); box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale #main .ev.fromln.past .fl-tag b, html.royale #main .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; text-decoration: line-through; text-decoration-color: rgba(141, 148, 214, .6); }
+html.royale #main .ev.fromln.past .fl-tag::after { opacity: .35; filter: none; }
+html.royale #main .ev.untilln.past .ul-end { background-image: var(--rb-crown-g); }
+html.royale #main .ev.fromln.past .fl-dot { background: #4a5199; box-shadow: 0 0 0 1.5px var(--ol); animation: none; }
+html.royale #main .ev.fromln.past .fl-line, html.royale #main .ev.untilln.past .ul-line { background: #3d4494; box-shadow: 0 0 0 1.5px var(--ol); }
+/* 연두 · 보라 날: 파랑 → 보라 */
+html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-tag { background: linear-gradient(180deg, #b49bff 0%, #8a62ff 48%, #6f47e8 52%, #6440d6 100%); }
+html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-line { background: #8a62ff; }
+html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-dot { background: linear-gradient(135deg, #e6dcff 0%, #8a62ff 45%, #5a36c8 100%); }
+
+/* --- 요약 화면 상자: 같은 배너 모양 (다리 · 물 · 타워 · 상자 없음) --- */
+html.royale #main .ev.lnbox .evcard, html.royale #main .ev.lnbox.live .evcard, html.royale #main .ev.lnbox.k-in .evcard {
+  animation: none; border-radius: 10px; -webkit-mask: none; mask: none;
+  background: linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%); background-size: auto; background-repeat: no-repeat;
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(10, 30, 110, .35), 0 3.5px 0 2px var(--ol); }
+html.royale #main .ev.lnbox.k-out .evcard { animation: none; border-radius: 10px; -webkit-mask: none; mask: none;
+  background: linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); background-size: auto; background-repeat: no-repeat;
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 10, 30, .35), 0 3.5px 0 2px var(--ol); }
+html.royale #main .ev.lnbox .evcard::before, html.royale #main .ev.lnbox:not(.k-out) .evcard::before, html.royale #main .ev.lnbox.k-out .evcard::before { content: none; }
+html.royale #main .ev.lnbox .evbody, html.royale #main .ev.lnbox .elab { bottom: auto; }
+html.royale #main .ev.lnbox .evbody::before { content: none; }
+html.royale #main .ev.lnbox .evbody::after, html.royale #main .ev.lnbox:not(.k-out) .evbody::after { content: ''; flex: none; margin-left: auto; margin-right: 2px; width: 15px; height: 12px; filter: drop-shadow(0 1px 0 var(--ol)); opacity: .85;
+  background: var(--rb-chev) center / contain no-repeat; }
+html.royale #main .ev.lnbox.k-out .evbody::after { width: 24px; height: 20px; margin-right: 0; opacity: 1; filter: none; background: var(--rb-crown) center / contain no-repeat; }
+html.royale #main .ev.lnbox .elab, html.royale #main .ev.lnbox .evname { color: #fff; text-shadow: 0 1.5px 0 var(--ol); -webkit-text-stroke: 0; }
+html.royale #main .ev.lnbox .evname { border-left-color: rgba(255, 255, 255, .55); }
+html.royale #main .ev.lnbox.past .evcard, html.royale #main .ev.lnbox.past.k-out .evcard, html.royale #main .ev.lnbox.past.k-in .evcard { background: var(--rb-past); box-shadow: 0 0 0 2px var(--ol); }
+html.royale #main .ev.lnbox.past .elab, html.royale #main .ev.lnbox.past .evname { color: #8d94d6; text-shadow: none; }
+html.royale #main .ev.lnbox.past .evbody::after { opacity: .35; filter: none; }
+html.royale #main .ev.lnbox.past.k-out .evbody::after { opacity: 1; background-image: var(--rb-crown-g); }
+html.royale body.theme-lv #main .ev.lnbox:not(.past):not(.k-out) .evcard { background: linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }
