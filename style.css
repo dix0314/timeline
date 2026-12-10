@@ -1784,3 +1784,7 @@ html.classic .cday.today .cmini .hl, html.classic .cmini.today .hl { background:
 html.classic .cmini.lv .hl { background: #d6ccfa; }
 html.classic .cday.sel .cmini .hl, html.classic .cmini.sel .hl { background: rgba(150, 0, 40, .28); }
 html.classic .cday.lv.sel .cmini .hl { background: rgba(40, 20, 110, .28); }
+
+/* (v144) 겹친 칸(24 칸 아래 작은 31)이 오늘이면 위 TODAY 글자가 큰 숫자와 겹침 → 이 칸에서만 TODAY 글자를 숨김
+   · 오늘은 칸 바탕(원래 = 연핑크 · 로열 = 파란 칸 · 공항 = 노란 테)으로 이미 보이고, 작은 날짜가 오늘일 때도 글자 없이 칸 색으로만 표시하는 것과 같은 방식 */
+.cday.dual .cmon:not(.mo) { display: none; }
