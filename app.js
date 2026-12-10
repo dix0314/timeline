@@ -2195,7 +2195,7 @@ function cardHtml(g, isToday, nm, list) {
     return '<div class="ev k-in fromln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
       '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
-      '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + "</span></div>";
+      '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="fl-chev"></i></span></div>';
   }
   // UNTIL (시간표): FROM 과 반대 — 왼쪽에서 옅게 시작해 진해지는 선 → 오른쪽에 붙은 태그(왼쪽이 > 모양으로 파임) → 끝에 체크 깃발 점
   if (kind === "out" && !list) {
@@ -2214,7 +2214,7 @@ function cardHtml(g, isToday, nm, list) {
 
   return '<div class="ev k-' + kind + (list && kind !== "norm" ? " lnbox" : "") + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") +
     (list ? " static" : "") + '" style="' + pos + '" data-edit="' + e.id + '">' +
-    '<div class="evcard">' + labels + '<div class="evbody">' + body + "</div></div></div>";
+    '<div class="evcard">' + labels + '<div class="evbody">' + body + "</div>" + (list && kind === "in" ? '<i class="lb-chev"></i>' : "") + "</div></div>";
 }
 
 function renderDay(key) {
@@ -3422,14 +3422,14 @@ function durEndTag() {
   var ed = state.edit;
   if (!ed || !ed.s || !colEl("dh")) return;
   var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
-  $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // 진행 시간 창도 다음 날이면 날짜 대신 ↱
+  $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // 진행 시간 창도 다음 날이면 날짜 대신 달력 넘김 표시
 }
-// (v150) 다음 날 표시: 앱의 "다음 날로 이어짐" 표시(일정 카드 · ICON_NEXTDAY)와 같은 ↱ 화살표 — 휠 숫자 왼쪽 · 창 오른쪽 위 길이 앞
-var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><path d="M2.2 9.5V6.6a3.1 3.1 0 0 1 3.1-3.1h4.2"/><path d="M7.6 1.4l2.1 2.1-2.1 2.1"/></svg>';
+// (v152) 다음 날 표시: 작은 달력 + 오른쪽 화살표 (날짜가 다음 장으로 넘어감) — 휠 숫자 왼쪽 · 창 오른쪽 위 길이 앞
+var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><rect x="1.8" y="3" width="10" height="10.5" rx="2"/><path d="M1.8 6.5h10M5 1.6v2.6M8.6 1.6v2.6"/><path d="M11.5 9.8h3.2M13.3 8.3l1.5 1.5-1.5 1.5"/></svg>';
 // 종료 시간 휠: [시 (24시간 · 00 ~ 23)] : [분]
 //  · 시 칸은 그 일정 날 00시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
 //  · 시작 시각(또는 지금) 이전 · 24시간 넘는 시각은 회색 → 고를 수 없음 (멈추면 가장 가까운 고를 수 있는 시각으로 돌아감)
-//  · 다음 날 시각은 숫자 왼쪽에 작은 ↱ (숫자 자리는 다른 줄과 같게 그대로)
+//  · 다음 날 시각은 숫자 왼쪽에 작은 달력 넘김 표시 (숫자 자리는 다른 줄과 같게 그대로)
 //  · 값은 모두 "시작 날 0시부터 몇 분" (rel)
 function etRange() {
   var ed = state.edit, nowRel = Math.floor((nowAbs() - keyMs(ed.s.key)) / 60000);
@@ -3488,7 +3488,7 @@ function etTag() {
   var v = etVal();
   if (!etOk(v)) { $("popTag").innerHTML = '<span class="pt-dim">고를 수 없는 시간</span>'; return; }
   var len = v - ed.s.min, en = addMin(ed.s.key, ed.s.min, len), p = en.key.split("-");
-  $("popTag").innerHTML = (v >= 1440 ? ICON_NEXTNIGHT : "") + esc(lenText(len).trim());   // 다음 날(자정 포함)로 넘어가면 ↱ — 휠과 같은 기준
+  $("popTag").innerHTML = (v >= 1440 ? ICON_NEXTNIGHT : "") + esc(lenText(len).trim());   // 다음 날(자정 포함)로 넘어가면 달력 넘김 표시 — 휠과 같은 기준
 }
 // 분 목록: 10분 단위 (10분 단위가 아닌 시간이 이미 있으면 그 분도 넣어 둠)
 function minList(m) {

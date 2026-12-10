@@ -47,7 +47,6 @@ header { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 0 
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 14px 30px -14px rgba(232, 40, 90, .45); }
 .tabs .tab, .tabs .arrow, .tabs .ibtn { background: rgba(255, 255, 255, .16); color: #fff; text-shadow: 0 1px 2px rgba(190, 20, 60, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
 
-.tabs .tools { border-left-color: rgba(255, 255, 255, .35); }
 body.theme-lv .tabs { background: linear-gradient(135deg, rgba(150, 120, 245, .3), rgba(110, 200, 150, .32)); }
 /* 메뉴 바 글자: 모두 세방고딕 2.0 */
 .tabs .tab, .tabs .arrow { font-family: var(--font-title) !important; font-weight: 700 !important; }
@@ -72,7 +71,6 @@ body.theme-lv .tabs { background: linear-gradient(135deg, rgba(150, 120, 245, .3
 
 .tabs .tab.dbtn:not(.active) { color: #fff; }
 .tabs .tl { padding: 0 11px; }
-.tools { display: flex; gap: 4px; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--line); }
 .ibtn { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--grey); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .ibtn.on { background: var(--hot); }
 .ibtn.hidebtn { flex: none; margin-right: 7px; }   /* 요약하기: 왼쪽 화살표 왼쪽 (조금 떨어뜨림) */
@@ -87,7 +85,6 @@ body.theme-lv .tabs { background: linear-gradient(135deg, rgba(150, 120, 245, .3
   .tabs .tab { height: 28px; }
   .tabs .arrow, .tabs .ibtn { width: 28px; height: 28px; }
   .dbtn { font-size: 12px; }
-  .tools { gap: 3px; margin-left: 2px; padding-left: 5px; }
   .ibtn svg { width: 15px; height: 15px; }
   .ibtn.hidebtn { margin-right: 4px; }
 }
@@ -580,7 +577,6 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .daycard { border: 1px solid var(--line); border-radius: 14px; }
 .daycard.today { background: #ffbccb; border: 2px solid var(--hot); }
 .daycard.today .dch, .daycard.today .dch .sun, .daycard.today .none { color: #d81e4e; }
-.daycard.today .dch .sep { color: rgba(216, 30, 78, .35); }
 .daycard.today .dets { border-top-color: rgba(216, 30, 78, .25); }
 .daycard.today .dt, .daycard.today .dn { color: #d81e4e; }
 .daycard.today .det.done .dt, .daycard.today .det.done .dn { color: #f58aa3; }
@@ -1810,11 +1806,11 @@ body.theme-lv .ex-end.on { box-shadow: inset 0 0 0 1.5px #5b45c4; }
 body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .wi.dis, .wi.dis.on { color: #e2e2e8; -webkit-text-stroke: 0; cursor: default; }
 .wi.dis.on > span { transform: none; }
-/* 다음 날 표시 ↱: 숫자 바로 왼쪽에 붙지만 자리는 차지하지 않음 → 00 · 01 · 23 이 모두 같은 자리에 (v150) */
+/* 다음 날 표시(달력 넘김): 숫자 바로 왼쪽에 붙지만 자리는 차지하지 않음 → 00 · 01 · 23 이 모두 같은 자리에 (v150) */
 .wi > span { position: relative; }
 .wi .wnd { position: absolute; right: 100%; top: 50%; display: flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin: -8.5px 5px 0 0; border-radius: 5px;
   background: var(--pa-soft); color: var(--pa); font-style: normal; -webkit-text-stroke: 0; }
-.wi .wnd .nxt { width: 11px; height: 11px; }
+.wi .wnd .nxt { width: 12px; height: 12px; }
 .pop-tag .nxt { flex: none; width: 12px; height: 12px; }
 .wi.dis .wnd { opacity: .45; }
 .pop-tag .pt-dim { opacity: .6; }
@@ -1822,3 +1818,6 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .sl-end .sl-t::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 2.5px; border-radius: 2px; background: currentColor; opacity: 0; transform: scaleX(0); transform-origin: left; }   /* 최대 = "2h" 글자 폭 */
 .ex-slider.overhold .sl-end.r { color: var(--hot); }
 .ex-slider.overhold .sl-end.r .sl-t::after { opacity: 1; transform: scaleX(1); transition: transform 1.5s linear, opacity .1s; }
+
+/* v151 — 작은 > 칸 (로열 FROM 전용 · theme.css) : 다른 테마에서는 안 보임 */
+.fl-chev, .lb-chev { display: none; }
