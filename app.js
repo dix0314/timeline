@@ -3424,12 +3424,13 @@ function durEndTag() {
   var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
   $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // 진행 시간 창도 다음 날이면 날짜 대신 달력 넘김 표시
 }
-// (v152) 다음 날 표시: 작은 달력 + 오른쪽 화살표 (날짜가 다음 장으로 넘어감) — 휠 숫자 왼쪽 · 창 오른쪽 위 길이 앞
-var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><rect x="1.8" y="3" width="10" height="10.5" rx="2"/><path d="M1.8 6.5h10M5 1.6v2.6M8.6 1.6v2.6"/><path d="M11.5 9.8h3.2M13.3 8.3l1.5 1.5-1.5 1.5"/></svg>';
+// (v153) 다음 날 표시: 넘어가는 달력장 (위 줄이 오른쪽 끝에서 아래로 꺾여 넘어감) — 휠 숫자 왼쪽 · 창 오른쪽 위 길이 앞
+var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><path d="M2.2 4h8.6a2.4 2.4 0 0 1 2.4 2.4v7.4"/><path d="M2.2 7.7h6.3"/><path d="M4.6 11.4h3.9"/></svg>';
+// 다른 후보(겹친 메모장): '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 2.4h6.1a2 2 0 0 1 2 2v6.1"/><path d="M3.9 5h5.6a1.6 1.6 0 0 1 1.6 1.6v3.5l-3.4 3.4H3.9a1.6 1.6 0 0 1-1.6-1.6V6.6A1.6 1.6 0 0 1 3.9 5z"/><path d="M11.1 10.1H9.3a1.6 1.6 0 0 0-1.6 1.6v1.8M4.8 7.9h3.6M4.8 10.3h2"/></svg>';
 // 종료 시간 휠: [시 (24시간 · 00 ~ 23)] : [분]
 //  · 시 칸은 그 일정 날 00시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
 //  · 시작 시각(또는 지금) 이전 · 24시간 넘는 시각은 회색 → 고를 수 없음 (멈추면 가장 가까운 고를 수 있는 시각으로 돌아감)
-//  · 다음 날 시각은 숫자 왼쪽에 작은 달력 넘김 표시 (숫자 자리는 다른 줄과 같게 그대로)
+//  · 다음 날 시각은 숫자 왼쪽에 작은 넘어가는 달력장 표시 (숫자 자리는 다른 줄과 같게 그대로)
 //  · 값은 모두 "시작 날 0시부터 몇 분" (rel)
 function etRange() {
   var ed = state.edit, nowRel = Math.floor((nowAbs() - keyMs(ed.s.key)) / 60000);
