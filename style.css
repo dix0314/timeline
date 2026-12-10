@@ -1810,10 +1810,12 @@ body.theme-lv .ex-end.on { box-shadow: inset 0 0 0 1.5px #5b45c4; }
 body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .wi.dis, .wi.dis.on { color: #e2e2e8; -webkit-text-stroke: 0; cursor: default; }
 .wi.dis.on > span { transform: none; }
-.wi .wnd { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--pa-soft); color: var(--pa);
-  font-style: normal; -webkit-text-stroke: 0; vertical-align: 1px; }
-.wi .wnd .moon { width: 11px; height: 11px; }
-.pop-tag .moon { flex: none; width: 12px; height: 12px; margin-left: -1px; }
+/* 다음 날 표시 ↱: 숫자 바로 왼쪽에 붙지만 자리는 차지하지 않음 → 00 · 01 · 23 이 모두 같은 자리에 (v150) */
+.wi > span { position: relative; }
+.wi .wnd { position: absolute; right: 100%; top: 50%; display: flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin: -8.5px 5px 0 0; border-radius: 5px;
+  background: var(--pa-soft); color: var(--pa); font-style: normal; -webkit-text-stroke: 0; }
+.wi .wnd .nxt { width: 11px; height: 11px; }
+.pop-tag .nxt { flex: none; width: 12px; height: 12px; }
 .wi.dis .wnd { opacity: .45; }
 .pop-tag .pt-dim { opacity: .6; }
 .sl-end .sl-t { position: relative; display: inline-block; }

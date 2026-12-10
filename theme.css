@@ -981,30 +981,32 @@ html.royale #main .ev.fromln.past .fl-line, html.royale #main .ev.untilln.past .
 html.royale #main .ev.fromln .fl-tag, html.royale #main .ev.untilln .ul-tag {
   top: 3px; height: 23px; padding: 0 16px 0 9px; border-radius: 0; background: none; box-shadow: none; filter: none; isolation: isolate;
   -webkit-mask: none; mask: none; }
-html.royale #main .ev.untilln .ul-tag { padding-right: 20px; }
+html.royale #main .ev.untilln .ul-tag { padding-right: 17px; }
 html.royale #main .ev.fromln .fl-tag::before, html.royale #main .ev.untilln .ul-tag::before {
   content: ''; position: absolute; z-index: -2; top: -1.5px; bottom: -4px; left: -2px; right: -2.5px; background: var(--ol); opacity: 1; filter: none;
-  -webkit-clip-path: polygon(0 0, calc(100% - 10.5px) 0, 100% 13px, calc(100% - 10.5px) 100%, 0 100%, 7.5px 13px);
-  clip-path: polygon(0 0, calc(100% - 10.5px) 0, 100% 13px, calc(100% - 10.5px) 100%, 0 100%, 7.5px 13px); }
+  --rb-po: polygon(0 0, calc(100% - 9px) 0, calc(100% - 1.1px) 10.9px, calc(100% - 1.1px) 15.1px, calc(100% - 9px) 100%, 0 100%, 5.1px 15.1px, 5.1px 10.9px);
+  -webkit-clip-path: var(--rb-po); clip-path: var(--rb-po); }
 html.royale #main .ev.fromln .fl-tag::after, html.royale #main .ev.untilln .ul-tag::after {
   content: ''; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; margin: 0; right: 0; top: 0; opacity: 1; filter: none;
   background: var(--rb-gloss), var(--rb-blue);
-  -webkit-clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%);
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%); }
+  --rb-pf: polygon(0 0, calc(100% - 6.5px) 0, calc(100% - .9px) calc(50% - 1.6px), calc(100% - .9px) calc(50% + 1.6px), calc(100% - 6.5px) 100%, 0 100%, 5.6px calc(50% + 1.6px), 5.6px calc(50% - 1.6px));
+  -webkit-clip-path: var(--rb-pf); clip-path: var(--rb-pf); }
 /* UNTIL: 왼쪽은 > 로 파이고, 오른쪽은 반듯한 끝 + 체크무늬 결승선 띠 (왕관 · 뾰족 끝 없음) */
-html.royale #main .ev.untilln .ul-tag::before {
-  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7.5px 13px); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7.5px 13px); }
-html.royale #main .ev.untilln .ul-tag::after {
-  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%);
-  background: var(--rb-gloss), linear-gradient(var(--ol), var(--ol)) right 10px top / 1.5px 100% no-repeat, var(--rb-flag) right top / 10px 11.5px repeat-y, var(--rb-red); }
+html.royale #main .ev.untilln .ul-tag::before { --rb-po: polygon(0 0, 100% 0, 100% 100%, 0 100%, 5.1px 15.1px, 5.1px 10.9px); }
+html.royale #main .ev.untilln .ul-tag::after { --rb-pf: polygon(0 0, 100% 0, 100% 100%, 0 100%, 5.6px calc(50% + 1.6px), 5.6px calc(50% - 1.6px));
+  background: var(--rb-gloss), var(--rb-red); }
 html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-tag::after { background: var(--rb-gloss), var(--rb-lv); }
 html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-line { background: #8a62ff; }
 html.royale #main .ev.fromln .fl-tag b, html.royale #main .ev.untilln .ul-tag b {
   padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .6); color: #fff; font: 700 12.5px/16px var(--font-body); -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 var(--ol); text-decoration: none; }
-html.royale #main .ev.untilln .ul-end { display: none; }
+/* 결승선 띠: 이름표 안 오른쪽 끝에 따로 붙인 칸 (오른쪽 끝까지 꽉 → 옆으로 빨강이 비치지 않음) · 8px · 4px 칸 */
+html.royale #main .ev.untilln .ul-end { display: block; position: absolute; top: 0; bottom: 0; right: -.5px; width: 9.5px; height: auto; margin: 0; border: 0; border-left: 1.5px solid var(--ol); border-radius: 0;
+  box-shadow: none; filter: none; background: var(--rb-flag) 0 0 / 8px 8px; }
+html.royale #main .ev.untilln .ul-end::after { content: none; }
 /* 지난 일정 */
 html.royale #main .ev.fromln.past .fl-tag::after { background: #3a418e; }
-html.royale #main .ev.untilln.past .ul-tag::after { background: linear-gradient(var(--ol), var(--ol)) right 10px top / 1.5px 100% no-repeat, var(--rb-flag-g) right top / 10px 11.5px repeat-y, #3a418e; }
+html.royale #main .ev.untilln.past .ul-tag::after { background: #3a418e; }
+html.royale #main .ev.untilln.past .ul-end { background-image: var(--rb-flag-g); }
 html.royale #main .ev.fromln.past .fl-tag b, html.royale #main .ev.untilln.past .ul-tag b { color: #8d94d6; text-shadow: none; text-decoration: line-through; text-decoration-color: rgba(141, 148, 214, .6); border-left-color: rgba(141, 148, 214, .45); }
 
 /* 요약 화면 상자: 같은 화살 모양 (높이가 커서 끝은 12px) */
@@ -1013,25 +1015,28 @@ html.royale #main .ev.lnbox .evcard, html.royale #main .ev.lnbox.live .evcard, h
 html.royale #main .ev.lnbox .evcard::before, html.royale #main .ev.lnbox.k-out .evcard::before, html.royale #main .ev.lnbox:not(.k-out) .evcard::before {
   content: ''; display: block; position: absolute; z-index: -2; top: -2px; bottom: -5px; left: -2.5px; right: -3px; width: auto; height: auto; border-radius: 0;
   background: var(--ol); box-shadow: none; filter: none; animation: none;
-  -webkit-clip-path: polygon(0 0, calc(100% - 14.5px) 0, 100% calc(50% - 1.5px), calc(100% - 14.5px) 100%, 0 100%, 11px calc(50% - 1.5px));
-  clip-path: polygon(0 0, calc(100% - 14.5px) 0, 100% calc(50% - 1.5px), calc(100% - 14.5px) 100%, 0 100%, 11px calc(50% - 1.5px)); }
+  --rb-po: polygon(0 0, calc(100% - 12px) 0, calc(100% - 1.4px) calc(50% - 5px), calc(100% - 1.4px) calc(50% + 2px), calc(100% - 12px) 100%, 0 100%, 7.4px calc(50% + 2px), 7.4px calc(50% - 5px));
+  -webkit-clip-path: var(--rb-po); clip-path: var(--rb-po); }
 html.royale #main .ev.lnbox .evcard::after, html.royale #main .ev.lnbox.live .evcard::after {
   content: ''; display: block; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; animation: none; opacity: 1; pointer-events: none;
   background: var(--rb-gloss), linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);
-  -webkit-clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
-html.royale #main .ev.lnbox.k-out .evcard::before {
-  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px calc(50% - 1.5px)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px calc(50% - 1.5px)); }
-html.royale #main .ev.lnbox.k-out .evcard::after {
-  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);
-  background: var(--rb-gloss), linear-gradient(var(--ol), var(--ol)) right 12px top / 2px 100% no-repeat, var(--rb-flag) right top / 12px 14px repeat-y, linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); }
-html.royale #main .ev.lnbox.past.k-out .evcard::after { background: linear-gradient(var(--ol), var(--ol)) right 12px top / 2px 100% no-repeat, var(--rb-flag-g) right top / 12px 14px repeat-y, #3a418e; }
-html.royale #main .ev.lnbox.k-out .evbody { padding-right: 26px; }
+  --rb-pf: polygon(0 0, calc(100% - 9px) 0, calc(100% - 1.2px) calc(50% - 3px), calc(100% - 1.2px) calc(50% + 3px), calc(100% - 9px) 100%, 0 100%, 7.8px calc(50% + 3px), 7.8px calc(50% - 3px));
+  -webkit-clip-path: var(--rb-pf); clip-path: var(--rb-pf); }
+html.royale #main .ev.lnbox.k-out .evcard::before { --rb-po: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7.4px calc(50% + 2px), 7.4px calc(50% - 5px)); }
+html.royale #main .ev.lnbox.k-out .evcard::after { --rb-pf: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7.8px calc(50% + 3px), 7.8px calc(50% - 3px));
+  background: var(--rb-gloss), linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); }
+html.royale #main .ev.lnbox.past.k-out .evcard::after { background: #3a418e; }
+/* 요약 상자 테두리가 상자 밖으로 2~5px 나가므로 잘리지 않게 / UNTIL 결승선 띠 = 오른쪽 끝 칸 (10px · 5px 칸) */
+html.royale #main .ev.lnbox .evcard { overflow: visible; }
+html.royale #main .ev.lnbox.k-out .evbody { padding-right: 22px; }
 html.royale body.theme-lv #main .ev.lnbox:not(.past):not(.k-out) .evcard::after { background: var(--rb-gloss), linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }
 html.royale #main .ev.lnbox.past .evcard::after { background: #3a418e; }
 html.royale #main .ev.lnbox .lb-stop { display: none; }
 html.royale #main .ev.lnbox .evbody { padding-right: 18px; }
 html.royale #main .ev.lnbox .evbody::before, html.royale #main .ev.lnbox .evbody::after, html.royale #main .ev.lnbox:not(.k-out) .evbody::after { content: none; }
+html.royale #main .ev.lnbox.k-out .evbody::after { content: ''; display: block; position: absolute; top: 0; bottom: auto; right: -.5px; width: 12px; height: calc(var(--slot) * 2 - 2px);   /* 이름 줄(위 한 칸)이 아니라 상자 높이 전체 */ margin: 0; border-left: 2px solid var(--ol);
+  background: var(--rb-flag) 0 0 / 10px 10px; filter: none; opacity: 1; }
+html.royale #main .ev.lnbox.past.k-out .evbody::after { background-image: var(--rb-flag-g); }
 
 html.royale #main .ev.lnbox .elab, html.royale #main .ev.lnbox .evname { color: #fff; text-shadow: 0 1.5px 0 var(--ol); -webkit-text-stroke: 0; }
 html.royale #main .ev.lnbox .evname { border-left-color: rgba(255, 255, 255, .55); }
