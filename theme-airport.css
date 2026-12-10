@@ -74,14 +74,19 @@ html.airport .cday.sel .cmon, html.airport .cday.today.sel .cmon { color: var(--
 html.airport .cdots i { background: var(--agrey); }
 html.airport .cday.today .cdots i { background: var(--acc); }
 html.airport .cday.sel .cdots i { background: var(--acc-ink); }
-html.airport .hl { background: rgba(255, 198, 26, .35); }
-html.airport .cday.sel .hl, html.airport .cday.today.sel .hl { background: rgba(0, 0, 0, .13); }
+/* (v141) 중요 일정 표시 = 옅어지는 비행운 + 끝에 노란 비행기 (흐린 형광펜 대신) · 오늘 = 노란 비행운 · 고른 칸(노랑) = 검정 */
+html.airport .hl { --pl: #ffc61a; height: 2px; bottom: -2px; width: max(24px, calc(100% + 6px)); transform: translateX(calc(-50% - 5px)); border-radius: 0;
+  background: linear-gradient(90deg, rgba(238, 236, 230, 0), rgba(238, 236, 230, .9)); }
+html.airport .hl::after { content: ''; position: absolute; right: -11px; top: -5px; width: 12px; height: 12px; background: var(--pl);
+  clip-path: polygon(100% 50%, 92% 42%, 62% 42%, 42% 0, 32% 0, 46% 42%, 14% 42%, 6% 24%, 0 24%, 4% 50%, 0 76%, 6% 76%, 14% 58%, 46% 58%, 32% 100%, 42% 100%, 62% 58%, 92% 58%); }
+html.airport .cday.today .hl { background: linear-gradient(90deg, rgba(255, 198, 26, 0), #ffc61a); }
+html.airport .cday.sel .hl, html.airport .cday.today.sel .hl { --pl: #0a0b0d; background: linear-gradient(90deg, rgba(10, 11, 13, 0), #0a0b0d); }
 html.airport .cday.sel .cmemo { background: var(--acc-ink); }
 html.airport .cday.lv .cmon { color: var(--alv); }
 html.airport .cday .lvt { background: linear-gradient(135deg, #b5f2ff 10%, #9b8cff 85%); -webkit-background-clip: text; background-clip: text; }
 html.airport .cday.lv.sel { background: var(--alv); box-shadow: 0 0 12px -2px rgba(79, 216, 255, .5); }
 html.airport .cday.lv.sel .cnum, html.airport .cday.lv.sel .cmon { color: var(--acc-ink); -webkit-text-stroke: 0; text-shadow: none; }
-html.airport .cday.lv .hl { background: rgba(79, 216, 255, .35); }
+html.airport .cday.lv:not(.sel) .hl { --pl: var(--alv); background: linear-gradient(90deg, rgba(79, 216, 255, 0), var(--alv)); }   /* (v141) 특별한 날 = 하늘색 비행운 · 비행기 */
 html.airport .cday.lv.today .cdots i { background: var(--alv); }
 html.airport .cday.lv.sel .cdots i { background: var(--acc-ink); }
 html.airport .cmini { color: #b9bcc2; -webkit-text-stroke: 0; }
@@ -268,6 +273,7 @@ html.airport .wpill.w-red { color: #fff; background: var(--ared); box-shadow: no
 html.airport .wpill.w-lv { color: var(--acc-ink); background: var(--alv); box-shadow: none; }
 html.airport .dets { border-top-color: rgba(255, 255, 255, .07); border-top-style: dashed; }
 html.airport .daycard.today .dets { border-top-color: rgba(255, 198, 26, .3); }
+html.airport .daycard.tmr .dets { border-top-color: rgba(255, 255, 255, .08); }   /* (v142) 내일 카드: 원래 테마의 분홍 구분선(style.css)이 비치던 것 → 다른 카드처럼 옅은 점선 */
 html.airport .dets .none, html.airport .none { color: var(--adim); }
 html.airport .dets .none::before { background: var(--adim); }
 /* 일정 줄: 시각 = 노란 고정폭 · 이름 = 흰 글씨 */

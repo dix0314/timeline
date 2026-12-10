@@ -126,9 +126,13 @@ html.royale .cday.sel .cmon, html.royale .cday.today.sel .cmon { color: var(--ol
 html.royale .cdots i { background: #8d94e0; }
 html.royale .cday.today .cdots i { background: var(--gold); }
 html.royale .cday.sel .cdots i { background: var(--ol); }
-html.royale .hl { background: rgba(255, 79, 134, .55); }
-html.royale .cday.today .hl { background: rgba(255, 120, 170, .7); }
-html.royale .cday.sel .hl, html.royale .cday.today.sel .hl { background: rgba(180, 90, 0, .4); }
+/* (v141) 중요 일정 표시 = 금빛 밑줄 + 끝에 반짝 (분홍 형광펜 대신) · 고른 칸(금색)에서는 남색 줄 + 흰 반짝 */
+html.royale .hl { height: 3px; bottom: -2px; width: max(24px, calc(100% + 4px)); border-radius: 2px; background: #ffd23f; box-shadow: 0 0 6px 1px rgba(255, 210, 63, .8); }
+html.royale .hl::after { content: ''; position: absolute; right: -6px; top: -4px; width: 11px; height: 11px; background: #fff3b0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+html.royale .cday.today .hl { background: #ffd23f; }   /* 원래 테마의 오늘 분홍(style.css)이 비치지 않게 */
+html.royale .cday.sel .hl, html.royale .cday.today.sel .hl { background: #12143e; box-shadow: none; }
+html.royale .cday.sel .hl::after, html.royale .cday.today.sel .hl::after { background: #fff; }
 html.royale .cday.sel .cmemo { background: var(--ol); }
 
 html.royale .cday.lv.sel { box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4); }
@@ -679,7 +683,7 @@ html.royale .cmini.sun { color: #ff7a8c; }
 html.royale .cmini.today { color: #fff; background: linear-gradient(180deg, #4d5ae6, #3a46cc); --cbg: #3f4bd6; box-shadow: 0 0 0 1.2px var(--ol); }
 html.royale .cmini.sel { color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%); --cbg: #ffc72b; -webkit-text-stroke: .8px var(--ol); paint-order: stroke fill; box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .cmini.sel i { background: var(--ol); }
-html.royale .cmini.haskey:not(.sel) { box-shadow: inset 0 -3px 0 rgba(255, 120, 170, .55); }
+html.royale .cmini.haskey:not(.sel) { box-shadow: inset 0 -2px 0 #ffd23f; }   /* (v141) 금빛 밑줄 */
 html.royale .cmini.past { color: #444ca0; }
 html.royale .cday.sel .cmini:not(.sel) { color: var(--ol); --cbg: #ffc72b; }
 html.royale .cday.sel .cmini:not(.sel) i { background: var(--ol); }
@@ -1118,7 +1122,7 @@ html.royale body.theme-lv .tabs .tab.dbtn.active .dbw, html.royale body.theme-lv
 html.royale .cday.lv .cmon, html.royale .cday.lv.today:not(.sel) .cmon, html.royale .cday.lv.today .cdots i { color: #ffd23f; }
 html.royale .cday.lv.today .cdots i { background: #ffd23f; }
 html.royale .cday .lvt { background: linear-gradient(135deg, #fff3b0 10%, #ffd23f 50%, #f0a000 90%); -webkit-background-clip: text; background-clip: text; }
-html.royale .cday.lv .hl { background: rgba(255, 210, 63, .45); }
+html.royale .cday.lv:not(.sel) .hl { background: #ffd23f; }   /* (v141) 특별한 날도 같은 금빛 밑줄 */
 html.royale body.theme-lv .hero.hero-day::before { background: linear-gradient(180deg, #fff3b0, #ffd23f, #f0a000); }
 html.royale body.theme-lv .nowline { --nlc: #ffc21f; }
 html.royale body.theme-lv .popbg { --pa: #ffc21f; --pa-soft: #4a3f86; --pa-dim: #ffe48a; --pa-sh: rgba(255, 194, 31, .5); }
