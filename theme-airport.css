@@ -820,36 +820,52 @@ html.airport .cday.dual > .cnum .hl { bottom: -1.5px; }
 html.airport .cday.dual > .cnum .hl::after { width: 10px; height: 10px; right: -9.5px; top: -4px; }
 
 /* =============================================================
-   v145 — 핵심 일정 사진 크게 보기 (공항): 탑승권
-   · 노란 머리띠(✈ KEY EVENT · 날짜) → 사진 → 절취선 + 양쪽 반달 홈 → 이름 · 상태 칸
+   v145 · v146 — 핵심 일정 사진 크게 보기 (공항): 탑승권
+   · 노란 머리띠(✈ 날짜) → 사진(전광판 점) → 절취선 + 양쪽 반달 홈 → 이름 칸
+   · 이름 칸 = 날짜 화면 핵심 일정 상자: 노란 테 + 훑고 지나가는 빛 / 이름 = 노란 LED 점 글자 + 은은한 빛 + 살짝살짝 깜빡임
    · 연두 · 보라 날은 노랑 대신 하늘색 (--acc)
    ============================================================= */
 html.airport body.theme-lv .kvbg { --acc: var(--alv); }
 html.airport .kvbg { background: rgba(0, 0, 0, calc(.78 * var(--kvdim, 1))); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.airport .kv { border-radius: 12px; color: var(--awhite); background: #121418;
   box-shadow: 0 0 0 1px var(--aline2), 0 30px 60px -20px rgba(0, 0, 0, .95); }
-html.airport .kv-head { min-height: 48px; margin-bottom: 12px; padding: 8px 8px 8px 14px; background: var(--acc); color: var(--acc-ink); }
-html.airport .kv-tag { height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--acc-ink);
-  font: 800 12px/1 var(--font-board); letter-spacing: 2px; }
-html.airport .kv-tag::before { content: '✈'; margin-right: 7px; font-size: 13px; letter-spacing: 0; }
-html.airport .kv-date { padding-left: 10px; border-left: 1.5px solid rgba(10, 11, 13, .3); color: var(--acc-ink); font: 800 12px/1 var(--font-board); letter-spacing: .5px; }
+html.airport .kv-head { min-height: 46px; margin-bottom: 12px; padding: 7px 8px 7px 14px; background: var(--acc); color: var(--acc-ink); }
+html.airport .kv-date { align-items: center; gap: 8px; }
+html.airport .kv-date::before { content: '✈'; font-size: 14px; color: var(--acc-ink); }
+html.airport .kv-date b { color: var(--acc-ink); font: 800 15px/1 var(--font-board); letter-spacing: 1px; }
+html.airport .kv-date small { padding-left: 8px; border-left: 1.5px solid rgba(10, 11, 13, .3); color: var(--acc-ink); font: 800 13px/1 var(--font-board); letter-spacing: 1.5px; }
 html.airport .kv-x { border-radius: 6px; color: var(--acc-ink); background: rgba(10, 11, 13, .12); box-shadow: inset 0 0 0 1px rgba(10, 11, 13, .25); }
 html.airport .kv-x:active { background: var(--acc-ink); color: var(--acc); }
 html.airport .kv-ph { margin: 0 12px; border-radius: 6px; background: #000; box-shadow: inset 0 0 0 1px var(--aline2); }
+html.airport .kv-ph img { -webkit-mask-size: 3px 3px; mask-size: 3px 3px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 1.3px, rgba(0, 0, 0, .93) 1.8px);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0 1.3px, rgba(0, 0, 0, .93) 1.8px); }
 html.airport .kv-blur { opacity: .25; filter: blur(24px) saturate(.6); }
-html.airport .kv-info { position: relative; margin-top: 16px; padding: 18px 12px 16px 16px; }
-html.airport .kv-info::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; border-top: 1.5px dashed var(--aline2); }
-html.airport .kv-info::after { content: ''; position: absolute; left: -10px; right: -10px; top: -10px; height: 20px; pointer-events: none;
+/* 절취선 (사진과 이름 칸 사이) */
+html.airport .kv-ph + .kv-info { margin-top: 30px; }
+html.airport .kv-info { overflow: visible; margin: 30px 12px 14px; padding: 12px 10px 12px 14px; border-radius: 8px; background: var(--soft);
+  box-shadow: inset 0 0 0 1.5px var(--acc), 0 0 22px -8px color-mix(in srgb, var(--acc) 60%, transparent); }
+html.airport .kv-info::before { content: ''; position: absolute; left: 2px; right: 2px; top: -16px; border-top: 1.5px dashed var(--aline2); }
+html.airport .kv-info::after { content: ''; position: absolute; left: -22px; right: -22px; top: -26px; height: 20px; pointer-events: none;
   background: radial-gradient(circle at 10px 10px, #000 9.5px, transparent 10px) left / 20px 20px no-repeat,
     radial-gradient(circle at 10px 10px, #000 9.5px, transparent 10px) right / 20px 20px no-repeat; }
-html.airport .kv-title { color: var(--awhite); -webkit-text-stroke: 0; }
+html.airport .kv-scan { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 230, 150, 0) 0%, rgba(255, 230, 150, .1) 47%, rgba(255, 255, 255, .2) 50%, rgba(255, 230, 150, 0) 53%) 0 0 / 100% 300% no-repeat;
+  animation: apScan 4.5s linear infinite; }
+html.airport .kv-title { color: var(--acc); -webkit-text-stroke: 0;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 .8px, rgba(0, 0, 0, .55) 1.15px); mask-image: radial-gradient(circle at 50% 50%, #000 0 .8px, rgba(0, 0, 0, .55) 1.15px);
+  -webkit-mask-size: 2px 2px; mask-size: 2px 2px;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--acc) 55%, transparent); animation: apSoft 3.6s steps(1) infinite; }
 html.airport .kv-dd { height: 28px; padding: 0 9px; border-radius: 4px; color: var(--awhite); background: var(--flip); box-shadow: inset 0 0 0 1px var(--aline2);
   font: 800 12.5px/1 var(--font-board); letter-spacing: 1px; }
-html.airport .kv-dd.soon { color: var(--acc); }
 html.airport .kv-dd.now { color: var(--acc-ink); background: var(--acc); box-shadow: none; animation: apBlink 1.1s steps(1) infinite; }
 html.airport .kv-dd.del { color: var(--agrey); }
-html.airport .kv-link { height: 32px; border-radius: 6px; color: var(--acc-ink); background: var(--acc); box-shadow: 0 0 16px -4px color-mix(in srgb, var(--acc) 60%, transparent);
-  font: 800 12px/1 var(--font-board); letter-spacing: 1px; }
-html.airport .kv-link span { font-family: var(--font-body); letter-spacing: 0; }
+html.airport .kv-link { width: 32px; height: 32px; padding: 0; border-radius: 6px; color: var(--acc-ink); background: var(--acc); box-shadow: none; }
+html.airport .kv-link span { display: none; }
 html.airport .daykey.kvable:focus-visible { outline-color: var(--acc); }
-@media (prefers-reduced-motion: reduce) { html.airport .kv-dd.now { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html.airport .kv-dd.now, html.airport .kv-title, html.airport .kv-scan { animation: none; } }
+/* v146 — 종료 칸: 종료 시간 휠이 열려 있는 동안 */
+html.airport .ex-end.on { box-shadow: inset 0 0 0 1.5px var(--aorange); }
+html.airport .ex-end.on .pk-l { color: var(--aorange); }
+html.airport body.theme-lv .ex-end.on { box-shadow: inset 0 0 0 1.5px var(--alv); }
+html.airport body.theme-lv .ex-end.on .pk-l { color: var(--alv); }
