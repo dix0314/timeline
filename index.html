@@ -38,9 +38,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=153">
-<link rel="stylesheet" href="theme.css?v=153">
-<link rel="stylesheet" href="theme-airport.css?v=153">
+<link rel="stylesheet" href="style.css?v=154">
+<link rel="stylesheet" href="theme.css?v=154">
+<link rel="stylesheet" href="theme-airport.css?v=154">
 </head>
 <body>
   <header><div class="tabs" id="tabs"></div><div class="cal" id="cal"></div><div class="thp" id="thp"></div></header>
@@ -128,6 +128,14 @@
     </div>
   </div>
 
+  <!-- (v154) 저장 막대: 일정 · 메모 변경을 모아 두었다가 한 번에 시트에 저장 (저장 안 된 변경이 있을 때만 보임) -->
+  <div class="savebar" id="savebar" role="status" aria-live="polite">
+    <span class="sb-n" id="sbN">0</span>
+    <span class="sb-t" id="sbT"></span>
+    <button class="sb-undo" id="sbUndo" type="button">되돌리기</button>
+    <button class="sb-save" id="sbSave" type="button"><i class="sb-spin"></i><span>저장</span></button>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <div class="keybg" id="keybg">
@@ -141,6 +149,6 @@
     </div>
   </div>
 
-<script src="app.js?v=153"></script>
+<script src="app.js?v=154"></script>
 </body>
 </html>

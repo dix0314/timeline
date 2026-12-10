@@ -42,7 +42,7 @@ function doPost(e) {
     webCheckKey_(req.key);
     const api = {
       getAll: getAll, saveEvent: saveEvent, saveMemo: saveMemo, setMemoDone: setMemoDone,
-      setHoliday: setHoliday, setLvDay: setLvDay, getImages: getImages
+      setHoliday: setHoliday, setLvDay: setLvDay, getImages: getImages, saveBatch: saveBatch
     };
     if (!Object.prototype.hasOwnProperty.call(api, req.fn)) throw new Error("알 수 없는 요청이에요.");
     out = { ok: true, data: api[req.fn].apply(null, Array.isArray(req.args) ? req.args : []) };
@@ -172,6 +172,18 @@ function saveEvent(req) {
   webLocked_(function () {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const tz = ss.getSpreadsheetTimeZone();
+    webSaveEvent_(ss, tz, req);
+    // 지난 일정·메모 삭제는 하루 한 번, 그 외에는 이 시트 순서만 확인
+    webTidyMaybe_(ss, tz, DATA_SHEET);
+    webFormatDates_(ss.getSheetByName(DATA_SHEET));            // 정리·정렬이 끝난 뒤 날짜 칸 서식을 한 번에 맞춤
+    webBumpVer_();
+    SpreadsheetApp.flush();
+  });
+  return getAll();
+}
+// 일정 한 건 쓰기만 (잠금 · 정렬 · 다시 읽기는 부르는 쪽에서) — saveEvent · saveBatch 공통
+//  · 정렬을 여기서 하지 않으므로, 한 묶음 안에서는 앱이 알고 있는 행 번호가 그대로 맞음
+function webSaveEvent_(ss, tz, req) {
     const sheet = ss.getSheetByName(DATA_SHEET);
     if (!sheet) throw new Error("DATA 시트가 없어요.");
 
@@ -233,13 +245,6 @@ function saveEvent(req) {
       sheet.getRange(row, 2, 1, 2).setValues([[date, webHM_(start)]]);
       webSetText_(sheet.getRange(row, 4, 1, 2), [[dCell, name]]);
     }
-    // 지난 일정·메모 삭제는 하루 한 번, 그 외에는 이 시트 순서만 확인
-    webTidyMaybe_(ss, tz, DATA_SHEET);
-    webFormatDates_(sheet);                                    // 정리·정렬이 끝난 뒤 날짜 칸 서식을 한 번에 맞춤
-    webBumpVer_();
-    SpreadsheetApp.flush();
-  });
-  return getAll();
 }
 
 // -------------------------------------------------------------
@@ -250,6 +255,16 @@ function saveMemo(req) {
   webLocked_(function () {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const tz = ss.getSpreadsheetTimeZone();
+    webSaveMemo_(ss, tz, req);
+    // 지난 일정·메모 삭제는 하루 한 번, 그 외에는 이 시트 순서만 확인
+    webTidyMaybe_(ss, tz, MEMO_SHEET);
+    webBumpVer_();
+    SpreadsheetApp.flush();
+  });
+  return getAll();
+}
+// 메모 한 건 쓰기만 — saveMemo · saveBatch 공통
+function webSaveMemo_(ss, tz, req) {
     const sheet = ss.getSheetByName(MEMO_SHEET);
     if (!sheet) throw new Error("MEMO 시트가 없어요.");
     const slot = Number(req.slot);
@@ -270,12 +285,37 @@ function saveMemo(req) {
       sheet.getRange(row, 2, 1, 2).setValues([[date, slot]]);                // B 날짜 | C 번호
       webSetText_(sheet.getRange(row, 4, 1, 2), [["", text]]);              // D 완료(빈칸) | E 내용 (서식 그대로)
     }
-    // 지난 일정·메모 삭제는 하루 한 번, 그 외에는 이 시트 순서만 확인
-    webTidyMaybe_(ss, tz, MEMO_SHEET);
-    webBumpVer_();
+}
+
+// -------------------------------------------------------------
+// (v154) 한 번에 저장 — 앱에서 모아 둔 변경을 한 번에
+// ops = [ { t:"ev", mode, id, old, date, name, start, dur, mark } | { t:"memo", date, slot, text } , ... ]
+//  · 잠금 한 번 안에서 순서대로 씀 → 정렬 · 정리는 맨 끝에 한 번 → 다시 읽기도 한 번
+//  · 한 건이 안 되면(겹침 · 지난 시간 · 시트가 바뀜 등) 그 건만 빼고 나머지는 저장
+//  · 답: { all: getAll() 결과, failed: [ { i: 몇 번째, error: "이유" } ] }
+// -------------------------------------------------------------
+function saveBatch(ops) {
+  const failed = [];
+  if (!Array.isArray(ops) || !ops.length) return { all: getAll(), failed: failed };
+  if (ops.length > 200) throw new Error("한 번에 저장할 수 있는 변경은 200건까지예요.");
+  webLocked_(function () {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const tz = ss.getSpreadsheetTimeZone();
+    let ev = false, memo = false;
+    ops.forEach(function (op, i) {
+      try {
+        if (op && op.t === "memo") { webSaveMemo_(ss, tz, op); memo = true; }
+        else { webSaveEvent_(ss, tz, op || {}); ev = true; }
+      } catch (err) {
+        failed.push({ i: i, error: String((err && err.message) || err) });
+      }
+    });
+    if (ev) { webTidyMaybe_(ss, tz, DATA_SHEET); webFormatDates_(ss.getSheetByName(DATA_SHEET)); }
+    if (memo) webTidyMaybe_(ss, tz, MEMO_SHEET);
+    if (ev || memo) webBumpVer_();
     SpreadsheetApp.flush();
   });
-  return getAll();
+  return { all: getAll(), failed: failed };
 }
 
 // -------------------------------------------------------------

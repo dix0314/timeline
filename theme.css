@@ -1050,12 +1050,10 @@ html.royale #main .ev.lnbox.past .elab, html.royale #main .ev.lnbox.past .evname
 html.royale #main .fl-tag .fl-chev, html.royale #main .ev.lnbox .lb-chev { display: block; position: absolute; isolation: isolate; pointer-events: none; }
 html.royale #main .fl-tag .fl-chev { left: calc(100% + 3px); top: 1.5px; width: 13px; height: 20px; }   /* (v153) 11×17 → 13×20 */
 html.royale #main .ev.lnbox .lb-chev { left: calc(100% + 4px); top: 11px; width: 16px; height: 32px; }   /* (v153) 12×24 → 16×32 */
-html.royale #main .fl-chev::before, html.royale #main .lb-chev::before { top: -1.8px; bottom: -4.3px; left: -2.58px; right: -1.08px; -webkit-clip-path: polygon(0.92px 2.5px, 0.31px 2.5px, 0.0px 2.99px, 7.3px 18.91px, 7.3px 19.19px, 0.0px 35.11px, 0.31px 35.6px, 0.92px 35.6px, 0.0px 37.61px, 0.31px 38.1px, calc(100% - 7.16px) 38.1px, calc(100% - 0.0px) 22.47px, calc(100% - 0.0px) 15.63px, calc(100% - 7.16px) 0.0px, 0.31px 0.0px, 0.0px 0.49px); clip-path: polygon(0.92px 2.5px, 0.31px 2.5px, 0.0px 2.99px, 7.3px 18.91px, 7.3px 19.19px, 0.0px 35.11px, 0.31px 35.6px, 0.92px 35.6px, 0.0px 37.61px, 0.31px 38.1px, calc(100% - 7.16px) 38.1px, calc(100% - 0.0px) 22.47px, calc(100% - 0.0px) 15.63px, calc(100% - 7.16px) 0.0px, 0.31px 0.0px, 0.0px 0.49px); }
+html.royale #main .fl-chev::before, html.royale #main .lb-chev::before { content: ''; position: absolute; z-index: -2; background: var(--ol); }   /* 테(남색) 층 — 모양 · 크기는 아래 각자 규칙 */
 html.royale #main .fl-chev::after, html.royale #main .lb-chev::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--rb-gloss), var(--rb-blue); }
 html.royale #main .fl-chev::before { top: -1.6px; bottom: -4.1px; left: -2.26px; right: -0.88px; -webkit-clip-path: polygon(0.91px 2.5px, 0.25px 2.5px, 0.0px 2.88px, 4.27px 12.85px, 0.0px 22.82px, 0.25px 23.2px, 0.91px 23.2px, 0.0px 25.32px, 0.25px 25.7px, calc(100% - 4.35px) 25.7px, calc(100% - 0.0px) 15.54px, calc(100% - 0.0px) 10.16px, calc(100% - 4.35px) 0.0px, 0.25px 0.0px, 0.0px 0.38px); clip-path: polygon(0.91px 2.5px, 0.25px 2.5px, 0.0px 2.88px, 4.27px 12.85px, 0.0px 22.82px, 0.25px 23.2px, 0.91px 23.2px, 0.0px 25.32px, 0.25px 25.7px, calc(100% - 4.35px) 25.7px, calc(100% - 0.0px) 15.54px, calc(100% - 0.0px) 10.16px, calc(100% - 4.35px) 0.0px, 0.25px 0.0px, 0.0px 0.38px); }
 html.royale #main .fl-chev::after { -webkit-clip-path: polygon(0px 0px, calc(100% - 4.52px) 0px, calc(100% - 0.72px) 8.89px, calc(100% - 0.72px) 11.11px, calc(100% - 4.52px) 20px, 0px 20px, 3.8px 11.11px, 3.8px 8.89px); clip-path: polygon(0px 0px, calc(100% - 4.52px) 0px, calc(100% - 0.72px) 8.89px, calc(100% - 0.72px) 11.11px, calc(100% - 4.52px) 20px, 0px 20px, 3.8px 11.11px, 3.8px 8.89px); }
-html.royale #main .lb-chev::before { top: -1.8px; bottom: -4.3px; left: -2.58px; right: -1.08px; -webkit-clip-path: polygon(0.92px 2.5px, 0.31px 2.5px, 0.0px 2.99px, 7.3px 18.91px, 7.3px 19.19px, 0.0px 35.11px, 0.31px 35.6px, 0.92px 35.6px, 0.0px 37.61px, 0.31px 38.1px, calc(100% - 7.16px) 38.1px, calc(100% - 0.0px) 22.47px, calc(100% - 0.0px) 15.63px, calc(100% - 7.16px) 0.0px, 0.31px 0.0px, 0.0px 0.49px); clip-path: polygon(0.92px 2.5px, 0.31px 2.5px, 0.0px 2.99px, 7.3px 18.91px, 7.3px 19.19px, 0.0px 35.11px, 0.31px 35.6px, 0.92px 35.6px, 0.0px 37.61px, 0.31px 38.1px, calc(100% - 7.16px) 38.1px, calc(100% - 0.0px) 22.47px, calc(100% - 0.0px) 15.63px, calc(100% - 7.16px) 0.0px, 0.31px 0.0px, 0.0px 0.49px); }
-html.royale #main .lb-chev::after { -webkit-clip-path: polygon(0px 0px, calc(100% - 7.23px) 0px, calc(100% - 0.72px) 14.22px, calc(100% - 0.72px) 17.78px, calc(100% - 7.23px) 32px, 0px 32px, 6.51px 17.78px, 6.51px 14.22px); clip-path: polygon(0px 0px, calc(100% - 7.23px) 0px, calc(100% - 0.72px) 14.22px, calc(100% - 0.72px) 17.78px, calc(100% - 7.23px) 32px, 0px 32px, 6.51px 17.78px, 6.51px 14.22px); background: var(--rb-gloss), linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%); }
 html.royale #main .ev.fromln.past .fl-chev::after, html.royale #main .ev.lnbox.past .lb-chev::after { background: #3a418e; }
 html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-chev::after, html.royale body.theme-lv #main .ev.lnbox:not(.past) .lb-chev::after { background: var(--rb-gloss), var(--rb-lv); }
 /* 요약 화면: FROM 상자는 작은 > 칸 자리만큼(16px) 짧게 · UNTIL 상자는 90% */
@@ -1063,18 +1061,43 @@ html.royale #main .ev.lnbox.k-in .evcard { right: 21px; }
 html.royale #main .ev.lnbox.k-out .evcard { right: 10%; }
 
 /* =============================================================
-   v153 (로열) — 달력: 핵심 일정이 있는 날
-   · 숫자를 가로지르던 금빛 줄 대신 숫자 뒤 진남색 배지 + 금 테 + 은은한 금빛 (오리지널의 형광펜처럼 숫자 뒤에) · 반짝이는 배지 오른쪽 위 모서리
-   · 고른 날(금색 칸): 남색 테 배지 / 오늘(파란 칸) · 특별한 날도 같은 금빛
+   v154 (로열) — 저장 막대 · 미저장 표시
+   · 막대 = 파란 게임 창(남색 테 · 아래 턱) · 개수 = 금 배지 · 저장 = 금 버튼 · 되돌리기 = 남색 버튼
    ============================================================= */
-html.royale .cday > .cnum .hl, html.royale .cday.today > .cnum .hl, html.royale .cday.lv:not(.sel) > .cnum .hl, html.royale .cday.dual > .cnum .hl {
-  top: 50%; bottom: auto; transform: translate(-50%, -50%); width: max(26px, calc(100% + 12px)); height: 1.5em; border-radius: 7px;
-  background: linear-gradient(180deg, #2a307e, #1b1f5e); box-shadow: inset 0 0 0 1.5px #ffc72b, inset 0 2.5px 0 rgba(255, 231, 104, .25), 0 0 10px -2px rgba(255, 199, 43, .6); }
-html.royale .cday.sel > .cnum .hl, html.royale .cday.today.sel > .cnum .hl, html.royale .cday.lv.sel > .cnum .hl, html.royale .cday.dual.sel > .cnum .hl {
-  background: rgba(18, 20, 62, .14); box-shadow: inset 0 0 0 1.5px var(--ol); }
-html.royale .cday > .cnum .hl::after, html.royale .cday.dual > .cnum .hl::after { right: -5px; top: -6px; width: 10px; height: 10px; }
-html.royale .cmini .mn .hl, html.royale .cmini.sel .mn .hl { top: 50%; bottom: auto; transform: translate(-50%, -50%); width: calc(100% + 7px); height: 1.45em; border-radius: 4px;
-  background: linear-gradient(180deg, #2a307e, #1b1f5e); box-shadow: inset 0 0 0 1px #ffc72b; }
-html.royale .cmini.sel .mn .hl { background: rgba(18, 20, 62, .14); box-shadow: inset 0 0 0 1px var(--ol); }
-html.royale .cmini .mn .hl::after { right: -4px; top: -4px; width: 7px; height: 7px; }
-html.royale .cday.haskey:not(.sel) > .cnum { text-shadow: 0 1.5px 0 var(--ol); }   /* 배지 안 숫자 또렷하게 */
+html.royale .savebar { border-radius: 14px; color: #fff; background: linear-gradient(180deg, #3a43b8 0%, #2b3394 100%);
+  box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .18), 0 4px 0 2.5px var(--ol), 0 18px 30px -12px rgba(0, 0, 0, .7); }
+html.royale .sb-n { border-radius: 9px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
+  -webkit-text-stroke: 1.2px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -3px 0 #d07f00; }
+html.royale .sb-t { text-shadow: 0 1.5px 0 var(--ol); }
+html.royale .sb-t b { color: #ffd23f; }
+html.royale .savebar.fail .sb-t { color: #ffb3b3; }
+html.royale .savebar.fail .sb-n { background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 0, 20, .35); }
+html.royale .sb-undo { border-radius: 10px; color: #c9cdf8; background: #232a80; box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .12); }
+html.royale .sb-undo.arm { color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%); text-shadow: 0 1.5px 0 var(--ol); }
+html.royale .sb-save { border-radius: 10px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
+  -webkit-text-stroke: 1.2px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
+  box-shadow: 0 0 0 2.5px var(--ol), inset 0 3px 0 rgba(255, 255, 255, .55), inset 0 -4px 0 #d07f00, 0 3px 0 2.5px var(--ol); }
+html.royale .sb-save:active { transform: translateY(2px); }
+html.royale .sb-spin { border-color: rgba(18, 20, 62, .3); border-top-color: var(--ol); }
+html.royale .usv { color: #fff; background: #d4148f; box-shadow: 0 0 0 1.5px var(--ol); text-shadow: 0 1px 0 var(--ol); }
+html.royale .usv.err { background: #f0384c; }
+html.royale .usv.dot { background: #ffd23f; box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .ev.unsaved .evcard, html.royale .memo.unsaved { outline-color: #ffd23f; }
+
+/* =============================================================
+   v154 (로열) — 달력: 고른 날(금색 칸)의 핵심 일정 표시 색만 바꿈 (모양 · 위치는 그대로)
+   · 남색 줄 + 흰 반짝이 → 로열 핵심 일정 색(마젠타) 줄 + 흰 반짝이 + 은은한 마젠타 빛
+   ============================================================= */
+html.royale .cday.sel .hl, html.royale .cday.today.sel .hl, html.royale .cmini.sel .hl {
+  background: linear-gradient(90deg, #ff3cae, #e41a9b 60%, #b5108f); box-shadow: 0 0 0 1px rgba(18, 20, 62, .55), 0 0 6px 1px rgba(255, 60, 174, .55); }
+html.royale .cday.sel .hl::after, html.royale .cday.today.sel .hl::after, html.royale .cmini.sel .hl::after { background: #fff; filter: drop-shadow(0 0 2px rgba(228, 26, 155, .9)); }
+
+/* v154 (로열) — 사진 크게 보기: 날짜 왼쪽 세로 막대(일정 창 제목과 같은 금색 막대) · 이름 · D-4 칸을 살짝 아래로 */
+html.royale .kv-date::before { background: linear-gradient(180deg, #ffe768, #f5a915); box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .kv-title, html.royale .kv-dd { position: relative; top: 1.5px; }
+
+/* v154 (로열) — 요약 화면 FROM 작은 > 칸 = 시간표 작은 > 칸을 상자 높이 비율(54/23)대로 그대로 키운 모양 (크기 · 각도 · 간격 모두 같은 비율) · 테는 요약 상자와 같은 두께 */
+html.royale #main .ev.lnbox .lb-chev { left: calc(100% + 7.0px); top: 3.5px; width: 30.5px; height: 47.0px; }
+html.royale #main .lb-chev::before { top: -2.0px; bottom: -5.0px; left: -2.83px; right: -0.31px; -webkit-clip-path: polygon(1.08px 3.0px, 0.31px 3.0px, 0.0px 3.47px, 9.75px 26.3px, 9.75px 27.7px, 0.0px 50.53px, 0.31px 51.0px, 1.08px 51.0px, 0.0px 53.53px, 0.31px 54.0px, calc(100% - 9.61px) 54.0px, calc(100% - 0.0px) 31.52px, calc(100% - 0.0px) 22.48px, calc(100% - 9.61px) 0.0px, 0.31px 0.0px, 0.0px 0.47px); clip-path: polygon(1.08px 3.0px, 0.31px 3.0px, 0.0px 3.47px, 9.75px 26.3px, 9.75px 27.7px, 0.0px 50.53px, 0.31px 51.0px, 1.08px 51.0px, 0.0px 53.53px, 0.31px 54.0px, calc(100% - 9.61px) 54.0px, calc(100% - 0.0px) 31.52px, calc(100% - 0.0px) 22.48px, calc(100% - 9.61px) 0.0px, 0.31px 0.0px, 0.0px 0.47px); }
+html.royale #main .lb-chev::after { -webkit-clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 1.69px) 20.89px, calc(100% - 1.69px) 26.11px, calc(100% - 10.62px) 47.0px, 0px 47.0px, 8.93px 26.11px, 8.93px 20.89px); clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 1.69px) 20.89px, calc(100% - 1.69px) 26.11px, calc(100% - 10.62px) 47.0px, 0px 47.0px, 8.93px 26.11px, 8.93px 20.89px); }
+html.royale #main .ev.lnbox.k-in .evcard { right: 39.0px; }

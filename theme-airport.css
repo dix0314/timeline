@@ -853,16 +853,31 @@ html.airport #main .ev.fromln .fl-tag::before, html.airport #main .ev.untilln .u
 html.airport #main .ev.fromln .fl-tag .dwait, html.airport #main .ev.untilln .ul-tag .dwait { order: 1; }
 
 /* =============================================================
-   v153 (공항) — 달력: 핵심 일정이 있는 날
-   · 숫자를 가로지르던 비행운 · 비행기 대신 숫자 뒤 옅은 노란 안내판 칸 + 노란 테 · 작은 비행기는 칸 오른쪽 위 모서리
-   · 특별한 날 = 하늘색 · 고른 날(노란 칸) = 검은 테 · 색은 모두 --pl 하나로
+   v154 (공항) — 저장 막대 · 미저장 표시
+   · 막대 = 어두운 안내판(가는 테) · 개수 = 노란 플랩 칸 · 저장 = 노란 버튼 · 글자 = 안내판 글꼴
    ============================================================= */
-html.airport .cday > .cnum .hl, html.airport .cday.today > .cnum .hl, html.airport .cday.sel > .cnum .hl, html.airport .cday.today.sel > .cnum .hl,
-html.airport .cday.lv:not(.sel) > .cnum .hl, html.airport .cday.dual > .cnum .hl {
-  top: 50%; bottom: auto; transform: translate(-50%, -50%); width: max(26px, calc(100% + 10px)); height: 1.5em; border-radius: 4px;
-  background: color-mix(in srgb, var(--pl) 15%, transparent); box-shadow: inset 0 0 0 1.5px var(--pl); }
-html.airport .cday > .cnum .hl::after, html.airport .cday.dual > .cnum .hl::after { right: -6px; top: -7px; width: 11px; height: 11px; }
-html.airport .cmini .mn .hl, html.airport .cmini.today .mn .hl, html.airport .cmini.sel .mn .hl, html.airport .cmini.lv:not(.sel) .mn .hl, html.airport .cday.lv:not(.sel) .cmini:not(.lv) .mn .hl {
-  top: 50%; bottom: auto; transform: translate(-50%, -50%); width: calc(100% + 7px); height: 1.45em; border-radius: 3px;
-  background: color-mix(in srgb, var(--pl) 15%, transparent); box-shadow: inset 0 0 0 1px var(--pl); }
-html.airport .cmini .mn .hl::after { right: -5px; top: -5px; width: 8px; height: 8px; }
+html.airport .savebar { border-radius: 10px; color: var(--awhite); background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 18px 30px -12px rgba(0, 0, 0, .9); }
+html.airport .sb-n { border-radius: 4px; color: var(--acc-ink); background: var(--acc); font: 800 14px/1 var(--font-board); }
+html.airport .sb-t { font: 700 12.5px/1.25 var(--font-body); }
+html.airport .sb-t b { color: var(--acc); font-family: var(--font-board); }
+html.airport .savebar.fail .sb-n { background: var(--ared); color: #fff; }
+html.airport .savebar.fail .sb-t { color: var(--ared); }
+html.airport .sb-undo { border-radius: 6px; color: var(--agrey); background: var(--flip); box-shadow: inset 0 0 0 1px var(--aline2); }
+html.airport .sb-undo.arm { color: #fff; background: var(--ared); box-shadow: none; }
+html.airport .sb-save { border-radius: 6px; color: var(--acc-ink); background: var(--acc); box-shadow: 0 0 16px -4px color-mix(in srgb, var(--acc) 60%, transparent); }
+html.airport .sb-spin { border-color: rgba(10, 11, 13, .25); border-top-color: var(--acc-ink); }
+html.airport .usv { color: var(--acc); background: var(--flip); box-shadow: inset 0 0 0 1px var(--acc); font-family: var(--font-board); letter-spacing: .5px; }
+html.airport .usv.err { color: #fff; background: var(--ared); box-shadow: none; }
+html.airport .usv.dot { background: var(--acc); box-shadow: 0 0 6px color-mix(in srgb, var(--acc) 70%, transparent); }
+html.airport .ev.unsaved .evcard, html.airport .memo.unsaved { outline-color: color-mix(in srgb, var(--acc) 70%, transparent); }
+
+/* =============================================================
+   v154 (공항) — 달력: 고른 날(노란 칸)의 핵심 일정 표시 색만 바꿈 (비행운 · 비행기 모양 · 위치는 그대로)
+   · 검정 → 짙은 주황 (노란 칸 위에서 더 또렷하고 따뜻하게)
+   ============================================================= */
+html.airport .cday.sel .hl, html.airport .cday.today.sel .hl, html.airport .cmini.sel .hl, html.airport .cday.lv.sel .hl {
+  --pl: #d9480f; background: linear-gradient(90deg, rgba(217, 72, 15, 0), #d9480f); }
+
+/* v154 (공항) — 사진 크게 보기: 날짜 왼쪽 세로 막대(일정 창 제목과 같은 노란 막대) · D-4 = 번지(Bungee) 글꼴 */
+html.airport .kv-date::before { background: var(--acc); border-radius: 1px; }
+html.airport .kv-dd { font: 400 11px/1 var(--font-cal); letter-spacing: .6px; padding-top: 1px; }

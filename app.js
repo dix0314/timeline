@@ -233,7 +233,7 @@ function validView(v) { return v === "TIMELINE" || isDayKey(v); }
 // (v137) 보던 날짜가 지나가면(자정) TIMELINE 으로 튕기지 않고 새 오늘로 넘어감
 function fallbackView(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? todayKey() : "TIMELINE"; }
 
-function saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(state.all)); } catch (e) {} }
+function saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(state.base || state.all)); } catch (e) {} }   // 서버 내용만 (저장 안 한 변경은 따로 QUEUE_KEY)
 
 function toast(msg) {
   var t = $("toast");
@@ -432,6 +432,10 @@ function onAll(all, fromCache) {
     if (!fromCache) { state.err = "서버 응답이 이상해요 · 잠시 뒤 다시 불러올게요"; updateStatus(); }
     return;
   }
+  // (v154) 서버에서 받은 그대로 = state.base / 화면 = 그 위에 아직 저장 안 한 변경(state.q)을 얹은 것 = state.all
+  state.base = all;
+  if (!fromCache) rebaseQueue();
+  all = overlayQueue(all);
   var sig = dataSig(all);
   // 서버에서 받은 내용이 지금 화면과 똑같으면 다시 그리지 않음 (애니메이션 · 스크롤 그대로, 배터리 절약)
   //  · 날짜가 바뀐 경우는 오늘 표시가 달라지므로 다시 그림
@@ -445,6 +449,7 @@ function onAll(all, fromCache) {
     state.err = null;
     saveCache();
   }
+  updateSaveBar();
   if (same && validView(state.view)) { updateStatus(); return; }
   if (!validView(state.view)) state.view = fallbackView(state.view);
   renderTabs();
@@ -2143,8 +2148,8 @@ function memosHtml(key) {
   for (var s = 1; s <= MEMO_SLOTS; s++) {
     var m = list.filter(function (x) { return x.slot === s; })[0];
     var txt = m ? m.text : "";
-    h += '<div class="memo' + (txt ? "" : " empty") + (txt && m.done ? " done" : "") + (m && m.saving ? " saving" : "") + '" data-memo="' + s + '" style="--rot:' + memoRot(key, s) + 'deg"><i class="pin"></i>' +
-      '<div class="mtext">' + (txt ? esc(txt) : "+") + "</div>" + (m && m.saving ? '<span class="msv"><i></i>저장 중</span>' : "") + "</div>";
+    h += '<div class="memo' + (txt ? "" : " empty") + (txt && m.done ? " done" : "") + (m && m.saving ? " saving" : "") + (m && m.unsaved ? " unsaved" : "") + '" data-memo="' + s + '" style="--rot:' + memoRot(key, s) + 'deg"><i class="pin"></i>' +
+      '<div class="mtext">' + (txt ? esc(txt) : "+") + "</div>" + (m && m.saving ? '<span class="msv"><i></i>저장 중</span>' : "") + (m && m.unsaved ? '<span class="msv usv">미저장</span>' : "") + "</div>";
   }
   return h + "</div>";
 }
@@ -2192,27 +2197,29 @@ function cardHtml(g, isToday, nm, list) {
   // FROM (시간표): 그 시각에 점 + 가로선, 선 위에 깃발 태그 "🏳 이름 부터" — 태그만 눌림 (선 위 빈 곳은 일정 추가)
   var lnPos = 'style="top:' + (list ? 0 : g.top) + "px;left:0;right:0;height:" + SLOT + 'px"';
   if (kind === "in" && !list) {
-    return '<div class="ev k-in fromln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
+    return '<div class="ev k-in fromln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + (e.unsaved ? " unsaved" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
       '<i class="fl-line"></i><i class="fl-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
-      '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="fl-chev"></i></span></div>';
+      '<span class="fl-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + (e.unsaved ? '<span class="usv dot' + (e.qerr ? " err" : "") + '"></span>' : "") + '<i class="fl-chev"></i></span></div>';
   }
   // UNTIL (시간표): FROM 과 반대 — 왼쪽에서 옅게 시작해 진해지는 선 → 오른쪽에 붙은 태그(왼쪽이 > 모양으로 파임) → 끝에 체크 깃발 점
   if (kind === "out" && !list) {
-    return '<div class="ev k-out untilln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (e.saving ? " saving" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
+    return '<div class="ev k-out untilln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (e.saving ? " saving" : "") + (e.unsaved ? " unsaved" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       '<i class="ul-line"></i><i class="ul-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
-      '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + '<i class="ul-end"></i></span></div>';
+      '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + (e.unsaved ? '<span class="usv dot' + (e.qerr ? " err" : "") + '"></span>' : "") + '<i class="ul-end"></i></span></div>';
   }
   // 알약: (나란히 놓인 칸이면 시작 시각) · 대기 표시 · FROM/UNTIL · 시간 미정 — 이름 오른쪽 끝에는 소요 시간 칩 (BASIC)
-  var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") + (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") +
+  var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") +
     (kind !== "norm" && !list ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
   var chip = kind === "norm" && !narrow ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenChip(e.len)) + "</span></span>"
     : list && kind === "out" ? '<i class="lb-stop"></i>' : "";                  // 요약 화면 UNTIL 상자: 오른쪽 끝 정지 마크
   // 중요 일정 별: 이름 바로 뒤에 (예전엔 카드 왼쪽 끝이라 "5:30 PM" 같은 긴 시각 글자를 밀어냈음)
-  var body = pills + '<span class="evname">' + nm2 + "</span>" + (mark === "imp" ? '<span class="star evstar inl"></span>' : "") + chip;   // 한 줄 · 카드 세로 가운데
+  // (v154) 저장 중 · 미저장 · 실패 표시는 이름 뒤에 → 이름 글자 시작 위치가 다른 일정과 같게 유지
+  var state2 = (e.saving ? '<span class="dwait sv"><i></i>저장 중</span>' : "") + (e.unsaved ? '<span class="usv' + (e.qerr ? " err" : "") + '">' + (e.qerr ? "실패" : "미저장") + "</span>" : "");
+  var body = pills + '<span class="evname">' + nm2 + "</span>" + (mark === "imp" ? '<span class="star evstar inl"></span>' : "") + state2 + chip;   // 한 줄 · 카드 세로 가운데
 
-  return '<div class="ev k-' + kind + (list && kind !== "norm" ? " lnbox" : "") + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") +
+  return '<div class="ev k-' + kind + (list && kind !== "norm" ? " lnbox" : "") + (mark ? " m-" + mark : "") + (one ? " one" : "") + (narrow ? " narrow" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + (e.unsaved ? " unsaved" : "") +
     (list ? " static" : "") + '" style="' + pos + '" data-edit="' + e.id + '">' +
     '<div class="evcard">' + labels + '<div class="evbody">' + body + "</div>" + (list && kind === "in" ? '<i class="lb-chev"></i>' : "") + "</div></div>";
 }
@@ -2624,8 +2631,11 @@ $("main").addEventListener("click", function (e) {
 function toggleMemoDone(slot) {
   var m = state.all.memos.filter(function (x) { return x.date === state.view && x.slot === slot; })[0];
   if (!m) return;
+  // (v154) 완료 표시는 바로 시트에 (한 번 누르는 작업) — 시트에 아직 없는 새 메모는 저장한 뒤에
+  var bm = (state.base.memos || []).filter(function (x) { return x.date === m.date && x.slot === slot; })[0];
+  if (!bm) { toast("새 메모는 저장한 뒤에 완료 표시할 수 있어요"); return; }
   var done = !m.done;
-  m.done = done;                 // 화면 먼저 바꾸고
+  m.done = bm.done = done;       // 화면 · 서버 사본 같이 (저장 대기를 다시 얹어도 그대로 보이게)
   renderPage();
   state.pending++;
   state.seq++;                   // 진행 중인 갱신 결과로 덮어쓰지 않게
@@ -2633,7 +2643,7 @@ function toggleMemoDone(slot) {
     .withSuccessHandler(function () { state.pending--; saveCache(); settle(false); })
     .withFailureHandler(function (err) {   // 실패하면 되돌림
       state.pending--;
-      m.done = !done;
+      m.done = bm.done = !done;
       renderPage();
       toast(saveErr(err));
     })
@@ -2807,11 +2817,12 @@ $("main").addEventListener("keydown", function (e) {
 
 // ---------- 일정 편집 ----------
 function openAdd(startMin) {
+  if (state.flushing) { toast("저장 중이에요. 잠시 후 다시 눌러 주세요"); return; }
   openSheet({ mode: "add", date: state.view, start: startMin, name: "", dur: fmtDur(60) });   // 새 일정은 기본 1시간
 }
 
 function openEdit(id, src) {
-  if (id < 0) { toast("저장 중이에요. 잠시 후 다시 눌러 주세요"); return; }
+  if (state.flushing) { toast("저장 중이에요. 잠시 후 다시 눌러 주세요"); return; }   // (v154) 저장 안 한 새 일정(임시 번호)도 열어서 고칠 수 있음
   var e = state.all.sched.filter(function (x) { return x.id === id; })[0];
   if (!e) return;
   if (evPhase(e) === "past") { toast("종료된 일정입니다."); return; }   // 끝난 일정은 열리지 않음
@@ -3744,63 +3755,12 @@ function submit(mode) {
     date: st ? st.key : ed.date, name: name, start: st ? st.min : ed.start, dur: dur,
     mark: ed.kind === "norm" ? (ed.mark || "") : ""
   };
-  // 빠르게: 서버 응답을 기다리지 않고 화면에 먼저 반영하고 창을 닫음
-  //  · 서버가 끝나면 시트의 최신 내용으로 다시 맞춤
-  //  · 실패하면 화면을 원래대로 되돌리고, 저장하려던 내용 그대로 창을 다시 열어 줌
-  // (v83) 실패하면 이 일정 하나만 되돌림 (통째로 되돌리면 그사이 저장한 다른 일정까지 사라졌음)
-  var prevIdx = -1, prev = null;
-  if (mode !== "add") state.all.sched.some(function (x, i) { if (x.id === req.id) { prevIdx = i; prev = Object.assign({}, x); return true; } });
-  var mine = applyLocalEvent(req);
+  // (v154) 바로 시트에 쓰지 않고 "저장 대기"에 담음 → 화면에는 바로 보이고, 아래 저장 막대의 [저장]으로 한 번에 시트에 반영
+  qEv(req);
   schedRev++;
   closeSheet();
-  state.sig = "";                                       // 서버 결과가 오면 반드시 다시 그림 (대기중 표시가 남지 않게)
-  renderTabs();
-  renderPage();
-  state.pending++;
-  var my = ++state.seq;
-  state.loading = false;
-  google.script.run
-    .withSuccessHandler(function (all) {
-      state.pending--;
-      if (my === state.seq) { onAll(all, false); if (!state.pending) state.needSync = false; }
-      else { if (mode === "delete") { renderTabs(); renderPage(); } settle(true); }
-      toast(mode === "delete" ? "삭제 완료" : "저장 완료");
-    })
-    .withFailureHandler(function (err) {
-      state.pending--;
-      undoLocalEvent(mode, mine, prev, prevIdx);
-      settle(false);
-      schedRev++;
-      renderTabs();
-      renderPage();
-      toast(saveErr(err));
-      if (mode !== "delete" && !state.edit && !state.memo && !/종료된 일정/.test(saveErr(err))) {
-        openSheet({ mode: mode, id: req.id || undefined, old: req.old || undefined, date: req.date, start: req.start, name: req.name, dur: req.dur, mark: req.mark });
-      }
-    })
-    .saveEvent(req);
-}
-// 화면의 일정 목록에 먼저 반영 (새 일정은 서버에서 행 번호를 받기 전까지 임시 번호)
-var tmpId = -1;
-function applyLocalEvent(r) {
-  var list = state.all.sched;
-  // 삭제: 연출이 끝났으니 화면에서 바로 지움 (서버가 실패하면 submit 이 원래대로 되돌림)
-  if (r.mode === "delete") { state.all.sched = list.filter(function (x) { return x.id !== r.id; }); return null; }
-  var e = r.mode === "edit" ? list.filter(function (x) { return x.id === r.id; })[0] : null;
-  if (!e) { e = { id: tmpId-- }; list.push(e); }
-  e.date = r.date; e.name = r.name; e.start = r.start; e.noTime = false;
-  e.dur = r.dur; e.len = durMin(r.dur); e.kind = kindOf(r.dur);
-  e.mark = e.kind === "norm" ? (r.mark || "") : "";
-  e.saving = true;                                     // 서버가 확인할 때까지 "저장 중" (서버 결과로 바뀌면 사라짐)
-  return e;
-}
-// 저장 실패: 그 일정만 원래대로 (새 일정은 빼고 · 고친 일정은 예전 값으로 · 지운 일정은 제자리에 다시)
-function undoLocalEvent(mode, mine, prev, prevIdx) {
-  var list = state.all.sched;
-  if (!prev) { if (mine) state.all.sched = list.filter(function (x) { return x !== mine; }); return; }
-  var cur = list.filter(function (x) { return x.id === prev.id; })[0];
-  if (cur) { Object.keys(cur).forEach(function (k) { delete cur[k]; }); Object.assign(cur, prev); }
-  else list.splice(Math.min(Math.max(prevIdx, 0), list.length), 0, prev);
+  refreshView();
+  toast((mode === "delete" ? "삭제" : mode === "add" ? "추가" : "수정") + " 대기 · 저장 안 된 변경 " + state.q.length + "건");
 }
 
 // [시작, 끝) 이 1분이라도 겹치면 그 일정 이름을 돌려줌 (FROM/UNTIL 은 1분짜리)
@@ -3822,6 +3782,7 @@ function findOverlap(key, start, dur, skipId) {
 
 // ---------- 메모 편집 ----------
 function openMemo(slot) {
+  if (state.flushing) { toast("저장 중이에요. 잠시 후 다시 눌러 주세요"); return; }
   var m = state.all.memos.filter(function (x) { return x.date === state.view && x.slot === slot; })[0];
   state.memo = { date: state.view, slot: slot };
   var mp = dateParts(keyMs(state.view));
@@ -3856,40 +3817,218 @@ holdTrash($("mmDel"), $("memobg").querySelector(".sheet"), function () {
   deletedFx(card, "", function () { state.memo = mm; saveMemoText(""); });
 });
 
-// 메모도 화면에 먼저 반영하고 창을 닫음 (실패하면 되돌리고 적던 내용 그대로 다시 열어 줌)
+// (v154) 메모도 "저장 대기"에 담음 → 화면에 바로 보이고, 저장 막대의 [저장]으로 한 번에 반영
 function saveMemoText(text) {
   var mm = state.memo;
   if (!mm) return;
   var t = String(text || "").replace(/\s+$/, "");                 // 서버와 같은 규칙 (끝 공백 제거)
-  var list = state.all.memos, m = list.filter(function (x) { return x.date === mm.date && x.slot === mm.slot; })[0];
-  var prev = m ? Object.assign({}, m) : null;                     // (v83) 실패하면 이 메모 하나만 되돌림
-  if (!t) state.all.memos = list.filter(function (x) { return x !== m; });
-  else if (m) { m.text = t; m.saving = true; }
-  else list.push({ id: -1, date: mm.date, slot: mm.slot, text: t, done: false, saving: true });
+  qMemo(mm.date, mm.slot, t);
   closeMemo();
-  state.sig = "";                                       // 서버 결과가 오면 반드시 다시 그림 ("저장 중" 이 남지 않게)
+  refreshView();
+  toast("메모 " + (t ? "저장" : "삭제") + " 대기 · 저장 안 된 변경 " + state.q.length + "건");
+}
+
+// =============================================================
+// (v154) 한 번에 저장 — 일정 · 메모 변경을 바로 시트에 쓰지 않고 모아 두었다가 [저장] 한 번으로
+//  · state.q = 저장 대기 목록 (휴대폰에 보관 → 앱을 닫거나 자동 갱신이 와도 사라지지 않음)
+//      일정: { t:"ev", mode:"add"|"edit"|"delete", id, old, date, name, start, dur, mark, err }
+//        · 한 일정에 한 줄만 (여러 번 고쳐도 마지막 내용 / 새로 만든 걸 지우면 아예 빠짐 / 원래대로 되돌리면 빠짐)
+//        · old = 시트에 있던 원래 내용 → 서버가 "그 사이 시트가 바뀌지 않았는지" 확인할 때 씀
+//      메모: { t:"memo", date, slot, text }  (text "" = 지움)
+//  · 화면(state.all) = 서버 내용(state.base) + 저장 대기 → 아직 저장 안 된 일정 · 메모는 "미저장" 표시
+//  · [저장]: 서버 saveBatch 한 번 (잠금 · 정렬 · 다시 읽기 모두 한 번) → 안 된 건만 대기에 남고 이유 표시
+//      서버를 아직 새로 배포하지 않았으면(saveBatch 없음) 예전 saveEvent · saveMemo 를 차례로 불러 똑같이 저장
+//  · 시트가 그 사이 바뀌어 원래 일정을 못 찾으면(다른 기기에서 지움 등) 그 변경은 빼고 알려 줌
+//  · 휴일 · 특별한 날 · 메모 완료 표시는 지금처럼 바로 시트에 (한 번 누르는 작업)
+// =============================================================
+var QUEUE_KEY = "rundown_queue_v1";
+var tmpId = -1;                                                  // 아직 저장 안 한 새 일정의 임시 번호 (음수)
+state.q = (function () { try { var q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch (e) { return []; } })();
+state.q.forEach(function (o) { if (o.t === "ev" && o.id < 0 && o.id <= tmpId) tmpId = o.id - 1; });
+function saveQueue() {
+  try { if (state.q.length) localStorage.setItem(QUEUE_KEY, JSON.stringify(state.q)); else localStorage.removeItem(QUEUE_KEY); } catch (e) {}
+}
+function snapEv(e) { return { date: e.date, name: e.name, start: e.start, dur: e.dur, mark: e.mark || "" }; }
+function sameSnap(a, b) {
+  return !!a && !!b && a.date === b.date && a.name === b.name && Number(a.start) === Number(b.start) && a.dur === b.dur && (a.mark || "") === (b.mark || "");
+}
+function evFields(e, r) {
+  e.date = r.date; e.name = r.name; e.start = r.start; e.noTime = false;
+  e.dur = r.dur; e.len = durMin(r.dur); e.kind = kindOf(r.dur);
+  e.mark = e.kind === "norm" ? (r.mark || "") : "";
+}
+function qFind(fn) { for (var i = 0; i < state.q.length; i++) if (fn(state.q[i])) return i; return -1; }
+// 일정 변경 담기 (submit 에서)
+function qEv(req) {
+  var f = { date: req.date, name: req.name, start: req.start, dur: req.dur, mark: req.mark || "" };
+  var i = qFind(function (o) { return o.t === "ev" && o.id === req.id; });
+  if (req.mode === "add") { state.q.push(Object.assign({ t: "ev", mode: "add", id: tmpId-- }, f)); saveQueue(); return; }
+  if (req.id < 0) {                                              // 아직 저장 안 한 새 일정
+    if (i < 0) return;
+    if (req.mode === "delete") state.q.splice(i, 1);
+    else { Object.assign(state.q[i], f); delete state.q[i].err; }
+    saveQueue(); return;
+  }
+  var be = (state.base.sched || []).filter(function (x) { return x.id === req.id; })[0];
+  var old = i >= 0 ? state.q[i].old : (be ? snapEv(be) : req.old);
+  var op = req.mode === "delete" ? { t: "ev", mode: "delete", id: req.id, old: old, name: old && old.name }
+    : sameSnap(f, old) ? null                                    // 원래대로 되돌림 → 대기에서 빠짐
+    : Object.assign({ t: "ev", mode: "edit", id: req.id, old: old }, f);
+  if (i >= 0) { if (op) state.q[i] = op; else state.q.splice(i, 1); }
+  else if (op) state.q.push(op);
+  saveQueue();
+}
+// 메모 변경 담기 (시트 내용과 같아지면 대기에서 빠짐)
+function qMemo(date, slot, text) {
+  var bm = (state.base.memos || []).filter(function (x) { return x.date === date && x.slot === slot; })[0];
+  var i = qFind(function (o) { return o.t === "memo" && o.date === date && o.slot === slot; });
+  var same = text === (bm ? String(bm.text || "").replace(/\s+$/, "") : "");
+  if (same) { if (i >= 0) state.q.splice(i, 1); }
+  else if (i >= 0) { state.q[i].text = text; delete state.q[i].err; }
+  else state.q.push({ t: "memo", date: date, slot: slot, text: text });
+  saveQueue();
+}
+// 서버 내용 위에 저장 대기를 얹은 화면용 데이터 (서버 내용은 건드리지 않음)
+function overlayQueue(base) {
+  if (!base || !state.q.length) return base;
+  var v = Object.assign({}, base), flag = state.flushing ? "saving" : "unsaved";
+  var sched = base.sched.map(function (x) { return Object.assign({}, x); });
+  var memos = base.memos.map(function (x) { return Object.assign({}, x); });
+  var at = function (list, fn) { for (var i = 0; i < list.length; i++) if (fn(list[i])) return i; return -1; };
+  state.q.forEach(function (o) {
+    if (o.t === "ev") {
+      if (o.mode === "add") { var e = { id: o.id }; evFields(e, o); e[flag] = true; if (o.err) e.qerr = o.err; sched.push(e); return; }
+      var k = at(sched, function (x) { return x.id === o.id; });
+      if (k < 0) return;
+      if (o.mode === "delete") sched.splice(k, 1);
+      else { evFields(sched[k], o); sched[k][flag] = true; if (o.err) sched[k].qerr = o.err; }
+    } else {
+      var j = at(memos, function (x) { return x.date === o.date && x.slot === o.slot; });
+      if (!o.text) { if (j >= 0) memos.splice(j, 1); }
+      else if (j >= 0) { memos[j].text = o.text; memos[j][flag] = true; }
+      else { var m = { id: -1, date: o.date, slot: o.slot, text: o.text, done: false }; m[flag] = true; memos.push(m); }
+    }
+  });
+  v.sched = sched; v.memos = memos;
+  return v;
+}
+// 새 서버 내용이 오면: 고치거나 지울 일정을 다시 찾아 행 번호를 맞춤 (정렬로 행이 옮겨졌을 수 있음)
+//  · 원래 내용 그대로인 행이 없으면(그 사이 시트에서 바뀌거나 지워짐) 그 변경은 뺌
+function rebaseQueue() {
+  if (!state.q.length || !state.base) return;
+  var list = state.base.sched || [], gone = [];
+  state.q = state.q.filter(function (o) {
+    if (o.t !== "ev" || o.mode === "add") return true;
+    var e = list.filter(function (x) { return x.id === o.id; })[0];
+    if (e && sameSnap(snapEv(e), o.old)) return true;
+    var m = list.filter(function (x) { return sameSnap(snapEv(x), o.old); })[0];
+    if (m) { o.id = m.id; return true; }
+    gone.push((o.old && o.old.name) || "일정");
+    return false;
+  });
+  if (gone.length) { saveQueue(); toast("시트에서 바뀐 일정이라 저장 대기에서 뺐어요: " + gone.join(", ")); }
+}
+// 저장 대기를 다시 얹어 화면을 새로 그림
+function refreshView() {
+  if (!state.base) state.base = state.all;
+  state.all = overlayQueue(state.base);
+  state.sig = "";
+  renderTabs();
   renderPage();
+  updateSaveBar();
+}
+function updateSaveBar() {
+  var n = state.q.length, bar = $("savebar");
+  if (!bar) return;
+  var fails = state.q.filter(function (o) { return o.err; }).length;
+  bar.classList.toggle("open", n > 0);
+  bar.classList.toggle("busy", !!state.flushing);
+  bar.classList.toggle("fail", fails > 0 && !state.flushing);
+  document.body.classList.toggle("has-savebar", n > 0);
+  $("sbN").textContent = n;
+  $("sbT").innerHTML = state.flushing ? "시트에 저장 중…" : fails ? "저장 안 된 변경 <b>" + n + "</b>건 · " + fails + "건 실패" : "저장 안 된 변경 <b>" + n + "</b>건";
+  $("sbSave").disabled = $("sbUndo").disabled = !!state.flushing;
+  if (!n) undoArm(false);
+}
+// 보낼 내용 (화면용 표시는 빼고)
+function qWire(o) {
+  return o.t === "memo" ? { t: "memo", date: o.date, slot: o.slot, text: o.text }
+    : { t: "ev", mode: o.mode, id: o.mode === "add" ? 0 : o.id, old: o.old || null, date: o.date, name: o.name, start: o.start, dur: o.dur, mark: o.mark || "" };
+}
+function flushQueue() {
+  if (!state.q.length || state.flushing) return;
+  if (state.edit || state.memo) return;
+  var sent = state.q.slice();
+  sent.forEach(function (o) { delete o.err; });
+  state.flushing = true;
   state.pending++;
-  var my = ++state.seq;
-  state.loading = false;
+  state.seq++;                                                   // 진행 중인 자동 갱신 결과로 덮어쓰지 않게
+  refreshView();
   google.script.run
-    .withSuccessHandler(function (all) {
-      state.pending--;
-      if (my === state.seq) { onAll(all, false); if (!state.pending) state.needSync = false; } else settle(true);
-      toast(t ? "메모 저장 완료" : "메모 삭제 완료");
+    .withSuccessHandler(function (r) {
+      if (!r || !okAll(r.all)) { flushDone(sent, [], null, "서버 응답이 이상해요"); return; }
+      flushDone(sent, r.failed || [], r.all, "");
     })
     .withFailureHandler(function (err) {
-      state.pending--;
-      settle(false);
-      var ms = state.all.memos, cur = ms.filter(function (x) { return x.date === mm.date && x.slot === mm.slot; })[0];
-      if (prev) { if (cur) { Object.keys(cur).forEach(function (k) { delete cur[k]; }); Object.assign(cur, prev); } else ms.push(prev); }
-      else if (cur && cur.saving) state.all.memos = ms.filter(function (x) { return x !== cur; });
-      renderPage();
-      toast(saveErr(err));
-      if (!state.edit && !state.memo && state.view === mm.date) { openMemo(mm.slot); $("mmText").value = text; }
+      if (/알 수 없는 요청/.test(String((err && err.message) || err))) { flushOneByOne(sent); return; }   // 서버가 아직 예전 버전
+      flushDone(sent, null, null, saveErr(err));
     })
-    .saveMemo({ date: mm.date, slot: mm.slot, text: text });
+    .saveBatch(sent.map(qWire));
 }
+// 서버를 아직 새로 배포하지 않았을 때: 예전 함수로 한 건씩 차례로 (매번 새 내용으로 행 번호를 다시 맞춤)
+function flushOneByOne(sent) {
+  var failed = [], last = null, k = 0;
+  var step = function () {
+    while (k < sent.length && state.q.indexOf(sent[k]) < 0) k++;   // 앞 단계에서 빠진 건 건너뜀
+    if (k >= sent.length) { flushDone(sent, failed, last, ""); return; }
+    var o = sent[k], i = k++;
+    google.script.run
+      .withSuccessHandler(function (all) {
+        if (okAll(all)) { last = all; state.base = all; }
+        state.q = state.q.filter(function (x) { return x !== o; });
+        rebaseQueue();
+        step();
+      })
+      .withFailureHandler(function (err) { failed.push({ i: i, error: saveErr(err) }); step(); })
+      [o.t === "memo" ? "saveMemo" : "saveEvent"](o.t === "memo" ? { date: o.date, slot: o.slot, text: o.text } : qWire(o));
+  };
+  step();
+}
+// 저장 끝: 된 건은 대기에서 빼고, 안 된 건은 이유를 붙여 남김 / failed === null 이면 통째로 실패(전부 남김)
+function flushDone(sent, failed, all, err) {
+  state.flushing = false;
+  state.pending--;
+  if (failed) {
+    var bad = failed.map(function (f) { var o = sent[f.i]; if (o) o.err = f.error; return o; }).filter(Boolean);
+    state.q = state.q.filter(function (o) { return sent.indexOf(o) < 0 || bad.indexOf(o) >= 0; });
+  }
+  saveQueue();
+  if (all) onAll(all, false); else refreshView();
+  if (err) { toast(err); return; }
+  var nOk = sent.length - (failed ? failed.length : 0);
+  if (!failed || !failed.length) toast("저장 완료 · " + nOk + "건");
+  else toast((nOk ? nOk + "건 저장 · " : "") + failed.length + "건 못 함: " + failed[0].error);
+}
+// 되돌리기: 두 번 눌러야 (실수로 모두 날리지 않게)
+var undoT = 0;
+function undoArm(on) {
+  clearTimeout(undoT);
+  $("sbUndo").classList.toggle("arm", on);
+  $("sbUndo").textContent = on ? "모두 취소?" : "되돌리기";
+  if (on) undoT = setTimeout(function () { undoArm(false); }, 3000);
+}
+$("sbUndo").onclick = function () {
+  if (state.flushing) return;
+  if (!this.classList.contains("arm")) { undoArm(true); return; }
+  undoArm(false);
+  var n = state.q.length;
+  state.q = [];
+  saveQueue();
+  schedRev++;
+  refreshView();
+  toast("저장 안 된 변경 " + n + "건을 취소했어요");
+};
+$("sbSave").onclick = function () { undoArm(false); flushQueue(); };
 
 // ---------- 자동 갱신 ----------
 // (v137) 연달아 저장할 때: 앞 요청의 결과를 화면에 안 쓰고 넘겼으면(뒤 요청을 기다리느라) 표시해 두고,
