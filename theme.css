@@ -1243,3 +1243,43 @@ html.royale .cmini.sel .hl { background: #12143e; box-shadow: none; }
 html.royale .cmini.sel .hl::after { background: #fff; }
 html.royale .cday.dual > .cnum .hl { height: 2px; bottom: -1.5px; }
 html.royale .cday.dual > .cnum .hl::after { width: 9px; height: 9px; right: -5px; top: -3.5px; }
+
+/* =============================================================
+   v145 — 핵심 일정 사진 크게 보기 (로열): 파란 게임 창 + 마젠타 머리띠 + 금색 액자
+   ============================================================= */
+html.royale .kvbg { background: rgba(6, 8, 30, calc(.7 * var(--kvdim, 1))); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.royale .kv { border-radius: 18px; color: #fff; background: linear-gradient(180deg, #2e3594 0%, #252b7c 100%);
+  box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .12), 0 6px 0 rgba(8, 10, 40, .45), 0 28px 56px -18px rgba(0, 0, 0, .7); }
+html.royale .kv-head { margin-bottom: 12px; padding: 10px 10px 10px 14px;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(255, 255, 255, .3) 0%, rgba(255, 255, 255, 0) 45%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .06) 0 2px, rgba(255, 255, 255, 0) 2px 8px),
+    linear-gradient(135deg, #ff3cae 0%, #e41a9b 48%, #a8108e 100%);
+  box-shadow: inset 0 -2.5px 0 var(--ol), inset 0 -5px 0 rgba(0, 0, 0, .18); }
+html.royale .kv-tag { height: 26px; padding: 2px 11px 0; border-radius: 8px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
+  -webkit-text-stroke: 1.2px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -3px 0 #d07f00; }
+html.royale .kv-date { color: #fff; font-weight: 800; -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol); }
+html.royale .kv-x { border-radius: 9px; color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%);
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 0, 20, .35), 0 2.5px 0 2px var(--ol); }
+html.royale .kv-x svg { stroke-width: 3; filter: drop-shadow(0 1.5px 0 var(--ol)); }
+html.royale .kv-x:active { transform: translateY(2px); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), 0 .5px 0 2px var(--ol); }
+html.royale .kv-ph { margin: 0 14px; border-radius: 12px; background: #1b2068;
+  box-shadow: 0 0 0 2.5px var(--ol), 0 0 0 5px #ffc72b, 0 0 0 7px var(--ol), 0 8px 18px -6px rgba(0, 0, 0, .6); overflow: hidden; }
+html.royale .kv-ph::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .18) 48%, rgba(255, 255, 255, 0) 58%) 150% 0 / 260% 100% no-repeat;
+  animation: kvShineR 5s ease-in-out infinite; }
+@keyframes kvShineR { 0%, 60% { background-position: 150% 0; } 100% { background-position: -60% 0; } }
+html.royale .kv-blur { opacity: .4; }
+html.royale .kv-info { padding: 18px 14px 16px 18px; }
+html.royale .kv-title { color: #fff; font-size: 19px; -webkit-text-stroke: 1.6px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
+html.royale .kv-dd { height: 28px; border-radius: 8px; color: #fff; background: #3b47c9; -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .25); }
+html.royale .kv-dd.soon, html.royale .kv-dd.now { background: linear-gradient(180deg, #ff7ac8 0%, #e41a9b 100%); }
+html.royale .kv-dd.del { background: #262c78; color: #9aa1e0; }
+html.royale .kv-link { height: 36px; border-radius: 10px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
+  -webkit-text-stroke: 1.2px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
+  box-shadow: 0 0 0 2.5px var(--ol), inset 0 3px 0 rgba(255, 255, 255, .55), inset 0 -4px 0 #d07f00, 0 3px 0 2.5px var(--ol); }
+html.royale .kv-link svg { stroke-width: 2.8; filter: drop-shadow(0 1.5px 0 var(--ol)); }
+html.royale .kv-link:active { transform: translateY(2px); }
+html.royale .daykey.kvable:focus-visible { outline-color: #ffd23f; }
+@media (prefers-reduced-motion: reduce) { html.royale .kv-ph::after { animation: none; } }

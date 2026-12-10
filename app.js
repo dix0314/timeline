@@ -2061,7 +2061,9 @@ function dayKeysHtml(key) {
   var ms = keyMs(key);
   var list = state.all.events.filter(function (e) { return e.view && e.time === ms; });
   return list.map(function (e) {
-    return '<div class="daykey">' + imgTag(e.img) +
+    // (v145) 사진이 있는 핵심 일정: 누르면 사진 크게 보기 (data-kv = 일정 번호)
+    var kv = safeUrl(e.img) ? ' data-kv="' + state.all.events.indexOf(e) + '" role="button" tabindex="0" aria-label="' + esc(e.title) + ' 사진 크게 보기"' : "";
+    return '<div class="daykey' + (kv ? " kvable" : "") + '"' + kv + ">" + imgTag(e.img) +
       '<div class="evinfo"><div class="evtitle">' + esc(e.title) + "</div></div>" +
       linkBtn(e.link) +
       "</div>";
@@ -2641,6 +2643,8 @@ function toggleMemoDone(slot) {
 // ---------- 화면 안 클릭 ----------
 $("main").addEventListener("click", function (e) {
   if (e.target.closest("a.lnk")) return;                      // 카드 안 링크: 링크만 열고 날짜 화면으로 넘어가지 않음
+  var kvBox = e.target.closest(".daykey[data-kv]");
+  if (kvBox) { openKeyView(Number(kvBox.getAttribute("data-kv")), kvBox); return; }   // (v145) 핵심 일정 → 사진 크게 보기
   var open = e.target.closest("[data-open]");
   if (open) { selectView(open.getAttribute("data-open")); return; }
   var mini = e.target.closest(".mini");
@@ -2672,6 +2676,123 @@ $("main").addEventListener("click", function (e) {
     }
     openAdd(s0);
   }
+});
+
+// ---------- (v145) 핵심 일정 사진 크게 보기 ----------
+//  · 날짜 화면 위 핵심 일정 상자를 누르면: 누른 사진 자리에서 창이 커지며 열림 → 닫으면 그 자리로 다시 줄어듦
+//  · 창 모양은 테마마다 (ORIGINAL 분홍 카드 · ROYAL 게임 창 · AIRPORT 탑승권) — style.css / theme.css / theme-airport.css
+//  · 닫기: X · 바깥 누르기 · 사진 아래로 끌어내리기 · 뒤로 가기 · Esc
+//  · 사진은 앱이 이미 받아 둔 것(imgCache)을 씀 → 서버를 다시 부르지 않음
+function kvThumb(i) {
+  var box = document.querySelector('#main .daykey[data-kv="' + i + '"]');
+  return box && (box.querySelector(".thumb") || box);
+}
+function kvFlip(from, toward) {
+  // from(사진 칸)의 자리 · 크기 ↔ 창 안 사진 칸 자리 · 크기 사이를 잇는 transform
+  var kv = $("kv"), ph = $("kvPh");
+  if (!from || !from.isConnected) return null;
+  var a = from.getBoundingClientRect(), b = ph.getBoundingClientRect(), k = kv.getBoundingClientRect();
+  if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight) return null;   // 사진이 화면 밖이면 그냥 페이드
+  var s = a.width / b.width;
+  kv.style.transformOrigin = (b.left - k.left + b.width / 2) + "px " + (b.top - k.top + b.height / 2) + "px";
+  return "translate(" + ((a.left + a.width / 2) - (b.left + b.width / 2)) + "px," + ((a.top + a.height / 2) - (b.top + b.height / 2)) + "px) scale(" + s + ")";
+}
+function openKeyView(i, box) {
+  var e = state.all && state.all.events[i];
+  if (!e || state.kv) return;
+  var src = imgCache[e.img];
+  if (!src) { toast(imgFailed[e.img] ? "사진을 불러오지 못했어요." : "사진을 불러오는 중이에요."); return; }
+  var bg = $("kvbg"), kv = $("kv"), img = $("kvImg");
+  state.kv = { i: i };
+  $("kvTitle").textContent = e.title || "";
+  $("kvDate").textContent = keyDate(e);
+  var dd = e.dday ? ddayText(e.dday) : "";
+  $("kvDd").textContent = dd;
+  $("kvDd").className = "kv-dd bng " + (dd ? ddayClass(e.dday) : "none");
+  var ln = $("kvLink");
+  if (safeUrl(e.link)) { ln.href = e.link; ln.hidden = false; } else { ln.removeAttribute("href"); ln.hidden = true; }
+  $("kvBlur").style.backgroundImage = 'url("' + src.replace(/"/g, "%22") + '")';
+  img.src = src;
+  kv.classList.add("hide");
+  bg.classList.add("open");
+  bg.setAttribute("aria-hidden", "false");
+  var go = function () {
+    if (!state.kv || state.kv.i !== i) return;
+    kv.style.transition = "none";
+    kv.classList.remove("hide");
+    var t = kvFlip(box && (box.querySelector(".thumb") || box));
+    kv.style.transform = t || "scale(.92) translateY(14px)";
+    kv.style.opacity = "0";
+    void kv.offsetWidth;
+    kv.style.transition = "";
+    kv.style.transform = "";
+    kv.style.opacity = "";
+    kv.classList.add("in");
+    setTimeout(function () { try { $("kvClose").focus({ preventScroll: true }); } catch (x) {} }, 60);
+  };
+  if (img.decode) img.decode().then(go, go); else requestAnimationFrame(go);
+}
+function closeKeyView() {
+  if (!state.kv) return;
+  var i = state.kv.i, bg = $("kvbg"), kv = $("kv");
+  state.kv = null;
+  kv.classList.remove("in");
+  kv.style.transition = "";
+  var t = kv.classList.contains("hide") ? null : kvFlip(kvThumb(i));
+  kv.style.transform = t || "scale(.94) translateY(10px)";
+  kv.style.opacity = "0";
+  bg.classList.remove("open");
+  bg.setAttribute("aria-hidden", "true");
+  var box = document.querySelector('#main .daykey[data-kv="' + i + '"]');
+  setTimeout(function () {
+    if (state.kv) return;                                       // 그새 다시 열었으면 그대로
+    kv.style.transition = "none"; kv.style.transform = ""; kv.style.opacity = ""; kv.classList.add("hide");
+    $("kvImg").removeAttribute("src"); $("kvBlur").style.backgroundImage = "";
+  }, 340);
+  if (box && document.activeElement && bg.contains(document.activeElement)) { try { box.focus({ preventScroll: true }); } catch (x) {} }
+}
+$("kvClose").onclick = closeKeyView;
+$("kvbg").addEventListener("click", function (e) {
+  if (e.target.closest("a.kv-link")) return;
+  if (!e.target.closest(".kv") && !kvDrag.moved) closeKeyView();   // 창 바깥을 누르면 닫힘 (끌어내리던 중이면 무시)
+});
+// 사진을 아래로 끌어내리면 닫힘 (휴대폰 사진 앱처럼)
+var kvDrag = { y: null, dy: 0, moved: false };
+$("kvbg").addEventListener("touchstart", function (e) {
+  if (!state.kv || e.touches.length !== 1) { kvDrag.y = null; return; }
+  kvDrag.y = e.touches[0].clientY; kvDrag.dy = 0; kvDrag.moved = false;
+}, { passive: true });
+$("kvbg").addEventListener("touchmove", function (e) {
+  if (kvDrag.y === null || !state.kv) return;
+  var dy = e.touches[0].clientY - kvDrag.y;
+  if (!kvDrag.moved && Math.abs(dy) < 8) return;
+  kvDrag.moved = true;
+  kvDrag.dy = Math.max(0, dy);
+  var kv = $("kv");
+  kv.style.transition = "none";
+  kv.style.transform = "translateY(" + kvDrag.dy + "px) scale(" + (1 - Math.min(kvDrag.dy, 400) / 2000) + ")";
+  $("kvbg").style.setProperty("--kvdim", String(Math.max(0, 1 - kvDrag.dy / 360)));
+  if (e.cancelable) e.preventDefault();
+}, { passive: false });
+function kvDragEnd() {
+  if (kvDrag.y === null) return;
+  kvDrag.y = null;
+  $("kvbg").style.removeProperty("--kvdim");
+  if (!kvDrag.moved) return;
+  setTimeout(function () { kvDrag.moved = false; }, 60);
+  if (kvDrag.dy > 110) { closeKeyView(); return; }
+  var kv = $("kv");
+  kv.style.transition = ""; kv.style.transform = "";
+}
+$("kvbg").addEventListener("touchend", kvDragEnd, { passive: true });
+$("kvbg").addEventListener("touchcancel", kvDragEnd, { passive: true });
+// 키보드: 핵심 일정 상자에서 Enter · Space 로도 열림
+$("main").addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  var box = e.target.closest && e.target.closest(".daykey[data-kv]");
+  if (!box || e.target !== box) return;
+  e.preventDefault();
+  openKeyView(Number(box.getAttribute("data-kv")), box);
 });
 
 // ---------- 일정 편집 ----------
@@ -3715,7 +3836,8 @@ window.addEventListener("popstate", function () {
   var ed = state.edit;
   if ($("keybg").classList.contains("open")) return;
   if (ed && ed.killing) return;                                         // 삭제 연출 중: 아무것도 안 함
-  if ($("popbg").classList.contains("open")) closePop();
+  if (state.kv) closeKeyView();                                         // (v145) 사진 크게 보기
+  else if ($("popbg").classList.contains("open")) closePop();
   else if (ed) closeSheet();
   else if (state.memo) closeMemo();
   else if (state.calOpen) setCal(false);
@@ -3737,7 +3859,8 @@ document.addEventListener("keydown", function (e) {
   if (e.key !== "Escape" || e.isComposing) return;
   var ed = state.edit;
   if ($("keybg").classList.contains("open") || (ed && ed.killing)) return;
-  if ($("popbg").classList.contains("open")) closePop();
+  if (state.kv) closeKeyView();
+  else if ($("popbg").classList.contains("open")) closePop();
   else if (ed) closeSheet();
   else if (state.memo) closeMemo();
   else if (state.calOpen) setCal(false);
