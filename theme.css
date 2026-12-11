@@ -49,13 +49,35 @@
 /* =============================================================
    ★ 로열 테마
    ============================================================= */
+/* (v159) 로열 변수 · 바탕을 이 한 블록으로 합침 (예전엔 v86 · v133 · v148 에 나뉘어 있었음) */
 html.royale {
+  /* 포인트 색 */
   --hot: #ff4f86; --pink: #ff8fb0; --soft: #3b47c9; --rose: #ffc2d2; --dotline: rgba(255, 255, 255, .55); --tlline: #ff7aa0;
-}
-/* 바탕 무늬: 페이지 바탕(맨 위 띠까지)에 마름모 무늬 → 스크롤하면 내용과 함께 움직임
-   · 무늬는 48px 네모 칸을 이어 붙인 것 → 어디에 그려도 같은 간격 (긴 화면 · 작은 칸 모두 똑같이 맞물림)
-   · 날짜 화면 위에 붙는 날짜 칸은 자기 바탕에 같은 무늬를 그리되, 스크롤한 만큼 밀어서(--bgx · --bgy, app.js) 바탕 무늬와 딱 이어지게 */
-html.royale {
+  /* (v133) 로열 색 · 바탕 무늬 */
+  --ol: #12143e;
+  --rbg: #1f2563;
+  --rpanel: #2a3189;
+  --gold: #ffd23f;
+  --navy: #ffffff;
+  --orange: #ffa45a;
+  --ink: #ffffff;
+  --sub: #9aa1e0;
+  --line: #343b93;
+  --grey: #262c78;
+  --rtile: 48px;
+  --rbgimg: linear-gradient(45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)), linear-gradient(-45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px));
+  --lvgrad: linear-gradient(120deg, #fff3b0 0%, #ffd23f 40%, #f0a000 100%);
+  --lvgrad2: linear-gradient(120deg, #fff3b0 0%, #ffd23f 16%, #f0a000 33%, #ffd23f 50%, #fff3b0 66%, #ffd23f 83%, #f0a000 100%);
+  /* (v148) FROM · UNTIL 화살 배너 색 */
+  --rb-gloss: linear-gradient(180deg, rgba(255, 255, 255, .5) 0 1.5px, rgba(255, 255, 255, 0) 1.5px);
+  --rb-blue: linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);   /* (v157) 가운데 끊김(48→52%) 없앰 */
+  --rb-red: linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%);
+  --rb-lv: linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%);
+  /* (v86) 다크 모드와 상관없이 늘 이 색 그대로 */
+  color-scheme: only dark;
+  /* 바탕 무늬: 페이지 바탕(맨 위 띠까지)에 마름모 무늬 → 스크롤하면 내용과 함께 움직임
+     · 무늬는 48px 네모 칸을 이어 붙인 것 → 어디에 그려도 같은 간격 (긴 화면 · 작은 칸 모두 똑같이 맞물림)
+     · 날짜 화면 위에 붙는 날짜 칸은 자기 바탕에 같은 무늬를 그리되, 스크롤한 만큼 밀어서(--bgx · --bgy, app.js) 바탕 무늬와 딱 이어지게 */
   background: var(--rbgimg), var(--rbg); background-size: var(--rtile) var(--rtile), var(--rtile) var(--rtile), auto;
 }
 html.royale body { color: var(--ink); background: transparent; }
@@ -119,13 +141,11 @@ html.royale .cday.sel .cmon, html.royale .cday.today.sel .cmon { color: var(--ol
 html.royale .cdots i { background: #8d94e0; }
 html.royale .cday.today .cdots i { background: var(--gold); }
 html.royale .cday.sel .cdots i { background: var(--ol); }
-/* (v141) 중요 일정 표시 = 금빛 밑줄 + 끝에 반짝 (분홍 형광펜 대신) · 고른 칸(금색)에서는 남색 줄 + 흰 반짝 */
+/* (v141) 중요 일정 표시 = 금빛 밑줄 + 끝에 반짝 (분홍 형광펜 대신) · 고른 칸(금색)에서는 마젠타 줄 + 흰 반짝 (v154, 맨 아래) */
 html.royale .hl { height: 3px; bottom: -2px; width: max(24px, calc(100% + 4px)); border-radius: 2px; background: #ffd23f; box-shadow: 0 0 6px 1px rgba(255, 210, 63, .8); }
 html.royale .hl::after { content: ''; position: absolute; right: -6px; top: -4px; width: 11px; height: 11px; background: #fff3b0;
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 html.royale .cday.today .hl { background: #ffd23f; }   /* 원래 테마의 오늘 분홍(style.css)이 비치지 않게 */
-html.royale .cday.sel .hl, html.royale .cday.today.sel .hl { background: #12143e; box-shadow: none; }
-html.royale .cday.sel .hl::after, html.royale .cday.today.sel .hl::after { background: #fff; }
 html.royale .cday.sel .cmemo { background: var(--ol); }
 
 html.royale .cday.lv.sel { box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4); }
@@ -595,12 +615,7 @@ html.royale .evbody .evstar.inl { width: 14px; height: 14px; top: 0; margin-left
 /* =============================================================
    v86 (로열)
    ============================================================= */
-/* 다크 모드와 상관없이 늘 이 색 그대로 */
-html.royale { color-scheme: only dark; }
-
-/* 일정 추가 · 수정 창: TBD 칸 — 다른 칸과 같은 입체 게임 버튼(차분한 남보라) + 안쪽 분홍 점선 테 (TIMELINE 의 미정 일정 점선과 같은 느낌) */
-
-html.royale .ex-ind::after { content: ''; position: absolute; inset: 4px 5px 6px; border-radius: 7px; border: 1.5px dashed rgba(255, 166, 196, .85); opacity: 0; transition: opacity .2s; }
+/* 다크 모드와 상관없이 늘 이 색 그대로 → (v159) 파일 맨 위 html.royale 변수 블록으로 옮김 */
 
 html.royale .ex-sb[data-kind="tbd"].on { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 
@@ -622,7 +637,6 @@ html.royale .cday.sel .cmini:not(.sel) i { background: var(--ol); }
 html.royale #exKind[data-sel="tbd"] .ex-ind {
   background: linear-gradient(180deg, rgba(255, 255, 255, .17) 0%, rgba(255, 255, 255, .07) 100%);
   box-shadow: 0 0 0 2px var(--ol), inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1.5px 0 rgba(255, 255, 255, .2); }
-html.royale #exKind[data-sel="tbd"] .ex-ind::after { opacity: 0; }
 html.royale .ex-sb[data-kind="tbd"].on small { color: #d9dcff; }
 
 /* 날짜 화면 핵심 일정 상자: 높이는 원래(74px) 그대로 · 사진 16:9 그대로
@@ -879,10 +893,7 @@ html.royale body.theme-lv .popbg[data-w="e"] { --pa: #f0a000; --pa-dim: #ffd36b;
 html.royale body.theme-lv .pk-f .pk-v.tm, html.royale body.theme-lv .pd.today .pn, html.royale body.theme-lv .ex-end .ev2, html.royale body.theme-lv .ex-pair.end .pk-f.on .pk-l { color: #ffd23f; }
 html.royale body.theme-lv .ex-pair.end .pk-f.on { box-shadow: inset 0 0 0 1.5px #ffd23f; }
 
-/* v133 — 로열 색 · 바탕 무늬 (예전 타워 · 보물 상자 그림은 v148 에서 지움) */
-html.royale { --ol: #12143e; --rbg: #1f2563; --rpanel: #2a3189; --gold: #ffd23f; --navy: #ffffff; --orange: #ffa45a; --ink: #ffffff; --sub: #9aa1e0; --line: #343b93; --grey: #262c78; --rtile: 48px; --rbgimg:
-    linear-gradient(45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)),
-    linear-gradient(-45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)); --lvgrad: linear-gradient(120deg, #fff3b0 0%, #ffd23f 40%, #f0a000 100%); --lvgrad2: linear-gradient(120deg, #fff3b0 0%, #ffd23f 16%, #f0a000 33%, #ffd23f 50%, #fff3b0 66%, #ffd23f 83%, #f0a000 100%); }
+/* v133 — 로열 색 · 바탕 무늬 → (v159) 파일 맨 위 html.royale 변수 블록으로 옮김 */
 
 /* =============================================================
    v142 — 로열: 겹친 날짜(24 칸 아래 작은 31)의 핵심 일정 표시
@@ -891,8 +902,6 @@ html.royale { --ol: #12143e; --rbg: #1f2563; --rpanel: #2a3189; --gold: #ffd23f;
    ============================================================= */
 html.royale .cmini .hl { width: calc(100% + 3px); height: 2px; bottom: -2px; box-shadow: 0 0 4px rgba(255, 210, 63, .8); }
 html.royale .cmini .hl::after { width: 7px; height: 7px; right: -4px; top: -2.5px; }
-html.royale .cmini.sel .hl { background: #12143e; box-shadow: none; }
-html.royale .cmini.sel .hl::after { background: #fff; }
 html.royale .cday.dual > .cnum .hl { height: 2px; bottom: -1.5px; }
 html.royale .cday.dual > .cnum .hl::after { width: 9px; height: 9px; right: -5px; top: -3.5px; }
 
@@ -954,11 +963,7 @@ html.royale .wi .wnd .nxt, html.royale .pop-tag .nxt { stroke-width: 2; }
    · 요약 화면 상자도 같은 화살 모양
    · 예전(v127 ~ v135) 나무 다리 · 물길 · 타워 · 보물 상자 규칙은 지움
    ============================================================= */
-html.royale {
-  --rb-gloss: linear-gradient(180deg, rgba(255, 255, 255, .5) 0 1.5px, rgba(255, 255, 255, 0) 1.5px);
-  --rb-blue: linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);   /* (v157) 가운데 끊김(48→52%) 없앰 */
-  --rb-red: linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%);
-  --rb-lv: linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }
+/* 배너 색(--rb-gloss · --rb-blue · --rb-red · --rb-lv)은 (v159) 파일 맨 위 html.royale 변수 블록에 */
 
 /* 시각 글자 + 연결선 */
 html.royale #main .ev.fromln .elab.first .elt-s, html.royale #main .ev.untilln .elab.first .elt-s { display: none; }
@@ -1050,7 +1055,6 @@ html.royale #main .ev.lnbox.past .elab, html.royale #main .ev.lnbox.past .evname
    ============================================================= */
 html.royale #main .fl-tag .fl-chev, html.royale #main .ev.lnbox .lb-chev { display: block; position: absolute; isolation: isolate; pointer-events: none; }
 html.royale #main .fl-tag .fl-chev { left: calc(100% + 3px); top: 1.5px; width: 13px; height: 20px; }   /* (v153) 11×17 → 13×20 */
-html.royale #main .ev.lnbox .lb-chev { left: calc(100% + 4px); top: 11px; width: 16px; height: 32px; }   /* (v153) 12×24 → 16×32 */
 html.royale #main .fl-chev::before, html.royale #main .lb-chev::before { content: ''; position: absolute; z-index: -2; background: var(--ol); }   /* 테(남색) 층 — 모양 · 크기는 아래 각자 규칙 */
 html.royale #main .fl-chev::after, html.royale #main .lb-chev::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--rb-gloss), var(--rb-blue); }
 html.royale #main .fl-chev::before { top: -1.6px; bottom: -4.1px; left: -2.26px; right: -0.88px; -webkit-clip-path: polygon(0.91px 2.5px, 0.25px 2.5px, 0.0px 2.88px, 4.27px 12.85px, 0.0px 22.82px, 0.25px 23.2px, 0.91px 23.2px, 0.0px 25.32px, 0.25px 25.7px, calc(100% - 4.35px) 25.7px, calc(100% - 0.0px) 15.54px, calc(100% - 0.0px) 10.16px, calc(100% - 4.35px) 0.0px, 0.25px 0.0px, 0.0px 0.38px); clip-path: polygon(0.91px 2.5px, 0.25px 2.5px, 0.0px 2.88px, 4.27px 12.85px, 0.0px 22.82px, 0.25px 23.2px, 0.91px 23.2px, 0.0px 25.32px, 0.25px 25.7px, calc(100% - 4.35px) 25.7px, calc(100% - 0.0px) 15.54px, calc(100% - 0.0px) 10.16px, calc(100% - 4.35px) 0.0px, 0.25px 0.0px, 0.0px 0.38px); }
@@ -1058,12 +1062,11 @@ html.royale #main .fl-chev::after { -webkit-clip-path: polygon(0px 0px, calc(100
 html.royale #main .ev.fromln.past .fl-chev::after, html.royale #main .ev.lnbox.past .lb-chev::after { background: #3a418e; }
 html.royale body.theme-lv #main .ev.fromln:not(.past) .fl-chev::after, html.royale body.theme-lv #main .ev.lnbox:not(.past) .lb-chev::after { background: var(--rb-gloss), var(--rb-lv); }
 /* 요약 화면: FROM 상자는 작은 > 칸 자리만큼(16px) 짧게 · UNTIL 상자는 90% */
-html.royale #main .ev.lnbox.k-in .evcard { right: 21px; }
 html.royale #main .ev.lnbox.k-out .evcard { right: 10%; }
 
 /* =============================================================
    v154 (로열) — 저장 막대 · 미저장 표시
-   · 막대 = 파란 게임 창(남색 테 · 아래 턱) · 개수 = 금 배지 · 저장 = 금 버튼 · 되돌리기 = 남색 버튼
+   · 막대 = 파란 게임 창(남색 테 · 아래 턱) · 개수는 문구(.sb-t b, 금색) 안에 · 저장 = 금 버튼 · 되돌리기 = 남색 버튼
    ============================================================= */
 html.royale .savebar { border-radius: 14px 14px 0 0; color: #fff; background: linear-gradient(180deg, #3a43b8 0%, #2b3394 100%);
   box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .18), 0 -8px 18px -10px rgba(0, 0, 0, .6); }

@@ -1,29 +1,45 @@
 /* TIMELINE 앱 화면 스타일 (index.html 에서 분리)
    · 이 파일을 고치면 index.html 의 style.css?v= 숫자도 같이 올려 주세요 */
-/* 한국어: 에스코어드림 (굵기 100 ~ 900 = 1Thin ~ 9Black · 화면에 쓰인 굵기만 내려받음) */
-@font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-1Thin.woff') format('woff'); font-weight: 100; font-display: swap; }
-@font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-2ExtraLight.woff') format('woff'); font-weight: 200; font-display: swap; }
-@font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff') format('woff'); font-weight: 300; font-display: swap; }
+/* 한국어: 에스코어드림 — (v159) 400 · 500 · 600 · 700 네 굵기만 (화면에 쓰인 굵기만 내려받음)
+   · 300 · 800 은 뺌: 300 을 달라고 하면 400, 800 을 달라고 하면 700 으로 그려짐 (Exo 2 · 번지 글자 안의 한글도 같음)
+   · 굵기를 새로 쓰려면 여기 @font-face 도 한 줄 추가 */
 @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff') format('woff'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff') format('woff'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff') format('woff'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-8Heavy.woff') format('woff'); font-weight: 800; font-display: swap; }
-@font-face { font-family: 'S-CoreDream'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-9Black.woff') format('woff'); font-weight: 900; font-display: swap; }
 
 /* 세방고딕 2.0: GitHub 저장소에 같이 올린 글꼴 파일 (index.html 과 같은 폴더)
    · 한 번 받으면 sw.js 가 기기에 저장해 둠 · 파일이 없으면 에스코어드림으로 보이고 앱이 알림(checkTitleFont) */
 @font-face { font-family: 'SebangGothic'; src: url('SebangGothic2-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'SebangGothic'; src: url('SebangGothic2-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
-:root {                                           /* 달력 날짜 숫자 */
-
+/* 기본(오리지널) 변수 — 모든 테마의 바탕값 (v159: 위 · 아래로 나뉘어 있던 :root 두 개를 합침) */
+:root {
+  /* 글꼴 */
+  --font-num: 'Exo 2', 'S-CoreDream', sans-serif;
+  --font-title: 'SebangGothic', 'S-CoreDream', sans-serif;
+  --font-body: 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif;
+  --font-cal: 'Bungee', 'Exo 2', sans-serif;
   /* 색상 (시트 디자인 기준) */
   --hot: #ff5a7a;
   --pink: #f7a0b2;
   --soft: #ffeef2;
   --rose: #c4506a;
   --dotline: #f2a9b9;
+  --navy: #2a2f6e;
+  --orange: #f0a07a;
+  --tlline: #ffa3b8;
+  --ink: #2b2b33;
+  --sub: #9a9aa5;
+  --line: #ececf0;
+  --grey: #f3f3f5;
+  --lvgrad: linear-gradient(120deg, #a6d65a 0%, #74c9a4 30%, #8a93ec 64%, #7a62e6 100%);
+  /* 크기 */
+  --slot: 28px;
+  --gut: 68px;
+  --maxw: 470px;
+  /* 다크 모드: 휴대폰 · 브라우저가 화면을 강제로 어둡게 바꾸지 않게 (오리지널은 늘 밝은 화면) */
+  color-scheme: only light;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 /* 숫자 폭 고정: 1 과 0 이 같은 너비를 차지해서 글자 시작·끝 위치가 항상 같음 */
@@ -189,7 +205,7 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
   50% { box-shadow: 0 0 0 4.5px color-mix(in srgb, var(--c) 9%, transparent), 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); }
   100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 0%, transparent), 0 0 0 4.5px color-mix(in srgb, var(--c) 0%, transparent); }
 }
-.ms.on span { color: color-mix(in srgb, var(--c) 35%, #24242c); font-weight: 800; }
+.ms.on span { color: color-mix(in srgb, var(--c) 35%, #24242c); font-weight: 700; }
 /* 해가 바뀌는 곳 깃발: 1월 점 왼쪽에 깃대 · 위에 "2027" 깃발 (끝이 < 모양으로 파임) */
 .mflag { position: absolute; left: 10px; top: -17px; width: 2.5px; height: 22.5px; border-radius: 2px; background: var(--c); font-style: normal; pointer-events: none; }
 .mflag::before { content: ''; position: absolute; left: -1.5px; top: -2px; width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--c); }   /* 깃대 끝 동그라미 */
@@ -393,7 +409,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .memo.done::after { background: linear-gradient(45deg, #fff 50%, #c9c9d1 50%); }
 .memo.done .pin { filter: grayscale(1); opacity: .7; }
 .memo.done .mtext { color: #a3a3ad; text-decoration: line-through; }
-.memo.empty .mtext { font: 300 24px/1 var(--font-body); color: #c4a83a; }
+.memo.empty .mtext { font: 400 24px/1 var(--font-body); color: #c4a83a; }
 
 /* ---------- 시간표: 30분 = 한 칸 ---------- */
 .grid { position: relative; margin-top: 0; border-bottom: 1px solid #f0f0f3; }
@@ -521,14 +537,15 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .ev.live .evcard { background: #ffd9e2; }
 /* 진행 중: 바탕이 은은하게 숨 쉬듯 진해졌다 옅어지고, 그 위로 흰 빛이 천천히 훑고 지나감 (글자는 그대로) */
 .ev.live .elab, .ev.live .eline, .ev.live .evbody { z-index: 2; }
-/*  · 흰 빛 띠가 위에서 아래로 스윽 내려감 — 띠 속도가 일정해서 긴 일정일수록 내려가는 데 오래 걸림 (--sw: 카드 길이로 계산) */
+/*  · 흰 빛 띠가 위에서 아래로 스윽 내려감 — 띠 속도가 일정해서 긴 일정일수록 내려가는 데 오래 걸림 (--sw: 카드 길이로 계산)
+    · (v159) top 대신 transform 으로 움직임 → 매 프레임 레이아웃 계산 없이 GPU 로만 (--evh: 카드 높이, app.js) */
 .ev.live .evcard::after {
-  content: ''; position: absolute; left: 0; right: 0; top: -110px; height: 110px; z-index: 1; pointer-events: none;
+  content: ''; position: absolute; left: 0; right: 0; top: -110px; height: 110px; z-index: 1; pointer-events: none; will-change: transform;
   /* 띠 경계가 선처럼 보이지 않게: 가운데만 살짝 밝고 위아래로 아주 천천히 사라짐 */
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .06) 18%, rgba(255, 255, 255, .22) 36%, rgba(255, 255, 255, .4) 50%, rgba(255, 255, 255, .22) 64%, rgba(255, 255, 255, .06) 82%, rgba(255, 255, 255, 0) 100%);
   animation: liveSweep var(--sw, 2.6s) cubic-bezier(.4, .1, .5, .95) infinite;
 }
-@keyframes liveSweep { 0% { top: -110px; } 92%, 100% { top: 100%; } }
+@keyframes liveSweep { 0% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(var(--evh, 54px) + 110px)); } }
 /* 진행 중인 UNTIL: 둔탁한 분홍 안에서 숨쉬기 */
 .ev.live.k-out .evcard { background: #ecd6dc; }
 /* 진행 중인 중요 일정: 모양은 그대로 (진행 중 표시는 위에서 내려오는 흰 빛 띠만) */
@@ -687,7 +704,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 /* 점 8px
    · 바로 다음 일정(next) = 흰 점 + 진한 테두리
    · 그 뒤 일정(later)   = 흰 점 + 연한 테두리
-   · 진행 중(live)       = 10px 꽉 찬 점 + 링 + 은은하게 깜빡
+   · 진행 중(live)       = 10px 꽉 찬 점 (물결은 오늘 카드만 — livePulseToday)
    · 끝난 일정(done)     = 아주 연한 꽉 찬 점 */
 .det::after {
   content: ''; position: absolute; left: 0; top: 5px; width: 8px; height: 8px;
@@ -702,18 +719,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
   left: -1px; top: 4px; width: 10px; height: 10px; border: 0; background: var(--hot);
 }
 .det.live.k-out::after { background: #9c6576; }
-/* 진행 중: 점 둘레 링 + 바깥으로 퍼지는 물결 (물결 하나가 1.3초 동안 퍼지고, 그게 다 사라지기 전(1.04초 뒤)에 다음 물결이 나옴) */
-@keyframes livePulse {
-  0% { box-shadow: 0 0 0 3px rgba(255, 90, 122, .3), 0 0 0 3.00px rgba(255, 90, 122, 0.450), 0 0 0 8.60px rgba(255, 90, 122, 0.090); }
-  12.5% { box-shadow: 0 0 0 3px rgba(255, 90, 122, .3), 0 0 0 4.40px rgba(255, 90, 122, 0.360), 0 0 0 10.00px rgba(255, 90, 122, 0.000); }
-  49.9% { box-shadow: 0 0 0 3px rgba(255, 90, 122, .3), 0 0 0 8.59px rgba(255, 90, 122, 0.091), 0 0 0 3px rgba(255, 90, 122, 0); }
-  50% { box-shadow: 0 0 0 3px rgba(255, 90, 122, .3), 0 0 0 8.60px rgba(255, 90, 122, 0.090), 0 0 0 3.00px rgba(255, 90, 122, 0.450); }
-  62.5% { box-shadow: 0 0 0 3px rgba(255, 90, 122, .3), 0 0 0 10.00px rgba(255, 90, 122, 0.000), 0 0 0 4.40px rgba(255, 90, 122, 0.360); }
-  99.9% { box-shadow: 0 0 0 3px rgba(255, 90, 122, .3), 0 0 0 3px rgba(255, 90, 122, 0), 0 0 0 8.59px rgba(255, 90, 122, 0.091); }
-  100% { box-shadow: 0 0 0 3px rgba(255, 90, 122, .3), 0 0 0 3.00px rgba(255, 90, 122, 0.450), 0 0 0 8.60px rgba(255, 90, 122, 0.090); }
-}
 
-@media (prefers-reduced-motion: reduce) { .det.live::after { animation: none; } }
 
 /* 시간 줄: 숫자 칸(폭 고정)을 쓰지 않고 글꼴 원래 폭으로 → "11" 사이가 벌어지지 않고, 첫 글자가 일정 이름과 같은 왼쪽 선에서 시작 */
 .dt { display: flex; align-items: center; gap: 6px; font: 700 13px var(--font-num); color: var(--navy); font-variant-numeric: proportional-nums; }
@@ -803,10 +809,6 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 @keyframes starGlow {
   0%, 100% { filter: drop-shadow(0 0 .7px rgba(255, 90, 122, .95)) drop-shadow(0 0 2.5px rgba(255, 90, 122, .3)); }
   50% { filter: drop-shadow(0 0 .7px rgba(255, 90, 122, .95)) drop-shadow(0 0 6px rgba(255, 90, 122, .6)); }
-}
-@keyframes starGlowToday {
-  0%, 100% { filter: drop-shadow(0 0 .7px rgba(216, 30, 78, .95)) drop-shadow(0 0 2.5px rgba(216, 30, 78, .35)); }
-  50% { filter: drop-shadow(0 0 .7px rgba(216, 30, 78, .95)) drop-shadow(0 0 6px rgba(255, 255, 255, .95)); }
 }
 
 /* 진행 중인 중요: 기본 진행 중 점과 같은 디자인, 모양만 별
@@ -936,7 +938,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 .esheet .b-save { background: var(--hot); transition: opacity .2s, background .2s; }
 .esheet .b-save:disabled { opacity: 1; background: #e7e7ec; color: #a9a9b3; }
 
-/* 휴지통: 3초 꾹 누르면 삭제 — 누르는 동안 아래에서 빨강이 차오르고, 뚜껑이 들썩, 창이 점점 세게 흔들리며 색이 빠짐 */
+/* 휴지통: 1.2초 꾹 누르면 삭제 (app.js HOLD_MS) — 누르는 동안 아래에서 빨강이 차오르고, 뚜껑이 들썩, 창이 점점 세게 흔들리며 색이 빠짐 */
 .b-trash { position: relative; flex: 0 0 50px !important; width: 50px; padding: 0 !important; overflow: hidden; isolation: isolate;
   background: #fff; color: #d23a55; box-shadow: inset 0 0 0 1.5px #f1c2cc; display: inline-flex; align-items: center; justify-content: center;
   touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: color .15s, transform .15s; }
@@ -1007,8 +1009,6 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 
 #exKind.drag .ex-ind { transition: opacity .2s, background .2s; }
 .ex-ind { position: absolute; top: 4px; bottom: 4px; width: calc((100% - 20px) / 4); left: calc(4px + var(--ki, 0) * ((100% - 20px) / 4 + 4px)); border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(30, 30, 60, .08), 0 4px 10px -6px rgba(30, 30, 60, .25); pointer-events: none; transition: left .28s cubic-bezier(.2, .7, .2, 1), opacity .2s, background .2s, box-shadow .2s; }
-#exKind[data-sel="out"] .ex-ind { background: #fff; }   /* MAJOR: 금빛 칸(MAJOR 일정 카드처럼) + 푸른 테두리 */   /* MAJOR: 따뜻한 금빛 (별과 같은 색 계열) */
-#exKind[data-sel="tbd"] .ex-ind { background: #fff; }   /* TBD: 흰 칸 (글자는 옅은 회색) */
 .ex-sb[data-kind="tbd"].on { color: #7d7d8a; }
 .ex-sb[data-kind="tbd"].on small { color: #a2a2ad; }
 
@@ -1296,7 +1296,7 @@ body.theme-lv .pd.today .pn { color: #a596ec; }
 .keybg.open { display: flex; }
 .keybox { width: 100%; max-width: 360px; padding: 22px 18px 18px; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 24px 50px -18px rgba(20, 20, 40, .45); }
 .keybox img { width: 64px; height: 64px; border-radius: 16px; }
-.keybox b { display: block; margin-top: 12px; font: 800 17px var(--font-body); color: var(--ink); }
+.keybox b { display: block; margin-top: 12px; font: 700 17px var(--font-body); color: var(--ink); }
 .keybox p { margin: 6px 0 14px; font: 500 13px/1.55 var(--font-body); color: var(--sub); }
 .keybox input { width: 100%; height: 48px; padding: 0 12px; border: 1px solid #e3e3e9; border-radius: 12px; outline: none; background: #f8f8fa;
   font: 600 15px monospace; color: var(--ink); text-align: center; }
@@ -1565,8 +1565,7 @@ html.classic body .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 
 /* =============================================================
    v86
    ============================================================= */
-/* 다크 모드: 휴대폰 · 브라우저가 화면을 강제로 어둡게 바꾸지 않게 (오리지널은 늘 밝은 화면) */
-:root { --font-num: 'Exo 2', 'S-CoreDream', sans-serif; --font-title: 'SebangGothic', 'S-CoreDream', sans-serif; --font-body: 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif; --font-cal: 'Bungee', 'Exo 2', sans-serif; --navy: #2a2f6e; --orange: #f0a07a; --tlline: #ffa3b8; --ink: #2b2b33; --sub: #9a9aa5; --line: #ececf0; --grey: #f3f3f5; --slot: 28px; --gut: 68px; --maxw: 470px; --lvgrad: linear-gradient(120deg, #a6d65a 0%, #74c9a4 30%, #8a93ec 64%, #7a62e6 100%); color-scheme: only light; }
+/* (v159) 글꼴 · 색 · 크기 변수와 color-scheme 은 파일 맨 위 :root 한 곳으로 옮김 */
 @media (prefers-color-scheme: dark) { :root.classic { color-scheme: only light; } }   /* 다크 모드를 아는 사이트로 인식 → 삼성 인터넷 등이 색을 뒤집지 않음 */
 
 /* 일정 추가 · 수정 창: MAJOR 칸 — 금빛 · 파란 테두리 대신 옅은 아이보리 + 얇은 금색 테 (너무 튀지 않게) */
@@ -1584,7 +1583,6 @@ html.classic body .daykey .lbtn { background: #fff; color: #e8336a; box-shadow: 
 .cmini.sel { color: #fff; background: var(--hot); --cbg: var(--hot); }
 .cmini.sel::before, .cmini.today::before { display: none; }
 .cmini.sel i { background: #fff; }
-.cmini.haskey { box-shadow: inset 0 -3px 0 #ffc4d0; }
 .cmini.past { color: #e6e6ea; }
 .cmini.pressing { transform: scale(.9); transition: transform .45s ease; }
 .cday.sel .cmini:not(.sel) { color: rgba(255, 255, 255, .8); --cbg: var(--hot); }
@@ -1624,11 +1622,10 @@ html.classic body .daykey .evtitle, html.classic body .daykey.pbg.pbg-dark .evti
    v90
    ============================================================= */
 /* 일정 추가 · 수정 창 (오리지널)
-   · MAJOR 칸: 테두리 획 없이 조금 더 또렷한 아이보리 금빛 + 왼쪽에 두꺼운 남색 띠 (날짜 화면 MAJOR 일정 카드의 띠와 같은 색) */
+   · MAJOR 칸: 테두리 획 없이 조금 더 또렷한 아이보리 금빛 (왼쪽 남색 띠는 v92 에서 뺐고 v159 에서 규칙도 지움) */
 html.classic #exKind[data-sel="imp"] .ex-ind {
   background: linear-gradient(135deg, #fff7df 0%, #ffe9b3 100%);
   box-shadow: 0 1px 2px rgba(30, 30, 60, .07), 0 4px 10px -6px rgba(190, 140, 30, .4); overflow: hidden; }
-html.classic .ex-ind::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #3c4182, #4b3f88); opacity: 0; transition: opacity .2s; }
 
 /*  · TBD 칸: 날짜 화면 미정 일정처럼 흰 바탕 + 분홍 점선 테두리 */
 html.classic .ex-ind { box-sizing: border-box; }
@@ -1639,8 +1636,6 @@ html.classic #exKind[data-sel="tbd"] .ex-ind { background: #fff; border-color: #
    ============================================================= */
 /* TIMELINE 중요 일정 빛: 글자 위가 아니라 글자 뒤로 지나가게 (빛 · 점선 테두리 위에 시간 · 이름 글자) */
 .daycard .det.m-imp .dt, .daycard .det.m-imp .dn { position: relative; z-index: 1; }
-/* 일정 추가 · 수정 창: 오리지널 MAJOR 칸 왼쪽 남색 띠 뺌 (칸 색은 그대로) */
-html.classic #exKind[data-sel="imp"] .ex-ind::before { opacity: 0; }
 
 /* =============================================================
    v93
@@ -1839,7 +1834,6 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .sb-head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 4px 0 12px; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; }
 .sb-cv { flex: none; width: 15px; height: 15px; opacity: .55; transition: transform .25s ease; }
 .savebar.expanded .sb-cv { transform: rotate(180deg); }
-.sb-n { display: none; }
 .sb-t { flex: 0 1 auto; min-width: 0; font: 700 12.5px/1.2 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb-t b { color: var(--hot); font-weight: 700; }
 .savebar.fail .sb-t b { color: #c62840; }

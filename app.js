@@ -2168,7 +2168,7 @@ function cardHtml(g, isToday, nm, list) {
 
   var pos;
   // 진행 중 흰 빛 띠: 1초에 90px 씩 내려감 (내려가는 시간이 전체의 92% · 다음 띠까지 쉬는 시간은 짧게) → 긴 일정일수록 천천히 한 바퀴
-  var sweep = "--sw:" + ((height + 110) / 90 / .92).toFixed(2) + "s;";
+  var sweep = "--sw:" + ((height + 110) / 90 / .92).toFixed(2) + "s;--evh:" + (height - 2) + "px;";   // (v159) --evh = 카드(.evcard, 위아래 1px 안쪽) 높이 → 흰 빛 띠를 transform 으로 끝까지 내림
   if (list) pos = sweep + "height:" + height + "px";
   else {
     pos = sweep + "top:" + g.top + "px;height:" + height + "px;";
@@ -4005,7 +4005,6 @@ function updateSaveBar() {
   bar.classList.toggle("busy", !!state.flushing);
   bar.classList.toggle("fail", fails > 0 && !state.flushing);
   document.body.classList.toggle("has-savebar", n > 0);
-  $("sbN").textContent = n;
   $("sbT").innerHTML = state.flushing ? "시트에 저장 중…" : "저장 대기 중.. <b>(" + n + "건" + (fails ? " · " + fails + "건 실패" : "") + ")</b>";
   $("sbSave").disabled = $("sbUndo").disabled = !!state.flushing;
   if (!n) undoArm(false);

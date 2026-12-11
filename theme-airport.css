@@ -8,9 +8,40 @@
    · 배치 · 크기 · 간격 · 움직임 · 글꼴은 style.css 와 같음 (색 · 테두리만 바꿈)
    · 이 파일을 고치면 index.html 의 theme-airport.css?v= 숫자도 같이 올려 주세요
    ============================================================= */
+/* (v159) 공항 변수를 이 한 블록으로 합침 (예전엔 v120 에 나뉘어 있었음) */
 html.airport {
   --acc: #ffc61a;
   --hot: var(--acc); --dotline: rgba(255, 198, 26, .45); --tlline: rgba(255, 198, 26, .7);
+  /* (v120) 색 · 전광판 글꼴 */
+  --abg: #0a0b0d;
+  --apanel: #121418;
+  --atile: #1a1c21;
+  --atile2: #15171b;
+  --aline: #26292f;
+  --aline2: #33363d;
+  --acc-ink: #0a0b0d;
+  --awhite: #eeece6;
+  --agrey: #7c818a;
+  --adim: #44484f;
+  --ared: #ff4b3e;
+  --agreen: #3ee08f;
+  --alv: #4fd8ff;
+  --aorange: #ff8a1f;
+  --pink: #c99a10;
+  --soft: #1a1c21;
+  --rose: var(--acc);
+  --navy: var(--awhite);
+  --orange: var(--aorange);
+  --ink: var(--awhite);
+  --sub: var(--agrey);
+  --line: var(--aline);
+  --grey: var(--atile);
+  --lvgrad: linear-gradient(120deg, #b5f2ff 0%, #4fd8ff 45%, #9b8cff 100%);
+  --rtile: 8px;
+  --rbgimg: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .035) 0 1px, transparent 1.3px);
+  --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px));
+  --flipy: linear-gradient(180deg, #ffd23f 0 50%, #ffc61a 50%);
+  --font-board: 'JetBrains Mono', 'Exo 2', monospace;
   color-scheme: only dark;
   background: var(--rbgimg), var(--abg); background-size: var(--rtile) var(--rtile), auto;
 }
@@ -74,13 +105,12 @@ html.airport .cday.sel .cmon, html.airport .cday.today.sel .cmon { color: var(--
 html.airport .cdots i { background: var(--agrey); }
 html.airport .cday.today .cdots i { background: var(--acc); }
 html.airport .cday.sel .cdots i { background: var(--acc-ink); }
-/* (v141) 중요 일정 표시 = 옅어지는 비행운 + 끝에 노란 비행기 (흐린 형광펜 대신) · 오늘 = 노란 비행운 · 고른 칸(노랑) = 검정 */
+/* (v141) 중요 일정 표시 = 옅어지는 비행운 + 끝에 노란 비행기 (흐린 형광펜 대신) · 오늘 = 노란 비행운 · 고른 칸(노랑) = 짙은 주황 (v154, 맨 아래) */
 html.airport .hl { --pl: #ffc61a; height: 2px; bottom: -2px; width: max(24px, calc(100% + 6px)); transform: translateX(calc(-50% - 5px)); border-radius: 0;
   background: linear-gradient(90deg, rgba(238, 236, 230, 0), rgba(238, 236, 230, .9)); }
 html.airport .hl::after { content: ''; position: absolute; right: -11px; top: -5px; width: 12px; height: 12px; background: var(--pl);
   clip-path: polygon(100% 50%, 92% 42%, 62% 42%, 42% 0, 32% 0, 46% 42%, 14% 42%, 6% 24%, 0 24%, 4% 50%, 0 76%, 6% 76%, 14% 58%, 46% 58%, 32% 100%, 42% 100%, 62% 58%, 92% 58%); }
 html.airport .cday.today .hl { background: linear-gradient(90deg, rgba(255, 198, 26, 0), #ffc61a); }
-html.airport .cday.sel .hl, html.airport .cday.today.sel .hl { --pl: #0a0b0d; background: linear-gradient(90deg, rgba(10, 11, 13, 0), #0a0b0d); }
 html.airport .cday.sel .cmemo { background: var(--acc-ink); }
 html.airport .cday.lv .cmon { color: var(--alv); }
 html.airport .cday .lvt { background: linear-gradient(135deg, #b5f2ff 10%, #9b8cff 85%); -webkit-background-clip: text; background-clip: text; }
@@ -393,7 +423,6 @@ html.airport .ex-sb.on { color: var(--acc-ink); text-shadow: none; }
 html.airport .ex-sb.on small { color: rgba(0, 0, 0, .6); }
 html.airport .ex-ind, html.airport #exKind[data-sel="out"] .ex-ind, html.airport #exKind[data-sel="tbd"] .ex-ind, html.airport #exKind[data-sel="imp"] .ex-ind {
   background: var(--acc); border: 0; border-radius: 6px; box-shadow: 0 0 12px -3px rgba(255, 198, 26, .5); }
-html.airport .ex-ind::before, html.airport .ex-ind::after { opacity: 0 !important; }
 html.airport #exKind[data-sel="imp"] .ex-ind { background: repeating-linear-gradient(135deg, var(--acc) 0 10px, #ffd84d 10px 20px); }
 html.airport #exKind[data-sel="tbd"] .ex-ind { background: transparent; box-shadow: inset 0 0 0 1.5px var(--acc); border: 0; }
 html.airport .ex-sb[data-kind="tbd"].on { color: var(--acc); }
@@ -541,7 +570,7 @@ html.airport .daycard .dets .det.m-imp::after, html.airport .daycard .dets .det.
    · 상태 표시 (BOARDING · DEPARTED · NEXT · TBA): 위 상태 글자 규칙에서 --font-board
    · 한글이 섞이는 곳(날짜 · 이름 · 창 안 글자)은 원래 글꼴 그대로 → 띄어쓰기가 벌어지지 않음
    ============================================================= */
-html.airport { --abg: #0a0b0d; --apanel: #121418; --atile: #1a1c21; --atile2: #15171b; --aline: #26292f; --aline2: #33363d; --acc-ink: #0a0b0d; --awhite: #eeece6; --agrey: #7c818a; --adim: #44484f; --ared: #ff4b3e; --agreen: #3ee08f; --alv: #4fd8ff; --aorange: #ff8a1f; --pink: #c99a10; --soft: #1a1c21; --rose: var(--acc); --navy: var(--awhite); --orange: var(--aorange); --ink: var(--awhite); --sub: var(--agrey); --line: var(--aline); --grey: var(--atile); --lvgrad: linear-gradient(120deg, #b5f2ff 0%, #4fd8ff 45%, #9b8cff 100%); --rtile: 8px; --rbgimg: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .035) 0 1px, transparent 1.3px); --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px)); --flipy: linear-gradient(180deg, #ffd23f 0 50%, #ffc61a 50%); --font-board: 'JetBrains Mono', 'Exo 2', monospace; }
+/* 공항 색 · 글꼴 변수는 (v159) 파일 맨 위 html.airport 블록으로 옮김 */
 html.airport .dt, html.airport .gut, html.airport .elab, html.airport .evbody .tm, html.airport .nowline > span { font-family: var(--font-board); }   /* (v121) .tm 은 일정 카드 안만 — 수정 창 시작 시간(.pk-v.tm)은 원래 글꼴 */
 /* (v139) 고정폭 글꼴은 글자 · 빈칸이 모두 넓어 "10:30 PM" 같은 긴 시각이 시간 칸(--gut)을 넘쳐 카드 왼쪽 노란 띠에 걸림
    → 빈칸 · 자간만 살짝 좁힘 (글자 크기 · 오른쪽 끝 위치는 그대로, 빈 칸 시간 글자 .gut 도 같이 맞춤) */
@@ -797,7 +826,6 @@ html.airport .cmini .hl::after { width: 8px; height: 8px; right: -7.5px; top: -3
 html.airport .cday.lv:not(.sel) .cmini:not(.lv) .hl { --pl: #ffc61a; background: linear-gradient(90deg, rgba(238, 236, 230, 0), rgba(238, 236, 230, .9)); }
 html.airport .cmini.lv:not(.sel) .hl { --pl: var(--alv); background: linear-gradient(90deg, rgba(79, 216, 255, 0), var(--alv)); }
 html.airport .cmini.today .hl { background: linear-gradient(90deg, rgba(255, 198, 26, 0), #ffc61a); }
-html.airport .cmini.sel .hl { --pl: #0a0b0d; background: linear-gradient(90deg, rgba(10, 11, 13, 0), #0a0b0d); }
 html.airport .cday.dual > .cnum .hl { bottom: -1.5px; }
 html.airport .cday.dual > .cnum .hl::after { width: 10px; height: 10px; right: -9.5px; top: -4px; }
 
@@ -827,8 +855,7 @@ html.airport .kv-title { font-size: 14.5px; letter-spacing: 0; color: var(--acc)
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 .8px, rgba(0, 0, 0, .55) 1.15px); mask-image: radial-gradient(circle at 50% 50%, #000 0 .8px, rgba(0, 0, 0, .55) 1.15px);
   -webkit-mask-size: 2px 2px; mask-size: 2px 2px;
   text-shadow: 0 0 8px color-mix(in srgb, var(--acc) 55%, transparent); animation: apSoft 3.6s steps(1) infinite; }
-html.airport .kv-dd { height: 24px; padding: 0 7px; border-radius: 4px; color: var(--awhite); background: var(--flip); box-shadow: inset 0 0 0 1px var(--aline2);
-  font: 800 11px/1 var(--font-board); letter-spacing: 1px; }
+html.airport .kv-dd { height: 24px; padding: 0 7px; border-radius: 4px; color: var(--awhite); background: var(--flip); box-shadow: inset 0 0 0 1px var(--aline2); }
 html.airport .kv-dd.del { color: var(--agrey); }
 html.airport .kv-link { width: 28px; height: 28px; border-radius: 5px; color: var(--acc-ink); background: var(--acc); box-shadow: none; }
 html.airport .kv-link svg { width: 14px; height: 14px; stroke-width: 2.5; }
@@ -854,7 +881,7 @@ html.airport #main .ev.fromln .fl-tag .dwait, html.airport #main .ev.untilln .ul
 
 /* =============================================================
    v154 (공항) — 저장 막대 · 미저장 표시
-   · 막대 = 어두운 안내판(가는 테) · 개수 = 노란 플랩 칸 · 저장 = 노란 버튼 · 글자 = 안내판 글꼴
+   · 막대 = 어두운 안내판(가는 테) · 개수는 문구(.sb-t b, 노랑) 안에 · 저장 = 노란 버튼 · 글자 = 안내판 글꼴
    ============================================================= */
 html.airport .savebar { border-radius: 10px 10px 0 0; color: var(--awhite); background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 -8px 18px -10px rgba(0, 0, 0, .9); }
 html.airport .sb-t { font: 700 12px/1.2 var(--font-body); }
