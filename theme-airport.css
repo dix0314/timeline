@@ -840,7 +840,8 @@ html.airport .ex-end.on .pk-l { color: var(--aorange); }
 html.airport body.theme-lv .ex-end.on { box-shadow: inset 0 0 0 1.5px var(--alv); }
 html.airport body.theme-lv .ex-end.on .pk-l { color: var(--alv); }
 html.airport .wi.dis, html.airport .wi.dis.on { color: #24272d; }
-html.airport .wi .wnd { border-radius: 3px; background: var(--flip); color: var(--pa); box-shadow: inset 0 0 0 1px var(--aline2); }
+html.airport .wi .wnd { border-radius: 4px; background: var(--pa); color: #0a0b0d; box-shadow: none; }
+html.airport .pop-tag .nxt { border-radius: 3px; color: #0a0b0d; }
 
 /* =============================================================
    v149 — 공항: 날짜 화면 FROM · UNTIL 이름표
@@ -856,15 +857,13 @@ html.airport #main .ev.fromln .fl-tag .dwait, html.airport #main .ev.untilln .ul
    v154 (공항) — 저장 막대 · 미저장 표시
    · 막대 = 어두운 안내판(가는 테) · 개수 = 노란 플랩 칸 · 저장 = 노란 버튼 · 글자 = 안내판 글꼴
    ============================================================= */
-html.airport .savebar { border-radius: 10px; color: var(--awhite); background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 18px 30px -12px rgba(0, 0, 0, .9); }
-html.airport .sb-n { border-radius: 4px; color: var(--acc-ink); background: var(--acc); font: 800 14px/1 var(--font-board); }
-html.airport .sb-t { font: 700 12.5px/1.25 var(--font-body); }
+html.airport .savebar { border-radius: 10px 10px 0 0; color: var(--awhite); background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 -8px 18px -10px rgba(0, 0, 0, .9); }
+html.airport .sb-t { font: 700 12px/1.2 var(--font-body); }
 html.airport .sb-t b { color: var(--acc); font-family: var(--font-board); }
-html.airport .savebar.fail .sb-n { background: var(--ared); color: #fff; }
-html.airport .savebar.fail .sb-t { color: var(--ared); }
-html.airport .sb-undo { border-radius: 6px; color: var(--agrey); background: var(--flip); box-shadow: inset 0 0 0 1px var(--aline2); }
-html.airport .sb-undo.arm { color: #fff; background: var(--ared); box-shadow: none; }
-html.airport .sb-save { border-radius: 6px; color: var(--acc-ink); background: var(--acc); box-shadow: 0 0 16px -4px color-mix(in srgb, var(--acc) 60%, transparent); }
+html.airport .savebar.fail .sb-t b { color: var(--ared); }
+html.airport .sb-undo { color: var(--agrey); }
+html.airport .sb-undo.arm { border-radius: 5px; color: #fff; background: var(--ared); }
+html.airport .sb-save { border-radius: 5px; color: var(--acc-ink); background: var(--acc); box-shadow: 0 0 14px -4px color-mix(in srgb, var(--acc) 60%, transparent); }
 html.airport .sb-spin { border-color: rgba(10, 11, 13, .25); border-top-color: var(--acc-ink); }
 html.airport .usv { color: var(--acc); background: var(--flip); box-shadow: inset 0 0 0 1px var(--acc); font-family: var(--font-board); letter-spacing: .5px; }
 html.airport .usv.err { color: #fff; background: var(--ared); box-shadow: none; }
@@ -881,3 +880,6 @@ html.airport .cday.sel .hl, html.airport .cday.today.sel .hl, html.airport .cmin
 /* v154 (공항) — 사진 크게 보기: 날짜 왼쪽 세로 막대(일정 창 제목과 같은 노란 막대) · D-4 = 번지(Bungee) 글꼴 */
 html.airport .kv-date::before { background: var(--acc); border-radius: 1px; }
 html.airport .kv-dd { font: 400 11px/1 var(--font-cal); letter-spacing: .6px; padding-top: 1px; }
+
+/* v155 (공항) — 사진 크게 보기 제목 = 일정 창 제목과 같은 글자 */
+html.airport .kv-date { color: var(--awhite); }

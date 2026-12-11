@@ -2707,12 +2707,11 @@ function kvFlip(from, toward) {
   kv.style.transformOrigin = (b.left - k.left + b.width / 2) + "px " + (b.top - k.top + b.height / 2) + "px";
   return "translate(" + ((a.left + a.width / 2) - (b.left + b.width / 2)) + "px," + ((a.top + a.height / 2) - (b.top + b.height / 2)) + "px) scale(" + s + ")";
 }
-// 머리 날짜: 날짜 화면 위와 같은 획 글씨 "12. 13" + 요일 알약 (올해가 아니면 연도도) · 열 때 획이 그어짐
+// (v155) 머리 날짜: 일정 창 제목("일정 추가")과 같은 모양 — 세로 막대 + 세방고딕 "2026. 12. 15"
 function kvDateHtml(e) {
-  if (e.time === null || e.time === undefined) return '<b class="kv-dtx">' + esc(e.dateText || "") + "</b>";
-  var p = dateParts(e.time), k = keyOf(new Date(e.time)), y = p.y !== new Date().getFullYear() ? p.y + ". " : "";
-  var svg = heroDateSvg(y + p.m + ". " + p.d, { h: 22, red: isRed(k), lv: isLv(k), draw: true, t: 0, d0: 120, uniform: HD_CHAR_MS, seq: HD_STEP_MS }).svg;
-  return svg + '<span class="wpill ' + dowCls(k) + '">' + DAYS_EN[p.dow] + "</span>";
+  if (e.time === null || e.time === undefined) return esc(e.dateText || "");
+  var p = dateParts(e.time);
+  return esc(p.y + ". " + p.m + ". " + p.d);
 }
 function openKeyView(i, box) {
   var e = state.all && state.all.events[i];
@@ -3433,15 +3432,14 @@ function durEndTag() {
   var ed = state.edit;
   if (!ed || !ed.s || !colEl("dh")) return;
   var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
-  $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // 진행 시간 창도 다음 날이면 날짜 대신 달력 넘김 표시
+  $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // 진행 시간 창도 다음 날이면 날짜 대신 "달력 +" 표시
 }
-// (v153) 다음 날 표시: 넘어가는 달력장 (위 줄이 오른쪽 끝에서 아래로 꺾여 넘어감) — 휠 숫자 왼쪽 · 창 오른쪽 위 길이 앞
-var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><path d="M2.2 4h8.6a2.4 2.4 0 0 1 2.4 2.4v7.4"/><path d="M2.2 7.7h6.3"/><path d="M4.6 11.4h3.9"/></svg>';
-// 다른 후보(겹친 메모장): '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 2.4h6.1a2 2 0 0 1 2 2v6.1"/><path d="M3.9 5h5.6a1.6 1.6 0 0 1 1.6 1.6v3.5l-3.4 3.4H3.9a1.6 1.6 0 0 1-1.6-1.6V6.6A1.6 1.6 0 0 1 3.9 5z"/><path d="M11.1 10.1H9.3a1.6 1.6 0 0 0-1.6 1.6v1.8M4.8 7.9h3.6M4.8 10.3h2"/></svg>';
+// (v155) 다음 날 표시: 달력 + (날짜가 하루 더해짐) — 색 칸 안에 흰 그림 · 휠 숫자 왼쪽 · 창 오른쪽 위 길이 앞
+var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2.3"/><path d="M5.4 1.9v2.5M10.6 1.9v2.5M8 6.9v4.4M5.8 9.1h4.4"/></svg>';
 // 종료 시간 휠: [시 (24시간 · 00 ~ 23)] : [분]
 //  · 시 칸은 그 일정 날 00시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
 //  · 시작 시각(또는 지금) 이전 · 24시간 넘는 시각은 회색 → 고를 수 없음 (멈추면 가장 가까운 고를 수 있는 시각으로 돌아감)
-//  · 다음 날 시각은 숫자 왼쪽에 작은 넘어가는 달력장 표시 (숫자 자리는 다른 줄과 같게 그대로)
+//  · 다음 날 시각은 숫자 왼쪽에 작은 "달력 +" 표시 (숫자 자리는 다른 줄과 같게 그대로)
 //  · 값은 모두 "시작 날 0시부터 몇 분" (rel)
 function etRange() {
   var ed = state.edit, nowRel = Math.floor((nowAbs() - keyMs(ed.s.key)) / 60000);
@@ -3500,7 +3498,7 @@ function etTag() {
   var v = etVal();
   if (!etOk(v)) { $("popTag").innerHTML = '<span class="pt-dim">고를 수 없는 시간</span>'; return; }
   var len = v - ed.s.min, en = addMin(ed.s.key, ed.s.min, len), p = en.key.split("-");
-  $("popTag").innerHTML = (v >= 1440 ? ICON_NEXTNIGHT : "") + esc(lenText(len).trim());   // 다음 날(자정 포함)로 넘어가면 달력 넘김 표시 — 휠과 같은 기준
+  $("popTag").innerHTML = (v >= 1440 ? ICON_NEXTNIGHT : "") + esc(lenText(len).trim());   // 다음 날(자정 포함)로 넘어가면 "달력 +" 표시 — 휠과 같은 기준
 }
 // 분 목록: 10분 단위 (10분 단위가 아닌 시간이 이미 있으면 그 분도 넣어 둠)
 function minList(m) {
@@ -3641,11 +3639,11 @@ $("sheetbg").addEventListener("click", function (e) {
 });
 $("edSave").onclick = function () { if (!this.disabled) submit(state.edit.mode); };
 
-// ---------- 삭제: 휴지통을 3초 꾹 (일정 · 메모 같은 방식) ----------
+// ---------- 삭제: 휴지통을 1.2초 꾹 (일정 · 메모 같은 방식) ----------
 //  · 누르는 동안: 휴지통에 빨강이 차오르고 · 진동이 끊기지 않고 이어지고 · 창이 점점 세게 흔들리며 색이 빠짐
-//  · 3초 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 3초를 채우면: 창이 닫히고 카드 삭제 연출 → 삭제
+//  · 1.2초 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 1.2초를 채우면: 창이 닫히고 카드 삭제 연출 → 삭제
 //  · 아이폰은 브라우저가 진동을 지원하지 않아 진동만 빠짐
-var HOLD_MS = 3000;
+var HOLD_MS = 1200;                                              // (v155) 3초 → 1.2초
 function holdTrash(btn, sheet, onDone) {
   var t0 = 0, raf = 0, on = false;
   function set(p) {
@@ -3669,7 +3667,7 @@ function holdTrash(btn, sheet, onDone) {
     on = true; t0 = performance.now();
     btn.classList.add("holding");
     sheet.classList.add("shaking");
-    vibRamp(HOLD_MS + 200);                                      // 3초 내내 이어지는 진동 (점점 촘촘하게)
+    vibRamp(HOLD_MS + 200);                                      // 누르는 내내 이어지는 진동 (점점 촘촘하게)
     (function step() {
       var p = Math.min(1, (performance.now() - t0) / HOLD_MS);
       set(p);
@@ -3677,14 +3675,14 @@ function holdTrash(btn, sheet, onDone) {
       raf = requestAnimationFrame(step);
     })();
   });
-  function early() { if (!on) return; stop(); vibStop(); toast("휴지통을 3초 동안 꾹 누르고 있어야 삭제돼요"); }
+  function early() { if (!on) return; stop(); vibStop(); toast("휴지통을 1.2초 동안 꾹 누르고 있어야 삭제돼요"); }
   btn.addEventListener("pointerup", early);
   btn.addEventListener("pointercancel", early);
   btn.addEventListener("lostpointercapture", early);
   btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   // 휴대폰 "길게 누르기" 기본 동작(진동 · 메뉴)이 끼어들지 않게
   btn.addEventListener("touchstart", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
-  btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toast("휴지통을 3초 동안 꾹 누르면 삭제돼요"); } });
+  btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toast("휴지통을 1.2초 동안 꾹 누르면 삭제돼요"); } });
 }
 // 삭제 연출: 지울 카드만 덜덜 떨다 바스러지듯 사라짐 (글자 · 화면 효과 없음) → 끝나면 done
 //  · 연출 동안(1초)은 화면을 눌러도 아무 일 없음 (보이지 않는 막)
@@ -3946,7 +3944,7 @@ function updateSaveBar() {
   bar.classList.toggle("fail", fails > 0 && !state.flushing);
   document.body.classList.toggle("has-savebar", n > 0);
   $("sbN").textContent = n;
-  $("sbT").innerHTML = state.flushing ? "시트에 저장 중…" : fails ? "저장 안 된 변경 <b>" + n + "</b>건 · " + fails + "건 실패" : "저장 안 된 변경 <b>" + n + "</b>건";
+  $("sbT").innerHTML = state.flushing ? "시트에 저장 중…" : "저장 대기 중.. <b>(" + n + "건" + (fails ? " · " + fails + "건 실패" : "") + ")</b>";
   $("sbSave").disabled = $("sbUndo").disabled = !!state.flushing;
   if (!n) undoArm(false);
 }

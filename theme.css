@@ -1064,19 +1064,16 @@ html.royale #main .ev.lnbox.k-out .evcard { right: 10%; }
    v154 (로열) — 저장 막대 · 미저장 표시
    · 막대 = 파란 게임 창(남색 테 · 아래 턱) · 개수 = 금 배지 · 저장 = 금 버튼 · 되돌리기 = 남색 버튼
    ============================================================= */
-html.royale .savebar { border-radius: 14px; color: #fff; background: linear-gradient(180deg, #3a43b8 0%, #2b3394 100%);
-  box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .18), 0 4px 0 2.5px var(--ol), 0 18px 30px -12px rgba(0, 0, 0, .7); }
-html.royale .sb-n { border-radius: 9px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
-  -webkit-text-stroke: 1.2px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -3px 0 #d07f00; }
+html.royale .savebar { border-radius: 14px 14px 0 0; color: #fff; background: linear-gradient(180deg, #3a43b8 0%, #2b3394 100%);
+  box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .18), 0 -8px 18px -10px rgba(0, 0, 0, .6); }
 html.royale .sb-t { text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .sb-t b { color: #ffd23f; }
-html.royale .savebar.fail .sb-t { color: #ffb3b3; }
-html.royale .savebar.fail .sb-n { background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 0, 20, .35); }
-html.royale .sb-undo { border-radius: 10px; color: #c9cdf8; background: #232a80; box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .12); }
-html.royale .sb-undo.arm { color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%); text-shadow: 0 1.5px 0 var(--ol); }
-html.royale .sb-save { border-radius: 10px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
-  -webkit-text-stroke: 1.2px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
-  box-shadow: 0 0 0 2.5px var(--ol), inset 0 3px 0 rgba(255, 255, 255, .55), inset 0 -4px 0 #d07f00, 0 3px 0 2.5px var(--ol); }
+html.royale .savebar.fail .sb-t b { color: #ff9a9a; }
+html.royale .sb-undo { color: #b8bdf0; text-shadow: 0 1px 0 var(--ol); }
+html.royale .sb-undo.arm { border-radius: 8px; color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%); box-shadow: 0 0 0 2px var(--ol); }
+html.royale .sb-save { border-radius: 8px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);
+  -webkit-text-stroke: 1px var(--ol); paint-order: stroke fill; text-shadow: 0 1.5px 0 var(--ol);
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -3px 0 #d07f00, 0 2px 0 2px var(--ol); }
 html.royale .sb-save:active { transform: translateY(2px); }
 html.royale .sb-spin { border-color: rgba(18, 20, 62, .3); border-top-color: var(--ol); }
 html.royale .usv { color: #fff; background: #d4148f; box-shadow: 0 0 0 1.5px var(--ol); text-shadow: 0 1px 0 var(--ol); }
@@ -1101,3 +1098,7 @@ html.royale #main .ev.lnbox .lb-chev { left: calc(100% + 7.0px); top: 3.5px; wid
 html.royale #main .lb-chev::before { top: -2.0px; bottom: -5.0px; left: -2.83px; right: -0.31px; -webkit-clip-path: polygon(1.08px 3.0px, 0.31px 3.0px, 0.0px 3.47px, 9.75px 26.3px, 9.75px 27.7px, 0.0px 50.53px, 0.31px 51.0px, 1.08px 51.0px, 0.0px 53.53px, 0.31px 54.0px, calc(100% - 9.61px) 54.0px, calc(100% - 0.0px) 31.52px, calc(100% - 0.0px) 22.48px, calc(100% - 9.61px) 0.0px, 0.31px 0.0px, 0.0px 0.47px); clip-path: polygon(1.08px 3.0px, 0.31px 3.0px, 0.0px 3.47px, 9.75px 26.3px, 9.75px 27.7px, 0.0px 50.53px, 0.31px 51.0px, 1.08px 51.0px, 0.0px 53.53px, 0.31px 54.0px, calc(100% - 9.61px) 54.0px, calc(100% - 0.0px) 31.52px, calc(100% - 0.0px) 22.48px, calc(100% - 9.61px) 0.0px, 0.31px 0.0px, 0.0px 0.47px); }
 html.royale #main .lb-chev::after { -webkit-clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 1.69px) 20.89px, calc(100% - 1.69px) 26.11px, calc(100% - 10.62px) 47.0px, 0px 47.0px, 8.93px 26.11px, 8.93px 20.89px); clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 1.69px) 20.89px, calc(100% - 1.69px) 26.11px, calc(100% - 10.62px) 47.0px, 0px 47.0px, 8.93px 26.11px, 8.93px 20.89px); }
 html.royale #main .ev.lnbox.k-in .evcard { right: 39.0px; }
+
+/* v155 (로열) — 사진 크게 보기 제목 = 일정 창 제목과 같은 글자 (흰 글자 + 남색 테 + 아래 그림자) */
+html.royale .kv-date { color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
+html.royale .pop-tag .nxt { background: #ff4f86; box-shadow: 0 0 0 1.5px var(--ol); }   /* (v155) 다음 날 표시 칸 */
