@@ -1012,17 +1012,17 @@ html.royale #main .ev.fromln.past .fl-tag b, html.royale #main .ev.untilln.past 
 html.royale #main .ev.lnbox .evcard, html.royale #main .ev.lnbox.live .evcard, html.royale #main .ev.lnbox.k-in .evcard, html.royale #main .ev.lnbox.k-out .evcard, html.royale #main .ev.lnbox.past .evcard {
   animation: none; border-radius: 0; background: none; box-shadow: none; filter: none; isolation: isolate; -webkit-mask: none; mask: none; }
 html.royale #main .ev.lnbox .evcard::before, html.royale #main .ev.lnbox.k-out .evcard::before, html.royale #main .ev.lnbox:not(.k-out) .evcard::before {
-  content: ''; display: block; position: absolute; z-index: -2; top: -2.0px; bottom: -5.0px; left: -2.84px; right: -0.31px; width: auto; height: auto; border-radius: 0;
+  content: ''; display: block; position: absolute; z-index: -2; top: -2.0px; bottom: -5.0px; left: -3.1px; right: -2.19px; width: auto; height: auto; border-radius: 0;
   background: var(--ol); box-shadow: none; filter: none; animation: none;
-  --rb-po: polygon(1.1px 3.0px, 0.33px 3.0px, 0.0px 3.5px, 11.36px 29.41px, 11.36px 31.59px, 0.0px 57.5px, 0.33px 58.0px, 1.1px 58.0px, 0.0px 60.5px, 0.33px 61.0px, calc(100% - 11.21px) 61.0px, calc(100% - 0.0px) 35.42px, calc(100% - 0.0px) 25.58px, calc(100% - 11.21px) 0.0px, 0.33px 0.0px, 0.0px 0.5px);
+  --rb-po: polygon(0.0px 58.0px, 0.0px 61.0px, calc(100% - 13.11px) 61.0px, calc(100% - 0.0px) 32.0px, calc(100% - 0.0px) 29.0px, calc(100% - 13.11px) 0.0px, 0.0px 0.0px, 0.0px 3.0px, 12.44px 30.5px);   /* (v157) 끝 · 홈을 뾰족하게 (잘린 끝 없앰) */
   -webkit-clip-path: var(--rb-po); clip-path: var(--rb-po); }
 html.royale #main .ev.lnbox .evcard::after, html.royale #main .ev.lnbox.live .evcard::after {
   content: ''; display: block; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; animation: none; opacity: 1; pointer-events: none;
   background: var(--rb-gloss), var(--rb-blue);
-  --rb-pf: polygon(0px 0px, calc(100% - 12.21px) 0px, calc(100% - 1.69px) 23.99px, calc(100% - 1.69px) 30.01px, calc(100% - 12.21px) 54px, 0px 54px, 10.52px 30.01px, 10.52px 23.99px);
+  --rb-pf: polygon(0px 0px, calc(100% - 12.21px) 0px, calc(100% - 0.0px) 27.0px, calc(100% - 0.0px) 27.0px, calc(100% - 12.21px) 54px, 0px 54px, 12.21px 27.0px, 12.21px 27.0px);
   -webkit-clip-path: var(--rb-pf); clip-path: var(--rb-pf); }
-html.royale #main .ev.lnbox.k-out .evcard::before { top: -2.0px; bottom: -5.0px; left: -2.84px; right: -2.0px; --rb-po: polygon(1.1px 3.0px, 0.33px 3.0px, 0.0px 3.5px, 11.36px 29.41px, 11.36px 31.59px, 0.0px 57.5px, 0.33px 58.0px, 1.1px 58.0px, 0.0px 60.5px, 0.33px 61.0px, calc(100% - 0.0px) 61.0px, calc(100% - 0.0px) 0.0px, 0.33px 0.0px, 0.0px 0.5px); }
-html.royale #main .ev.lnbox.k-out .evcard::after { --rb-pf: polygon(0px 0px, calc(100% - 10.0px) 0px, calc(100% - 10.0px) 54px, 0px 54px, 10.52px 30.01px, 10.52px 23.99px);
+html.royale #main .ev.lnbox.k-out .evcard::before { top: -2.0px; bottom: -5.0px; left: -3.1px; right: -2.0px; --rb-po: polygon(calc(100% - 0.0px) 0.0px, 0.0px 0.0px, 0.0px 3.0px, 12.44px 30.5px, 0.0px 58.0px, 0.0px 61.0px, calc(100% - 0.0px) 61.0px); }
+html.royale #main .ev.lnbox.k-out .evcard::after { --rb-pf: polygon(0px 0px, calc(100% - 10.0px) 0px, calc(100% - 10.0px) 54px, 0px 54px, 12.21px 27.0px, 12.21px 27.0px);
   background: var(--rb-gloss), var(--rb-red); }
 html.royale #main .ev.lnbox.past.k-out .evcard::after { background: #3a418e; }
 /* 요약 상자 테두리가 상자 밖으로 2~5px 나가므로 잘리지 않게 / UNTIL 결승선 띠 = 오른쪽 끝 칸 (10px · 5px 칸) */
@@ -1096,8 +1096,8 @@ html.royale .kv-title, html.royale .kv-dd { position: relative; top: 1.5px; }
 
 /* v154 (로열) — 요약 화면 FROM 작은 > 칸 = 시간표 작은 > 칸을 상자 높이 비율(54/23)대로 그대로 키운 모양 (크기 · 각도 · 간격 모두 같은 비율) · 테는 요약 상자와 같은 두께 */
 html.royale #main .ev.lnbox .lb-chev { left: calc(100% + 7.0px); top: 3.5px; width: 30.5px; height: 47.0px; }
-html.royale #main .lb-chev::before { top: -2.0px; bottom: -5.0px; left: -2.83px; right: -0.31px; -webkit-clip-path: polygon(1.08px 3.0px, 0.31px 3.0px, 0.0px 3.47px, 9.75px 26.3px, 9.75px 27.7px, 0.0px 50.53px, 0.31px 51.0px, 1.08px 51.0px, 0.0px 53.53px, 0.31px 54.0px, calc(100% - 9.61px) 54.0px, calc(100% - 0.0px) 31.52px, calc(100% - 0.0px) 22.48px, calc(100% - 9.61px) 0.0px, 0.31px 0.0px, 0.0px 0.47px); clip-path: polygon(1.08px 3.0px, 0.31px 3.0px, 0.0px 3.47px, 9.75px 26.3px, 9.75px 27.7px, 0.0px 50.53px, 0.31px 51.0px, 1.08px 51.0px, 0.0px 53.53px, 0.31px 54.0px, calc(100% - 9.61px) 54.0px, calc(100% - 0.0px) 31.52px, calc(100% - 0.0px) 22.48px, calc(100% - 9.61px) 0.0px, 0.31px 0.0px, 0.0px 0.47px); }
-html.royale #main .lb-chev::after { -webkit-clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 1.69px) 20.89px, calc(100% - 1.69px) 26.11px, calc(100% - 10.62px) 47.0px, 0px 47.0px, 8.93px 26.11px, 8.93px 20.89px); clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 1.69px) 20.89px, calc(100% - 1.69px) 26.11px, calc(100% - 10.62px) 47.0px, 0px 47.0px, 8.93px 26.11px, 8.93px 20.89px); }
+html.royale #main .lb-chev::before { top: -2.0px; bottom: -5.0px; left: -3.1px; right: -2.19px; -webkit-clip-path: polygon(0.0px 51.0px, 0.0px 54.0px, calc(100% - 11.52px) 54.0px, calc(100% - 0.0px) 28.5px, calc(100% - 0.0px) 25.5px, calc(100% - 11.52px) 0.0px, 0.0px 0.0px, 0.0px 3.0px, 10.85px 27.0px); clip-path: polygon(0.0px 51.0px, 0.0px 54.0px, calc(100% - 11.52px) 54.0px, calc(100% - 0.0px) 28.5px, calc(100% - 0.0px) 25.5px, calc(100% - 11.52px) 0.0px, 0.0px 0.0px, 0.0px 3.0px, 10.85px 27.0px); }
+html.royale #main .lb-chev::after { -webkit-clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 0.0px) 23.5px, calc(100% - 0.0px) 23.5px, calc(100% - 10.62px) 47px, 0px 47px, 10.62px 23.5px, 10.62px 23.5px); clip-path: polygon(0px 0px, calc(100% - 10.62px) 0px, calc(100% - 0.0px) 23.5px, calc(100% - 0.0px) 23.5px, calc(100% - 10.62px) 47px, 0px 47px, 10.62px 23.5px, 10.62px 23.5px); }
 html.royale #main .ev.lnbox.k-in .evcard { right: 39.0px; }
 
 /* v155 (로열) — 사진 크게 보기 제목 = 일정 창 제목과 같은 글자 (흰 글자 + 남색 테 + 아래 그림자) */
@@ -1107,12 +1107,8 @@ html.royale .kv-date { color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-
 html.royale .savebar.expanded .sb-list { border-bottom: 2px solid var(--ol); }
 html.royale .sbi + .sbi { border-top-color: rgba(255, 255, 255, .1); }
 html.royale .sbi:active { background: rgba(255, 255, 255, .06); }
-html.royale .sbi-tag { width: 30px; height: 29px; margin-bottom: 2px; border-radius: 8px; color: #fff; box-shadow: 0 0 0 1.5px var(--ol), 0 2.5px 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .45); }   /* (v157) 반짝이는 보석 칸 + 흰 그림 */
-html.royale .sbi-tag svg { stroke-width: 2.6; filter: drop-shadow(0 1.2px 0 var(--ol)); }
-html.royale .sbi-tag.t-add { background: linear-gradient(180deg, #7ff0a8 0%, #2fc46f 48%, #1c9a52 100%); }
-html.royale .sbi-tag.t-edit { background: var(--rb-blue); }
-html.royale .sbi-tag.t-del { background: var(--rb-red); }
-html.royale .sbi-tag.t-memo { background: var(--rb-lv); }
+html.royale .sbi-tag.t-add { color: #5ff09a; } html.royale .sbi-tag.t-edit { color: #7ab9ff; } html.royale .sbi-tag.t-del { color: #ff7a85; } html.royale .sbi-tag.t-memo { color: #c3a8ff; }   /* (v157) 칸 없이: 밝은 색 그림 + 남색 테 + 아래 그림자 */
+html.royale .sbi-tag svg { fill: none; stroke-width: 2.8; filter: drop-shadow(1.1px 0 0 var(--ol)) drop-shadow(-1.1px 0 0 var(--ol)) drop-shadow(0 -1.1px 0 var(--ol)) drop-shadow(0 2px 0 var(--ol)); }
 html.royale .sbi-tx b { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .sbi-tx small { color: #b8bdf0; }
 html.royale .sbi.err .sbi-tx small { color: #ff9a9a; }
