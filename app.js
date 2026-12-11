@@ -3938,15 +3938,17 @@ function refreshView() {
 // (v156) 저장 대기 목록: 막대(글자 쪽)를 누르면 위로 쭉 열림 — 한 줄씩 무엇이 · 언제 · 어떻게 바뀌는지 (로그처럼)
 //  · 줄을 누르면 그 날짜로 이동 / 오른쪽 × 는 그 한 건만 대기에서 뺌 / 실패한 건은 이유가 빨갛게
 function qDay(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + ". " + (+p[2]) + " (" + DAYS_KO[d.getDay()] + ")"; }
-// (v157) 추가 · 수정 · 삭제 · 메모 표시는 글자 대신 아이콘 (테마마다 칸 모양 · 색은 CSS)
+// (v157) 추가 · 수정 · 삭제 · 메모 표시는 글자 대신 아이콘 (색 · 선 느낌은 테마마다 CSS)
+//  · (v161) 칸 없이 그림만 다시 그림: 테두리 선 + 몸통(class "f")은 같은 색으로 옅게 채움
+//    추가 = 동그라미 + / 수정 = 연필 / 메모 = 귀퉁이 접힌 메모지 / 삭제 = 뚜껑 달린 휴지통
 var SBI_ICON = (function () {
   var P = {
-    add: '<path d="M12 5.5v13M5.5 12h13"/>',
-    edit: '<path d="M5 19l1-4.2L15.6 5.2a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L9.2 18 5 19z"/><path d="M13.7 7.1l3.2 3.2"/>',
-    del: '<path d="M4.8 7h14.4M9.8 7V5h4.4v2"/><path d="M6.8 7l.8 11.4A1.7 1.7 0 0 0 9.3 20h5.4a1.7 1.7 0 0 0 1.7-1.6L17.2 7"/><path d="M10.3 10.8v5.4M13.7 10.8v5.4"/>',
-    memo: '<path d="M14.6 19.5H6.6A1.6 1.6 0 0 1 5 17.9V6.1a1.6 1.6 0 0 1 1.6-1.6h10.8A1.6 1.6 0 0 1 19 6.1v9z"/><path d="M14.6 19.5v-3.3a1.2 1.2 0 0 1 1.2-1.2H19"/><path d="M8.4 9h7.2M8.4 12.2h4.4"/>'
+    add: '<circle class="f" cx="12" cy="12" r="8.4"/><path d="M12 8.3v7.4M8.3 12h7.4"/>',
+    edit: '<path class="f" d="M5 19l.9-3.9 9.5-9.5a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5l-9.5 9.5L5 19z"/><path d="M13.6 7.4l3 3"/>',
+    memo: '<path class="f" d="M5.5 6.3a1.8 1.8 0 0 1 1.8-1.8h9.4a1.8 1.8 0 0 1 1.8 1.8v8.2l-5 5H7.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M13.5 19.5v-3.2a1.8 1.8 0 0 1 1.8-1.8h3.2"/><path d="M9 9h6M9 12h3.5"/>',
+    del: '<path d="M4.5 7h15"/><path d="M9.5 7V5.3a.8.8 0 0 1 .8-.8h3.4a.8.8 0 0 1 .8.8V7"/><path class="f" d="M6.5 7l.8 11.2a1.8 1.8 0 0 0 1.8 1.6h5.8a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/><path d="M10 10.5v5.5M14 10.5v5.5"/>'
   }, o = {};
-  for (var k in P) o[k] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + "</svg>";
+  for (var k in P) o[k] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + "</svg>";
   return o;
 })();
 function sbListHtml() {

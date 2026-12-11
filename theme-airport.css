@@ -914,8 +914,10 @@ html.airport .kv-date { color: var(--awhite); }
 html.airport .savebar.expanded .sb-list { border-bottom-color: var(--aline2); }
 html.airport .sbi + .sbi { border-top-color: var(--aline2); }
 html.airport .sbi:active { background: rgba(255, 255, 255, .04); }
-html.airport .sbi-tag.t-add { color: var(--agreen); } html.airport .sbi-tag.t-edit { color: var(--alv); } html.airport .sbi-tag.t-del { color: var(--ared); } html.airport .sbi-tag.t-memo { color: var(--acc); }   /* (v157) 칸 없이: 가는 선 + 은은한 빛 (안내판 불빛) */
-html.airport .sbi-tag svg { fill: none; stroke-width: 1.7; stroke-linecap: square; stroke-linejoin: miter; filter: drop-shadow(0 0 3px currentColor); }
+/* (v161) 종류 아이콘: 안내판 노랑 단계 (호박색 → 옅은 노랑) · 가는 각진 선 + 은은한 불빛 */
+html.airport .sbi-tag.t-add { color: #ffa800; } html.airport .sbi-tag.t-edit { color: #ffc61a; } html.airport .sbi-tag.t-memo { color: #ffdb66; } html.airport .sbi-tag.t-del { color: #ffecaa; }
+html.airport .sbi-tag svg { stroke-width: 1.8; stroke-linecap: square; stroke-linejoin: miter; filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 70%, transparent)); }
+html.airport .sbi-tag svg .f { fill-opacity: .12; }
 html.airport .sbi-tx b { color: var(--awhite); }
 html.airport .sbi-tx small { color: var(--agrey); }   /* (v157) 글꼴은 기본 테마와 같게 */
 html.airport .sbi.err .sbi-tx small { color: var(--ared); }

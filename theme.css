@@ -1110,8 +1110,10 @@ html.royale .kv-date { color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-
 html.royale .savebar.expanded .sb-list { border-bottom: 2px solid var(--ol); }
 html.royale .sbi + .sbi { border-top-color: rgba(255, 255, 255, .1); }
 html.royale .sbi:active { background: rgba(255, 255, 255, .06); }
-html.royale .sbi-tag.t-add { color: #5ff09a; } html.royale .sbi-tag.t-edit { color: #7ab9ff; } html.royale .sbi-tag.t-del { color: #ff7a85; } html.royale .sbi-tag.t-memo { color: #c3a8ff; }   /* (v157) 칸 없이: 밝은 색 그림 + 남색 테 + 아래 그림자 */
-html.royale .sbi-tag svg { fill: none; stroke-width: 2.8; filter: drop-shadow(1.1px 0 0 var(--ol)) drop-shadow(-1.1px 0 0 var(--ol)) drop-shadow(0 -1.1px 0 var(--ol)) drop-shadow(0 2px 0 var(--ol)); }
+/* (v161) 종류 아이콘: 로열 금빛 단계 (진한 금 → 옅은 금) · 굵은 선 + 남색 테 + 아래 그림자 (로열 글자 느낌) */
+html.royale .sbi-tag.t-add { color: #ffb21a; } html.royale .sbi-tag.t-edit { color: #ffc93d; } html.royale .sbi-tag.t-memo { color: #ffdc73; } html.royale .sbi-tag.t-del { color: #ffecad; }
+html.royale .sbi-tag svg { stroke-width: 2.5; filter: drop-shadow(1px 0 0 var(--ol)) drop-shadow(-1px 0 0 var(--ol)) drop-shadow(0 -1px 0 var(--ol)) drop-shadow(0 2px 0 var(--ol)); }
+html.royale .sbi-tag svg .f { fill-opacity: .3; }
 html.royale .sbi-tx b { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .sbi-tx small { color: #b8bdf0; }
 html.royale .sbi.err .sbi-tx small { color: #ff9a9a; }
