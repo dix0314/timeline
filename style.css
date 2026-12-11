@@ -1806,9 +1806,9 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 /* 다음 날 표시(달력 넘김): 숫자 바로 왼쪽에 붙지만 자리는 차지하지 않음 → 00 · 01 · 23 이 모두 같은 자리에 (v150) */
 .wi > span { position: relative; }
 .wi .wnd { position: absolute; right: 100%; top: 50%; display: flex; align-items: center; justify-content: center; width: 19px; height: 19px; margin: -9.5px 6px 0 0; border-radius: 6px;
-  background: var(--pa); color: #fff; font-style: normal; -webkit-text-stroke: 0; box-shadow: 0 2px 5px -2px var(--pa); }   /* (v155) 색 칸 + 흰 "달력 +" */
+  background: linear-gradient(135deg, #ff6b96, #e8336a); color: #fff; font-style: normal; -webkit-text-stroke: 0; box-shadow: 0 2px 5px -2px rgba(232, 51, 106, .6); }   /* (v156) 보내 준 그림 그대로: 분홍 칸 + 흰 그림 (모든 테마) */
 .wi .wnd .nxt { width: 13px; height: 13px; }
-.pop-tag .nxt { flex: none; width: 16px; height: 16px; padding: 2px; border-radius: 5px; background: var(--pa); color: #fff; }
+.pop-tag .nxt { flex: none; width: 16px; height: 16px; padding: 2px; border-radius: 5px; background: linear-gradient(135deg, #ff6b96, #e8336a); color: #fff; }
 .wi.dis .wnd { opacity: .45; }
 .pop-tag .pt-dim { opacity: .6; }
 .sl-end .sl-t { position: relative; display: inline-block; }
@@ -1828,15 +1828,19 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 /* (v155) 저장 막대 = 아래 메뉴 바 뒤에서 위로 쏙 올라온 얇은 탭 (아래 10px 는 메뉴 바 뒤에 숨음) */
 .savebar {
   position: fixed; left: 50%; bottom: calc(var(--navh) - 10px + env(safe-area-inset-bottom)); z-index: 19;
-  display: flex; align-items: center; gap: 6px; width: min(330px, calc(100% - 72px)); height: 46px; padding: 0 6px 10px 16px;
+  display: flex; flex-direction: column; width: min(340px, calc(100% - 64px)); padding: 0 0 10px;
   border-radius: 16px 16px 0 0; background: rgba(255, 255, 255, .96); color: var(--ink);
   box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(232, 51, 106, .14), 0 -8px 20px -12px rgba(200, 20, 70, .45);
   transform: translate(calc(-50% + var(--shift, 0px)), 110%); opacity: 0; pointer-events: none;
   transition: transform .34s cubic-bezier(.2, .8, .2, 1), opacity .2s ease;
 }
 .savebar.open { transform: translate(calc(-50% + var(--shift, 0px)), 0); opacity: 1; pointer-events: auto; }
+.sb-row { display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 7px 0 4px; }   /* (v156) 위아래 여백 조금 더 (보이는 높이 36 → 42) */
+.sb-head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 4px 0 12px; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; }
+.sb-cv { flex: none; width: 15px; height: 15px; opacity: .55; transition: transform .25s ease; }
+.savebar.expanded .sb-cv { transform: rotate(180deg); }
 .sb-n { display: none; }
-.sb-t { flex: 1; min-width: 0; font: 700 12.5px/1.2 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-t { flex: 0 1 auto; min-width: 0; font: 700 12.5px/1.2 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb-t b { color: var(--hot); font-weight: 700; }
 .savebar.fail .sb-t b { color: #c62840; }
 .sb-undo, .sb-save { flex: none; height: 26px; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer; font: 700 12px/1 var(--font-body); transition: transform .12s, opacity .15s; }
@@ -1847,6 +1851,20 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .sb-undo:disabled, .sb-save:disabled { opacity: .55; cursor: default; }
 .sb-spin { display: none; width: 11px; height: 11px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; animation: spin .8s linear infinite; }
 .savebar.busy .sb-spin { display: block; }
+/* 저장 대기 목록: 탭이 위로 쭉 늘어나며 열림 */
+.sb-list { max-height: 0; overflow: hidden auto; overscroll-behavior: contain; transition: max-height .32s cubic-bezier(.2, .8, .2, 1); }
+.savebar.expanded .sb-list { max-height: min(46vh, 330px); padding: 8px 0 2px; border-bottom: 1px solid rgba(232, 51, 106, .14); }
+.sbi { display: flex; align-items: center; gap: 9px; padding: 7px 8px 7px 14px; cursor: pointer; }
+.sbi + .sbi { border-top: 1px dashed rgba(0, 0, 0, .07); }
+.sbi:active { background: rgba(232, 51, 106, .06); }
+.sbi-tag { flex: none; min-width: 34px; height: 20px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font: 800 10.5px/1 var(--font-body); color: #fff; }
+.sbi-tag.t-add { background: #2fb36b; } .sbi-tag.t-edit { background: #4a7cf5; } .sbi-tag.t-del { background: #e0344f; } .sbi-tag.t-memo { background: #8a62e6; }
+.sbi-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sbi-tx b { font: 700 13px/1.25 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbi-tx small { font: 500 11px/1.25 var(--font-body); color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbi.err .sbi-tx small { color: #c62840; white-space: normal; }
+.sbi-x { flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: var(--grey); color: #8a8a96; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.sbi-x svg { width: 12px; height: 12px; }
 body.has-savebar .toast { bottom: calc(var(--navh) + 46px + env(safe-area-inset-bottom)); }
 body.has-savebar #main { margin-bottom: 40px; }
 /* 미저장 표시 */
@@ -1862,3 +1880,6 @@ body.has-savebar #main { margin-bottom: 40px; }
 /* v154 — 사진 크게 보기: 날짜 왼쪽 세로 막대 (일정 창 제목 "일정 추가" 앞 막대와 같은 모양 · 테마 색은 각 테마 파일) */
 .kv-date { position: relative; padding-left: 13px; }
 .kv-date::before { content: ''; position: absolute; left: 0; top: 50%; width: 4px; height: 16px; margin-top: -8.75px; border-radius: 2px; background: var(--hot); }
+
+/* v156 — 저장 대기 목록이 열려 있으면 알림은 위쪽에 */
+body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); }

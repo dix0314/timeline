@@ -3434,8 +3434,8 @@ function durEndTag() {
   var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
   $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // 진행 시간 창도 다음 날이면 날짜 대신 "달력 +" 표시
 }
-// (v155) 다음 날 표시: 달력 + (날짜가 하루 더해짐) — 색 칸 안에 흰 그림 · 휠 숫자 왼쪽 · 창 오른쪽 위 길이 앞
-var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2.3"/><path d="M5.4 1.9v2.5M10.6 1.9v2.5M8 6.9v4.4M5.8 9.1h4.4"/></svg>';
+// (v156) 다음 날 표시: 보내 준 그림 그대로 — 분홍 칸 안 흰 달력, 오른쪽 아래 모서리가 열리며 "+" (날짜가 하루 더해짐)
+var ICON_NEXTNIGHT = '<svg class="nxt" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="다음 날"><path d="M5.4 1.8v2.4M10.6 1.8v2.4M2.8 6.6h10.4"/><path d="M9 13.4H4.8a2 2 0 0 1-2-2V5.4a2 2 0 0 1 2-2h6.4a2 2 0 0 1 2 2v3.4"/><path d="M12.5 10.4v4.2M10.4 12.5h4.2"/></svg>';
 // 종료 시간 휠: [시 (24시간 · 00 ~ 23)] : [분]
 //  · 시 칸은 그 일정 날 00시부터 "시작 + 24시간" 까지 한 줄로 (끝없이 돌지 않음) · 아래로 갈수록 늦은 시각
 //  · 시작 시각(또는 지금) 이전 · 24시간 넘는 시각은 회색 → 고를 수 없음 (멈추면 가장 가까운 고를 수 있는 시각으로 돌아감)
@@ -3758,7 +3758,7 @@ function submit(mode) {
   schedRev++;
   closeSheet();
   refreshView();
-  toast((mode === "delete" ? "삭제" : mode === "add" ? "추가" : "수정") + " 대기 · 저장 안 된 변경 " + state.q.length + "건");
+  toast("저장 대기 추가 · " + (req.name || (req.old && req.old.name) || "일정") + " " + (mode === "delete" ? "삭제" : mode === "add" ? "추가" : "수정") + " (" + state.q.length + "건)");
 }
 
 // [시작, 끝) 이 1분이라도 겹치면 그 일정 이름을 돌려줌 (FROM/UNTIL 은 1분짜리)
@@ -3823,7 +3823,7 @@ function saveMemoText(text) {
   qMemo(mm.date, mm.slot, t);
   closeMemo();
   refreshView();
-  toast("메모 " + (t ? "저장" : "삭제") + " 대기 · 저장 안 된 변경 " + state.q.length + "건");
+  toast("저장 대기 추가 · 메모 " + (t ? "저장" : "삭제") + " (" + state.q.length + "건)");
 }
 
 // =============================================================
@@ -3935,9 +3935,60 @@ function refreshView() {
   renderPage();
   updateSaveBar();
 }
+// (v156) 저장 대기 목록: 막대(글자 쪽)를 누르면 위로 쭉 열림 — 한 줄씩 무엇이 · 언제 · 어떻게 바뀌는지 (로그처럼)
+//  · 줄을 누르면 그 날짜로 이동 / 오른쪽 × 는 그 한 건만 대기에서 뺌 / 실패한 건은 이유가 빨갛게
+function qDay(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + ". " + (+p[2]) + " (" + DAYS_KO[d.getDay()] + ")"; }
+function sbListHtml() {
+  if (!state.q.length) return "";
+  return state.q.map(function (o, i) {
+    var tag, name, when, k;
+    if (o.t === "memo") {
+      tag = o.text ? ["memo", "메모"] : ["del", "메모 삭제"];
+      name = o.text ? o.text.split("\n")[0] : "메모 " + o.slot;
+      when = qDay(o.date) + " · 메모 " + o.slot; k = o.date;
+    } else {
+      var f = o.mode === "delete" ? (o.old || {}) : o, kind = kindOf(f.dur);
+      tag = o.mode === "add" ? ["add", "추가"] : o.mode === "delete" ? ["del", "삭제"] : ["edit", "수정"];
+      name = f.name || "일정";
+      when = qDay(f.date) + " · " + koTime(Number(f.start)) + (kind === "in" ? " 부터" : kind === "out" ? " 까지" : " · " + lenText(durMin(f.dur)).trim());
+      k = f.date;
+    }
+    return '<div class="sbi' + (o.err ? " err" : "") + '" data-qi="' + i + '" data-k="' + esc(k || "") + '">' +
+      '<span class="sbi-tag t-' + tag[0] + '">' + tag[1] + "</span>" +
+      '<span class="sbi-tx"><b>' + esc(name) + "</b><small>" + esc(when) + (o.err ? " · " + esc(o.err) : "") + "</small></span>" +
+      '<button class="sbi-x" type="button" data-qx="' + i + '" aria-label="이 변경만 취소">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>';
+  }).join("");
+}
+function sbOpen(on) {
+  var bar = $("savebar");
+  if (on && !state.q.length) on = false;
+  bar.classList.toggle("expanded", !!on);
+  document.body.classList.toggle("sb-open", !!on);               // 목록이 열려 있는 동안 알림은 화면 위쪽에 (목록을 가리지 않게)
+  $("sbHead").setAttribute("aria-expanded", on ? "true" : "false");
+  if (on) $("sbList").innerHTML = sbListHtml();
+}
+$("sbHead").addEventListener("click", function () { if (!state.flushing) sbOpen(!$("savebar").classList.contains("expanded")); });
+$("sbList").addEventListener("click", function (e) {
+  var x = e.target.closest("[data-qx]");
+  if (x) {                                                       // 한 건만 빼기
+    var o = state.q[+x.getAttribute("data-qx")];
+    if (!o) return;
+    state.q.splice(state.q.indexOf(o), 1);
+    saveQueue(); schedRev++;
+    refreshView();
+    toast("저장 대기에서 뺐어요 · " + (o.t === "memo" ? "메모" : (o.name || (o.old && o.old.name) || "일정")));
+    return;
+  }
+  var row = e.target.closest(".sbi");
+  if (row && row.getAttribute("data-k")) {                       // 그 날짜로
+    sbOpen(false);
+    selectView(row.getAttribute("data-k")); renderTabs();
+  }
+});
 function updateSaveBar() {
   var n = state.q.length, bar = $("savebar");
   if (!bar) return;
+  if (bar.classList.contains("expanded")) { if (!n || state.flushing) sbOpen(false); else $("sbList").innerHTML = sbListHtml(); }
   var fails = state.q.filter(function (o) { return o.err; }).length;
   bar.classList.toggle("open", n > 0);
   bar.classList.toggle("busy", !!state.flushing);
