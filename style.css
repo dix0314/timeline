@@ -1858,7 +1858,12 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
    · 기본 = 분홍 단계 / 몸통(.f)은 같은 색으로 옅게 채움 */
 .sbi-tag { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; }
 .sbi-tag svg { width: 23px; height: 23px; }
-.sbi-tag svg .f { fill: currentColor; fill-opacity: .16; }
+.sbi-tag svg .bx { stroke-opacity: .5; }                              /* (v164) 열린 네모는 옅게 */
+.sbi-tag svg .sd { fill: currentColor; stroke: none; }                 /* 연필은 꽉 채움 (몸통 · 지우개 사이 틈) */
+.sbi-tag svg .pt { stroke-width: 2.4; }
+.sbn { font-style: normal; }
+/* (v164) 목록이 열려 있는 동안은 상자 바깥 번지는 그림자 없이 (얇은 테만) */
+.savebar.expanded { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(232, 51, 106, .14); }
 .sbi-tag.t-add { color: #e3245f; } .sbi-tag.t-edit { color: #ee4f7c; } .sbi-tag.t-memo { color: #f57c9b; } .sbi-tag.t-del { color: #f38aa3; }
 .sbi-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .sbi-tx b { font: 700 13px/1.25 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

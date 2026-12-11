@@ -3939,15 +3939,15 @@ function refreshView() {
 //  · 줄을 누르면 그 날짜로 이동 / 오른쪽 × 는 그 한 건만 대기에서 뺌 / 실패한 건은 이유가 빨갛게
 function qDay(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + ". " + (+p[2]) + " (" + DAYS_KO[d.getDay()] + ")"; }
 // (v157) 추가 · 수정 · 삭제 · 메모 표시는 글자 대신 아이콘 (색 · 선 느낌은 테마마다 CSS)
-//  · (v161) 칸 없이 그림만 다시 그림: 테두리 선 + 몸통(class "f")은 같은 색으로 옅게 채움
-//    추가 = 달력 + / 수정 = 달력 + 작은 연필 (v162) / 메모 = 귀퉁이 접힌 메모지 / 삭제 = 뚜껑 달린 휴지통
+//  · (v164) 추가 · 수정 = 열린 네모 + 오른쪽 위로 빠져나온 연필 / + (네모는 옅게, 연필 · + 는 진하게 꽉 채움)
+//    메모 = 귀퉁이 접힌 메모지 / 삭제 = 뚜껑 달린 휴지통 · 그림 안 옅은 채움은 없앰 (뒤에 그림자처럼 보여서)
 var SBI_ICON = (function () {
-  var CAL = '<rect class="f" x="4.5" y="6" width="15" height="13.5" rx="2.2"/><path d="M4.5 10.2h15M8.6 4.2v3.4M15.4 4.2v3.4"/>';
+  var BOX = '<path class="bx" d="M11.2 5.2H7.4a2.2 2.2 0 0 0-2.2 2.2v9.2a2.2 2.2 0 0 0 2.2 2.2h9.2a2.2 2.2 0 0 0 2.2-2.2v-3.8"/>';
   var P = {
-    add: CAL + '<path d="M12 12.4v4.6M9.7 14.7h4.6"/>',
-    edit: CAL + '<path d="M9.6 17.4l.35-1.6 3.4-3.4a.95.95 0 0 1 1.35 0l.2.2a.95.95 0 0 1 0 1.35l-3.4 3.4-1.9.05z"/>',
-    memo: '<path class="f" d="M5.5 6.3a1.8 1.8 0 0 1 1.8-1.8h9.4a1.8 1.8 0 0 1 1.8 1.8v8.2l-5 5H7.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M13.5 19.5v-3.2a1.8 1.8 0 0 1 1.8-1.8h3.2"/><path d="M9 9h6M9 12h3.5"/>',
-    del: '<path d="M4.5 7h15"/><path d="M9.5 7V5.3a.8.8 0 0 1 .8-.8h3.4a.8.8 0 0 1 .8.8V7"/><path class="f" d="M6.5 7l.8 11.2a1.8 1.8 0 0 0 1.8 1.6h5.8a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/><path d="M10 10.5v5.5M14 10.5v5.5"/>'
+    add: BOX + '<path class="pt" d="M17.4 3.4v6.4M14.2 6.6h6.4"/>',
+    edit: BOX + '<path class="sd" d="M16.3 5.7l2 2-6.6 6.6-2.8.8.8-2.8z"/><path class="sd" d="M17.4 4.6l.5-.5a1.4 1.4 0 0 1 2 0 1.4 1.4 0 0 1 0 2l-.5.5z"/>',
+    memo: '<path d="M5.5 6.3a1.8 1.8 0 0 1 1.8-1.8h9.4a1.8 1.8 0 0 1 1.8 1.8v8.2l-5 5H7.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M13.5 19.5v-3.2a1.8 1.8 0 0 1 1.8-1.8h3.2"/><path d="M9 9h6M9 12h3.5"/>',
+    del: '<path d="M4.5 7h15"/><path d="M9.5 7V5.3a.8.8 0 0 1 .8-.8h3.4a.8.8 0 0 1 .8.8V7"/><path d="M6.5 7l.8 11.2a1.8 1.8 0 0 0 1.8 1.6h5.8a1.8 1.8 0 0 0 1.8-1.6L17.5 7"/><path d="M10 10.5v5.5M14 10.5v5.5"/>'
   }, o = {};
   for (var k in P) o[k] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + "</svg>";
   return o;
@@ -3969,7 +3969,7 @@ function sbListHtml() {
     }
     return '<div class="sbi' + (o.err ? " err" : "") + '" data-qi="' + i + '" data-k="' + esc(k || "") + '">' +
       '<span class="sbi-tag t-' + tag[0] + '" title="' + tag[1] + '" aria-label="' + tag[1] + '">' + SBI_ICON[tag[0]] + "</span>" +
-      '<span class="sbi-tx"><b>' + esc(name) + "</b><small>" + esc(when) + (o.err ? " · " + esc(o.err) : "") + "</small></span>" +
+      '<span class="sbi-tx"><b>' + esc(name) + "</b><small>" + esc(when).replace(/\d+(?:[.:]\d+)?/g, '<i class="sbn">$&</i>') + (o.err ? " · " + esc(o.err) : "") + "</small></span>" +   // (v164) 숫자만 <i class="sbn"> (공항: 안내판 글꼴)
       '<button class="sbi-x" type="button" data-qx="' + i + '" aria-label="이 변경만 취소">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>';
   }).join("");
 }

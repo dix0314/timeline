@@ -1110,10 +1110,10 @@ html.royale .kv-date { color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-
 html.royale .savebar.expanded .sb-list { border-bottom: 2px solid var(--ol); }
 html.royale .sbi + .sbi { border-top-color: rgba(255, 255, 255, .1); }
 html.royale .sbi:active { background: rgba(255, 255, 255, .06); }
-/* (v162) 종류 아이콘: 로열 보라 단계 — TIMELINE 오늘 카드 색(분홍 → 자주 → 보라)에서 따옴 · 진한 → 옅은 (추가 → 수정 → 메모 → 삭제) */
-html.royale .sbi-tag.t-add { color: #f257cf; } html.royale .sbi-tag.t-edit { color: #d071f6; } html.royale .sbi-tag.t-memo { color: #dea3f8; } html.royale .sbi-tag.t-del { color: #eecafc; }
-html.royale .sbi-tag svg { stroke-width: 2.3; }   /* (v162) 남색 테 · 그림자(오라) 뺌 */
-html.royale .sbi-tag svg .f { fill-opacity: .3; }
+/* (v164) 종류 아이콘: 로열 보라 — 훨씬 쨍하게 (마젠타 → 보라 → 라벤더 · 추가 → 수정 → 메모 → 삭제) */
+html.royale .sbi-tag.t-add { color: #ff3fd8; } html.royale .sbi-tag.t-edit { color: #d84dff; } html.royale .sbi-tag.t-memo { color: #b879ff; } html.royale .sbi-tag.t-del { color: #d3a6ff; }
+html.royale .sbi-tag svg { stroke-width: 1.9; }   /* (v164) 선 살짝 가늘게 (2.3 → 1.9) · 남색 테 · 그림자 없음 */
+html.royale .savebar.expanded { box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .18); }   /* (v164) 목록 열림: 바깥 그림자 없이 */
 html.royale .sbi-tx b { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .sbi-tx small { color: #b8bdf0; }
 html.royale .sbi.err .sbi-tx small { color: #ff9a9a; }
