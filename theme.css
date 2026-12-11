@@ -940,7 +940,8 @@ html.royale .ex-end.on .pk-l { color: #ff6f9a; }
 html.royale body.theme-lv .ex-end.on { box-shadow: 0 0 0 1.5px var(--ol), inset 0 0 0 1.5px #ffd23f; }
 html.royale body.theme-lv .ex-end.on .pk-l { color: #ffd23f; }
 html.royale .wi.dis, html.royale .wi.dis.on { color: #333b8e; -webkit-text-stroke: 0; text-shadow: none; }
-html.royale .wi .wnd { color: #fff; background: linear-gradient(135deg, #ff6b96, #e8336a); box-shadow: 0 0 0 1.5px var(--ol); text-shadow: none; }
+html.royale .wi .wnd, html.royale .pop-tag .nxt { color: var(--ol); background: linear-gradient(180deg, #fff1a8 0%, #ffd23f 45%, #f2a516 100%); box-shadow: 0 0 0 1.5px var(--ol), 0 2px 0 1.5px var(--ol), inset 0 1px 0 rgba(255, 255, 255, .7); text-shadow: none; }   /* (v157) 로열: 금색 칸 + 남색 그림 */
+html.royale .wi .wnd .nxt, html.royale .pop-tag .nxt { stroke-width: 2; }
 
 /* =============================================================
    v148 (로열) — FROM · UNTIL: 팀 색 화살 배너
@@ -955,9 +956,9 @@ html.royale .wi .wnd { color: #fff; background: linear-gradient(135deg, #ff6b96,
    ============================================================= */
 html.royale {
   --rb-gloss: linear-gradient(180deg, rgba(255, 255, 255, .5) 0 1.5px, rgba(255, 255, 255, 0) 1.5px);
-  --rb-blue: linear-gradient(180deg, #7ab9ff 0%, #4a8cf5 48%, #2f6ad8 52%, #2a5cc4 100%);
-  --rb-red: linear-gradient(180deg, #ff8a8a 0%, #f2505e 48%, #dc3346 52%, #c42a3c 100%);
-  --rb-lv: linear-gradient(180deg, #b49bff 0%, #8a62ff 48%, #6f47e8 52%, #6440d6 100%); }
+  --rb-blue: linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);   /* (v157) 가운데 끊김(48→52%) 없앰 */
+  --rb-red: linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%);
+  --rb-lv: linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }
 
 /* 시각 글자 + 연결선 */
 html.royale #main .ev.fromln .elab.first .elt-s, html.royale #main .ev.untilln .elab.first .elt-s { display: none; }
@@ -1017,17 +1018,17 @@ html.royale #main .ev.lnbox .evcard::before, html.royale #main .ev.lnbox.k-out .
   -webkit-clip-path: var(--rb-po); clip-path: var(--rb-po); }
 html.royale #main .ev.lnbox .evcard::after, html.royale #main .ev.lnbox.live .evcard::after {
   content: ''; display: block; position: absolute; z-index: -1; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; animation: none; opacity: 1; pointer-events: none;
-  background: var(--rb-gloss), linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);
+  background: var(--rb-gloss), var(--rb-blue);
   --rb-pf: polygon(0px 0px, calc(100% - 12.21px) 0px, calc(100% - 1.69px) 23.99px, calc(100% - 1.69px) 30.01px, calc(100% - 12.21px) 54px, 0px 54px, 10.52px 30.01px, 10.52px 23.99px);
   -webkit-clip-path: var(--rb-pf); clip-path: var(--rb-pf); }
 html.royale #main .ev.lnbox.k-out .evcard::before { top: -2.0px; bottom: -5.0px; left: -2.84px; right: -2.0px; --rb-po: polygon(1.1px 3.0px, 0.33px 3.0px, 0.0px 3.5px, 11.36px 29.41px, 11.36px 31.59px, 0.0px 57.5px, 0.33px 58.0px, 1.1px 58.0px, 0.0px 60.5px, 0.33px 61.0px, calc(100% - 0.0px) 61.0px, calc(100% - 0.0px) 0.0px, 0.33px 0.0px, 0.0px 0.5px); }
 html.royale #main .ev.lnbox.k-out .evcard::after { --rb-pf: polygon(0px 0px, calc(100% - 10.0px) 0px, calc(100% - 10.0px) 54px, 0px 54px, 10.52px 30.01px, 10.52px 23.99px);
-  background: var(--rb-gloss), linear-gradient(180deg, #ff8585 0%, #f2505e 34%, #c92c3f 100%); }
+  background: var(--rb-gloss), var(--rb-red); }
 html.royale #main .ev.lnbox.past.k-out .evcard::after { background: #3a418e; }
 /* 요약 상자 테두리가 상자 밖으로 2~5px 나가므로 잘리지 않게 / UNTIL 결승선 띠 = 오른쪽 끝 칸 (10px · 5px 칸) */
 html.royale #main .ev.lnbox .evcard { overflow: visible; }
 html.royale #main .ev.lnbox.k-out .evbody { padding-right: 22px; }
-html.royale body.theme-lv #main .ev.lnbox:not(.past):not(.k-out) .evcard::after { background: var(--rb-gloss), linear-gradient(180deg, #b49bff 0%, #8a62ff 34%, #6440d6 100%); }
+html.royale body.theme-lv #main .ev.lnbox:not(.past):not(.k-out) .evcard::after { background: var(--rb-gloss), var(--rb-lv); }
 html.royale #main .ev.lnbox.past .evcard::after { background: #3a418e; }
 html.royale #main .ev.lnbox .lb-stop { display: none; }
 html.royale #main .ev.lnbox .evbody { padding-right: 18px; }
@@ -1101,13 +1102,17 @@ html.royale #main .ev.lnbox.k-in .evcard { right: 39.0px; }
 
 /* v155 (로열) — 사진 크게 보기 제목 = 일정 창 제목과 같은 글자 (흰 글자 + 남색 테 + 아래 그림자) */
 html.royale .kv-date { color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
-html.royale .pop-tag .nxt { box-shadow: 0 0 0 1.5px var(--ol); }   /* (v155) 다음 날 표시 칸 */
 
 /* v156 (로열) — 저장 대기 목록 */
 html.royale .savebar.expanded .sb-list { border-bottom: 2px solid var(--ol); }
 html.royale .sbi + .sbi { border-top-color: rgba(255, 255, 255, .1); }
 html.royale .sbi:active { background: rgba(255, 255, 255, .06); }
-html.royale .sbi-tag { box-shadow: 0 0 0 1.5px var(--ol); text-shadow: 0 1px 0 var(--ol); }
+html.royale .sbi-tag { width: 30px; height: 29px; margin-bottom: 2px; border-radius: 8px; color: #fff; box-shadow: 0 0 0 1.5px var(--ol), 0 2.5px 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .45); }   /* (v157) 반짝이는 보석 칸 + 흰 그림 */
+html.royale .sbi-tag svg { stroke-width: 2.6; filter: drop-shadow(0 1.2px 0 var(--ol)); }
+html.royale .sbi-tag.t-add { background: linear-gradient(180deg, #7ff0a8 0%, #2fc46f 48%, #1c9a52 100%); }
+html.royale .sbi-tag.t-edit { background: var(--rb-blue); }
+html.royale .sbi-tag.t-del { background: var(--rb-red); }
+html.royale .sbi-tag.t-memo { background: var(--rb-lv); }
 html.royale .sbi-tx b { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .sbi-tx small { color: #b8bdf0; }
 html.royale .sbi.err .sbi-tx small { color: #ff9a9a; }

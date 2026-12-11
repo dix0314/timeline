@@ -1806,7 +1806,7 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 /* 다음 날 표시(달력 넘김): 숫자 바로 왼쪽에 붙지만 자리는 차지하지 않음 → 00 · 01 · 23 이 모두 같은 자리에 (v150) */
 .wi > span { position: relative; }
 .wi .wnd { position: absolute; right: 100%; top: 50%; display: flex; align-items: center; justify-content: center; width: 19px; height: 19px; margin: -9.5px 6px 0 0; border-radius: 6px;
-  background: linear-gradient(135deg, #ff6b96, #e8336a); color: #fff; font-style: normal; -webkit-text-stroke: 0; box-shadow: 0 2px 5px -2px rgba(232, 51, 106, .6); }   /* (v156) 보내 준 그림 그대로: 분홍 칸 + 흰 그림 (모든 테마) */
+  background: linear-gradient(135deg, #ff6b96, #e8336a); color: #fff; font-style: normal; -webkit-text-stroke: 0; box-shadow: 0 2px 5px -2px rgba(232, 51, 106, .6); }   /* 기본: 분홍 칸 + 흰 그림 · 로열 = 금색 칸 · 공항 = 검은 판 + 노란 그림 (v157) */
 .wi .wnd .nxt { width: 13px; height: 13px; }
 .pop-tag .nxt { flex: none; width: 16px; height: 16px; padding: 2px; border-radius: 5px; background: linear-gradient(135deg, #ff6b96, #e8336a); color: #fff; }
 .wi.dis .wnd { opacity: .45; }
@@ -1857,8 +1857,9 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .sbi { display: flex; align-items: center; gap: 9px; padding: 7px 8px 7px 14px; cursor: pointer; }
 .sbi + .sbi { border-top: 1px dashed rgba(0, 0, 0, .07); }
 .sbi:active { background: rgba(232, 51, 106, .06); }
-.sbi-tag { flex: none; min-width: 34px; height: 20px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font: 800 10.5px/1 var(--font-body); color: #fff; }
-.sbi-tag.t-add { background: #2fb36b; } .sbi-tag.t-edit { background: #4a7cf5; } .sbi-tag.t-del { background: #e0344f; } .sbi-tag.t-memo { background: #8a62e6; }
+.sbi-tag { flex: none; width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }   /* (v157) 글자 → 아이콘 칸 */
+.sbi-tag svg { width: 17px; height: 17px; }
+.sbi-tag.t-add { background: #e2f6eb; color: #22a05d; } .sbi-tag.t-edit { background: #e6edff; color: #3d6ee8; } .sbi-tag.t-del { background: #ffe5ea; color: #e0344f; } .sbi-tag.t-memo { background: #efe9ff; color: #7a55e0; }
 .sbi-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .sbi-tx b { font: 700 13px/1.25 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sbi-tx small { font: 500 11px/1.25 var(--font-body); color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

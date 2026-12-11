@@ -3938,6 +3938,17 @@ function refreshView() {
 // (v156) 저장 대기 목록: 막대(글자 쪽)를 누르면 위로 쭉 열림 — 한 줄씩 무엇이 · 언제 · 어떻게 바뀌는지 (로그처럼)
 //  · 줄을 누르면 그 날짜로 이동 / 오른쪽 × 는 그 한 건만 대기에서 뺌 / 실패한 건은 이유가 빨갛게
 function qDay(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + ". " + (+p[2]) + " (" + DAYS_KO[d.getDay()] + ")"; }
+// (v157) 추가 · 수정 · 삭제 · 메모 표시는 글자 대신 아이콘 (테마마다 칸 모양 · 색은 CSS)
+var SBI_ICON = (function () {
+  var P = {
+    add: '<path d="M12 5.5v13M5.5 12h13"/>',
+    edit: '<path d="M5 19l1-4.2L15.6 5.2a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L9.2 18 5 19z"/><path d="M13.7 7.1l3.2 3.2"/>',
+    del: '<path d="M4.8 7h14.4M9.8 7V5h4.4v2"/><path d="M6.8 7l.8 11.4A1.7 1.7 0 0 0 9.3 20h5.4a1.7 1.7 0 0 0 1.7-1.6L17.2 7"/><path d="M10.3 10.8v5.4M13.7 10.8v5.4"/>',
+    memo: '<path d="M14.6 19.5H6.6A1.6 1.6 0 0 1 5 17.9V6.1a1.6 1.6 0 0 1 1.6-1.6h10.8A1.6 1.6 0 0 1 19 6.1v9z"/><path d="M14.6 19.5v-3.3a1.2 1.2 0 0 1 1.2-1.2H19"/><path d="M8.4 9h7.2M8.4 12.2h4.4"/>'
+  }, o = {};
+  for (var k in P) o[k] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + "</svg>";
+  return o;
+})();
 function sbListHtml() {
   if (!state.q.length) return "";
   return state.q.map(function (o, i) {
@@ -3954,7 +3965,7 @@ function sbListHtml() {
       k = f.date;
     }
     return '<div class="sbi' + (o.err ? " err" : "") + '" data-qi="' + i + '" data-k="' + esc(k || "") + '">' +
-      '<span class="sbi-tag t-' + tag[0] + '">' + tag[1] + "</span>" +
+      '<span class="sbi-tag t-' + tag[0] + '" title="' + tag[1] + '" aria-label="' + tag[1] + '">' + SBI_ICON[tag[0]] + "</span>" +
       '<span class="sbi-tx"><b>' + esc(name) + "</b><small>" + esc(when) + (o.err ? " · " + esc(o.err) : "") + "</small></span>" +
       '<button class="sbi-x" type="button" data-qx="' + i + '" aria-label="이 변경만 취소">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>';
   }).join("");
