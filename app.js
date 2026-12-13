@@ -2861,6 +2861,7 @@ function openSheet(ed, src) {
     setEnd(addMin(ed.date, ed.start, ed.len));
   }
   $("edDel").style.display = ed.mode === "edit" ? "" : "none";
+  $("edSrc").innerHTML = ed.mode === "edit" && ed.old ? edSrcHtml(ed.old) : "";
   ed.sig0 = null;
   renderEditor();
   ed.sig0 = ed.mode === "edit" ? editSig(ed) : null;            // 처음 모습 (이것과 같으면 저장 버튼 꺼짐)
@@ -2869,8 +2870,33 @@ function openSheet(ed, src) {
   sheetAnimStop(sh);
   sh.scrollTop = 0;
   if (!(src && unfoldFrom(src, bg, sh))) bg.classList.add("open");   // 수정: 카드에서 펼쳐짐 / 추가: 아래에서 올라옴
+  placeEdSrc();
   lockScroll(true);
 }
+
+// (v166) 일정 수정 중 표: 창 바로 위에 고치는 일정(원래 모습)을 띄움
+//  · 크기는 늘 같음 (몇 분짜리든 몇 시간짜리든 같은 표) — 시간 · 날짜 · 이름 · 종류 글자만 바뀜
+//  · 창 위에 자리가 모자라면(창이 길거나 키보드가 올라와서) 표는 숨기고, 제목 옆 "○○ 일정 수정 중.." 글이 대신 보임
+function edSrcHtml(o) {
+  var k = kindOf(o.dur), mk = k === "norm" ? (o.mark || "") : "", s = Number(o.start);
+  var t = k === "in" ? fmtHM(s) + " -" : k === "out" ? "- " + fmtHM(s) : fmtHM(s) + " - " + fmtHM((s + durMin(o.dur)) % 1440);
+  var tag = mk === "imp" ? "MAJOR" : mk === "tbd" ? "TBD" : k === "in" ? "FROM" : k === "out" ? "UNTIL" : "BASIC";
+  return '<div class="es-top"><span class="es-st"><i></i>EDITING</span><span class="es-t">' + t + '</span>' +
+    '<span class="es-d">' + koDate(o.date) + '</span><span class="es-k es-' + (mk || k) + '">' + tag + '</span></div>' +
+    '<div class="es-n">' + esc(o.name) + '</div>';
+}
+function placeEdSrc() {
+  var bg = $("sheetbg"), sh = bg.querySelector(".sheet"), box = $("edSrc");
+  var on = !!box.innerHTML && bg.classList.contains("open");
+  if (on) {
+    var room = bg.clientHeight - sh.offsetHeight;
+    box.style.bottom = (sh.offsetHeight + 12) + "px";
+    on = room >= box.offsetHeight + 24;
+  }
+  bg.classList.toggle("srcon", on);
+}
+if (window.ResizeObserver) new ResizeObserver(function () { if ($("sheetbg").classList.contains("open")) placeEdSrc(); }).observe(document.querySelector("#sheetbg .sheet"));
+window.addEventListener("resize", function () { if ($("sheetbg").classList.contains("open")) placeEdSrc(); });
 function setStart(p) { state.edit.s = { key: p.key, min: p.min }; }
 function setEnd(p) { state.edit.e = { key: p.key, min: p.min }; }
 function readStart() { var ed = state.edit; return ed && ed.s ? { key: ed.s.key, min: ed.s.min } : null; }
@@ -3642,11 +3668,11 @@ $("sheetbg").addEventListener("click", function (e) {
 });
 $("edSave").onclick = function () { if (!this.disabled) submit(state.edit.mode); };
 
-// ---------- 삭제: 휴지통을 0.45초 꾹 (일정 · 메모 같은 방식) ----------
+// ---------- 삭제: 휴지통을 0.75초 꾹 (일정 · 메모 같은 방식) ----------
 //  · 누르는 동안: 휴지통에 빨강이 차오르고 · 진동이 끊기지 않고 이어지고 · 창이 점점 세게 흔들리며 색이 빠짐
 //  · 다 채우기 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 다 채우면: 창이 닫히고 카드 삭제 연출 → 삭제
 //  · 아이폰은 브라우저가 진동을 지원하지 않아 진동만 빠짐
-var HOLD_MS = 450;                                               // (v155) 3초 → 1.2초 · (v165) 1.2초 → 0.45초
+var HOLD_MS = 750;                                               // (v155) 3초 → 1.2초 · (v166) 1.2초 → 0.75초
 function holdSec() { return (HOLD_MS / 1000) + "초"; }               // 안내 문구에 쓰는 시간 (HOLD_MS 한 곳만 고치면 됨)
 function holdTrash(btn, sheet, onDone) {
   var t0 = 0, raf = 0, on = false;
