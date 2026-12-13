@@ -2861,7 +2861,7 @@ function openSheet(ed, src) {
     setEnd(addMin(ed.date, ed.start, ed.len));
   }
   $("edDel").style.display = ed.mode === "edit" ? "" : "none";
-  $("edSrc").innerHTML = ed.mode === "edit" && ed.old ? edSrcHtml(ed.old) : "";
+  $("edSrc").innerHTML = ed.mode === "edit" && ed.old ? edSrcHtml(ed) : "";
   ed.sig0 = null;
   renderEditor();
   ed.sig0 = ed.mode === "edit" ? editSig(ed) : null;            // 처음 모습 (이것과 같으면 저장 버튼 꺼짐)
@@ -2874,16 +2874,18 @@ function openSheet(ed, src) {
   lockScroll(true);
 }
 
-// (v166) 일정 수정 중 표: 창 바로 위에 고치는 일정(원래 모습)을 띄움
-//  · 크기는 늘 같음 (몇 분짜리든 몇 시간짜리든 같은 표) — 시간 · 날짜 · 이름 · 종류 글자만 바뀜
+// (v166 · v167) 일정 수정 중 표: 창 바로 위에 고치는 일정(원래 모습)을 띄움
+//  · 요약하기 화면의 일정 상자를 그대로 씀 → 몇 분짜리든 몇 시간짜리든 같은 크기 · 테마마다 그 테마 모양 그대로
+//  · 위에 "EDITING · 날짜" 꼬리표 하나 (글꼴 하나로 한 덩어리)
 //  · 창 위에 자리가 모자라면(창이 길거나 키보드가 올라와서) 표는 숨기고, 제목 옆 "○○ 일정 수정 중.." 글이 대신 보임
-function edSrcHtml(o) {
-  var k = kindOf(o.dur), mk = k === "norm" ? (o.mark || "") : "", s = Number(o.start);
-  var t = k === "in" ? fmtHM(s) + " -" : k === "out" ? "- " + fmtHM(s) : fmtHM(s) + " - " + fmtHM((s + durMin(o.dur)) % 1440);
-  var tag = mk === "imp" ? "MAJOR" : mk === "tbd" ? "TBD" : k === "in" ? "FROM" : k === "out" ? "UNTIL" : "BASIC";
-  return '<div class="es-top"><span class="es-st"><i></i>EDITING</span><span class="es-t">' + t + '</span>' +
-    '<span class="es-d">' + koDate(o.date) + '</span><span class="es-k es-' + (mk || k) + '">' + tag + '</span></div>' +
-    '<div class="es-n">' + esc(o.name) + '</div>';
+function edSrcHtml(ed) {
+  var o = ed.old, mine = function (x) { return x.ev.id === ed.id; };
+  var gk = o.date, g = segsFor(gk).filter(mine)[0];
+  if (!g) { gk = addDays(o.date, 1); g = segsFor(gk).filter(mine)[0]; }   // 그날 밤 12시를 넘겨 시작하는 일정
+  if (!g) return "";
+  var p = o.date.split("-"), dw = DAYS_EN[new Date(keyMs(o.date)).getDay()];
+  return '<span class="es-st"><i></i>EDITING<b>' + Number(p[1]) + "." + p[2] + " " + dw + "</b></span>" +
+    cardHtml(g, gk === todayKey(), nowMin(), true).replace(/ data-edit="[^"]*"/, "");
 }
 function placeEdSrc() {
   var bg = $("sheetbg"), sh = bg.querySelector(".sheet"), box = $("edSrc");
@@ -2924,7 +2926,7 @@ function koTime(min) {
 // 지속시간 버튼: 10m · 30m · 1h · 2h (+ 직접). 시트에는 예전처럼 fmtDur 표기로 저장
 // 진행 시간 슬라이드 바: 10분 ~ 2시간 (10분 단위) / 톡 누르면 가는 자리 5곳
 var SL_MIN = 0, SL_MAX = 120, SL_STEP = 10;   // 0 = FROM (시작만 있는 일정), 10분 ~ 2시간
-var SL_OVER_MS = 750;                          // (v165) "2h" 넘겨 끌고 버티는 시간: 1.5초 → 0.75초
+var SL_OVER_MS = 1000;                         // (v167) "2h" 넘겨 끌고 버티는 시간: 1.5초 → 1초
 
 function renderEditor() {
   var ed = state.edit, k = ed.kind, m = mainPt(ed);
@@ -3109,7 +3111,7 @@ $("exLens").addEventListener("pointerdown", function (e) {
   if (!ed || (ed.kind !== "norm" && ed.kind !== "in")) return;
   var el = this;
   var rail = el.querySelector(".sl-rail").getBoundingClientRect(), lab = el.querySelector(".sl-end.r"), lr = lab && lab.getBoundingClientRect();
-  // 2h 넘겨 끌기: 손가락이 오른쪽 "2h" 글자에 닿은 채 SL_OVER_MS(0.75초) 있으면 진행 시간 창 (모든 테마 같은 규칙 · 아래 pointermove)
+  // 2h 넘겨 끌기: 손가락이 오른쪽 "2h" 글자에 닿은 채 SL_OVER_MS(1초) 있으면 진행 시간 창 (모든 테마 같은 규칙 · 아래 pointermove)
   var over = lr && lr.width ? Math.max(rail.right + 2, lr.left + lr.width * .3) : rail.right + 16;
   slDrag = { box: rail, over: over, x0: e.clientX, moved: false, held: false, el: el,
     snap: { kind: ed.kind, mark: ed.mark, len: ed.len, dur: ed.dur, markKeep: ed.markKeep, e: { key: ed.e.key, min: ed.e.min } } };
@@ -3668,11 +3670,11 @@ $("sheetbg").addEventListener("click", function (e) {
 });
 $("edSave").onclick = function () { if (!this.disabled) submit(state.edit.mode); };
 
-// ---------- 삭제: 휴지통을 0.75초 꾹 (일정 · 메모 같은 방식) ----------
+// ---------- 삭제: 휴지통을 1초 꾹 (일정 · 메모 같은 방식) ----------
 //  · 누르는 동안: 휴지통에 빨강이 차오르고 · 진동이 끊기지 않고 이어지고 · 창이 점점 세게 흔들리며 색이 빠짐
 //  · 다 채우기 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 다 채우면: 창이 닫히고 카드 삭제 연출 → 삭제
 //  · 아이폰은 브라우저가 진동을 지원하지 않아 진동만 빠짐
-var HOLD_MS = 750;                                               // (v155) 3초 → 1.2초 · (v166) 1.2초 → 0.75초
+var HOLD_MS = 1000;                                              // (v155) 3초 → 1.2초 · (v167) 1초
 function holdSec() { return (HOLD_MS / 1000) + "초"; }               // 안내 문구에 쓰는 시간 (HOLD_MS 한 곳만 고치면 됨)
 function holdTrash(btn, sheet, onDone) {
   var t0 = 0, raf = 0, on = false;

@@ -915,23 +915,19 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 .eshead .esmod .esn { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--hot); font-weight: 700; }   /* 고치는 일정 이름 · 메모 날짜: 분홍 */
 .eshead .esmod .ess { flex: none; white-space: nowrap; }
 .eshead .esmod:not(:empty) ~ .esx { margin-left: 0; }
-/* (v166) 일정 수정 중 표 (#edSrc): 창 바로 위에 뜸 — 높이 · 너비 고정 (일정 길이와 상관없음) · 위치(bottom)는 app.js placeEdSrc
+/* (v166 · v167) 일정 수정 중 표 (#edSrc): 창 바로 위에 뜸 — 안은 요약하기 화면 일정 상자 그대로 (높이 늘 같음) · 위치(bottom)는 app.js placeEdSrc
+   · 상자 밖으로 나오는 그림자 · 화살표 모양(로열 FROM · UNTIL)이 잘리지 않게 overflow 는 두지 않음
    · 표가 보이면 제목 옆 "○○ 일정 수정 중.." 글은 숨김 (같은 말 두 번) */
-.edsrc { position: absolute; left: 0; right: 0; width: calc(100% - 32px); max-width: calc(var(--maxw) - 32px); height: 62px; margin: 0 auto; box-sizing: border-box;
-  padding: 10px 14px 0 17px; border-radius: 14px; background: #fff; box-shadow: 0 10px 26px -10px rgba(20, 20, 40, .45); overflow: hidden; pointer-events: none;
+.edsrc { position: absolute; left: 0; right: 0; width: calc(100% - 32px); max-width: calc(var(--maxw) - 32px); margin: 0 auto; pointer-events: none;
   opacity: 0; transform: translateY(8px) scale(.98); visibility: hidden; transition: opacity .12s ease, transform .12s ease, visibility 0s linear .12s; }
 .sheetbg.open.srcon .edsrc { opacity: 1; transform: none; visibility: visible; transition: opacity .26s ease .2s, transform .32s cubic-bezier(.2, .9, .3, 1.1) .2s, visibility 0s; }
 .sheetbg.srcon .esheet .esmod { display: none; }
 .sheetbg.srcon .esheet .esmod ~ .esx { margin-left: auto; }
-.edsrc::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--hot); }
-.edsrc .es-top { display: flex; align-items: center; gap: 8px; height: 18px; }
-.edsrc .es-st { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 3px 6px 2.5px; border-radius: 999px; background: var(--hot); color: #fff; font: 800 8.5px/1 var(--font-num); letter-spacing: .6px; }
+.edsrc .ev.static { margin: 6px 0 0; pointer-events: none; cursor: default; }
+.edsrc .es-st { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px 2.5px 6px; border-radius: 999px; background: var(--hot); color: #fff;
+  font: 800 8.5px/1 var(--font-num); letter-spacing: .6px; box-shadow: 0 4px 10px -4px rgba(20, 20, 40, .45); }
 .edsrc .es-st i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: tagBlink 1.1s steps(1) infinite; }
-.edsrc .es-t { flex: none; font: 800 13px/1 var(--font-num); color: var(--ink); letter-spacing: .2px; }
-.edsrc .es-d { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; font: 600 11px/1 var(--font-body); color: #a3a3ae; }
-.edsrc .es-d .dw { font-size: 10px; }
-.edsrc .es-k { margin-left: auto; flex: none; padding: 3px 6px 2.5px; border-radius: 999px; font: 800 8.5px/1 var(--font-num); letter-spacing: .6px; color: var(--hot); box-shadow: inset 0 0 0 1px rgba(232, 51, 106, .45); }
-.edsrc .es-n { margin-top: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 14px/18px var(--font-body); color: var(--ink); }
+.edsrc .es-st b { margin-left: 3px; padding-left: 6px; border-left: 1px solid rgba(255, 255, 255, .55); font: inherit; }
 @media (prefers-reduced-motion: reduce) { .edsrc .es-st i { animation: none; } }
 .esheet .eshead h3 { align-self: baseline; padding-left: 13px; flex: 0 1 auto; }
 .esheet .eshead .esx { margin-left: auto; }   /* 안내 글이 없을 때(일정 추가)도 X 가 오른쪽 끝 */
@@ -958,7 +954,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 .esheet .b-save { background: var(--hot); transition: opacity .2s, background .2s; }
 .esheet .b-save:disabled { opacity: 1; background: #e7e7ec; color: #a9a9b3; }
 
-/* 휴지통: 0.75초 꾹 누르면 삭제 (app.js HOLD_MS) — 누르는 동안 아래에서 빨강이 차오르고, 뚜껑이 들썩, 창이 점점 세게 흔들리며 색이 빠짐 */
+/* 휴지통: 1초 꾹 누르면 삭제 (app.js HOLD_MS) — 누르는 동안 아래에서 빨강이 차오르고, 뚜껑이 들썩, 창이 점점 세게 흔들리며 색이 빠짐 */
 .b-trash { position: relative; flex: 0 0 50px !important; width: 50px; padding: 0 !important; overflow: hidden; isolation: isolate;
   background: #fff; color: #d23a55; box-shadow: inset 0 0 0 1.5px #f1c2cc; display: inline-flex; align-items: center; justify-content: center;
   touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: color .15s, transform .15s; }
@@ -1846,7 +1842,7 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .sl-end .sl-t { position: relative; display: inline-block; }
 .sl-end .sl-t::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 2.5px; border-radius: 2px; background: currentColor; opacity: 0; transform: scaleX(0); transform-origin: left; }   /* 최대 = "2h" 글자 폭 */
 .ex-slider.overhold .sl-end.r { color: var(--hot); }
-.ex-slider.overhold .sl-end.r .sl-t::after { opacity: 1; transform: scaleX(1); transition: transform var(--ovms, .75s) linear, opacity .1s; }   /* 시간은 app.js SL_OVER_MS */
+.ex-slider.overhold .sl-end.r .sl-t::after { opacity: 1; transform: scaleX(1); transition: transform var(--ovms, 1s) linear, opacity .1s; }   /* 시간은 app.js SL_OVER_MS */
 
 /* v151 — 작은 > 칸 (로열 FROM 전용 · theme.css) : 다른 테마에서는 안 보임 */
 .fl-chev, .lb-chev { display: none; }

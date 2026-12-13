@@ -414,16 +414,10 @@ html.airport .sheet h3, html.airport .eshead h3 { color: var(--awhite); -webkit-
 html.airport .eshead h3::before { background: var(--acc); border-radius: 1px; }
 html.airport .eshead .esmod { color: var(--agrey); }
 html.airport .eshead .esmod .esn { color: var(--acc); }
-/* (v166) 일정 수정 중 표: 안내판 한 줄 (노란 띠 · 깜빡이는 EDITING) */
-html.airport .edsrc { border-radius: 4px; background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 18px 32px -12px rgba(0, 0, 0, .95); }
-html.airport .edsrc::before { width: 4px; background: var(--acc); }
-html.airport .edsrc .es-st { border-radius: 2px; background: var(--acc); color: var(--acc-ink); font-family: var(--font-board); letter-spacing: .5px; padding: 3px 4px 2px; animation: tagBlink 1.1s steps(1) infinite; }
-html.airport .edsrc .es-st i { display: none; }
-html.airport .edsrc .es-t { font-family: var(--font-board); color: var(--acc); }
-html.airport .edsrc .es-d { color: var(--agrey); }
-html.airport .edsrc .es-k { border-radius: 2px; font-family: var(--font-board); letter-spacing: .5px; padding: 3px 4px 2px; color: var(--awhite); box-shadow: inset 0 0 0 1px var(--aline2); }
-html.airport .edsrc .es-n { color: var(--awhite); }
-@media (prefers-reduced-motion: reduce) { html.airport .edsrc .es-st { animation: none; } }
+/* (v166 · v167) 일정 수정 중 표의 꼬리표: 안내판 칸 (노랑 · 깜빡임) — 상자 자체는 요약 화면 상자 그대로 */
+html.airport .edsrc .es-st { border-radius: 2px; background: var(--acc); color: var(--acc-ink); font-family: var(--font-board); letter-spacing: .5px; padding: 3px 5px 2px; box-shadow: none; }
+html.airport .edsrc .es-st i { border-radius: 0; }
+html.airport .edsrc .es-st b { border-left-color: rgba(0, 0, 0, .35); }
 html.airport .esx { border-radius: 6px; color: var(--awhite); background: var(--flip); box-shadow: inset 0 0 0 1px var(--aline2); }
 html.airport .esx:active { color: var(--acc); }
 html.airport .sheet input[type=text], html.airport .sheet input.ename, html.airport .sheet textarea.etext {
