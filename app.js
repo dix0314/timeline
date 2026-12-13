@@ -793,6 +793,8 @@ function calGridHtml(pg, tk, isCur) {
     //  · (v86) 앞 달 페이지에서 작게 겹쳐 적힌 날(예: 2월 페이지의 1/31)도 여기서는 진하게
     var onlyHere = (pg === 1 && k > end35 && keyMs(k) < mo.getTime()) || (prevFold[k] && k > end35);
     var faint = pg > 0 && !onlyHere && (d.getMonth() !== m || k <= end35);
+    // (v165) 첫 페이지(35칸): 이번 달 다음 달 날짜는 칸 바탕을 아주 옅게 달리 칠함 (이번 달 · 다음 달이 은은하게 나뉨)
+    var nm = !pg && !past && k.slice(0, 7) > tk.slice(0, 7);
     // 일정 점 (최대 5개) — 오늘은 이미 끝난 일정을 빗금으로
     var daySegs = (!past && state.all) ? segsFor(k).slice(0, 5) : [], nmNow = nowMin();
     var dotsH = daySegs.map(function (g) { return k === tk && g.le <= nmNow ? '<i class="x"></i>' : "<i></i>"; }).join("");
@@ -800,7 +802,7 @@ function calGridHtml(pg, tk, isCur) {
     // 그날 아직 완료 안 한 메모가 하나라도 있으면 작은 메모 심볼 (개수는 표시 안 함 · 다 완료하면 사라짐 · 오늘 칸은 표시 안 함)
     var hasMemo = !past && k !== tk && state.all && (state.all.memos || []).some(function (m) { return m.date === k && !m.done && String(m.text || "").trim() !== ""; });
     var cls = "cday" + (hasKey ? " haskey" : "") + (hasMemo ? " hasmemo" : "") + (!past && isLv(k) ? " lv" : "") + (state.lvPop === k ? " lvpop" : "") + (past ? " past" : "") + (k === tk ? " today" : "") + (k === state.view ? " sel" : "") +
-      (isRed(k) ? " sun" : "") + (faint ? " faint" : "") + (fk.fold[i] ? " dual" : "");
+      (isRed(k) ? " sun" : "") + (faint ? " faint" : "") + (nm ? " nm" : "") + (fk.fold[i] ? " dual" : "");
     // 첫 페이지(35칸)는 예전처럼 첫 칸 · 1일에 "12월" / 월 페이지는 위 제목이 있으니 TODAY 만
     var mon = k === tk ? '<span class="cmon">TODAY</span>'
       : (!pg && (i === 0 || d.getDate() === 1)) ? '<span class="cmon mo">' + (d.getMonth() + 1) + "월</span>" : "";
@@ -2896,6 +2898,7 @@ function koTime(min) {
 // 지속시간 버튼: 10m · 30m · 1h · 2h (+ 직접). 시트에는 예전처럼 fmtDur 표기로 저장
 // 진행 시간 슬라이드 바: 10분 ~ 2시간 (10분 단위) / 톡 누르면 가는 자리 5곳
 var SL_MIN = 0, SL_MAX = 120, SL_STEP = 10;   // 0 = FROM (시작만 있는 일정), 10분 ~ 2시간
+var SL_OVER_MS = 750;                          // (v165) "2h" 넘겨 끌고 버티는 시간: 1.5초 → 0.75초
 
 function renderEditor() {
   var ed = state.edit, k = ed.kind, m = mainPt(ed);
@@ -2971,7 +2974,7 @@ function selKind(ed) { return ed.kind === "norm" ? (ed.mark || "") : ed.kind; }
 //  · 중요 / 미정 은 BASIC 과 똑같은 일정에 표시만 다르게
 // 종류: BASIC · UNTIL · TBD · MAJOR
 var KIND_OPTS = [["", "BASIC", "기본 일정"], ["out", "UNTIL", "종료 일정"], ["tbd", "TBD", "미정 일정"],
-  ["imp", '<span class="sb-t">MAJOR<span class="sb-star"></span></span>', "중요 일정"]];
+  ["imp", '<span class="ex-maj">MAJOR<span class="sb-star"></span></span>', "중요 일정"]];   // (v165) 저장 막대 문구 class(sb-t)와 이름이 겹쳐 MAJOR 만 다른 글꼴로 보이던 것 → 전용 class
 function kindIdx(sel) { for (var i = 0; i < KIND_OPTS.length; i++) if (KIND_OPTS[i][0] === sel) return i; return -1; }
 function pickKind(pick) {                                      // UNTIL ↔ 다른 종류: 화면에 보이는 시각이 바뀌지 않게 맞춤
   var ed = state.edit, m = mainPt(ed);
@@ -3080,7 +3083,7 @@ $("exLens").addEventListener("pointerdown", function (e) {
   if (!ed || (ed.kind !== "norm" && ed.kind !== "in")) return;
   var el = this;
   var rail = el.querySelector(".sl-rail").getBoundingClientRect(), lab = el.querySelector(".sl-end.r"), lr = lab && lab.getBoundingClientRect();
-  // 2h 넘겨 끌기: 손가락이 오른쪽 "2h" 글자에 닿은 채 1.5초 있으면 진행 시간 창 (모든 테마 같은 규칙 · 아래 pointermove)
+  // 2h 넘겨 끌기: 손가락이 오른쪽 "2h" 글자에 닿은 채 SL_OVER_MS(0.75초) 있으면 진행 시간 창 (모든 테마 같은 규칙 · 아래 pointermove)
   var over = lr && lr.width ? Math.max(rail.right + 2, lr.left + lr.width * .3) : rail.right + 16;
   slDrag = { box: rail, over: over, x0: e.clientX, moved: false, held: false, el: el,
     snap: { kind: ed.kind, mark: ed.mark, len: ed.len, dur: ed.dur, markKeep: ed.markKeep, e: { key: ed.e.key, min: ed.e.min } } };
@@ -3097,21 +3100,21 @@ $("exLens").addEventListener("pointerdown", function (e) {
 $("exLens").addEventListener("pointermove", function (e) {
   var d = slDrag, ed = state.edit;
   if (!d || d.held || !ed) return;
-  // "2h" 글자에 닿은 채 1.5초 → 진행 시간 창 (2시간보다 길게 고르고 싶다는 뜻)
-  //  · 닿으면 바는 2시간에 붙고 "2h" 아래 줄이 1.5초 동안 차오름 → 다 차면 열림 / 그 전에 왼쪽으로 돌아오거나 손을 떼면 취소
+  // "2h" 글자에 닿은 채 SL_OVER_MS → 진행 시간 창 (2시간보다 길게 고르고 싶다는 뜻)
+  //  · 닿으면 바는 2시간에 붙고 "2h" 아래 줄이 같은 시간 동안 차오름(CSS --ovms) → 다 차면 열림 / 그 전에 왼쪽으로 돌아오거나 손을 떼면 취소
   if (!ed.custom && e.clientX > d.over) {
     clearTimeout(d.t);
     if (!d.moved) { d.moved = true; d.el.classList.add("drag"); }
     if ((ed.kind === "in" ? 0 : ed.len) !== SL_MAX) slPreview(SL_MAX);
     if (!d.ot) {
-      d.el.classList.add("overhold"); vib(8);
+      d.el.style.setProperty("--ovms", SL_OVER_MS + "ms"); d.el.classList.add("overhold"); vib(8);
       d.ot = setTimeout(function () {
         if (slDrag !== d) return;
         d.ot = null; d.held = true; state.slHeldAt = Date.now();
         d.el.classList.remove("drag", "overhold");
         vib(20);
         openPop("du");
-      }, 1500);
+      }, SL_OVER_MS);
     }
     return;
   }
@@ -3639,11 +3642,12 @@ $("sheetbg").addEventListener("click", function (e) {
 });
 $("edSave").onclick = function () { if (!this.disabled) submit(state.edit.mode); };
 
-// ---------- 삭제: 휴지통을 1.2초 꾹 (일정 · 메모 같은 방식) ----------
+// ---------- 삭제: 휴지통을 0.45초 꾹 (일정 · 메모 같은 방식) ----------
 //  · 누르는 동안: 휴지통에 빨강이 차오르고 · 진동이 끊기지 않고 이어지고 · 창이 점점 세게 흔들리며 색이 빠짐
-//  · 1.2초 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 1.2초를 채우면: 창이 닫히고 카드 삭제 연출 → 삭제
+//  · 다 채우기 전에 떼면: "꾹 눌러야 삭제돼요" 알림 / 다 채우면: 창이 닫히고 카드 삭제 연출 → 삭제
 //  · 아이폰은 브라우저가 진동을 지원하지 않아 진동만 빠짐
-var HOLD_MS = 1200;                                              // (v155) 3초 → 1.2초
+var HOLD_MS = 450;                                               // (v155) 3초 → 1.2초 · (v165) 1.2초 → 0.45초
+function holdSec() { return (HOLD_MS / 1000) + "초"; }               // 안내 문구에 쓰는 시간 (HOLD_MS 한 곳만 고치면 됨)
 function holdTrash(btn, sheet, onDone) {
   var t0 = 0, raf = 0, on = false;
   function set(p) {
@@ -3675,14 +3679,14 @@ function holdTrash(btn, sheet, onDone) {
       raf = requestAnimationFrame(step);
     })();
   });
-  function early() { if (!on) return; stop(); vibStop(); toast("휴지통을 1.2초 동안 꾹 누르고 있어야 삭제돼요"); }
+  function early() { if (!on) return; stop(); vibStop(); toast("휴지통을 " + holdSec() + " 동안 꾹 누르고 있어야 삭제돼요"); }
   btn.addEventListener("pointerup", early);
   btn.addEventListener("pointercancel", early);
   btn.addEventListener("lostpointercapture", early);
   btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   // 휴대폰 "길게 누르기" 기본 동작(진동 · 메뉴)이 끼어들지 않게
   btn.addEventListener("touchstart", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
-  btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toast("휴지통을 1.2초 동안 꾹 누르면 삭제돼요"); } });
+  btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toast("휴지통을 " + holdSec() + " 동안 꾹 누르면 삭제돼요"); } });
 }
 // 삭제 연출: 지울 카드만 덜덜 떨다 바스러지듯 사라짐 (글자 · 화면 효과 없음) → 끝나면 done
 //  · 연출 동안(1초)은 화면을 눌러도 아무 일 없음 (보이지 않는 막)

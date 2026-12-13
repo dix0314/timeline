@@ -19,7 +19,7 @@
 .thp.closing { animation: calLift .18s ease forwards; pointer-events: none; }
 .thp-h { display: flex; align-items: center; gap: 9px; height: 24px; margin: 0 2px 12px; font: 700 17px/1 var(--font-title); color: var(--ink); }
 .thp-h::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: var(--hot); }
-.thp-g { display: grid; }
+.thp-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 10px; }
 .tho { position: relative; border: 0; transition: transform .12s, box-shadow .2s; }
 .tho:active { transform: scale(.97); }
 
@@ -130,6 +130,7 @@ html.royale .cday { color: #fff; }
 html.royale .cnum { -webkit-text-stroke: .55px var(--cbg, #2a3189); }
 html.royale .cday.sun .cnum { color: #ff7a8c; }
 html.royale .cday.past .cnum, html.royale .cday.past .cmon { color: #444ca0; }
+html.royale .cday.nm:not(.sel):not(.today) { --cbg: #323a98; background: #323a98; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }   /* (v165) 다음 달 날짜: 한 톤 밝은 남색 칸 */
 html.royale .pcheck { stroke: #5058ad; }
 html.royale .cmon { color: #ffb3c6; }
 html.royale .cday.today { --cbg: #3f4bd6; background: linear-gradient(180deg, #4d5ae6, #3a46cc); box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .3), inset 0 -2.5px 0 rgba(10, 12, 50, .3); }
@@ -221,21 +222,21 @@ html.royale .ev.live .lenchip { background: #fff; color: #e8336a; box-shadow: 0 
 html.royale .ev.m-tbd .lenchip { background: transparent; color: #ffc2d2; box-shadow: inset 0 0 0 1px rgba(255, 194, 210, .55); }
 html.royale .ev.past .lenchip { background: transparent; color: #6f76b8; box-shadow: inset 0 0 0 1px #3d4494; }
 
-/* 미정: 점선 테두리만 */
-html.royale .ev.m-tbd .evcard { background: rgba(255, 255, 255, .04); border-color: #ff8fb0; box-shadow: none; }
+/* 미정: 점선 테두리만 — (v165) 속은 불투명하게 (반투명이면 뒤 시간 글자 · 줄이 비쳐 보였음) */
+html.royale .ev.m-tbd .evcard { background: #272d69; border-color: #ff8fb0; box-shadow: none; }
 html.royale .ev.m-tbd .evname { color: #d6d9ff; text-shadow: none; border-left-color: rgba(255, 194, 210, .6); }
 /* 진행 중: 진분홍 칸 + 흰 빛이 훑고 지나감 */
 html.royale .ev.live .evcard { background-color: #ff4f86; background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%); }
 html.royale .ev.live .elab { color: #fff; }
 html.royale .ev.live.k-out .evcard { background-color: #8a6fc0; }
-html.royale .ev.live.m-tbd .evcard { border-color: var(--hot); background: rgba(255, 79, 134, .14); }
+html.royale .ev.live.m-tbd .evcard { border-color: var(--hot); background: #3e2b68; }   /* (v165) 분홍 14% 를 불투명하게 */
 /* 지난 일정: 어둡게 */
 html.royale .ev.past .evcard { background-color: #262c70; background-image: none; box-shadow: inset 0 0 0 1.5px #1a1f55; }
 html.royale .tm { color: #ffc2d2; }
 html.royale .ev.past .tm, html.royale .ev.past .elab { color: #6f76b8; text-shadow: none; }
 html.royale .ev.past .evname { color: #6f76b8; text-shadow: none; border-left-color: #3d4494; }
 
-html.royale .ev.past.m-tbd .evcard { background: transparent; border-color: #3d4494; }
+html.royale .ev.past.m-tbd .evcard { background: #1a1f55; border-color: #3d4494; }
 html.royale .ev.saving .evcard { background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .45) 50%, rgba(255, 255, 255, 0) 65%) !important; }
 /* 지금 시각 선 */
 
@@ -246,6 +247,12 @@ html.royale .dwait i { border-color: rgba(255, 143, 176, .35); border-top-color:
 html.royale .dwait.sv { color: #ff8fb0; }
 
 html.royale .det.saving .dt::after { background: var(--ol); color: #ff8fb0; }
+/* (v165) TIMELINE 상태 글자 (모양은 style.css): ONGOING = 금 버튼 · NEXT = 하늘색 버튼 · TBD = 분홍 점선 테 */
+html.royale .det.live:not(.saving) .dt::after { background: linear-gradient(180deg, #ffe768, #f5a915); color: var(--ol); text-shadow: none; box-shadow: 0 0 0 1.5px var(--ol); animation: tagGlowR 1.8s ease-in-out infinite; }
+html.royale .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after, html.royale .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after {
+  background: linear-gradient(180deg, #6fd3ff, #2c9be8); color: #fff; text-shadow: 0 1px 0 var(--ol); box-shadow: 0 0 0 1.5px var(--ol); }
+html.royale .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { background: transparent; color: #ffc2d2; text-shadow: none; box-shadow: inset 0 0 0 1px rgba(255, 194, 210, .6); }
+@keyframes tagGlowR { 0%, 100% { box-shadow: 0 0 0 1.5px var(--ol), 0 0 0 1.5px rgba(255, 210, 63, 0); } 50% { box-shadow: 0 0 0 1.5px var(--ol), 0 0 8px 2px rgba(255, 210, 63, .7); } }
 
 /* ---------- TIMELINE 날짜 카드: 남색 칸 + 외곽선 · 오늘 = 분홍 → 보라 칸 + 금테 · 내일 = 밝은 파랑 ---------- */
 html.royale .daycard { --cbg: #2a3189; border-color: var(--ol); background: linear-gradient(180deg, #2d3494 0%, #262c80 100%);
@@ -328,6 +335,7 @@ html.royale .daycard .dets .det.m-tbd.done::after { background-image: url("data:
 html.royale .daycard.today .dets .det.m-tbd.done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3.9' fill='%23d36cc0' stroke='%23e9a0dd' stroke-width='1.6' stroke-dasharray='2 1.3'/%3E%3C/svg%3E"); }
 
 html.royale .daycard.today .det.m-tbd:not(.done) .dtt, html.royale .daycard.today .det.m-tbd:not(.done) .dn { color: #ffe9f3; }
+html.royale .daycard .det.m-tbd:not(.done):not(.live) .dtt, html.royale .daycard .det.m-tbd:not(.done):not(.live) .dn { opacity: .42; }   /* (v165) 미정: 글자 훨씬 옅게 (TBD 표시는 그대로) */
 
 /* ---------- 핵심 일정 (왕관 줄 · 사진 띠) ---------- */
 html.royale .kln { color: #ff8fb0; }
@@ -565,7 +573,7 @@ html.royale .thumb.fail { color: #6f76b8; }
 /* TIMELINE 카드 메모 */
 html.royale .dmemos { border-top-color: rgba(255, 210, 63, .38); }
 html.royale .dmemo { color: #ffe9a8; text-shadow: 0 1px 0 var(--ol); }
-html.royale .dmemo .dm-ic { background: linear-gradient(135deg, #fff3b0 0%, #ffd23f 100%); box-shadow: 0 0 0 1.2px var(--ol), 0 1.5px 0 1px rgba(8, 10, 40, .5); }
+html.royale .dmemo .dm-ic { background: linear-gradient(135deg, #fff3b0 0%, #ffd23f 100%); box-shadow: 0 0 0 1.2px var(--ol), 0 1.5px 0 1px rgba(8, 10, 40, .5); margin-top: 4px; /* v74 */ /* 로열 메모 아이콘 자리는 그대로 */ }
 html.royale .dmemo .dm-ic::after { background: linear-gradient(135deg, transparent 50%, #d89400 50%); }
 
 html.royale .dmemo.done .dm-ic { box-shadow: none; }
@@ -579,8 +587,6 @@ html.royale .daycard.today .dmemo.done .dm-ic::after { background: linear-gradie
 
 .tpv .c { filter: blur(.6px); }
 
-/* v74 */
-html.royale .dmemo .dm-ic { margin-top: 4px; }                     /* 로열 메모 아이콘 자리는 그대로 */
 
 /* (v79) 사진을 조금 작게 · 아래 입체 테두리(4px)를 뺀 앞면의 세로 가운데 */
 
@@ -652,7 +658,7 @@ html.royale .daykey .thumb { box-shadow: 0 0 0 1.2px var(--ol), 0 2px 5px -2px r
    ============================================================= */
 
 /* TIMELINE MORE KEY EVENTS: v87 마젠타 칸은 되돌리고, 사진에만 TIMELINE 핵심 사진(.kph)과 같은 남색 테두리 + 아래 입체 그림자 */
-html.royale .evrow .thumb { box-shadow: 0 0 0 2px var(--ol), 0 4px 0 1px rgba(8, 10, 40, .5); }
+html.royale .evrow .thumb { box-shadow: 0 0 0 2px var(--ol), 0 4px 0 1px rgba(8, 10, 40, .5); position: relative; top: 2px; }
    /* 사진 아래 입체 그림자(4px)가 아래 구분선에 닿지 않게 */
 
 /* 날짜 화면 핵심 일정 상자: 남색 테두리 없앰 (마젠타 입체 턱 · 바깥 빛은 그대로) */
@@ -669,7 +675,6 @@ html.royale .daykey .evtitle, html.royale body .daykey.pbg.pbg-dark .evtitle {
 
 /* MORE KEY EVENTS 사진: TIMELINE 핵심 사진처럼 안쪽에 사진 색 얇은 획 + 살짝 아래로 (아래 입체 그림자까지 합쳐 가운데로 보이게) */
 html.royale .evrow { padding: 10px 0 12px; }
-html.royale .evrow .thumb { position: relative; top: 2px; }
 html.royale .evrow img.thumb { outline: 2px solid var(--kst, rgba(255, 255, 255, .35)); outline-offset: -2px; }
 
 /* =============================================================
@@ -774,7 +779,6 @@ html.royale .daycard.today .dets .det.m-imp:not(.live):not(.done)::after { anima
    · 칸 바탕은 지금 테마의 차분한 같은 색으로 통일 → 테마 느낌은 미리보기에만 (줄마다 테마 색으로 칠하지 않음)
    · 테마가 늘어나면 4칸 · 5칸 … (TL_THEMES 순서대로)
    ============================================================= */
-.thp-g { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 10px; }
 .thp .tho, .thp .tho[data-theme] { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: auto; padding: 7px 7px 12px; text-align: center; border-radius: 14px; transform: none; }
 .thp .tho:active { transform: scale(.97); }
 .thp .tho .tpv { flex: none; height: 66px; padding: 10px 8px 0; border-radius: 9px; }
@@ -1086,12 +1090,12 @@ html.royale .usv.dot { background: #ffd23f; box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .ev.unsaved .evcard, html.royale .memo.unsaved { outline-color: #ffd23f; }
 
 /* =============================================================
-   v154 (로열) — 달력: 고른 날(금색 칸)의 핵심 일정 표시 색만 바꿈 (모양 · 위치는 그대로)
-   · 남색 줄 + 흰 반짝이 → 로열 핵심 일정 색(마젠타) 줄 + 흰 반짝이 + 은은한 마젠타 빛
+   v165 (로열) — 달력: 고른 날(금색 칸)의 핵심 일정 표시 (모양 · 위치는 그대로)
+   · 금색 칸 위 마젠타 줄이 튀던 것 → 금 위에 새긴 듯한 진한 호박색 줄 + 흰 반짝이 (따뜻한 금빛 번짐)
    ============================================================= */
 html.royale .cday.sel .hl, html.royale .cday.today.sel .hl, html.royale .cmini.sel .hl {
-  background: linear-gradient(90deg, #ff3cae, #e41a9b 60%, #b5108f); box-shadow: 0 0 0 1px rgba(18, 20, 62, .55), 0 0 6px 1px rgba(255, 60, 174, .55); }
-html.royale .cday.sel .hl::after, html.royale .cday.today.sel .hl::after, html.royale .cmini.sel .hl::after { background: #fff; filter: drop-shadow(0 0 2px rgba(228, 26, 155, .9)); }
+  background: linear-gradient(90deg, rgba(150, 70, 0, .35), #a85a00 35%, #8a4300); box-shadow: 0 1px 0 rgba(255, 246, 200, .75); }
+html.royale .cday.sel .hl::after, html.royale .cday.today.sel .hl::after, html.royale .cmini.sel .hl::after { background: #fff; filter: drop-shadow(0 0 2px rgba(255, 200, 60, 1)) drop-shadow(0 0 1px rgba(138, 67, 0, .9)); }
 
 /* v154 (로열) — 사진 크게 보기: 날짜 왼쪽 세로 막대(일정 창 제목과 같은 금색 막대) · 이름 · D-4 칸을 살짝 아래로 */
 html.royale .kv-date::before { background: linear-gradient(180deg, #ffe768, #f5a915); box-shadow: 0 0 0 1.5px var(--ol); }
