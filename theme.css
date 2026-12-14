@@ -1115,7 +1115,7 @@ html.royale :is(#main, #edSrc) .ev.lnbox.k-in .evcard { right: 39.0px; }
 /* v155 (로열) — 사진 크게 보기 제목 = 일정 창 제목과 같은 글자 (흰 글자 + 남색 테 + 아래 그림자) */
 html.royale .kv-date { color: #fff; -webkit-text-stroke: 1.6px var(--ol); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ol); }
 
-/* v156 (로열) — 저장 대기 목록 */
+/* v156 (로열) — 수정 대기 목록 */
 html.royale .savebar.expanded .sb-list { border-bottom: 2px solid var(--ol); }
 html.royale .sbi + .sbi { border-top-color: rgba(255, 255, 255, .1); }
 html.royale .sbi:active { background: rgba(255, 255, 255, .06); }

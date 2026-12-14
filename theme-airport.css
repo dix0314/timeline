@@ -901,7 +901,7 @@ html.airport .kv-dd { font: 400 11px/1 var(--font-cal); letter-spacing: .6px; pa
 /* v155 (공항) — 사진 크게 보기 제목 = 일정 창 제목과 같은 글자 */
 html.airport .kv-date { color: var(--awhite); }
 
-/* v156 (공항) — 저장 대기 목록 (안내판 줄) */
+/* v156 (공항) — 수정 대기 목록 (안내판 줄) */
 html.airport .savebar.expanded .sb-list { border-bottom-color: var(--aline2); }
 html.airport .sbi + .sbi { border-top-color: var(--aline2); }
 html.airport .sbi:active { background: rgba(255, 255, 255, .04); }

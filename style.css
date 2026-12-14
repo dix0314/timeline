@@ -918,9 +918,14 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 /* (v166 · v167) 일정 수정 중 표 (#edSrc): 창 바로 위에 뜸 — 안은 요약하기 화면 일정 상자 그대로 (높이 늘 같음) · 위치(bottom)는 app.js placeEdSrc
    · 상자 밖으로 나오는 그림자 · 화살표 모양(로열 FROM · UNTIL)이 잘리지 않게 overflow 는 두지 않음
    · 표가 보이면 제목 옆 "○○ 일정 수정 중.." 글은 숨김 (같은 말 두 번) */
+/* (v169) 나타날 때: 창(.esheet — DOM 에서 표 뒤라 늘 표 위에 그려짐) 뒤에 숨어 있다가 창이 다 펼쳐진 뒤(0.4초) 위로 스르륵 미끄러져 나옴
+   · --esh = 표 높이 + 틈 (app.js placeEdSrc) → 시작 위치가 정확히 창 뒤 / 닫힐 때는 다시 창 뒤로 빠르게 들어감 */
 .edsrc { position: absolute; left: 0; right: 0; width: calc(100% - 32px); max-width: calc(var(--maxw) - 32px); margin: 0 auto; pointer-events: none;
-  opacity: 0; transform: translateY(8px) scale(.98); visibility: hidden; transition: opacity .12s ease, transform .12s ease, visibility 0s linear .12s; }
-.sheetbg.open.srcon .edsrc { opacity: 1; transform: none; visibility: visible; transition: opacity .26s ease .2s, transform .32s cubic-bezier(.2, .9, .3, 1.1) .2s, visibility 0s; }
+  opacity: 0; transform: translateY(var(--esh, 90px)); visibility: hidden;
+  transition: transform .2s cubic-bezier(.5, 0, .75, 0), opacity .12s ease .08s, visibility 0s linear .2s; }
+.sheetbg.open.srcon .edsrc { opacity: 1; transform: none; visibility: visible;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1) .34s, opacity .15s ease .34s, visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .edsrc, .sheetbg.open.srcon .edsrc { transform: none; transition: opacity .2s ease, visibility 0s; } }
 .sheetbg.srcon .esheet .esmod { display: none; }
 .sheetbg.srcon .esheet .esmod ~ .esx { margin-left: auto; }
 .edsrc .ev.static { margin: 6px 0 0; pointer-events: none; cursor: default; }
@@ -1878,7 +1883,7 @@ body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .sb-undo:disabled, .sb-save:disabled { opacity: .55; cursor: default; }
 .sb-spin { display: none; width: 11px; height: 11px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; animation: spin .8s linear infinite; }
 .savebar.busy .sb-spin { display: block; }
-/* 저장 대기 목록: 탭이 위로 쭉 늘어나며 열림 */
+/* 수정 대기 목록: 탭이 위로 쭉 늘어나며 열림 */
 .sb-list { max-height: 0; overflow: hidden auto; overscroll-behavior: contain; transition: max-height .32s cubic-bezier(.2, .8, .2, 1); }
 .savebar.expanded .sb-list { max-height: min(62vh, 480px); padding: 2px 0 2px; border-bottom: 1px solid rgba(232, 51, 106, .14); }   /* (v160) 위 여백 8 → 2px · 더 많이 보이게 */
 /* (v160) 목록이 길어도 스크롤 막대는 안 보이게 (손가락 · 휠로는 그대로 내려감) — 막대가 둥근 상자 밖으로 삐져나오던 것 */
@@ -1920,5 +1925,5 @@ body.has-savebar #main { margin-bottom: 40px; }
 .kv-date { position: relative; padding-left: 13px; }
 .kv-date::before { content: ''; position: absolute; left: 0; top: 50%; width: 4px; height: 16px; margin-top: -8.75px; border-radius: 2px; background: var(--hot); }
 
-/* v156 — 저장 대기 목록이 열려 있으면 알림은 위쪽에 */
+/* v156 — 수정 대기 목록이 열려 있으면 알림은 위쪽에 */
 body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); }

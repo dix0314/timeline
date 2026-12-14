@@ -2637,7 +2637,7 @@ function toggleMemoDone(slot) {
   var bm = (state.base.memos || []).filter(function (x) { return x.date === m.date && x.slot === slot; })[0];
   if (!bm) { toast("새 메모는 저장한 뒤에 완료 표시할 수 있어요"); return; }
   var done = !m.done;
-  m.done = bm.done = done;       // 화면 · 서버 사본 같이 (저장 대기를 다시 얹어도 그대로 보이게)
+  m.done = bm.done = done;       // 화면 · 서버 사본 같이 (수정 대기를 다시 얹어도 그대로 보이게)
   renderPage();
   state.pending++;
   state.seq++;                   // 진행 중인 갱신 결과로 덮어쓰지 않게
@@ -2893,6 +2893,7 @@ function placeEdSrc() {
   if (on) {
     var room = bg.clientHeight - sh.offsetHeight;
     box.style.bottom = (sh.offsetHeight + 12) + "px";
+    box.style.setProperty("--esh", (box.offsetHeight + 14) + "px");   // 시작 위치: 창 뒤에 딱 숨는 거리
     on = room >= box.offsetHeight + 24;
   }
   bg.classList.toggle("srcon", on);
@@ -3785,12 +3786,12 @@ function submit(mode) {
     date: st ? st.key : ed.date, name: name, start: st ? st.min : ed.start, dur: dur,
     mark: ed.kind === "norm" ? (ed.mark || "") : ""
   };
-  // (v154) 바로 시트에 쓰지 않고 "저장 대기"에 담음 → 화면에는 바로 보이고, 아래 저장 막대의 [저장]으로 한 번에 시트에 반영
+  // (v154) 바로 시트에 쓰지 않고 "수정 대기"에 담음 → 화면에는 바로 보이고, 아래 저장 막대의 [저장]으로 한 번에 시트에 반영
   qEv(req);
   schedRev++;
   closeSheet();
   refreshView();
-  toast("저장 대기 추가 · " + (req.name || (req.old && req.old.name) || "일정") + " " + (mode === "delete" ? "삭제" : mode === "add" ? "추가" : "수정") + " (" + state.q.length + "건)");
+  toast("수정 대기 추가 · " + (req.name || (req.old && req.old.name) || "일정") + " " + (mode === "delete" ? "삭제" : mode === "add" ? "추가" : "수정") + " (" + state.q.length + "건)");
 }
 
 // [시작, 끝) 이 1분이라도 겹치면 그 일정 이름을 돌려줌 (FROM/UNTIL 은 1분짜리)
@@ -3847,7 +3848,7 @@ holdTrash($("mmDel"), $("memobg").querySelector(".sheet"), function () {
   deletedFx(card, "", function () { state.memo = mm; saveMemoText(""); });
 });
 
-// (v154) 메모도 "저장 대기"에 담음 → 화면에 바로 보이고, 저장 막대의 [저장]으로 한 번에 반영
+// (v154) 메모도 "수정 대기"에 담음 → 화면에 바로 보이고, 저장 막대의 [저장]으로 한 번에 반영
 function saveMemoText(text) {
   var mm = state.memo;
   if (!mm) return;
@@ -3855,17 +3856,17 @@ function saveMemoText(text) {
   qMemo(mm.date, mm.slot, t);
   closeMemo();
   refreshView();
-  toast("저장 대기 추가 · 메모 " + (t ? "저장" : "삭제") + " (" + state.q.length + "건)");
+  toast("수정 대기 추가 · 메모 " + (t ? "저장" : "삭제") + " (" + state.q.length + "건)");
 }
 
 // =============================================================
 // (v154) 한 번에 저장 — 일정 · 메모 변경을 바로 시트에 쓰지 않고 모아 두었다가 [저장] 한 번으로
-//  · state.q = 저장 대기 목록 (휴대폰에 보관 → 앱을 닫거나 자동 갱신이 와도 사라지지 않음)
+//  · state.q = 수정 대기 목록 (휴대폰에 보관 → 앱을 닫거나 자동 갱신이 와도 사라지지 않음)
 //      일정: { t:"ev", mode:"add"|"edit"|"delete", id, old, date, name, start, dur, mark, err }
 //        · 한 일정에 한 줄만 (여러 번 고쳐도 마지막 내용 / 새로 만든 걸 지우면 아예 빠짐 / 원래대로 되돌리면 빠짐)
 //        · old = 시트에 있던 원래 내용 → 서버가 "그 사이 시트가 바뀌지 않았는지" 확인할 때 씀
 //      메모: { t:"memo", date, slot, text }  (text "" = 지움)
-//  · 화면(state.all) = 서버 내용(state.base) + 저장 대기 → 아직 저장 안 된 일정 · 메모는 "미저장" 표시
+//  · 화면(state.all) = 서버 내용(state.base) + 수정 대기 → 아직 저장 안 된 일정 · 메모는 "미저장" 표시
 //  · [저장]: 서버 saveBatch 한 번 (잠금 · 정렬 · 다시 읽기 모두 한 번) → 안 된 건만 대기에 남고 이유 표시
 //      서버를 아직 새로 배포하지 않았으면(saveBatch 없음) 예전 saveEvent · saveMemo 를 차례로 불러 똑같이 저장
 //  · 시트가 그 사이 바뀌어 원래 일정을 못 찾으면(다른 기기에서 지움 등) 그 변경은 빼고 알려 줌
@@ -3918,7 +3919,7 @@ function qMemo(date, slot, text) {
   else state.q.push({ t: "memo", date: date, slot: slot, text: text });
   saveQueue();
 }
-// 서버 내용 위에 저장 대기를 얹은 화면용 데이터 (서버 내용은 건드리지 않음)
+// 서버 내용 위에 수정 대기를 얹은 화면용 데이터 (서버 내용은 건드리지 않음)
 function overlayQueue(base) {
   if (!base || !state.q.length) return base;
   var v = Object.assign({}, base), flag = state.flushing ? "saving" : "unsaved";
@@ -3956,9 +3957,9 @@ function rebaseQueue() {
     gone.push((o.old && o.old.name) || "일정");
     return false;
   });
-  if (gone.length) { saveQueue(); toast("시트에서 바뀐 일정이라 저장 대기에서 뺐어요: " + gone.join(", ")); }
+  if (gone.length) { saveQueue(); toast("시트에서 바뀐 일정이라 수정 대기에서 뺐어요: " + gone.join(", ")); }
 }
-// 저장 대기를 다시 얹어 화면을 새로 그림
+// 수정 대기를 다시 얹어 화면을 새로 그림
 function refreshView() {
   if (!state.base) state.base = state.all;
   state.all = overlayQueue(state.base);
@@ -3967,7 +3968,7 @@ function refreshView() {
   renderPage();
   updateSaveBar();
 }
-// (v156) 저장 대기 목록: 막대(글자 쪽)를 누르면 위로 쭉 열림 — 한 줄씩 무엇이 · 언제 · 어떻게 바뀌는지 (로그처럼)
+// (v156) 수정 대기 목록: 막대(글자 쪽)를 누르면 위로 쭉 열림 — 한 줄씩 무엇이 · 언제 · 어떻게 바뀌는지 (로그처럼)
 //  · 줄을 누르면 그 날짜로 이동 / 오른쪽 × 는 그 한 건만 대기에서 뺌 / 실패한 건은 이유가 빨갛게
 function qDay(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + ". " + (+p[2]) + " (" + DAYS_KO[d.getDay()] + ")"; }
 // (v157) 추가 · 수정 · 삭제 · 메모 표시는 글자 대신 아이콘 (색 · 선 느낌은 테마마다 CSS)
@@ -4022,7 +4023,7 @@ $("sbList").addEventListener("click", function (e) {
     state.q.splice(state.q.indexOf(o), 1);
     saveQueue(); schedRev++;
     refreshView();
-    toast("저장 대기에서 뺐어요 · " + (o.t === "memo" ? "메모" : (o.name || (o.old && o.old.name) || "일정")));
+    toast("수정 대기에서 뺐어요 · " + (o.t === "memo" ? "메모" : (o.name || (o.old && o.old.name) || "일정")));
     return;
   }
   var row = e.target.closest(".sbi");
@@ -4040,7 +4041,7 @@ function updateSaveBar() {
   bar.classList.toggle("busy", !!state.flushing);
   bar.classList.toggle("fail", fails > 0 && !state.flushing);
   document.body.classList.toggle("has-savebar", n > 0);
-  $("sbT").innerHTML = state.flushing ? "시트에 저장 중…" : "저장 대기 중.. <b>(" + n + "건" + (fails ? " · " + fails + "건 실패" : "") + ")</b>";
+  $("sbT").innerHTML = state.flushing ? "시트에 저장 중…" : "수정 대기 중.. <b>(" + n + "건" + (fails ? " · " + fails + "건 실패" : "") + ")</b>";
   $("sbSave").disabled = $("sbUndo").disabled = !!state.flushing;
   if (!n) undoArm(false);
 }
