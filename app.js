@@ -2762,7 +2762,7 @@ function openKeyView(i, box) {
   bgAnims(true);
   var go = function () {
     if (!state.kv || state.kv.i !== i) return;
-    if (hasFx()) FX.view(themeNow(), { ph: $("kvPh"), img: img, card: kv.querySelector(".kv-card"), bg: bg });   // (v170) 로열 홀로그램 · 공항 LED
+    if (hasFx()) FX.view(themeNow(), { ph: $("kvPh"), img: img, bg: bg });   // (v170) 로열 홀로그램 · 공항 LED
     kv.style.transition = "none";
     kv.classList.remove("hide");
     var t = kvFlip(box && (box.querySelector(".thumb") || box));
@@ -2793,7 +2793,6 @@ function bgAnims(hold) {
 }
 function closeKeyView(fly) {
   if (!state.kv) return;
-  if (hasFx()) FX.viewClosing();
   bgAnims(false);
   var i = state.kv.i, bg = $("kvbg"), kv = $("kv");
   state.kv = null;

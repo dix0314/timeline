@@ -251,7 +251,7 @@ var FX = (function () {
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
   // ---------- 사진 크게 보기 ----------
-  //  · 로열: 빛이 천천히 혼자 흐르고, 손가락(마우스)을 대면 그쪽으로 따라옴 + 카드가 살짝 기욺
+  //  · 로열: 빛이 천천히 혼자 흐르고, 손가락(마우스)을 대면 그쪽으로 따라옴 (카드 자체는 움직이지 않음)
   //  · 공항: 사진을 LED 로 직접 그림. 움직이는 그림(GIF 등)은 멈춰 버리므로 예전 CSS 전광판 그대로
   var vw = null;
   function isMoving(src) {                                       // 움직이는 그림인지 (GIF · 움직이는 WebP · PNG)
@@ -270,7 +270,7 @@ var FX = (function () {
     var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
     return c;
   }
-  function view(theme, el) {                                     // el = { ph, img, card, bg }
+  function view(theme, el) {                                     // el = { ph, img, bg }
     viewStop();
     if ((theme !== "royale" && theme !== "airport") || !el.img.naturalWidth || !boot()) return false;
     var led = theme === "airport";
@@ -305,7 +305,6 @@ var FX = (function () {
         u("M", v.x, v.y);
         u("G", (v.x * .5 + .5) * rr.w, (v.y * .5 + .5) * rr.h);
         u("I", clamp((t - .18) / .5, 0, 1));
-        if (!v.closing) el.card.style.transform = "perspective(900px) rotateX(" + (v.y * 4.5 * clamp(t - .4, 0, 1)).toFixed(2) + "deg) rotateY(" + (v.x * 6 * clamp(t - .4, 0, 1)).toFixed(2) + "deg)";
       };
       var touch = function (e) {
         if (e.target.closest && e.target.closest(".kv-x, a")) return;
@@ -319,13 +318,11 @@ var FX = (function () {
     if (!start(r)) { viewStop(); return false; }
     return true;
   }
-  function viewClosing() { if (vw) { vw.closing = true; vw.el.card.style.transform = ""; } }   // 닫히기 시작: 카드 기울기만 바로 풂 (제자리 계산이 어긋나지 않게)
   function viewStop() {
     var v = vw;
     if (!v) return;
     vw = null;
     v.off.forEach(function (f) { f(); });
-    v.el.card.style.transform = "";
     if (cur && (cur.name === "holo" || cur.name === "led")) stop(false);
   }
 
@@ -465,5 +462,5 @@ var FX = (function () {
     (function next() { idle(function () { if (!list.length || !boot()) return; prog(list.shift()); next(); }); })();
   }
 
-  return { view: view, viewClosing: viewClosing, viewStop: viewStop, dust: dust, wipe: wipe, aurora: aurora, warm: warm, busy: function () { return cur ? cur.name : ""; }, noGuard: false };
+  return { view: view, viewStop: viewStop, dust: dust, wipe: wipe, aurora: aurora, warm: warm, busy: function () { return cur ? cur.name : ""; }, noGuard: false };
 })();
