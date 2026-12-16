@@ -1,12 +1,12 @@
 // =============================================================
 // TIMELINE 화면 효과 (v170) — 라이브러리 없는 순수 WebGL
 //  · app.js 보다 먼저 불러옴. 이 파일이 없거나 WebGL 이 안 되는 기기면 app.js 는 예전 CSS 연출을 그대로 씀
-//  · 상시로 도는 배경은 없음 — 효과가 나올 때만 캔버스를 붙이고, 끝나면 떼고 메모리도 비움
+//  · 효과가 나올 때만 캔버스를 붙이고, 끝나면 떼고 메모리도 비움 (계속 도는 건 로열 · 공항의 배경 FX.backdrop 하나뿐)
 //      FX.view(...)   핵심 일정 사진 크게 보기: 로열 = 홀로그램 포일 / 공항 = LED 전광판 (열려 있는 동안만)
 //      FX.dust(...)   삭제: 카드가 왼쪽부터 먼지로 바스러짐 (1초 남짓)
-//      FX.wipe(...)   테마 전환: 로열 = 금가루 / 공항 = 플립 타일 / 오리지널 = 분홍 물결 (1초 남짓)
+//      FX.wipe(...)   테마 전환: 로열 = 금가루 / 공항 = 플립 타일 / 오리지널 = 분홍 물결 (덮기 0.65초 + 걷히기 0.65초)
 //      FX.aurora(...) 특별한 날: 오로라 (2초 남짓)
-//  · 캔버스(WebGL 연결)는 하나만 만들어 돌려 씀 (휴대폰은 여러 개 만들면 오래된 것부터 끊김)
+//  · 효과용 캔버스(WebGL 연결)는 하나만 만들어 돌려 씀 (휴대폰은 여러 개 만들면 오래된 것부터 끊김)
 //  · "동작 줄이기" 설정이면 아무것도 하지 않음 (모든 함수가 false 를 돌려줌)
 //  · 이 파일을 고치면 index.html 의 ?v= 숫자를 올려 주세요
 // =============================================================
@@ -62,7 +62,7 @@ var FX = (function () {
     // 테마 전환 공통: A = 덮는 정도 0 → 1 · Z = 걷히는 정도 0 → 1
     wroyale: "uniform float A, Z; uniform vec2 O;\n" +
       "void main(){ vec2 uv = gl_FragCoord.xy / R, p = gl_FragCoord.xy / K; float n = (vn(p / 150.) - .5) * .12 + (vn(p / 48. + T) - .5) * .022;\n" +
-      " float s = (uv.x * .42 + uv.y * .58) + n, ea = A * 1.5 - .2, ez = Z * 1.5 - .2, da = ea - s, dz = s - ez;\n" +
+      " float s = (uv.x * .42 + uv.y * .58) + n, ea = A * 1.28 - .12, ez = Z * 1.28 - .12, da = ea - s, dz = s - ez;\n" +
       " float in1 = smoothstep(0., .012, da) * smoothstep(0., .012, dz);\n" +
       " vec2 q = vec2(p.x + p.y, p.x - p.y) / 33.94, f = abs(fract(q) - .5); float ln = smoothstep(.465, .5, max(f.x, f.y));\n" +
       " vec3 base = mix(vec3(.122, .145, .388), vec3(.235, .275, .73), exp(-dot(uv - vec2(.5, .62), (uv - vec2(.5, .62)) * vec2(2.2, 4.))) * .8) + ln * .05;\n" +
@@ -393,7 +393,10 @@ var FX = (function () {
       var im = new Image(); im.src = url;
       im.onload = function () { im.ok = true; }; dust._im = im;
     });
-    setTimeout(function () {
+    bgRest = performance.now() + 1500;                            // 삭제가 시작되면 움직이는 배경은 바로 쉼 (준비가 늦어지지 않게)
+    var tries = 0;
+    setTimeout(function go() {
+      if (!(dust._im && dust._im.ok) && tries++ < 8) { setTimeout(go, 30); return; }   // 마스크 그림이 아직이면 0.24초까지 기다림
       var done = function () { gone = true; if (url) setTimeout(function () { URL.revokeObjectURL(url); }, 2500); dust._im = null; };
       var W = b.width + DUST_PAD * 2, H = b.height + DUST_PAD * 2, top = Math.max(-40, b.top - 150), bot = Math.min(window.innerHeight + 40, b.bottom + 70);
       var ok = dust._im && dust._im.ok && card.isConnected;
@@ -418,7 +421,7 @@ var FX = (function () {
   // ---------- 테마 전환 ----------
   //  · 새 테마 색으로 화면을 덮음 → 다 덮인 순간 swap() 으로 실제 테마를 바꿈 → 걷힘
   //  · 무슨 일이 있어도 swap 은 꼭 한 번 불림 (중간에 끊기거나 앱이 뒤로 가도)
-  var WIPE_IN = 400, WIPE_OUT = 560;
+  var WIPE_IN = 650, WIPE_OUT = 650;                            // (v172) 덮는 시간 · 걷히는 시간 (1000 = 1초)
   function wipe(theme, x, y, swap) {
     if (!FS["w" + theme]) return false;
     var did = false, t1 = 0, safe;
@@ -431,12 +434,12 @@ var FX = (function () {
           if (!did) { if (rr.full) go(); rr.full = true; t1 = 0; }                  // 다 덮인 장면이 화면에 나간 다음에 바꿈 (바꾸느라 멈칫해도 안 보임)
           else { if (!t1) t1 = ms; z = clamp((ms - t1) / WIPE_OUT, 0, 1); if (z >= 1) rr.ms = 1; }
         }
-        u("A", a * (1.5 - .5 * a)); u("Z", z * (1.4 - .4 * z)); u("O", x, rr.h - y);
+        u("A", a * (1.15 - .15 * a)); u("Z", z * (1.15 - .15 * z)); u("O", x, rr.h - y);
       },
       end: function () { go(); }
     });
     if (!r) return false;
-    safe = setTimeout(go, 1500);
+    safe = setTimeout(go, WIPE_IN + 1200);
     return true;
   }
 
@@ -454,6 +457,106 @@ var FX = (function () {
     });
   }
 
+  // ---------- 움직이는 배경 (v172) ----------
+  //  · 로열: 금빛 · 엘릭서 가루가 천천히 떠오르고 은은한 조명이 흔들림 / 공항: 관제탑 레이더가 천천히 돎 (특별한 날은 하늘색)
+  //  · 무늬(마름모 · 점)는 예전처럼 CSS 바탕이 그리고, 이 캔버스는 그 위 · 내용 아래에 얹힘
+  //  · 날짜 화면 위에 붙는 날짜 칸(.hero-day)은 자기 바탕이 불투명해서 그 자리만 네모나게 끊김 → 같은 장면을 칸 안에도 옮겨 그려 이어지게
+  //  · 배터리: 1초에 30장(30초 동안 안 만지면 15장) · 낮은 해상도 · 창이 열려 있거나 앱이 뒤에 있으면 멈춤 · 느린 기기면 해상도를 낮추다 끔
+  //  · 효과용 캔버스와 따로 씀 (효과가 나오는 동안에도 배경이 남아 있어야 해서)
+  var BGS = {
+    royale: "void main(){ vec2 uv = gl_FragCoord.xy / R, p = gl_FragCoord.xy / K, s = R / K;\n" +
+      // 위에서 비추는 조명 두 줄기: 천천히 좌우로
+      " vec2 d1 = p - vec2(s.x * .16, s.y + 70.), d2 = p - vec2(s.x * .84, s.y + 70.); float a1 = atan(d1.x, -d1.y) - .2 - .3 * sin(T * .23), a2 = atan(d2.x, -d2.y) + .2 + .3 * sin(T * .19 + 1.7);\n" +
+      " float b = exp(-a1 * a1 * 46.) * exp(-length(d1) / (s.y * .75)) + exp(-a2 * a2 * 46.) * exp(-length(d2) / (s.y * .75));\n" +
+      " vec3 c = vec3(.5, .56, 1.) * b * .38 * smoothstep(50., 190., s.y - p.y);\n" +   // 위쪽 날짜 칸 근처는 빛을 줄임 (칸 아래 그늘이 띠로 보이지 않게)
+      // 아래쪽 엘릭서 빛이 숨 쉬듯
+      " c += vec3(.62, .2, .85) * exp(-uv.y * 3.4) * (.13 + .05 * sin(T * .5)) * (.6 + .8 * vn(vec2(p.x / 130. + T * .08, T * .11)));\n" +
+      // 떠오르는 가루 세 겹 (가까울수록 크고 빠름)
+      " float al = 0.; for (int i = 0; i < 3; i++) { float f = float(i), cell = 58. + f * 34.; vec2 q = p + vec2(sin(T * .22 + f * 2.1 + p.y / 170.) * (7. + f * 5.) + f * 37., -T * (7. + f * 6.)); vec2 id = floor(q / cell), o = fract(q / cell) - .5;\n" +
+      "  float r = h1(id + f * 17.), r2 = h1(id + f * 31. + 4.); vec2 k = (o - (vec2(r, r2) - .5) * .62) * cell; float z = 1. + f * .55 + r2 * .8, d = length(k), tw = max(0., .5 + .5 * sin(T * (.7 + r) + r2 * 6.28));\n" +
+      "  float m = (smoothstep(z + .6, z - .6, d) * .75 + exp(-d * d / (z * z * 7.)) * .3) * tw * step(.34, r); c += mix(vec3(1., .82, .3), vec3(1., .45, .92), step(.74, r2)) * m * .8; al += m * .5; }\n" +
+      " float v = smoothstep(.45, 1.05, length((uv - .5) * vec2(1.15, 1.))) * .34; c = min(c, 1.); gl_FragColor = vec4(c * (1. - v * .4), clamp(max(max(c.r, max(c.g, c.b)), v), 0., 1.)); }",
+    airport: "uniform vec3 X;\n" +
+      "void main(){ vec2 p = gl_FragCoord.xy / K, s = R / K, o = vec2(s.x * .5, s.y * .46), d = p - o; float r = length(d), rm = length(s) * .52;\n" +
+      " float an = atan(d.y, d.x) / 6.2832, hd = fract(-T / 9.), tr = fract(an - hd), sw = exp(-tr * 7.) * smoothstep(rm, rm * .25, r) ;\n" +   // 시계 방향 · 9초에 한 바퀴 · 지나간 자리는 서서히 꺼짐
+      " float ln = exp(-pow(min(tr, 1. - tr) * 6.2832 * r / 1.3, 2.)) * smoothstep(rm, rm * .4, r);\n" +
+      " float g = abs(fract(r / 92. + .5) - .5) * 92., rg = smoothstep(1.1, .2, g) * smoothstep(rm * 1.05, rm * .3, r);\n" +
+      " float ax = (smoothstep(.9, .2, abs(d.x)) + smoothstep(.9, .2, abs(d.y))) * smoothstep(rm, rm * .3, r);\n" +
+      " float a = sw * .17 + ln * .34 + rg * (.07 + sw * .34) + ax * (.035 + sw * .12);\n" +
+      // 비행기 점: 레이더가 지나갈 때 켜졌다가 서서히 꺼지고, 조금씩 자리를 옮김
+      " for (int i = 0; i < 7; i++) { float f = float(i), h = h1(vec2(f, 3.)), w = h1(vec2(f, 9.)), th = h * 6.2832 + T * .012 * (w - .5) * 4., rr = (.16 + .62 * w) * rm * .86; vec2 b = vec2(cos(th) * min(rr, s.x * .46), sin(th) * rr);\n" +
+      "  float ag = fract(atan(b.y, b.x) / 6.2832 - hd), lit = exp(-ag * 4.5), e = length(d - b); a += lit * (smoothstep(2.6, 1.6, e) * .85 + exp(-e * e / 60.) * .22 + smoothstep(1.2, .3, abs(e - 5. - ag * 26.)) * exp(-ag * 14.) * .4); }\n" +
+      " a = clamp(a, 0., .9); gl_FragColor = vec4(X * a, a); }"
+  };
+  var bg = null, bgDead = STILL, bgTouch = 0, bgRest = 0;
+  function bgStop() {
+    if (!bg) return;
+    cancelAnimationFrame(bg.raf);
+    [bg.cv, bg.hc].forEach(function (c) { if (c.parentNode) c.parentNode.removeChild(c); });
+    var x = bg.g.getExtension("WEBGL_lose_context"); bg = null; if (x) x.loseContext();
+  }
+  function bgMake(theme) {
+    var c = document.createElement("canvas"), g = null, o;
+    try { g = c.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true }); } catch (e) {}
+    if (!g) { bgDead = true; return; }
+    function sh(type, src) { var s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(o, s); return s; }
+    o = g.createProgram(); sh(g.VERTEX_SHADER, VS_TRI); var fs = sh(g.FRAGMENT_SHADER, HEAD + BGS[theme]);
+    g.bindAttribLocation(o, 0, "a"); g.linkProgram(o);
+    if (!g.getProgramParameter(o, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("[TIMELINE fx] bg", g.getShaderInfoLog(fs)); bgDead = true; return; }
+    g.useProgram(o);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+    g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+    c.className = "fxbg"; c.setAttribute("aria-hidden", "true");
+    var h = document.createElement("canvas"); h.className = "fxbg-hero"; h.setAttribute("aria-hidden", "true");
+    var b = bg = { theme: theme, cv: c, g: g, hc: h, h2: h.getContext("2d"), u: {}, t: 20, last: 0, scale: 1, slow: 0, n: 0, w: 0, h: 0 };
+    ["R", "K", "T", "X"].forEach(function (n) { b.u[n] = g.getUniformLocation(o, n); });
+    c.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (bg === b) { b.lost = true; bgStop(); } });   // 끊기면 치워 두고, 다음에 화면을 그릴 때 새로 만듦
+    document.body.insertBefore(c, document.body.firstChild);
+    b.raf = requestAnimationFrame(function f(now) {
+      if (bg !== b) return;
+      b.raf = requestAnimationFrame(f);
+      var raw = b.prev ? now - b.prev : 16; b.prev = now;
+      if (bgHeld()) { b.last = now; b.n = 0; return; }
+      if (!FX.noGuard && raw < 250 && ++b.n > 20) {               // 느린 기기: 해상도를 낮추고, 그래도 느리면 끔
+        b.slow = b.slow * .95 + raw * .05;
+        if (b.n > 90 && b.slow > 42) { if (b.scale < .5) { bgDead = true; bgStop(); return; } b.scale *= .7; b.w = 0; b.n = 0; b.slow = 0; }
+      }
+      var dt = now - b.last;
+      if (dt < (now - bgTouch > 30000 ? 62 : 29)) return;
+      b.last = now; b.t += Math.min(dt, 100) / 1000;
+      bgDraw();
+    });
+  }
+  // 쉬는 때: 사진 크게 보기 · 일정/메모 창(화면 잠금) · 테마 전환 · 삭제 먼지가 나오는 동안 (마지막 장면은 그대로 보임)
+  function bgHeld() { return !!vw || !!cur || performance.now() < bgRest || document.body.hasAttribute("data-lock"); }
+  function bgDraw() {
+    var b = bg, g = b.g, w = window.innerWidth, h = window.innerHeight;
+    if (g.isContextLost()) return;
+    if (b.w !== w || b.h !== h) {
+      b.w = w; b.h = h;
+      b.k = Math.min(Math.min(window.devicePixelRatio || 1, 1.5) * b.scale, Math.sqrt(900000 / (w * h)));
+      b.cv.width = Math.round(w * b.k); b.cv.height = Math.round(h * b.k);
+      g.viewport(0, 0, b.cv.width, b.cv.height);
+    }
+    g.uniform2f(b.u.R, b.cv.width, b.cv.height); g.uniform1f(b.u.K, b.k); g.uniform1f(b.u.T, b.t);
+    if (b.u.X) { if (document.body.classList.contains("theme-lv")) g.uniform3f(b.u.X, .31, .85, 1); else g.uniform3f(b.u.X, 1, .776, .102); }
+    g.drawArrays(g.TRIANGLES, 0, 3);
+    var hero = document.querySelector("#main .hero-day");
+    if (!hero) return;
+    if (b.hc.parentNode !== hero) hero.appendChild(b.hc);
+    var r = b.hc.getBoundingClientRect(), cw = Math.max(1, Math.round(r.width * b.k)), ch = Math.max(1, Math.round(r.height * b.k));
+    if (b.hc.width !== cw || b.hc.height !== ch) { b.hc.width = cw; b.hc.height = ch; } else b.h2.clearRect(0, 0, cw, ch);
+    b.h2.drawImage(b.cv, r.left * b.k, r.top * b.k, r.width * b.k, r.height * b.k, 0, 0, cw, ch);
+  }
+  // 화면을 그릴 때마다 app.js 가 부름: 테마가 바뀌었으면 배경도 바꾸고, 새로 그려진 날짜 칸에 바로 한 장 그림 (깜빡이지 않게)
+  function backdrop(theme) {
+    if (bg && bg.theme !== theme) bgStop();
+    if (bgDead || !BGS[theme]) return;
+    if (!bg) bgMake(theme);
+    if (bg) bgDraw();
+  }
+  ["pointerdown", "scroll", "keydown"].forEach(function (n) { window.addEventListener(n, function () { bgTouch = performance.now(); }, { passive: true, capture: true }); });
+
   // 처음 쓸 때 멈칫하지 않게: 한가할 때 셰이더를 하나씩 미리 만들어 둠
   function warm(theme) {
     if (dead) return;
@@ -462,5 +565,5 @@ var FX = (function () {
     (function next() { idle(function () { if (!list.length || !boot()) return; prog(list.shift()); next(); }); })();
   }
 
-  return { view: view, viewStop: viewStop, dust: dust, wipe: wipe, aurora: aurora, warm: warm, busy: function () { return cur ? cur.name : ""; }, noGuard: false };
+  return { view: view, viewStop: viewStop, dust: dust, wipe: wipe, aurora: aurora, backdrop: backdrop, warm: warm, busy: function () { return cur ? cur.name : ""; }, noGuard: false };
 })();

@@ -1938,3 +1938,6 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .fxcv.holo, .fxcv.lit { mix-blend-mode: screen; }   /* 사진을 어둡게 하지 않고 빛만 더함 */
 .fxcv.fixed { position: fixed; z-index: 88; }
 .fxcv.block { pointer-events: auto; touch-action: none; }
+/* (v172) 로열 · 공항 움직이는 배경: 페이지 바탕 무늬 위 · 모든 내용 아래 / .fxbg-hero = 위에 붙는 날짜 칸 안에 같은 장면을 이어 그린 것 */
+.fxbg { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.fxbg-hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }

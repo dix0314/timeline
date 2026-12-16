@@ -1423,6 +1423,7 @@ function renderPage() {
   updateHeroCompact();
   impShKick();
   lvGreet();
+  if (hasFx()) FX.backdrop(themeNow());                          // (v172) 로열 · 공항 움직이는 배경
 }
 
 // (v170) 미뤄 둔 그리기: 사진 창이 다 닫히거나 삭제 연출이 끝난 뒤
