@@ -458,7 +458,7 @@ var FX = (function () {
   }
 
   // ---------- 움직이는 배경 (v172) ----------
-  //  · 로열: 금빛 · 엘릭서 가루가 천천히 떠오르고 은은한 조명이 흔들림 / 공항: 관제탑 레이더가 천천히 돎 (특별한 날은 하늘색)
+  //  · 로열: 금빛 · 엘릭서 가루가 천천히 떠오르고 은은한 조명이 흔들림 / 공항: 구름 위를 나는 밤하늘 (지평선 빛은 노을색 · 특별한 날은 하늘색)
   //  · 무늬(마름모 · 점)는 예전처럼 CSS 바탕이 그리고, 이 캔버스는 그 위 · 내용 아래에 얹힘
   //  · 날짜 화면 위에 붙는 날짜 칸(.hero-day)은 자기 바탕이 불투명해서 그 자리만 네모나게 끊김 → 같은 장면을 칸 안에도 옮겨 그려 이어지게
   //  · 배터리: 1초에 30장(30초 동안 안 만지면 15장) · 낮은 해상도 · 창이 열려 있거나 앱이 뒤에 있으면 멈춤 · 느린 기기면 해상도를 낮추다 끔
@@ -476,17 +476,24 @@ var FX = (function () {
       "  float r = h1(id + f * 17.), r2 = h1(id + f * 31. + 4.); vec2 k = (o - (vec2(r, r2) - .5) * .62) * cell; float z = 1. + f * .55 + r2 * .8, d = length(k), tw = max(0., .5 + .5 * sin(T * (.7 + r) + r2 * 6.28));\n" +
       "  float m = (smoothstep(z + .6, z - .6, d) * .75 + exp(-d * d / (z * z * 7.)) * .3) * tw * step(.34, r); c += mix(vec3(1., .82, .3), vec3(1., .45, .92), step(.74, r2)) * m * .8; al += m * .5; }\n" +
       " float v = smoothstep(.45, 1.05, length((uv - .5) * vec2(1.15, 1.))) * .34; c = min(c, 1.); gl_FragColor = vec4(c * (1. - v * .4), clamp(max(max(c.r, max(c.g, c.b)), v), 0., 1.)); }",
+    // 공항: 밤하늘 비행 — 지평선 너머에서 구름이 다가와 발밑으로 지나감 · 별 · 기체가 아주 살짝 좌우로 기욺 (X = 지평선 빛)
     airport: "uniform vec3 X;\n" +
-      "void main(){ vec2 p = gl_FragCoord.xy / K, s = R / K, o = vec2(s.x * .5, s.y * .46), d = p - o; float r = length(d), rm = length(s) * .52;\n" +
-      " float an = atan(d.y, d.x) / 6.2832, hd = fract(-T / 9.), tr = fract(an - hd), sw = exp(-tr * 7.) * smoothstep(rm, rm * .25, r) ;\n" +   // 시계 방향 · 9초에 한 바퀴 · 지나간 자리는 서서히 꺼짐
-      " float ln = exp(-pow(min(tr, 1. - tr) * 6.2832 * r / 1.3, 2.)) * smoothstep(rm, rm * .4, r);\n" +
-      " float g = abs(fract(r / 92. + .5) - .5) * 92., rg = smoothstep(1.1, .2, g) * smoothstep(rm * 1.05, rm * .3, r);\n" +
-      " float ax = (smoothstep(.9, .2, abs(d.x)) + smoothstep(.9, .2, abs(d.y))) * smoothstep(rm, rm * .3, r);\n" +
-      " float a = sw * .17 + ln * .34 + rg * (.07 + sw * .34) + ax * (.035 + sw * .12);\n" +
-      // 비행기 점: 레이더가 지나갈 때 켜졌다가 서서히 꺼지고, 조금씩 자리를 옮김
-      " for (int i = 0; i < 7; i++) { float f = float(i), h = h1(vec2(f, 3.)), w = h1(vec2(f, 9.)), th = h * 6.2832 + T * .012 * (w - .5) * 4., rr = (.16 + .62 * w) * rm * .86; vec2 b = vec2(cos(th) * min(rr, s.x * .46), sin(th) * rr);\n" +
-      "  float ag = fract(atan(b.y, b.x) / 6.2832 - hd), lit = exp(-ag * 4.5), e = length(d - b); a += lit * (smoothstep(2.6, 1.6, e) * .85 + exp(-e * e / 60.) * .22 + smoothstep(1.2, .3, abs(e - 5. - ag * 26.)) * exp(-ag * 14.) * .4); }\n" +
-      " a = clamp(a, 0., .9); gl_FragColor = vec4(X * a, a); }"
+      "void main(){ vec2 s = R / K, p = gl_FragCoord.xy / K - vec2(s.x * .5, s.y * .56); float ro = .045 * sin(T * .13) + .02 * sin(T * .31), cr = cos(ro), sr = sin(ro); p = vec2(p.x * cr - p.y * sr, p.x * sr + p.y * cr); p.y += 7. * sin(T * .21);\n" +
+      " float tx = T * .03 + sin(T * .13) * .25, lo = step(p.y, 0.), dy = abs(p.y) + 9., z = 430. / dy;\n" +                       // z = 멀리 있는 정도 (지평선에 가까울수록 멀다)
+      " vec3 c = vec3(0.); float a = 0.;\n" +
+      // 밤하늘 남색 + 지평선 노을빛
+      " float w = .4 + .6 * exp(-p.x * p.x / (s.x * s.x * .3)), g = (exp(-dy / 24.) * .34 + exp(-dy / 85.) * .16) * w, nb = exp(-dy / (s.y * .3)) * .5 * smoothstep(30., 230., s.y - gl_FragCoord.y / K); c = vec3(.10, .17, .40) * nb + X * g; a = max(nb * .6, g);\n" +
+      // 구름 바다(아래) · 옅은 새털구름(위): 원근을 준 평면 위를 앞으로 나아감. 빛(지평선) 쪽 면은 밝고 반대쪽은 어둡게
+      " vec2 q = vec2(p.x * z / 430. + tx, z); float fog = exp(-max(0., z - 2.) * .075);\n" +
+      " if (lo > .5) { vec2 m = vec2(q.x * 3.1, q.y * 2.3 + T * .5); float b = fbm(m) * .72 + abs(vn(m * 2.7 + 5.) * 2. - 1.) * .2 + vn(m * 6.1) * .08, e = fbm(m + vec2(0., .34)) * .72 + .14;\n" +
+      "  float cl = smoothstep(.36, .62, b), li = clamp(.42 + (b - e) * 3.2, 0., 1.); vec3 cc = mix(vec3(.10, .14, .27), vec3(.50, .59, .80), li); cc = mix(cc, X * (.35 + .65 * li), exp(-dy / 62.) * .72 * w);\n" +
+      "  float k = cl * fog * (.27 + .4 * exp(-dy / (s.y * .2))); c = c * (1. - k) + cc * k; a = a * (1. - k) + k; }\n" +
+      " else { float hi = smoothstep(.5, .85, fbm(vec2(q.x * 1.7 + 31., q.y * .8 + T * .14))) * fog * .2 * smoothstep(0., 40., p.y); c += mix(vec3(.36, .44, .66), X, exp(-dy / 90.) * .6) * hi; a += hi; }\n" +
+      " float den = 0.;\n" +
+      // 별: 위쪽 하늘에서 아주 천천히 바깥으로 흘러감 (두 겹)
+      " if (p.y > 0.) for (int i = 0; i < 2; i++) { float f = float(i), k = fract(T * .012 + f * .5), m = 1. + k * .7; vec2 v = p / m / (30. + f * 12.) + floor(T * .012 + f * .5) * 13.7 + f * 51., id = floor(v), o = fract(v) - .5; float r = h1(id), d = length(o - (vec2(h1(id + 7.), h1(id + 19.)) - .5) * .7) * (30. + f * 12.) * m;\n" +
+      "  float st = step(.5, r) * smoothstep(1.5, .3, d) * (.35 + .65 * h1(id + 3.)) * (.75 + .25 * sin(T * (1. + r * 2.) + r * 40.)) * smoothstep(0., .18, k) * smoothstep(1., .8, k) * smoothstep(14., 110., p.y) * (1. - den); c += vec3(.86, .91, 1.) * st * .75; a += st * .75; }\n" +
+      " a = clamp(a, 0., 1.); gl_FragColor = vec4(min(c, vec3(a)), a); }"
   };
   var bg = null, bgDead = STILL, bgTouch = 0, bgRest = 0;
   function bgStop() {
@@ -534,12 +541,12 @@ var FX = (function () {
     if (g.isContextLost()) return;
     if (b.w !== w || b.h !== h) {
       b.w = w; b.h = h;
-      b.k = Math.min(Math.min(window.devicePixelRatio || 1, 1.5) * b.scale, Math.sqrt(900000 / (w * h)));
+      b.k = Math.min(Math.min(window.devicePixelRatio || 1, b.theme === "airport" ? 1.2 : 1.5) * b.scale, Math.sqrt(900000 / (w * h)));
       b.cv.width = Math.round(w * b.k); b.cv.height = Math.round(h * b.k);
       g.viewport(0, 0, b.cv.width, b.cv.height);
     }
     g.uniform2f(b.u.R, b.cv.width, b.cv.height); g.uniform1f(b.u.K, b.k); g.uniform1f(b.u.T, b.t);
-    if (b.u.X) { if (document.body.classList.contains("theme-lv")) g.uniform3f(b.u.X, .31, .85, 1); else g.uniform3f(b.u.X, 1, .776, .102); }
+    if (b.u.X) { if (document.body.classList.contains("theme-lv")) g.uniform3f(b.u.X, .31, .85, 1); else g.uniform3f(b.u.X, 1, .6, .24); }
     g.drawArrays(g.TRIANGLES, 0, 3);
     var hero = document.querySelector("#main .hero-day");
     if (!hero) return;
