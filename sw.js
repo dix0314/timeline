@@ -1,5 +1,5 @@
 // TIMELINE 앱 서비스 워커 — 아이콘을 누르면 바로 열리게
-//  · 앱 화면 파일(index.html · style.css · app.js · 아이콘): 기기에 저장해 둔 걸 바로 보여 주고, 뒤에서 새 버전을 받아 둠
+//  · 앱 화면 파일(index.html · style.css · app.js · fx.js · 아이콘): 기기에 저장해 둔 걸 바로 보여 주고, 뒤에서 새 버전을 받아 둠
 //    → GitHub 에서 파일을 고치면 "그다음 번" 실행부터 반영됨
 //    → style.css / app.js 를 고칠 때는 index.html 의 ?v= 숫자를 올리면 화면 · 동작이 항상 같은 버전끼리 맞춰짐
 //  · 글꼴(구글 폰트 · 에스코어드림 · 세방고딕): 한 번 받으면 계속 기기에 저장된 걸 씀
@@ -10,7 +10,7 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const SHELL = "timeline-shell-v" + V;
 const FONTS = "timeline-fonts-v1";
 // (v137) 꼭 있어야 하는 파일 / 없어도 되는 파일(아이콘 등: 하나 받다 실패해도 설치가 통째로 취소되지 않게)
-const CORE = ["style.css?v=" + V, "theme.css?v=" + V, "theme-airport.css?v=" + V, "app.js?v=" + V];
+const CORE = ["style.css?v=" + V, "theme.css?v=" + V, "theme-airport.css?v=" + V, "fx.js?v=" + V, "app.js?v=" + V];
 const OPTIONAL = ["manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 const PAGES = ["./", "index.html"];
 const ASSET_RE = /[\w-]+\.(?:css|js)\?v=[\w.]+/g;

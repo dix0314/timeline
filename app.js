@@ -1023,6 +1023,8 @@ function setThemePick(open) {
     setThemePick._t = setTimeout(function () { el.classList.remove("open", "closing"); }, 180);
   }
 }
+function hasFx() { return typeof FX === "object" && !!FX; }        // (v170) fx.js 가 없어도 앱은 그대로 동작
+function fxWarm() { if (hasFx()) FX.warm(themeNow()); }
 function setTheme(t) {
   if (t === themeNow()) return;
   if (!TL_THEMES[t]) return;
@@ -1042,8 +1044,10 @@ $("thp").addEventListener("click", function (e) {
   e.stopPropagation();
   var b = e.target.closest("[data-theme]");
   if (!b) return;
-  setTheme(b.getAttribute("data-theme"));
+  var t = b.getAttribute("data-theme"), bx = b.getBoundingClientRect();
   setThemePick(false);                     // 고르면 바로 닫힘
+  // (v170) 새 테마 색이 화면을 덮었다 걷히면서 바뀜 (로열 금가루 · 공항 플립 타일 · 오리지널 분홍 물결) — WebGL 이 안 되면 예전처럼 바로
+  if (t === themeNow() || !hasFx() || !FX.wipe(t, bx.left + bx.width / 2, bx.top + bx.height / 2, function () { setTheme(t); fxWarm(); })) setTheme(t);
   renderTabs();
 });
 
@@ -1121,7 +1125,21 @@ function calHold2() {                                // 1.5초 꽉 채움 → �
   cpress.hol = null;
   var c = calCell(k);
   if (c) c.classList.remove("charging");
+  var b = c && c.getBoundingClientRect();
+  lvSeen[k] = 1;
   setLv(k, true);
+  if (b && hasFx()) FX.aurora(themeNow(), b.left + b.width / 2, b.top + b.height / 2);   // (v170) 누른 칸에서 오로라가 퍼짐
+}
+// (v170) 특별한 날 화면에 처음 들어가면 위에서 오로라가 한 번 은은하게 흐름 (날짜마다 앱을 켠 동안 한 번만 → 거슬리지 않고 배터리도 안 씀)
+var lvSeen = {};
+function lvGreet() {
+  var k = state.view;
+  if (k === "TIMELINE" || lvSeen[k] || !isLv(k) || !hasFx()) return;
+  clearTimeout(lvGreet._t);
+  lvGreet._t = setTimeout(function () {                          // 화면이 넘어오는 움직임이 끝난 뒤에
+    if (state.view !== k || lvSeen[k] || state.swiping || state.edit || state.memo || state.kv || state.killing) return;
+    if (FX.aurora(themeNow())) lvSeen[k] = 1;
+  }, 320);
 }
 function calPressMove(e) {
   if (!cpress.k || e.pointerId !== cpress.pid) return;
@@ -1372,7 +1390,9 @@ function fixDigits(root) {
 
 function renderPage() {
   if (state.swiping) { state.renderLater = true; return; }   // 옆으로 끄는 중: 끝난 뒤에 그림 (끄던 화면이 갑자기 바뀌지 않게)
+  if (state.kv || state.killing) { state.drawLater = true; return; }   // (v170) 사진 크게 보기 · 삭제 연출 중: 끝난 뒤에 그림 (연출이 끊기거나 엉뚱한 사진 자리로 닫히지 않게)
   if (!state.all) { $("main").innerHTML = '<div class="loading">LOADING…</div>'; return; }
+  state.drawLater = false;
   state.drawnMin = nowMin();                 // 1분마다 다시 그릴지 판단용
   state.drawnDay = todayKey();
   applyTheme();
@@ -1401,7 +1421,12 @@ function renderPage() {
     if (n) n.scrollIntoView({ block: "center" });
   }
   updateHeroCompact();
+  impShKick();
+  lvGreet();
 }
+
+// (v170) 미뤄 둔 그리기: 사진 창이 다 닫히거나 삭제 연출이 끝난 뒤
+function drawPending() { if (!state.drawLater || state.kv || state.killing) return; state.drawLater = false; renderPage(); }
 
 // ---------- TIMELINE 오늘 카드 테두리의 도는 빛 ----------
 // 카드 실제 크기로 테두리 길이를 재서 1초에 RING_SPEED px 씩 일정하게 돎 (20초마다 다시 그려도 시간에 맞춘 위치에서 이어서 돎)
@@ -2734,8 +2759,10 @@ function openKeyView(i, box) {
   kv.classList.add("hide");
   bg.classList.add("open");
   bg.setAttribute("aria-hidden", "false");
+  bgAnims(true);
   var go = function () {
     if (!state.kv || state.kv.i !== i) return;
+    if (hasFx()) FX.view(themeNow(), { ph: $("kvPh"), img: img, card: kv.querySelector(".kv-card"), bg: bg });   // (v170) 로열 홀로그램 · 공항 LED
     kv.style.transition = "none";
     kv.classList.remove("hide");
     var t = kvFlip(box && (box.querySelector(".thumb") || box));
@@ -2750,8 +2777,24 @@ function openKeyView(i, box) {
   };
   if (img.decode) img.decode().then(go, go); else requestAnimationFrame(go);
 }
+// (v170) 사진 창이 열려 있는 동안 뒤 화면의 애니메이션을 멈춤 (흐림 처리된 뒤 화면을 매번 다시 흐리게 만들지 않게 → 배터리 · 부드러움)
+var bgHeld = [];
+function bgAnims(hold) {
+  bgHeld.forEach(function (a) { try { if (a.playState === "paused") a.play(); } catch (x) {} });
+  bgHeld = [];
+  if (!hold) return;
+  [$("main"), $("tabs")].forEach(function (el) {
+    if (!el.getAnimations) return;
+    el.getAnimations({ subtree: true }).forEach(function (a) {
+      var t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming();
+      if (a.playState === "running" && t && t.iterations === Infinity) { a.pause(); bgHeld.push(a); }   // 끝없이 도는 것만
+    });
+  });
+}
 function closeKeyView(fly) {
   if (!state.kv) return;
+  if (hasFx()) FX.viewClosing();
+  bgAnims(false);
   var i = state.kv.i, bg = $("kvbg"), kv = $("kv");
   state.kv = null;
   kv.classList.remove("in");
@@ -2766,7 +2809,9 @@ function closeKeyView(fly) {
   setTimeout(function () {
     if (state.kv) return;                                       // 그새 다시 열었으면 그대로
     kv.style.transition = "none"; kv.style.transform = ""; kv.style.opacity = ""; kv.classList.add("hide");
+    if (hasFx()) FX.viewStop();
     $("kvImg").removeAttribute("src"); $("kvBlur").style.backgroundImage = "";
+    drawPending();
   }, 340);
   if (box && document.activeElement && bg.contains(document.activeElement)) { try { box.focus({ preventScroll: true }); } catch (x) {} }
 }
@@ -3719,14 +3764,18 @@ function holdTrash(btn, sheet, onDone) {
 }
 // 삭제 연출: 지울 카드만 덜덜 떨다 바스러지듯 사라짐 (글자 · 화면 효과 없음) → 끝나면 done
 //  · 연출 동안(1초)은 화면을 눌러도 아무 일 없음 (보이지 않는 막)
-var DEL_FX_MS = 1000;
+//  · (v170) 짧게 떨다가 왼쪽부터 먼지로 바스러져 날아감 (fx.js) — WebGL 이 안 되면 예전처럼 흑백으로 흐려지며 사라짐
+var DEL_FX_MS = 1000, DEL_SHAKE_MS = 340, DEL_DUST_MS = 1420;
 function deletedFx(card, name, done) {
   if (SHEET_STILL || !card) { done(); return; }
   var blk = document.createElement("div");
   blk.className = "delblock";
   document.body.appendChild(blk);
+  state.killing = true;                                         // 이 동안은 자동 갱신이 화면을 다시 그리지 않음
+  var dust = hasFx() && FX.dust(card, DEL_SHAKE_MS);
   card.classList.add("deleting");
-  setTimeout(function () { blk.remove(); done(); }, DEL_FX_MS);
+  if (dust) card.classList.add("dusting");
+  setTimeout(function () { blk.remove(); state.killing = false; done(); drawPending(); }, dust ? DEL_DUST_MS : DEL_FX_MS);
 }
 holdTrash($("edDel"), $("sheetbg").querySelector(".sheet"), function () {
   var ed = state.edit;
@@ -4135,7 +4184,7 @@ function settle(skipped) {
   state.needSync = false;
   load(true);
 }
-function canRefresh() { return document.visibilityState === "visible" && state.pending === 0 && !state.edit && !state.memo; }
+function canRefresh() { return document.visibilityState === "visible" && state.pending === 0 && !state.edit && !state.memo && !state.kv && !state.killing; }
 
 setInterval(function () { if (canRefresh()) load(); }, REFRESH_MS);
 
@@ -4158,7 +4207,7 @@ window.addEventListener("popstate", function () {
   if (backSkip) { backSkip--; return; }                                 // 종료 준비로 남은 칸을 지우는 중
   var ed = state.edit;
   if ($("keybg").classList.contains("open")) return;
-  if (ed && ed.killing) return;                                         // 삭제 연출 중: 아무것도 안 함
+  if (state.killing || (ed && ed.killing)) return;                      // 삭제 연출 중: 아무것도 안 함
   if (state.kv) closeKeyView();                                         // (v145) 사진 크게 보기
   else if ($("popbg").classList.contains("open")) closePop();
   else if (ed) closeSheet();
@@ -4181,7 +4230,7 @@ window.addEventListener("popstate", function () {
 document.addEventListener("keydown", function (e) {
   if (e.key !== "Escape" || e.isComposing) return;
   var ed = state.edit;
-  if ($("keybg").classList.contains("open") || (ed && ed.killing)) return;
+  if ($("keybg").classList.contains("open") || state.killing || (ed && ed.killing)) return;
   if (state.kv) closeKeyView();
   else if ($("popbg").classList.contains("open")) closePop();
   else if (ed) closeSheet();
@@ -4205,6 +4254,7 @@ document.addEventListener("visibilitychange", function () { if (canRefresh()) lo
 // 뒤로 가기 등으로 예전 화면이 그대로 되살아난 경우에도 TIMELINE 으로
 window.addEventListener("pageshow", function (e) {
   if (!e.persisted) return;
+  closeKeyView();
   closeSheet();
   closeMemo();
   state.view = "TIMELINE";
@@ -4250,18 +4300,26 @@ function impShFrames() {
   return [{ backgroundPosition: "150% 0" }, { backgroundPosition: "-60% 0" }];
 }
 var IMPSH_FRAMES = impShFrames();
+//  · (v170) 0.1초마다 화면 전체를 뒤지던 것 → 다음 빛이 지나갈 시각에만 깨어남 (화면을 새로 그리면 renderPage 가 impShKick 으로 깨움)
 function impShTick() {
-  if (!impShMotion || document.hidden) return;
-  var now = Date.now();
-  document.querySelectorAll(".impsh").forEach(function (el) {
+  clearTimeout(impShTick._t); impShTick._t = 0;
+  if (!impShMotion || document.hidden) return;                     // 앱이 뒤에 있으면 쉼 → 돌아오면 다시
+  var now = Date.now(), wake = Infinity;
+  document.querySelectorAll("#main .impsh").forEach(function (el) {
     if (!el.offsetParent) return;                                  // 안 보이는 줄 (지난 일정 등)
-    if (!el._next) { el._next = now + 400 + Math.random() * 1600; return; }
-    if (now < el._next) return;
-    if (el.animate) el.animate(IMPSH_FRAMES, { duration: IMPSH_MS, easing: "ease-in-out" });
-    el._next = now + IMPSH_MS + IMPSH_GAPS[Math.floor(Math.random() * IMPSH_GAPS.length)];
+    if (!el._next) el._next = now + 400 + Math.random() * 1600;
+    else if (now >= el._next) {
+      if (el.animate && !state.kv) el.animate(IMPSH_FRAMES, { duration: IMPSH_MS, easing: "ease-in-out" });   // 사진 창 뒤에서는 쉼
+      el._next = now + IMPSH_MS + IMPSH_GAPS[Math.floor(Math.random() * IMPSH_GAPS.length)];
+    }
+    wake = Math.min(wake, el._next);
   });
+  if (wake < Infinity) impShTick._t = setTimeout(impShTick, Math.max(30, wake - now));
 }
-setInterval(impShTick, 100);
+function impShKick() { if (IMPSH_FRAMES) impShTick(); }            // 맨 처음 그릴 때는 아직 준비 전 → 아래에서 한 번 부름
+document.addEventListener("visibilitychange", impShKick);
+impShTick();
+if (hasFx()) setTimeout(fxWarm, 1800);                              // (v170) 첫 화면이 다 뜬 뒤 한가할 때 효과를 미리 준비
 
 // 설치형 앱: 화면 파일 · 글꼴을 기기에 저장해 두고 바로 열기 (sw.js)
 //  · (v83) 버전 숫자는 index.html 의 ?v= 한 곳에서만 관리: sw.js 에도 같은 숫자를 넘겨 줌
@@ -4275,7 +4333,7 @@ if ("serviceWorker" in navigator) {
   });
   // (v137) 새 버전 적용: 보는 도중엔 새로고침하지 않고, 앱이 뒤로 내려갈 때(다른 앱 · 홈 화면) 조용히 — 입력 중인 창 · 저장 중이면 다음 기회에
   document.addEventListener("visibilitychange", function () {
-    if (swReload && document.visibilityState === "hidden" && !state.pending && !state.edit && !state.memo) location.reload();
+    if (swReload && document.visibilityState === "hidden" && !state.pending && !state.edit && !state.memo && !state.killing) location.reload();
   });
   navigator.serviceWorker.register("sw.js?v=" + appVer).catch(function () {});
 }

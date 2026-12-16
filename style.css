@@ -982,6 +982,8 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 /* 삭제: 지울 카드가 덜덜 떨리다 흑백으로 바스러지듯 사라짐 · 그동안 화면은 눌리지 않음 */
 .delblock { position: fixed; inset: 0; z-index: 85; }
 .deleting { pointer-events: none; animation: delShake .45s linear, delGone .55s cubic-bezier(.5, 0, .8, .4) .45s forwards; filter: grayscale(1); }
+/* (v170) 먼지로 바스러지기(fx.js): 짧게 떨기만 하고, 사라지는 건 마스크 + 먼지가 맡음 */
+.deleting.dusting { animation: delShake .34s linear; }
 @keyframes delShake { 0%, 100% { translate: 0 0; } 12% { translate: -4px 1px; } 25% { translate: 5px -1px; } 38% { translate: -5px 0; } 50% { translate: 4px 1px; } 62% { translate: -3px -1px; } 75% { translate: 3px 0; } 88% { translate: -2px 0; } }
 @keyframes delGone { 0% { opacity: 1; scale: 1; filter: grayscale(1) blur(0); } 100% { opacity: 0; scale: .9 .6; filter: grayscale(1) blur(3px); } }
 @media (prefers-reduced-motion: reduce) { .esheet.shaking, .deleting { animation: none; } .deleting { opacity: 0; } }
@@ -1927,3 +1929,12 @@ body.has-savebar #main { margin-bottom: 40px; }
 
 /* v156 — 수정 대기 목록이 열려 있으면 알림은 위쪽에 */
 body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); }
+
+/* =============================================================
+   v170 — WebGL 효과 캔버스 (fx.js) · 효과가 나올 때만 붙었다가 떨어짐
+   · 사진 창 안(.holo · .led): 사진 바로 위 / 화면 전체(.fixed): 맨 위 · 누르기는 그대로 통과 (.block = 테마 전환 중에는 막음)
+   ============================================================= */
+.fxcv { position: absolute; display: block; pointer-events: none; z-index: 1; }
+.fxcv.holo, .fxcv.lit { mix-blend-mode: screen; }   /* 사진을 어둡게 하지 않고 빛만 더함 */
+.fxcv.fixed { position: fixed; z-index: 88; }
+.fxcv.block { pointer-events: auto; touch-action: none; }
