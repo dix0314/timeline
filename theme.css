@@ -427,7 +427,6 @@ html.royale .ex-sb[data-kind="imp"]:not(.on) .sb-star { background-image: url("d
 html.royale .ex-sb .sb-star { filter: drop-shadow(0 1px 0 var(--ol)); }
 /* 시작 [날짜 | 시간] · 종료 칸 */
 html.royale .ex-pair { background: #1d2260; box-shadow: 0 0 0 1.5px var(--ol), inset 0 2px 4px rgba(0, 0, 0, .3); }
-html.royale .ex-pair.off { background: transparent; box-shadow: inset 0 0 0 1.5px #343b93; }
 html.royale .pk-f { color: #fff; }
 html.royale .pk-f + .pk-f::before { background: #343b93; }
 html.royale .pk-f .pk-l { color: #9aa1e0; }
@@ -675,7 +674,7 @@ html.royale body.theme-lv .daykey { box-shadow: inset 0 2px 0 rgba(255, 255, 255
    v89 (로열)
    ============================================================= */
 /* 날짜 화면 핵심 일정 상자: 이름 글자 남색 테두리 대신 그림자 (아래로 또렷한 그림자 + 은은하게 퍼지는 그림자) */
-html.royale .daykey .evtitle, html.royale body .daykey.pbg.pbg-dark .evtitle {
+html.royale .daykey .evtitle {
   -webkit-text-stroke: 0; text-shadow: 0 2px 0 rgba(18, 20, 62, .75), 0 2px 7px rgba(70, 0, 60, .45); }
 
 /* MORE KEY EVENTS 사진: TIMELINE 핵심 사진처럼 안쪽에 사진 색 얇은 획 + 살짝 아래로 (아래 입체 그림자까지 합쳐 가운데로 보이게) */
@@ -694,7 +693,7 @@ html.royale .daycard:not(.today) .det.m-imp.done { background-image: linear-grad
    v93 (로열)
    ============================================================= */
 /* 날짜 화면 핵심 일정 상자: 이름 글자 뒤에 상자 아래 입체 턱과 같은 진한 마젠타로 아래쪽 입체 — 예전 남색 빛은 뺌 */
-html.royale body:not(.theme-lv) .daykey .evtitle, html.royale body:not(.theme-lv) .daykey.pbg.pbg-dark .evtitle {
+html.royale body:not(.theme-lv) .daykey .evtitle {
   color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #8a0c72; }
 
 /* =============================================================

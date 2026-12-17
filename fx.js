@@ -275,7 +275,7 @@ var FX = (function () {
     if ((theme !== "royale" && theme !== "airport") || !el.img.naturalWidth || !boot()) return false;
     var led = theme === "airport";
     if (led && isMoving(el.img.src)) return false;
-    var box = photoBox(el.img), v = { el: el, led: led, x: 0, y: 0, tx: 0, ty: 0, gx: box.w / 2, gy: box.h / 2, g: 0, at: 0, born: performance.now(), off: [] };
+    var box = photoBox(el.img), v = { el: el, led: led, x: 0, y: 0, tx: 0, ty: 0, at: 0, born: performance.now(), off: [] };
     if (box.w < 8 || box.h < 8) return false;
     function on(t, n, f) { t.addEventListener(n, f, { passive: true }); v.off.push(function () { t.removeEventListener(n, f); }); }
     var r = {
@@ -505,7 +505,7 @@ var FX = (function () {
     var h = document.createElement("canvas"); h.className = "fxbg-hero"; h.setAttribute("aria-hidden", "true");
     var b = bg = { theme: theme, cv: c, g: g, hc: h, h2: h.getContext("2d"), u: {}, t: 20, last: 0, scale: 1, slow: 0, n: 0, w: 0, h: 0 };
     ["R", "K", "T"].forEach(function (n) { b.u[n] = g.getUniformLocation(o, n); });
-    c.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (bg === b) { b.lost = true; bgStop(); } });   // 끊기면 치워 두고, 다음에 화면을 그릴 때 새로 만듦
+    c.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (bg === b) bgStop(); });   // 끊기면 치워 두고, 다음에 화면을 그릴 때 새로 만듦
     document.body.insertBefore(c, document.body.firstChild);
     b.raf = requestAnimationFrame(function f(now) {
       if (bg !== b) return;

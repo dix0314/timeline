@@ -22,12 +22,22 @@ const LOCAL_FONT_RE = /\.(woff2?|ttf|otf)$/i;
 self.addEventListener("install", (e) => {
   e.waitUntil(Promise.all([
     caches.open(SHELL).then((c) =>
-      c.addAll(CORE.map((u) => new Request(u, { cache: "reload" })))                     // 브라우저 HTTP 캐시 말고 서버에서 새로
-        .then(() => Promise.all(PAGES.map((u) => cachePage(c, u, u))))
+      Promise.all(CORE.map((u) => takeCore(c, u)))
+        .then(() => cachePage(c, PAGES[0], PAGES[0]))                                     // "./" 와 "index.html" 은 같은 문서 → 한 번만 받아 둘 다 저장
+        .then((res) => c.put(PAGES[1], res))
         .then(() => Promise.all(OPTIONAL.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))),
     caches.open(FONTS).then((c) => Promise.all(LOCAL_FONTS.map((f) => c.match(f).then((hit) => hit || c.add(f).catch(() => {})))))
   ]).then(() => self.skipWaiting()));
 });
+
+// (v175) 새 버전 파일 넣기: 예전 워커가 같은 ?v= 파일을 이미 받아 뒀으면 그대로 옮기고, 없을 때만 서버에서 새로 (업데이트 때 두 번 받지 않게)
+//  · 같은 버전으로 다시 설치할 때(sw.js 만 고친 때)는 제 저장소를 보지 않고 새로 받음
+function takeCore(c, u) {
+  return caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("timeline-shell-") && k !== SHELL).map((k) => caches.open(k).then((o) => o.match(u)))))
+    .then((hits) => hits.find((r) => r && r.ok) || fetch(u, { cache: "reload" }))         // 브라우저 HTTP 캐시 말고 서버에서 새로
+    .then((r) => { if (!r.ok) throw new Error("asset " + r.status); return c.put(u, r); });
+}
 
 // (v137) 화면(index.html) 저장: 그 화면이 쓰는 ?v= 파일(CSS · JS)을 먼저 전부 받아 둔 뒤에만 화면을 바꿔 저장
 //  → 새 버전을 올린 직후 앱을 한 번 열고 바로 오프라인(비행기 · 지하철)이 돼도, 새 화면 + 옛 파일 조합으로 멈추지 않음

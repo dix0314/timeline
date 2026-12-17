@@ -833,7 +833,7 @@ function calMiniHtml(k, tk) {
 // =============================================================
 var MS_GAP = 62, MS_SIDE = 14;                                   // 역 간격(px) · 가운데 앞뒤로 만드는 역 수 (끌어도 끝이 비지 않게)
 var ML_START = new Date(2026, 10, 1);                            // 2026년 11월 — 이보다 앞 달은 회색
-var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"]; window.YEAR_COL_C = YEAR_COL;                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
+var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"];                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
 var YEAR_COL_R = ["#ff5a8a", "#ffd23f", "#5fd0ff"];               // 로열: 올해 분홍 → 내년 금색 → 2년 뒤 하늘색 (어두운 바탕에서도 보이게)
 function yearCol(y) { var YEAR_COL = pal().year; return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
 // 색을 어둡게 (f: 남길 밝기 비율)
@@ -862,10 +862,10 @@ function mlineHtml(pg) {
 function mlineShift(dx, ms) {
   var ml = $("cal").querySelector(".mline");
   if (!ml) return;
-  var tr = ml.querySelector(".mtrack"), k = Math.round(-dx / MS_GAP), on = null;
+  var tr = ml.querySelector(".mtrack"), k = Math.round(-dx / MS_GAP);
   tr.style.transition = ms ? "transform " + ms + "ms cubic-bezier(.2, .8, .2, 1)" : "none";
   tr.style.transform = "translateX(" + dx + "px)";
-  tr.querySelectorAll(".ms").forEach(function (st) { var hit = +st.getAttribute("data-i") === k; st.classList.toggle("on", hit); if (hit) on = st; });
+  tr.querySelectorAll(".ms").forEach(function (st) { var hit = +st.getAttribute("data-i") === k; st.classList.toggle("on", hit); });
 
 }
 // 그 페이지(달)로 넘어감 — 한 칸이면 옆 달이 들어오고, 여러 칸이면 옆 칸에 그 달을 미리 그려 두고 한 번에 넘어감
@@ -997,7 +997,6 @@ var ICON_THEME = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="t
 // 테마 목록은 index.html 맨 위 TL_THEMES 한 곳에 (이름 · 상태 표시줄 색) — 여기서는 그대로 읽어 씀
 var THEMES = Object.keys(TL_THEMES).map(function (id) { return { id: id, name: TL_THEMES[id].name }; });
 function themeNow() { var c = document.documentElement.classList; for (var i = 0; i < THEMES.length; i++) if (c.contains(THEMES[i].id)) return THEMES[i].id; return "classic"; }
-function isRoyale() { return themeNow() === "royale"; }
 function themePickHtml() {
   var cur = themeNow();
   return '<div class="thp-h">테마</div><div class="thp-g">' + THEMES.map(function (t) {
@@ -1399,9 +1398,7 @@ function renderPage() {
   if (state.view === "TIMELINE") renderTimeline(state.all);
   else renderDay(state.view);
   fixDigits($("main"));
-  fitStars();
   ringCards();
-  tintDay();
   tintKeys();
   joinKeys();
 
@@ -1484,52 +1481,6 @@ function ringCards() {
     ringRun(card, "ring", cb.width - RING_BW, cb.height - RING_BW, RING_R - RING_BW / 2, -1, now);
   });
 }
-// ---------- 사진 카드 날짜 색: 사진의 대표 색을 따라감 ----------
-//  · 사진을 32×32 로 줄여 가장 눈에 띄는 포인트 색을 고름 → 어두운 받침 위에서 잘 읽히는 밝은 색(채도 높게 · 밝기 78%)으로
-//  · 사진이 거의 무채색(회색 · 흑백)이면 원래 색(흰색 / 일요일·빨간 날은 연분홍) 그대로
-//  · 오늘 카드는 그대로 노랑 (오늘 표시가 우선)
-//  · 사진마다 한 번만 계산해서 기억 (사진은 이미 data URL 이라 캔버스로 바로 읽힘)
-var kcCache = {};
-function photoTint(img) {
-  var key = img.src;
-  if (key in kcCache) return kcCache[key];
-  var out = null;
-  try {
-    var N = 32, c = document.createElement("canvas");
-    c.width = N; c.height = N;
-    var g = c.getContext("2d");
-    g.drawImage(img, 0, 0, N, N);
-    // 가장 눈에 띄는 포인트 색 고르기
-    //  · 색상을 24칸으로 나눠, 이웃한 3칸씩 묶은 색 무리마다 "얼마나 진한가(픽셀 평균 채도³)"를 잼
-    //  · 넓게 깔린 배경(하늘 등)보다 진하고 쨍한 색(분홍 커비 등)이 뽑힘
-    //  · 너무 작은 점(전체의 1.2% 미만)은 제외 · 가장 진한 무리도 흐릿하면(무채색 사진) 원래 색
-    var d = g.getImageData(0, 0, N, N).data, B = 24, sv = [], cnt = [], hs = [], i;
-    for (i = 0; i < B; i++) { sv[i] = 0; cnt[i] = 0; hs[i] = [0, 0]; }
-    for (i = 0; i < d.length; i += 4) {
-      var r = d[i] / 255, gg = d[i + 1] / 255, b = d[i + 2] / 255;
-      var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), ch = mx - mn;
-      if (ch < .12) continue;                                  // 회색 계열 픽셀은 건너뜀
-      var h = (mx === r ? ((gg - b) / ch + 6) % 6 : mx === gg ? (b - r) / ch + 2 : (r - gg) / ch + 4) * 60;
-      var w = ch * ch * ch, k = Math.floor(h / (360 / B)) % B;
-      sv[k] += w; cnt[k]++;
-      hs[k][0] += Math.cos(h * Math.PI / 180) * w; hs[k][1] += Math.sin(h * Math.PI / 180) * w;
-    }
-    var best = -1, bs = 0, minCnt = Math.round(N * N * .012);
-    for (i = 0; i < B; i++) {
-      var p0 = (i + B - 1) % B, p2 = (i + 1) % B, c3 = cnt[p0] + cnt[i] + cnt[p2];
-      if (c3 < minCnt) continue;
-      var sc = (sv[p0] + sv[i] + sv[p2]) / c3;
-      if (sc > bs) { bs = sc; best = i; }
-    }
-    if (best >= 0 && bs > .03) {
-      var x = 0, y = 0;
-      [(best + B - 1) % B, best, (best + 1) % B].forEach(function (j) { x += hs[j][0]; y += hs[j][1]; });
-      var hue = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-      out = "hsl(" + Math.round(hue) + ", 92%, 78%)";
-    }
-  } catch (e) { out = null; }
-  return (kcCache[key] = out);
-}
 // 사진의 배경색: 가장자리(사진 바깥 테두리 = 대개 배경)에서 가장 많이 보이는 색 → { css, dark }
 var pbgCache = {};
 function photoBg(img) {
@@ -1557,7 +1508,7 @@ function photoBg(img) {
   return (pbgCache[key] = out);
 }
 // 사진의 핵심 색: 사진 전체를 색상(hue) 12칸으로 나눠 "많이 쓰였고 + 또렷한" 칸을 고름 → { h, s, l }
-//  · 획(TIMELINE 사진 둘레) · 날짜 화면 핵심 일정 상자 색이 이 색을 씀
+//  · TIMELINE 사진 둘레 획이 이 색을 씀
 var pkeyCache = {};
 function photoKey(img) {
   var key = img.src;
@@ -1585,33 +1536,10 @@ function photoKey(img) {
   } catch (e) { out = null; }
   return (pkeyCache[key] = out);
 }
-// 날짜 화면: 첫 핵심 일정 사진의 대표 색으로 바탕을 옅게 (사진이 없거나 TIMELINE 이면 흰 바탕)
-//  · 핵심 일정 상자는 사진의 배경색(가장자리 평균)으로 칠함 — 어두우면 글자는 흰색
-function tintDay() {
-  document.body.classList.remove("ptint", "pbg", "pbg-dark", "pkey");   // 예전 버전: 화면 전체에 붙이던 색 (이제는 상자마다)
-  if (state.view === "TIMELINE") return;
-  $("main").querySelectorAll(".daykey").forEach(tintKey);
-}
-// 핵심 일정 상자 하나에 그 사진의 색을 붙임 — 상자마다 따로 (옆 날짜 미리 보기도 처음부터 제 색 → 넘긴 뒤 색이 탁 바뀌지 않음)
-//  · 바탕(페이지 전체)은 칠하지 않음: 위 날짜 칸(흰색)과 그 아래 바탕 사이에 색 띠가 생기던 것 없앰
-function tintKey(box) {
-  // (v83) 핵심 일정 상자는 이제 두 테마 모두 사진 색을 따라가지 않음 → 캔버스 계산 없이 예전 표시만 지움
-  box.classList.remove("ptint", "pbg", "pbg-dark", "pkey");
-}
-// 중요 일정 별: "11:30 AM" 처럼 시간 글자가 길어 왼쪽 위 별과 겹치면, 그 카드만 시간 글자를 필요한 만큼 오른쪽으로
-function fitStars() {
-  $("main").querySelectorAll(".evstar:not(.inl)").forEach(function (s) {   // 이름 뒤 별(.inl)은 시간 글자와 안 겹치므로 제외
-    var card = s.closest(".evcard"), lab = card && card.querySelector(".elab.first"), t = lab && lab.querySelector(".elt");
-    if (!t) return;
-    lab.style.paddingRight = "";
-    var gap = t.getBoundingClientRect().left - s.getBoundingClientRect().right - 3;   // 별과 시간 글자 사이 3px 여유
-    if (gap < 0) lab.style.paddingRight = Math.max(2, 12 + gap) + "px";
-  });
-}
-// 글꼴이 늦게 내려와 글자 폭이 바뀌면 별 · 테두리 빛 · 위 날짜 칩 자리를 다시 잼 (한 프레임에 한 번)
+// 글꼴이 늦게 내려와 글자 폭이 바뀌면 테두리 빛 · 위 날짜 칩 자리를 다시 잼 (한 프레임에 한 번)
 function refit() {
   if (refit._r) return;
-  refit._r = requestAnimationFrame(function () { refit._r = 0; fitStars(); ringCards(); measureHero(); });
+  refit._r = requestAnimationFrame(function () { refit._r = 0; ringCards(); measureHero(); });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refit);
@@ -1629,7 +1557,7 @@ function checkTitleFont() {
     refit();
   });
 }
-window.addEventListener("resize", refit);   // (v83) 한 프레임에 한 번만 다시 잼 (테두리 빛 · 별 · 날짜 칩)
+window.addEventListener("resize", refit);   // (v83) 한 프레임에 한 번만 다시 잼 (테두리 빛 · 날짜 칩)
 
 // ---------- 이미지 ----------
 function safeUrl(u) { return /^https?:\/\//i.test(u || ""); }
@@ -1873,8 +1801,8 @@ function heroDateSvg(txt, o) {
       }
     }
     first = false;
-    if (strokes === "dot" || strokes === "mid") {
-      var cy = strokes === "dot" ? 84 : 52, c = strokes === "mid" ? col[2] : col[1];
+    if (strokes === "mid") {
+      var cy = 52, c = col[2];
       h += '<path class="' + (an ? "dp" : "") + '" d="M' + (x + w / 2) + " " + cy + 'h0" stroke="' + c + '" stroke-width="' + SW + '" style="--dl:' + delay + 'ms'  + '"/>';
       if (an) delay += 70;
     } else if (strokes) {
@@ -2066,7 +1994,7 @@ function tintKeys() {
   // (v89) MORE KEY EVENTS 사진(.evrow)도 같은 색을 받아 둠 → 로열에서 사진 안쪽 획으로 씀
   $("main").querySelectorAll(".kph img.thumb, .evrow img.thumb").forEach(function (img) {
     var apply = function () {
-      var pk = photoKey(img), bg = photoBg(img);
+      var pk = photoKey(img), bg = pk ? null : photoBg(img);   // 배경색은 핵심 색이 없을 때만 계산
       var c = pk ? "hsl(" + pk.h + " " + Math.round(Math.min(90, Math.max(55, pk.s * 100))) + "% 58%)" : bg && bg.css;   // 사진 둘레 획: 핵심 색을 또렷하게
       if (c) (img.closest(".kph") || img).style.setProperty("--kst", c);
     };
@@ -2414,7 +2342,6 @@ function dayGhostMake(key, side) {
   g.innerHTML = '<div class="hero" style="display:none"></div>' + dayBodyHtml(key);
   m.appendChild(g);
   fixDigits(g);
-  g.querySelectorAll(".daykey").forEach(tintKey);                 // 옆 날짜 핵심 일정 상자도 제 사진 색으로
   var a = scrollAnchor(), cur = anchorEl(), ga = g.querySelector(".grid, .dlist");
   var top;
   if (a.g != null && cur && ga) {
@@ -2427,7 +2354,6 @@ function dayGhostMake(key, side) {
     top = first ? first.offsetTop - (parseFloat(getComputedStyle(first).marginTop) || 0) : 0;
   }
   g.style.top = top + "px";
-  fitStars();
   return g;
 }
 function dayGhostDrop() {
@@ -2725,7 +2651,7 @@ function kvThumb(i) {
   var box = document.querySelector('#main .daykey[data-kv="' + i + '"]');
   return box && (box.querySelector(".thumb") || box);
 }
-function kvFlip(from, toward) {
+function kvFlip(from) {
   // from(사진 칸)의 자리 · 크기 ↔ 창 안 사진 칸 자리 · 크기 사이를 잇는 transform
   var kv = $("kv"), ph = $("kvPh");
   if (!from || !from.isConnected) return null;
@@ -3508,7 +3434,7 @@ function durSnap() {
 function durEndTag() {
   var ed = state.edit;
   if (!ed || !ed.s || !colEl("dh")) return;
-  var en = addMin(ed.s.key, ed.s.min, durWheelValue()), p = en.key.split("-");
+  var en = addMin(ed.s.key, ed.s.min, durWheelValue());
   $("popTag").innerHTML = (en.key !== ed.s.key || en.min >= 1440 ? ICON_NEXTNIGHT : ICON_STOP) + koTime(en.min);   // 진행 시간 창도 다음 날이면 날짜 대신 "달력 +" 표시
 }
 // (v156) 다음 날 표시: 보내 준 그림 그대로 — 분홍 칸 안 흰 달력, 오른쪽 아래 모서리가 열리며 "+" (날짜가 하루 더해짐)
@@ -3574,7 +3500,7 @@ function etTag() {
   if (!ed || !ed.s || !colEl("eh")) return;
   var v = etVal();
   if (!etOk(v)) { $("popTag").innerHTML = '<span class="pt-dim">고를 수 없는 시간</span>'; return; }
-  var len = v - ed.s.min, en = addMin(ed.s.key, ed.s.min, len), p = en.key.split("-");
+  var len = v - ed.s.min;
   $("popTag").innerHTML = (v >= 1440 ? ICON_NEXTNIGHT : "") + esc(lenText(len).trim());   // 다음 날(자정 포함)로 넘어가면 "달력 +" 표시 — 휠과 같은 기준
 }
 // 분 목록: 10분 단위 (10분 단위가 아닌 시간이 이미 있으면 그 분도 넣어 둠)
@@ -3766,7 +3692,7 @@ function holdTrash(btn, sheet, onDone) {
 //  · 연출 동안(1초)은 화면을 눌러도 아무 일 없음 (보이지 않는 막)
 //  · (v170) 짧게 떨다가 왼쪽부터 먼지로 바스러져 날아감 (fx.js) — WebGL 이 안 되면 예전처럼 흑백으로 흐려지며 사라짐
 var DEL_FX_MS = 1000, DEL_SHAKE_MS = 340, DEL_DUST_MS = 1420;
-function deletedFx(card, name, done) {
+function deletedFx(card, done) {
   if (SHEET_STILL || !card) { done(); return; }
   var blk = document.createElement("div");
   blk.className = "delblock";
@@ -3785,7 +3711,7 @@ holdTrash($("edDel"), $("sheetbg").querySelector(".sheet"), function () {
   ed.killing = true;
   var card = document.querySelector('#main [data-edit="' + ed.id + '"]');
   closeSheet();
-  deletedFx(card, ed.old && ed.old.name, function () { state.edit = ed; submit("delete"); });
+  deletedFx(card, function () { state.edit = ed; submit("delete"); });
 });
 // 삭제 연출이 끝난 창을 바로 숨김 (접히는 효과 없이) — 다음에 열 때 깨끗한 상태로
 function killHide(bg, sh) {
@@ -3894,7 +3820,7 @@ holdTrash($("mmDel"), $("memobg").querySelector(".sheet"), function () {
   if (!mm) return;
   var card = document.querySelector('#main [data-memo="' + mm.slot + '"]');
   closeMemo();
-  deletedFx(card, "", function () { state.memo = mm; saveMemoText(""); });
+  deletedFx(card, function () { state.memo = mm; saveMemoText(""); });
 });
 
 // (v154) 메모도 "수정 대기"에 담음 → 화면에 바로 보이고, 저장 막대의 [저장]으로 한 번에 반영

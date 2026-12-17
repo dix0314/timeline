@@ -48,11 +48,6 @@
 .xpill .n { width: .57em; }
 html, body { margin: 0; background: #fff; overflow-anchor: none; }   /* overflow-anchor: 날짜를 넘길 때 브라우저가 스크롤을 멋대로 보정하지 않게 (위치는 앱이 직접 맞춤) */
 body { font-variant-numeric: tabular-nums; font-family: var(--font-body); color: var(--ink); font-size: 15px; -webkit-text-size-adjust: 100%; }
-/* 날짜 화면에 핵심 일정 사진이 있으면: 화면 바탕 · 핵심 일정 칸이 그 사진의 대표 색(--ph = 색상 각도)을 아주 옅게 따라감 */
-body .daykey.ptint { background: hsl(var(--ph) 82% 84%); }   /* 사진의 핵심 색 */
-body .daykey.ptint .thumb { background: hsl(var(--ph) 60% 76%); }
-body .daykey.ptint .evtitle { color: hsl(var(--ph) 55% 20%); }
-body .daykey.ptint .lbtn { color: hsl(var(--ph) 60% 32%); box-shadow: 0 1px 3px hsl(var(--ph) 50% 30% / .2); }
 button { font-family: inherit; cursor: pointer; }
 
 /* 바 높이 + 아래 여백 (본문 · 알림이 가리지 않게) */
@@ -527,9 +522,7 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .ev.m-imp .evname { color: var(--navy); border-left-color: #efc65a; }
 /* 별: 글꼴 글자(★) 대신 그림으로 → 휴대폰 글꼴에 따라 위치가 흔들리지 않음 */
 .star { display: inline-block; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.3 6.9L12 17.6l-6.3 3.3 1.3-6.9-5.1-4.9 7-.9z' fill='%23f5a300' stroke='%23f5a300' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-/* 날짜 화면: 별은 카드 왼쪽 위(띠 바로 옆)에 고정 — 카드 길이와 상관없이 항상 같은 자리 */
 .evstar { z-index: 3; }
-.ev.one .evstar { top: 50%; transform: translateY(-50%); }
 /* 미정 일정: 흰 바탕 + 점선 테두리만 */
 .ev.m-tbd .evcard { background: #fff; border: 1.5px dashed #f2a3b6; border-radius: 10px; }
 .ev.m-tbd .evcard::before { display: none; }
@@ -1066,7 +1059,6 @@ html.classic .daycard.today .det.m-tbd:not(.done):not(.live):not(.saving) .dt::a
 
 /* 시작 · 종료 칸: [날짜 | 시간] 이 한 바탕 위에 가는 선으로만 나뉨 */
 .ex-pair { display: flex; border-radius: 14px; background: var(--grey); transition: opacity .2s; }
-.ex-pair.off { opacity: .38; pointer-events: none; background: #fff; box-shadow: inset 0 0 0 1.5px #e6e6ec; }
 .pk-f {
   position: relative; flex: 1 1 0; min-width: 0; padding: 0 4px; border: 0; border-radius: 14px; background: transparent; color: var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center; transition: background .15s, box-shadow .15s;
@@ -1389,12 +1381,6 @@ body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-co
 .cal { padding-bottom: 6px; }
 .mline { height: 49px; }
 
-/* 날짜 화면 핵심 일정 상자: 사진의 배경색(가장자리 평균)으로 · 어두운 사진이면 글자 흰색 */
-body .daykey.pbg { background: var(--pbg); }
-body .daykey.pbg .evtitle { color: #26222a; }
-body .daykey.pbg.pbg-dark .evtitle { color: #fff; }
-body .daykey.pbg .lbtn { background: rgba(255, 255, 255, .85); color: #26222a; }
-
 /* ---------- UNTIL (일정 끝): "선이 멈추는 끝" ----------
    · FROM: 꽉 찬 점 → 선 → 배너 → 선이 오른쪽으로 계속 이어지며 옅어짐 (시작)
    · UNTIL: 빈 동그라미 → 선 → 시간 → 선 → 남색 배너에서 딱 멈춤 (배너 뒤로 선 없음) · 배너 오른쪽 끝은 둥글고 정지 마크 */
@@ -1505,8 +1491,6 @@ body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특
 /* 이름 앞 점점점: 이름 칸 테두리 대신 따로 그려서 시간 글자 가운데에 맞춤 (색은 종류별 테두리 색 그대로) */
 .evname::before { content: ''; position: absolute; left: 0; top: calc(50% - 10px); height: 18px; border-left: 2px dotted; border-left-color: inherit; }
 
-body .daykey.ptint { box-shadow: inset 0 0 0 .4px hsl(var(--ph) 45% 66% / .9), 0 6px 12px -8px hsl(var(--ph) 60% 40% / .45); }
-body .daykey.pbg { box-shadow: inset 0 0 0 .4px color-mix(in srgb, var(--pbg) 74%, #000), 0 6px 14px -9px color-mix(in srgb, var(--pbg) 60%, #000); }
 
 @property --ka { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 .daycard.today .kph::before { box-shadow: none; padding: 2px;
@@ -1566,9 +1550,6 @@ img.thumb.fresh { animation: thIn .45s ease both; }
 .ev.m-imp .evname { flex: 0 1 auto; }
 .evbody .evstar.inl { left: auto; transform: none; }
 .ev.m-imp .lenchip { margin-left: auto; }
-/* 날짜 화면 핵심 일정 상자 이름: 흰 테두리 글씨 (어두운 사진 색 상자는 그 색의 더 어두운 테두리) */
-
-body .daykey.pbg.pbg-dark .evtitle { text-shadow: 0 0 1.5px color-mix(in srgb, var(--pbg) 40%, #000), 0 0 5px color-mix(in srgb, var(--pbg) 45%, #000), 0 0 10px color-mix(in srgb, var(--pbg) 55%, transparent); }
 /* TIMELINE 버튼 꾹 누르는 동안: 살짝 눌린 모양 */
 .tabs .tab.tl.holding { transform: scale(.94); transition: transform 1s ease; }
 
@@ -1586,7 +1567,7 @@ body .daykey.pbg.pbg-dark .evtitle { text-shadow: 0 0 1.5px color-mix(in srgb, v
 html.classic body .daykey {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(255, 255, 255, .32), 0 10px 22px -12px rgba(232, 40, 90, .55);
 }
-html.classic body .daykey .evtitle, html.classic body .daykey.pbg.pbg-dark .evtitle {
+html.classic body .daykey .evtitle {
   color: #fff;   /* (v82) 글자 뒤 그림자 없앰 */
 }
 html.classic body .daykey .thumb { background: rgba(255, 255, 255, .3); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .75), 0 3px 8px -4px rgba(170, 20, 60, .45); }
@@ -1646,7 +1627,7 @@ html.classic body .daykey {
    v88
    ============================================================= */
 /* 날짜 화면 핵심 일정 상자 (오리지널): 이름 글자 뒤에 아주 얇고 옅은 어두운 테 — 번지지 않게 글자 가장자리만 살짝 */
-html.classic body .daykey .evtitle, html.classic body .daykey.pbg.pbg-dark .evtitle {
+html.classic body .daykey .evtitle {
   -webkit-text-stroke: 1.4px rgba(70, 0, 30, .22); paint-order: stroke fill; text-shadow: none; }
 
 /* =============================================================
@@ -1669,7 +1650,7 @@ html.classic #exKind[data-sel="imp"] .ex-ind {
 
 /*  · TBD 칸: 날짜 화면 미정 일정처럼 흰 바탕 + 분홍 점선 테두리 */
 html.classic .ex-ind { box-sizing: border-box; }
-html.classic #exKind[data-sel="tbd"] .ex-ind { background: #fff; border-color: #f2a3b6; }
+html.classic #exKind[data-sel="tbd"] .ex-ind { background: #fff; }
 
 /* =============================================================
    v92
