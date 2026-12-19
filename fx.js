@@ -478,10 +478,17 @@ var FX = (function () {
       " float v = smoothstep(.45, 1.05, length((uv - .5) * vec2(1.15, 1.))) * .34; c = min(c, 1.); gl_FragColor = vec4(c * (1. - v * .4), clamp(max(max(c.r, max(c.g, c.b)), v), 0., 1.)); }",
     // 공항: 원래의 검은 점무늬 바탕 그대로 + 옅은 회색 구름만 옆으로 천천히 지나감 (멀리 = 작고 느리게 · 가까이 = 크고 조금 빠르게)
     //  · 진하기는 맨 아래 .10(먼 구름) · .165(가까운 구름), 속도는 T * 9.(먼 구름) · T * 20.(가까운 구름) = 1초에 몇 px
-    airport: "float cloud(vec2 p, float w, float cut){ vec2 q = p / vec2(w, w * .42); float n = fbm(q + vec2(0., vn(q * .7 + 3.) * .5)), big = vn(q * .42 + 11.); float d = n * .66 + big * .34; return smoothstep(cut, cut + .2, d) * (.55 + .45 * smoothstep(cut + .06, cut + .3, d)); }\n" +
-      "void main(){ vec2 p = gl_FragCoord.xy / K;\n" +
-      " float a = cloud(p + vec2(T * 9., 0.), 130., .5) * .10, b = cloud(p + vec2(T * 20. + 900., 400.), 250., .49) * .165;\n" +
-      " float k = a + b - a * b; gl_FragColor = vec4(vec3(.80, .84, .92) * k, k); }"
+    // (v179) 공항: 점무늬 없이 밤하늘 + 사실적인 구름 — 5겹 노이즈 + 휘어짐(도메인 워프)으로 가장자리가 부드럽게 풀어짐
+    //  · 두 겹: 멀리 = 작고 느리게(T * 6.) · 가까이 = 크고 조금 빠르게(T * 13.) · 짙은 속은 밝게, 가장자리는 옅은 푸른 회색
+    //  · 아래쪽에 아주 옅은 도시 불빛
+    airport: "float fb(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * vn(p); p = p * 2.03 + vec2(1.7, 9.2); a *= .5; } return s; }\n" +
+      "float cloud(vec2 p, float w, float cov){ vec2 q = p / vec2(w, w * .45); vec2 wp = vec2(fb(q + 3.1), fb(q + 7.4)); float d = fb(q + wp * .7 - .35); return smoothstep(cov, cov + .32, d); }\n" +
+      "void main(){ vec2 p = gl_FragCoord.xy / K; float y = gl_FragCoord.y / R.y;\n" +
+      " float a = cloud(p + vec2(T * 6., 0.), 170., .5), b = cloud(p + vec2(T * 13. + 900., 400.), 320., .48);\n" +
+      " vec3 ca = mix(vec3(.42, .47, .58), vec3(.72, .76, .86), a), cb = mix(vec3(.5, .55, .66), vec3(.86, .88, .95), b);\n" +
+      " float fa = a * .11, fbb = b * .17, k = fa + fbb - fa * fbb; vec3 c = (ca * fa * (1. - fbb) + cb * fbb);\n" +
+      " float glow = exp(-y * 4.) * .07; c += vec3(.35, .3, .22) * glow; k = max(k, glow);\n" +
+      " gl_FragColor = vec4(c, k); }"
   };
   var bg = null, bgDead = STILL, bgTouch = 0, bgRest = 0;
   function bgStop() {

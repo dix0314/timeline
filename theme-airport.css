@@ -40,7 +40,7 @@ html.airport {
   --grey: var(--atile);
   --lvgrad: linear-gradient(120deg, #b5f2ff 0%, #4fd8ff 45%, #9b8cff 100%);
   --rtile: 8px;
-  --rbgimg: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .035) 0 1px, transparent 1.3px);
+  --rbgimg: linear-gradient(transparent, transparent);   /* (v179) 점무늬 바탕 뺌 (모자이크처럼 보여서) → 민무늬 위에 구름(fx.js)만 */
   --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px));
   --flipy: linear-gradient(180deg, #ffd23f 0 50%, #ffc61a 50%);
   --font-board: 'JetBrains Mono', 'Exo 2', monospace;
@@ -196,7 +196,6 @@ html.airport .ev.k-out .evcard { background: #17151a; }
 
 /* 미정: 점선 테두리만 — (v165) 속은 그 자리 칸 바탕색으로 채움 (투명하면 뒤 시간 글자 · 줄이 비쳐 보였음) */
 html.airport .ev.m-tbd .evcard { background: var(--abg); border-color: rgba(255, 198, 26, .5); box-shadow: none; }
-html.airport .grid:has(.row.past) .ev.m-tbd:not(.past):not(.live) .evcard { background: var(--atoday); }   /* 오늘: 남은 시간 칸 색 */
 html.airport .ev.m-tbd .evname { color: #b9bcc2; border-left-color: rgba(255, 198, 26, .3); }
 /* 진행 중: 노란 칸 (= ONGOING) */
 html.airport .ev.live .evcard { background: var(--acc); box-shadow: 0 0 18px -4px rgba(255, 198, 26, .55); }
@@ -801,7 +800,6 @@ html.airport .mini.mm { padding-top: 4px; }
 /* v138 — 오늘 화면: 지난 시간 / 남은 시간을 훨씬 확실히 나눔
    · 남은 시간: 바탕은 --atoday · 시각 글자 또렷하게 — (v168) 예전 #16181d 는 일정 카드(#15171b)와 같은 밝기라 카드가 묻혔음 → 다른 날 바탕에 가깝게 어둡게
    · 지난 시간: 거의 검정 + 굵은 사선 (닫힌 영역) · 시각 글자 흐리게 (지난 일정 카드는 v165 에서 다시 읽히게 — 위 "지난 일정") */
-html.airport .grid:has(.row.past) .row:not(.past) { background-color: var(--atoday); }
 html.airport .grid:has(.row.past) .row:not(.past) .gut { color: #a9adb6; }
 html.airport .row.past { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .055) 0 2px, transparent 2px 9px), #030304; }
 html.airport .row.past .gut { color: #2a2d33; }
