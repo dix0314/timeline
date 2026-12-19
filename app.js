@@ -694,11 +694,15 @@ function calSheet(again) {
     if (!cs.length) return;
     g.classList.add("nmgrid");                                    // 칸 위치(offsetLeft · Top)를 이 판 기준으로 재려면 먼저 (position: relative)
     if (!cs[0].offsetWidth) { requestAnimationFrame(function () { calSheet(); }); return; }   // 아직 자리가 안 잡힘 → 다음 프레임에
-    var rows = [], byTop = {};
+    var rows = [];
     cs.forEach(function (c) {
-      var t = c.offsetTop, r = byTop[t];
-      if (!r) { r = byTop[t] = { l: c.offsetLeft, r: 0, t: t, b: t + c.offsetHeight }; rows.push(r); }
-      r.l = Math.min(r.l, c.offsetLeft); r.r = Math.max(r.r, c.offsetLeft + c.offsetWidth);
+      // 칸 자리(바깥 여백 포함)로 잼 — 고른 날 · 오늘 상자는 여백만큼 작게 그려져서 그대로 재면 그 칸만 따로 떨어진 줄이 됨
+      var m = getComputedStyle(c), ml = parseFloat(m.marginLeft) || 0, mt = parseFloat(m.marginTop) || 0;
+      var x = c.offsetLeft - ml, w = c.offsetWidth + ml + (parseFloat(m.marginRight) || 0);
+      var t = Math.round(c.offsetTop - mt), r = null;
+      rows.forEach(function (q) { if (Math.abs(q.t - t) < 4) r = q; });   // offsetTop 은 반올림돼서 1px 쯤 어긋날 수 있음
+      if (!r) { r = { l: x, r: 0, t: t, b: t + c.offsetHeight + mt + (parseFloat(m.marginBottom) || 0) }; rows.push(r); }
+      r.l = Math.min(r.l, x); r.r = Math.max(r.r, x + w); if (!mt) { r.t = t; r.b = t + c.offsetHeight; }   // 여백 없는 칸 기준으로 줄 높이
     });
     rows.sort(function (a, b) { return a.t - b.t; });
     var n = rows.length - 1, gap = n ? (rows[1].t - rows[0].b) / 2 : 0, P = 3;
@@ -728,7 +732,7 @@ function calSheet(again) {
       '<path class="nmx-f" d="' + path + '"/>' +
       '<g clip-path="url(#' + id + 'c)"><path class="nmx-s" d="' + edge + '" transform="translate(2 4)" filter="url(#' + id + 'b)"/></g>' +   // 위 판이 드리운 그림자
       '<path class="nmx-e" d="' + edge + '"/></svg>' +                                                                                          // 위 판의 가장자리
-      '<span class="nmx-t" style="left:' + (cs[0].offsetLeft + cs[0].offsetWidth / 2) + "px;top:" + (cs[0].offsetTop + 3) + 'px">' + mo + "월 →</span>";
+      '<span class="nmx-t" style="left:' + (rows[0].l + P + (cs[0].offsetWidth + 2 * (parseFloat(getComputedStyle(cs[0]).marginLeft) || 0)) / 2) + "px;top:" + (rows[0].t + P + 3) + 'px">' + mo + "월 →</span>";
     g.insertBefore(box, g.firstChild);
   });
 }

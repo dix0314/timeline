@@ -1926,7 +1926,9 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 /* (v176) 달력 첫 페이지의 다음 달 판 (app.js calSheet) — 오리지널 색은 여기, 로열 · 공항은 각 테마 파일 */
 .cal-grid.nmgrid { position: relative; }
 .cal-grid.nmgrid .cday { z-index: 1; }
-.cal-grid.nmgrid .cday.nm .cmon.mo { visibility: hidden; }   /* 칸 안 "1월" 대신 경계 위 꼬리표 */
+.cal-grid.nmgrid .cday.nm:not(.sel) .cmon.mo { visibility: hidden; }   /* 칸 안 "1월" 대신 꼬리표 */
+.cal-grid.nmgrid:has(.cday.nm.sel .cmon.mo) .nmx-t { display: none; }   /* 1일을 고르면: 꼬리표 대신 상자 안에 "1월" (TODAY 처럼) */
+.cal-grid.nmgrid .cday.nm.sel .cmon.mo { left: 0; right: 0; text-align: center; }   /* TODAY 글자처럼 가운데 */
 .nmx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .nmx svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .nmx-s { fill: none; stroke: var(--nms, rgba(0, 0, 0, .35)); stroke-width: 9; }
@@ -1937,5 +1939,5 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .nmx { --nms: transparent; }   /* 오리지널: 흰 바탕에서는 그림자가 얼룩처럼 보여서 뺌 (판 색 + 분홍 경계선만) */
 .nmx-t { border-radius: 999px; background: var(--hot); color: #fff; }
 
-/* (v179) 달력: 고른 날 · 오늘 상자를 칸보다 조금 작게 (옆 칸 · 다음 달 판 경계에 꽉 차 보이지 않게) — 세 테마 공통 */
-.cal-grid .cday.sel, .cal-grid .cday.today { margin: 3px; height: 43px; }
+/* (v180) 달력: 고른 날 · 오늘 상자를 칸보다 조금 작게 (사방 1.5px) (옆 칸 · 다음 달 판 경계에 꽉 차 보이지 않게) — 세 테마 공통 */
+.cal-grid .cday.sel, .cal-grid .cday.today { margin: 1.5px; height: 46px; }
