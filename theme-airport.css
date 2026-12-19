@@ -96,7 +96,7 @@ html.airport .cday { color: var(--awhite); border-radius: 4px; }
 html.airport .cnum { -webkit-text-stroke: 0; }
 html.airport .cday.sun .cnum { color: var(--ared); }
 html.airport .cday.past .cnum, html.airport .cday.past .cmon { color: #3a3d44; }
-html.airport .cday.nm:not(.sel):not(.today) { --cbg: #181a1f; background: #181a1f; }   /* (v165) 다음 달 날짜: 한 톤 밝은 칸 */
+html.airport .cday.nm:not(.sel):not(.today) { --cbg: #08090b; background: transparent; }   /* (v176) 다음 달: 칸은 칠하지 않고 아래 판(.nmx)이 바탕 */
 html.airport .pcheck { stroke: #3a3d44; }
 html.airport .cmon { color: var(--acc); }
 html.airport .cday.today { --cbg: #1a1c21; background: var(--flip); box-shadow: inset 0 0 0 1.5px var(--acc); }
@@ -913,3 +913,8 @@ html.airport .sbi-tx b { color: var(--awhite); }
 html.airport .sbi-tx small { color: var(--agrey); }   /* (v157) 글꼴은 기본 테마와 같게 */
 html.airport .sbi.err .sbi-tx small { color: var(--ared); }
 html.airport .sbi-x { border-radius: 5px; color: var(--agrey); background: var(--flip); box-shadow: inset 0 0 0 1px var(--aline2); }
+
+/* (v176) 달력 다음 달 판: 패널 밑에 깔린 더 어두운 판 · 경계는 노란 가장자리 · 꼬리표는 안내판 노란 칸 */
+html.airport .nmx-f { fill: #08090b; }
+html.airport .nmx-e { stroke: rgba(255, 198, 26, .6); }
+html.airport .nmx-t { padding: 4px 6px 3px; border-radius: 2px; background: var(--acc); color: var(--acc-ink); font: 800 10px/1 var(--font-board); letter-spacing: .5px; }

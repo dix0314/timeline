@@ -1922,3 +1922,13 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 /* (v172) 로열 · 공항 움직이는 배경: 페이지 바탕 무늬 위 · 모든 내용 아래 / .fxbg-hero = 위에 붙는 날짜 칸 안에 같은 장면을 이어 그린 것 */
 .fxbg { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .fxbg-hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* (v176) 달력 첫 페이지의 다음 달 판 (app.js calSheet · 로열 · 공항) — 색은 각 테마 */
+.cal-grid.nmgrid { position: relative; }
+.cal-grid.nmgrid .cday { z-index: 1; }
+.cal-grid.nmgrid .cday.nm .cmon.mo { visibility: hidden; }   /* 칸 안 "1월" 대신 경계 위 꼬리표 */
+.nmx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.nmx svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.nmx-s { fill: none; stroke: #000; stroke-width: 9; stroke-opacity: .55; }
+.nmx-e { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.nmx-t { position: absolute; z-index: 2; white-space: nowrap; }

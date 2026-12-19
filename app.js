@@ -665,6 +665,7 @@ function renderCal() {
     '<button class="cb-today' + (pg === 0 && state.view === tk ? " here" : "") + '"><i class="cbt-dot"></i>TODAY</button>';   // 이미 오늘 날짜 화면일 때만 회색 (다른 날짜 · TIMELINE 에서는 누를 수 있게 진하게)   // 오른쪽 위 (제목 줄)
   el.innerHTML = h;
   fixDigits(el);
+  calSheet();
   // 달마다 주 수(4~6줄)가 달라서 → 달력 높이를 지금 달에 맞춰 부드럽게 늘이고 줄임
   var vp = el.querySelector(".cal-vp"), cur = el.querySelectorAll(".cal-page")[1];
   if (vp && cur) {
@@ -676,6 +677,60 @@ function renderCal() {
     }
     vp.style.height = newH + "px";
   }
+}
+// (v176) 첫 페이지(35칸)의 다음 달: 칸마다 칠하지 않고 한 장의 판으로 — 이번 달 판 "밑에" 깔린 듯 (로열 · 공항)
+//  · 다음 달 칸들을 줄마다 묶어 계단 모양 하나로 그림 (칸 사이 틈까지 이어짐) → 경계에 이번 달이 드리운 그림자 · 테두리
+//  · 경계 위에 "1월 →" 꼬리표 (칸 안의 "1월" 글자는 숨김)
+//  · 칸 크기가 바뀌면(창 크기 · 글꼴) refit 이 다시 그림
+var NM_SHEET = { royale: 1, airport: 1 };
+function calSheet(again) {
+  var cal = $("cal");
+  if (!cal || !NM_SHEET[themeNow()]) return;
+  cal.querySelectorAll(".cal-grid").forEach(function (g) {
+    var old = g.querySelector(".nmx");
+    if (old && !again) return;
+    if (old) old.remove();
+    var cs = [].slice.call(g.querySelectorAll(".cday.nm"));
+    if (!cs.length) return;
+    g.classList.add("nmgrid");                                    // 칸 위치(offsetLeft · Top)를 이 판 기준으로 재려면 먼저 (position: relative)
+    if (!cs[0].offsetWidth) { requestAnimationFrame(function () { calSheet(); }); return; }   // 아직 자리가 안 잡힘 → 다음 프레임에
+    var rows = [], byTop = {};
+    cs.forEach(function (c) {
+      var t = c.offsetTop, r = byTop[t];
+      if (!r) { r = byTop[t] = { l: c.offsetLeft, r: 0, t: t, b: t + c.offsetHeight }; rows.push(r); }
+      r.l = Math.min(r.l, c.offsetLeft); r.r = Math.max(r.r, c.offsetLeft + c.offsetWidth);
+    });
+    rows.sort(function (a, b) { return a.t - b.t; });
+    var n = rows.length - 1, gap = n ? (rows[1].t - rows[0].b) / 2 : 0, P = 3;
+    rows.forEach(function (x, i) { x.l -= P; x.r += P; x.t -= i ? gap : P; x.b += i < n ? gap : P; });
+    // 계단 모양 꼭짓점 (오른쪽 위부터 시계 방향) · 위 · 왼쪽 경계선
+    var pts = [[rows[0].l, rows[0].t], [rows[0].r, rows[0].t], [rows[n].r, rows[n].b], [rows[n].l, rows[n].b]];
+    for (var i = n; i > 0; i--) pts.push([rows[i].l, rows[i].t], [rows[i - 1].l, rows[i].t]);
+    // 경계선: 이번 달과 맞닿는 위 · 왼쪽만 (달력 바깥 왼쪽 끝은 빼고)
+    var edge = n ? "M" + rows[1].l + " " + rows[1].t + "L" + rows[0].l + " " + rows[1].t : "M" + rows[0].l + " " + rows[0].b;
+    edge += "L" + rows[0].l + " " + rows[0].t + "L" + rows[0].r + " " + rows[0].t;
+    pts = pts.filter(function (p, i) {
+      var a = pts[(i + pts.length - 1) % pts.length], c = pts[(i + 1) % pts.length];
+      return !((a[0] === p[0] && p[0] === c[0]) || (a[1] === p[1] && p[1] === c[1]));
+    });
+    var path = pts.map(function (p, i) {                          // 모서리마다 둥글게 (반지름 14)
+      var a = pts[(i + pts.length - 1) % pts.length], c = pts[(i + 1) % pts.length];
+      var d1 = Math.hypot(p[0] - a[0], p[1] - a[1]), d2 = Math.hypot(c[0] - p[0], c[1] - p[1]), k = Math.min(14, d1 / 2, d2 / 2);
+      return (i ? "L" : "M") + (p[0] + (a[0] - p[0]) / d1 * k) + " " + (p[1] + (a[1] - p[1]) / d1 * k) +
+        "Q" + p[0] + " " + p[1] + " " + (p[0] + (c[0] - p[0]) / d2 * k) + " " + (p[1] + (c[1] - p[1]) / d2 * k);
+    }).join("") + "Z";
+    var id = "nm" + (calSheet._n = (calSheet._n || 0) + 1), mo = new Date(keyMs(cs[0].getAttribute("data-k") || todayKey())).getMonth() + 1;
+    var box = document.createElement("div");
+    box.className = "nmx";
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = '<svg width="' + g.offsetWidth + '" height="' + g.offsetHeight + '"><defs><clipPath id="' + id + 'c"><path d="' + path + '"/></clipPath>' +
+      '<filter id="' + id + 'b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter></defs>' +
+      '<path class="nmx-f" d="' + path + '"/>' +
+      '<g clip-path="url(#' + id + 'c)"><path class="nmx-s" d="' + edge + '" transform="translate(2 4)" filter="url(#' + id + 'b)"/></g>' +   // 위 판이 드리운 그림자
+      '<path class="nmx-e" d="' + edge + '"/></svg>' +                                                                                          // 위 판의 가장자리
+      '<span class="nmx-t" style="left:' + (rows[0].l + 4) + "px;top:" + (rows[0].t - 9) + 'px">' + mo + "월 →</span>";
+    g.insertBefore(box, g.firstChild);
+  });
 }
 // 달력 제목: 첫 페이지(35칸) = "2026. 11 - 12" (두 달에 걸치면) / 월 페이지 = "2026. 12"
 function calTitle(pg) {
@@ -894,7 +949,7 @@ function goPage(to) {
   var dir = n > 0 ? 1 : -1;
   if (Math.abs(n) > 1) {
     var slot = t.children[dir > 0 ? 2 : 0];
-    if (slot) slot.outerHTML = calGridHtml(to, todayKey());
+    if (slot) { slot.outerHTML = calGridHtml(to, todayKey()); calSheet(); }
   }
   state.calAnim = true;
   mlineShift(-n * MS_GAP, 320);
@@ -1539,7 +1594,7 @@ function photoKey(img) {
 // 글꼴이 늦게 내려와 글자 폭이 바뀌면 테두리 빛 · 위 날짜 칩 자리를 다시 잼 (한 프레임에 한 번)
 function refit() {
   if (refit._r) return;
-  refit._r = requestAnimationFrame(function () { refit._r = 0; ringCards(); measureHero(); });
+  refit._r = requestAnimationFrame(function () { refit._r = 0; ringCards(); measureHero(); calSheet(true); });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refit);
