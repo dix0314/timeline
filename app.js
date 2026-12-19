@@ -678,11 +678,11 @@ function renderCal() {
     vp.style.height = newH + "px";
   }
 }
-// (v176) 첫 페이지(35칸)의 다음 달: 칸마다 칠하지 않고 한 장의 판으로 — 이번 달 판 "밑에" 깔린 듯 (로열 · 공항)
+// (v176) 첫 페이지(35칸)의 다음 달: 칸마다 칠하지 않고 한 장의 판으로 — 이번 달 판 "밑에" 깔린 듯 (세 테마 모두)
 //  · 다음 달 칸들을 줄마다 묶어 계단 모양 하나로 그림 (칸 사이 틈까지 이어짐) → 경계에 이번 달이 드리운 그림자 · 테두리
-//  · 경계 위에 "1월 →" 꼬리표 (칸 안의 "1월" 글자는 숨김)
+//  · 1일 칸 위쪽(예전 "1월" 글자 자리)에 작은 "1월 →" 꼬리표 — 경계선 위에 두면 윗줄 일정 점과 겹쳐서
 //  · 칸 크기가 바뀌면(창 크기 · 글꼴) refit 이 다시 그림
-var NM_SHEET = { royale: 1, airport: 1 };
+var NM_SHEET = { classic: 1, royale: 1, airport: 1 };
 function calSheet(again) {
   var cal = $("cal");
   if (!cal || !NM_SHEET[themeNow()]) return;
@@ -728,7 +728,7 @@ function calSheet(again) {
       '<path class="nmx-f" d="' + path + '"/>' +
       '<g clip-path="url(#' + id + 'c)"><path class="nmx-s" d="' + edge + '" transform="translate(2 4)" filter="url(#' + id + 'b)"/></g>' +   // 위 판이 드리운 그림자
       '<path class="nmx-e" d="' + edge + '"/></svg>' +                                                                                          // 위 판의 가장자리
-      '<span class="nmx-t" style="left:' + (rows[0].l + 4) + "px;top:" + (rows[0].t - 9) + 'px">' + mo + "월 →</span>";
+      '<span class="nmx-t" style="left:' + (cs[0].offsetLeft + cs[0].offsetWidth / 2) + "px;top:" + (cs[0].offsetTop + 3) + 'px">' + mo + "월 →</span>";
     g.insertBefore(box, g.firstChild);
   });
 }

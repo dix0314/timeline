@@ -214,7 +214,7 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 /* 옅은 칸: 앞뒤 달 날짜 · 첫 페이지에 이미 나온 날짜 (누를 수는 있음) */
 .cday.faint { opacity: .32; }
 /* (v165) 첫 페이지의 다음 달 날짜: 칸 바탕만 아주 옅은 라벤더 (오늘 · 고른 칸은 원래 색) — --cbg 는 숫자 테두리 색 */
-.cday.nm:not(.sel):not(.today) { --cbg: #f7f4fb; background: #f7f4fb; }
+.cday.nm:not(.sel):not(.today) { --cbg: #f8f3f8; background: transparent; }   /* (v176) 칸 대신 아래 판(.nmx)이 바탕 */
 .cal-head, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .cal-head span { text-align: center; padding: 8px 0 6px; font: 700 11px var(--font-body); color: var(--sub); }
 .cal-head .sun { color: #e51440; }
@@ -1923,12 +1923,16 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .fxbg { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .fxbg-hero { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
-/* (v176) 달력 첫 페이지의 다음 달 판 (app.js calSheet · 로열 · 공항) — 색은 각 테마 */
+/* (v176) 달력 첫 페이지의 다음 달 판 (app.js calSheet) — 오리지널 색은 여기, 로열 · 공항은 각 테마 파일 */
 .cal-grid.nmgrid { position: relative; }
 .cal-grid.nmgrid .cday { z-index: 1; }
 .cal-grid.nmgrid .cday.nm .cmon.mo { visibility: hidden; }   /* 칸 안 "1월" 대신 경계 위 꼬리표 */
 .nmx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .nmx svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.nmx-s { fill: none; stroke: #000; stroke-width: 9; stroke-opacity: .55; }
+.nmx-s { fill: none; stroke: var(--nms, rgba(0, 0, 0, .35)); stroke-width: 9; }
 .nmx-e { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.nmx-t { position: absolute; z-index: 2; white-space: nowrap; }
+.nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 2px 5px 1.5px; font: 800 8.5px/1 var(--font-num); letter-spacing: .3px; }
+.nmx-f { fill: #f8f3f8; }
+.nmx-e { stroke: rgba(232, 51, 106, .35); }
+.nmx { --nms: rgba(150, 40, 90, .16); }
+.nmx-t { border-radius: 999px; background: var(--hot); color: #fff; }

@@ -130,7 +130,7 @@ html.royale .cday { color: #fff; }
 html.royale .cnum { -webkit-text-stroke: .55px var(--cbg, #2a3189); }
 html.royale .cday.sun .cnum { color: #ff7a8c; }
 html.royale .cday.past .cnum, html.royale .cday.past .cmon { color: #444ca0; }
-html.royale .cday.nm:not(.sel):not(.today) { --cbg: #1c2166; background: transparent; box-shadow: none; }   /* (v176) 다음 달: 칸은 칠하지 않고 아래 판(.nmx)이 바탕 — 숫자 테두리만 판 색으로 */
+html.royale .cday.nm:not(.sel):not(.today) { --cbg: #252b80; background: transparent; box-shadow: none; }   /* (v176) 다음 달: 칸은 칠하지 않고 아래 판(.nmx)이 바탕 — 숫자 테두리만 판 색으로 */
 html.royale .pcheck { stroke: #5058ad; }
 html.royale .cmon { color: #ffb3c6; }
 html.royale .cday.today { --cbg: #3f4bd6; background: linear-gradient(180deg, #4d5ae6, #3a46cc); box-shadow: 0 0 0 1.5px var(--ol), inset 0 1.5px 0 rgba(255, 255, 255, .3), inset 0 -2.5px 0 rgba(10, 12, 50, .3); }
@@ -1128,6 +1128,7 @@ html.royale .sbi.err .sbi-tx small { color: #ff9a9a; }
 html.royale .sbi-x { color: #c9cdf8; background: #232a80; box-shadow: 0 0 0 1.5px var(--ol); }
 
 /* (v176) 달력 다음 달 판: 이번 달 판 밑에 깔린 한 톤 깊은 남색 · 경계는 금빛 가장자리 · 꼬리표는 금색 알약 */
-html.royale .nmx-f { fill: #1c2166; }
+html.royale .nmx-f { fill: rgba(16, 19, 72, .32); }
+html.royale .nmx { --nms: rgba(0, 0, 0, .3); }
 html.royale .nmx-e { stroke: rgba(255, 210, 63, .55); }
-html.royale .nmx-t { padding: 4px 8px 3px; border-radius: 999px; background: linear-gradient(180deg, #ffe768, #f5a915); color: #1b1f5e; font: 800 10px/1 var(--font-num); letter-spacing: .5px; box-shadow: 0 0 0 1.5px #10133f, 0 2px 0 #10133f; }
+html.royale .nmx-t { border-radius: 999px; background: linear-gradient(180deg, #ffe768, #f5a915); color: #1b1f5e; box-shadow: 0 0 0 1px #10133f, 0 1.5px 0 #10133f; }
