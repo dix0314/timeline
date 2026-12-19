@@ -1934,5 +1934,5 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 2px 5px 1.5px; font: 800 8.5px/1 var(--font-num); letter-spacing: .3px; }
 .nmx-f { fill: #f8f3f8; }
 .nmx-e { stroke: rgba(232, 51, 106, .35); }
-.nmx { --nms: rgba(150, 40, 90, .16); }
+.nmx { --nms: rgba(70, 40, 70, .07); }   /* 오리지널: 흰 바탕이라 아주 옅은 회색 그림자만 */
 .nmx-t { border-radius: 999px; background: var(--hot); color: #fff; }

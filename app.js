@@ -713,9 +713,9 @@ function calSheet(again) {
       var a = pts[(i + pts.length - 1) % pts.length], c = pts[(i + 1) % pts.length];
       return !((a[0] === p[0] && p[0] === c[0]) || (a[1] === p[1] && p[1] === c[1]));
     });
-    var path = pts.map(function (p, i) {                          // 모서리마다 둥글게 (반지름 14)
+    var bot = rows[n].b, path = pts.map(function (p, i) {        // 아래 모서리만 둥글게 (반지름 14) · 위쪽 · 계단 모서리는 각지게
       var a = pts[(i + pts.length - 1) % pts.length], c = pts[(i + 1) % pts.length];
-      var d1 = Math.hypot(p[0] - a[0], p[1] - a[1]), d2 = Math.hypot(c[0] - p[0], c[1] - p[1]), k = Math.min(14, d1 / 2, d2 / 2);
+      var d1 = Math.hypot(p[0] - a[0], p[1] - a[1]), d2 = Math.hypot(c[0] - p[0], c[1] - p[1]), k = p[1] === bot ? Math.min(14, d1 / 2, d2 / 2) : 0;
       return (i ? "L" : "M") + (p[0] + (a[0] - p[0]) / d1 * k) + " " + (p[1] + (a[1] - p[1]) / d1 * k) +
         "Q" + p[0] + " " + p[1] + " " + (p[0] + (c[0] - p[0]) / d2 * k) + " " + (p[1] + (c[1] - p[1]) / d2 * k);
     }).join("") + "Z";
