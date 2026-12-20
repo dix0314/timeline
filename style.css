@@ -1928,7 +1928,7 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .cal-grid.nmgrid .cday { z-index: 1; }
 .cal-grid.nmgrid .cday.nm:not(.sel) .cmon.mo { visibility: hidden; }   /* 칸 안 "1월" 대신 꼬리표 */
 .cal-grid.nmgrid:has(.cday.nm.sel .cmon.mo) .nmx-t { display: none; }   /* 1일을 고르면: 꼬리표 대신 상자 안에 "1월" (TODAY 처럼) */
-.cal-grid .cday.sel .cmon.mo { left: 0; right: 0; text-align: center; font-size: 0; }   /* (v181) 고른 칸: "1월" 대신 "JAN" — TODAY 글자처럼 가운데 */
+.cal-grid .cday.sel .cmon.mo { left: 0; right: 0; text-align: center; font-size: 0; }   /* (v183) 고른 칸: "1월" 대신 "27. 01" — TODAY 글자처럼 가운데 */
 .cal-grid .cday.sel .cmon.mo::after { content: attr(data-en); font-size: 9px; }
 .nmx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .nmx svg { position: absolute; left: 0; top: 0; overflow: visible; }
