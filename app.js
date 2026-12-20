@@ -682,6 +682,8 @@ function renderCal() {
 //  · 다음 달 칸들을 줄마다 묶어 계단 모양 하나로 그림 (칸 사이 틈까지 이어짐) → 경계에 이번 달이 드리운 그림자 · 테두리
 //  · 1일 칸 위쪽(예전 "1월" 글자 자리)에 작은 "1월 →" 꼬리표 — 경계선 위에 두면 윗줄 일정 점과 겹쳐서
 //  · 칸 크기가 바뀌면(창 크기 · 글꼴) refit 이 다시 그림
+// (v181) 달 표시를 고른 칸 안에서는 영어 세 글자로 (TODAY 처럼)
+var MON_EN = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 var NM_SHEET = { classic: 1, royale: 1, airport: 1 };
 function calSheet(again) {
   var cal = $("cal");
@@ -864,7 +866,7 @@ function calGridHtml(pg, tk, isCur) {
       (isRed(k) ? " sun" : "") + (faint ? " faint" : "") + (nm ? " nm" : "") + (fk.fold[i] ? " dual" : "");
     // 첫 페이지(35칸)는 예전처럼 첫 칸 · 1일에 "12월" / 월 페이지는 위 제목이 있으니 TODAY 만
     var mon = k === tk ? '<span class="cmon">TODAY</span>'
-      : (!pg && (i === 0 || d.getDate() === 1)) ? '<span class="cmon mo">' + (d.getMonth() + 1) + "월</span>" : "";
+      : (!pg && (i === 0 || d.getDate() === 1)) ? '<span class="cmon mo" data-en="' + MON_EN[d.getMonth()] + '">' + (d.getMonth() + 1) + "월</span>" : "";
     h += '<button class="' + cls + '"' + 
       (past ? " disabled" : ' data-k="' + k + '"') + ">" + mon +
       '<span class="cnum">' + (hasKey ? '<i class="hl"></i>' : "") + (!past && isLv(k) ? '<span class="lvt">' + d.getDate() + "</span>" : d.getDate()) + "</span>" +

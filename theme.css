@@ -1098,8 +1098,8 @@ html.royale .ev.unsaved .evcard, html.royale .memo.unsaved { outline-color: #ffd
    · 금색 칸 위 마젠타 줄이 튀던 것 → 금 위에 새긴 듯한 진한 호박색 줄 + 흰 반짝이 (따뜻한 금빛 번짐)
    ============================================================= */
 html.royale .cday.sel .hl, html.royale .cday.today.sel .hl, html.royale .cmini.sel .hl {
-  background: linear-gradient(90deg, rgba(150, 70, 0, .35), #a85a00 35%, #8a4300); box-shadow: 0 1px 0 rgba(255, 246, 200, .75); }
-html.royale .cday.sel .hl::after, html.royale .cday.today.sel .hl::after, html.royale .cmini.sel .hl::after { background: #fff; filter: drop-shadow(0 0 2px rgba(255, 200, 60, 1)) drop-shadow(0 0 1px rgba(138, 67, 0, .9)); }
+  background: linear-gradient(90deg, rgba(255, 79, 134, .35), #ff4f86 35%, #e8336a); box-shadow: 0 1px 0 rgba(255, 246, 200, .75); }   /* (v181) 호박색 → 분홍 */
+html.royale .cday.sel .hl::after, html.royale .cday.today.sel .hl::after, html.royale .cmini.sel .hl::after { background: #fff; filter: drop-shadow(0 0 2px rgba(255, 120, 170, 1)) drop-shadow(0 0 1px rgba(200, 30, 90, .9)); }
 
 /* v154 (로열) — 사진 크게 보기: 날짜 왼쪽 세로 막대(일정 창 제목과 같은 금색 막대) · 이름 · D-4 칸을 살짝 아래로 */
 html.royale .kv-date::before { background: linear-gradient(180deg, #ffe768, #f5a915); box-shadow: 0 0 0 1.5px var(--ol); }
