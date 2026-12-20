@@ -680,7 +680,7 @@ function renderCal() {
 }
 // (v176) 첫 페이지(35칸)의 다음 달: 칸마다 칠하지 않고 한 장의 판으로 — 이번 달 판 "밑에" 깔린 듯 (세 테마 모두)
 //  · 다음 달 칸들을 줄마다 묶어 계단 모양 하나로 그림 (칸 사이 틈까지 이어짐) → 경계에 이번 달이 드리운 그림자 · 테두리
-//  · 1일 칸 위쪽(예전 "1월" 글자 자리)에 작은 "1월 →" 꼬리표 — 경계선 위에 두면 윗줄 일정 점과 겹쳐서
+//  · 1일 칸 위쪽(예전 "1월" 글자 자리)에 작은 "27. 01" 꼬리표 — 경계선 위에 두면 윗줄 일정 점과 겹쳐서
 //  · 칸 크기가 바뀌면(창 크기 · 글꼴) refit 이 다시 그림
 // (v181) 달 표시를 고른 칸 안에서는 영어 세 글자로 (TODAY 처럼)
 var MON_EN = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -725,7 +725,7 @@ function calSheet(again) {
       return (i ? "L" : "M") + (p[0] + (a[0] - p[0]) / d1 * k) + " " + (p[1] + (a[1] - p[1]) / d1 * k) +
         "Q" + p[0] + " " + p[1] + " " + (p[0] + (c[0] - p[0]) / d2 * k) + " " + (p[1] + (c[1] - p[1]) / d2 * k);
     }).join("") + "Z";
-    var id = "nm" + (calSheet._n = (calSheet._n || 0) + 1), mo = new Date(keyMs(cs[0].getAttribute("data-k") || todayKey())).getMonth() + 1;
+    var id = "nm" + (calSheet._n = (calSheet._n || 0) + 1), d1 = new Date(keyMs(cs[0].getAttribute("data-k") || todayKey())), mo = String(d1.getFullYear()).slice(2) + ". " + ("0" + (d1.getMonth() + 1)).slice(-2);   // (v182) 꼬리표: "27. 01"
     var box = document.createElement("div");
     box.className = "nmx";
     box.setAttribute("aria-hidden", "true");
@@ -734,7 +734,7 @@ function calSheet(again) {
       '<path class="nmx-f" d="' + path + '"/>' +
       '<g clip-path="url(#' + id + 'c)"><path class="nmx-s" d="' + edge + '" transform="translate(2 4)" filter="url(#' + id + 'b)"/></g>' +   // 위 판이 드리운 그림자
       '<path class="nmx-e" d="' + edge + '"/></svg>' +                                                                                          // 위 판의 가장자리
-      '<span class="nmx-t" style="left:' + (rows[0].l + P + (cs[0].offsetWidth + 2 * (parseFloat(getComputedStyle(cs[0]).marginLeft) || 0)) / 2) + "px;top:" + (rows[0].t + P + 3) + 'px">' + mo + "월 →</span>";
+      '<span class="nmx-t" style="left:' + (rows[0].l + P + (cs[0].offsetWidth + 2 * (parseFloat(getComputedStyle(cs[0]).marginLeft) || 0)) / 2) + "px;top:" + (rows[0].t + P + 3) + 'px">' + mo + "</span>";
     g.insertBefore(box, g.firstChild);
   });
 }
