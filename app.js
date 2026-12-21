@@ -1446,6 +1446,13 @@ function fixDigits(root) {
   });
 }
 
+// (v184) 로열 특별한 날 금빛 흐름(lgFlow 6초): 화면을 다시 그려도 처음부터 다시 시작하지 않게 시계에 맞춤 → 요일 알약 등이 툭 끊기지 않음
+var LGFLOW_MS = 6000;
+function syncFlow(root) {
+  if (!root || themeNow() !== "royale") return;
+  var d = -(Date.now() % LGFLOW_MS) + "ms";
+  root.querySelectorAll(".wpill.w-lv, .daykey, .hero-pill.hot").forEach(function (el) { el.style.animationDelay = d; });
+}
 function renderPage() {
   if (state.swiping) { state.renderLater = true; return; }   // 옆으로 끄는 중: 끝난 뒤에 그림 (끄던 화면이 갑자기 바뀌지 않게)
   if (state.kv || state.killing) { state.drawLater = true; return; }   // (v170) 사진 크게 보기 · 삭제 연출 중: 끝난 뒤에 그림 (연출이 끊기거나 엉뚱한 사진 자리로 닫히지 않게)
@@ -1460,6 +1467,7 @@ function renderPage() {
   ringCards();
   tintKeys();
   joinKeys();
+  syncFlow($("main"));
 
   // 날짜를 바꿨을 때만 옆으로 미끄러지는 효과 (자동 새로고침 때는 그대로)
   var m = $("main");

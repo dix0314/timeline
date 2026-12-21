@@ -51,7 +51,7 @@ html.airport body { color: var(--ink); background: transparent; }
 html.airport ::selection { background: rgba(255, 198, 26, .4); }
 html.airport .loading { color: var(--acc); }
 /* 연두·보라 날: 노랑 → 초록 (날짜 화면 · 그날 창) */
-html.airport body.theme-lv main, html.airport body.theme-lv .sheetbg, html.airport body.theme-lv .popbg { --acc: var(--alv); --hot: var(--alv); --tlline: rgba(79, 216, 255, .7); --dotline: rgba(79, 216, 255, .45); }
+html.airport body.theme-lv main, html.airport body.theme-lv #edSrc { --acc: var(--alv); --hot: var(--alv); --tlline: rgba(79, 216, 255, .7); --dotline: rgba(79, 216, 255, .45); }
 
 /* ---------- 아래 메뉴 바: 검정 판 + 플립 칸 버튼 · 고른 것은 노랑 ---------- */
 html.airport .tabs { background: #0d0e11; -webkit-backdrop-filter: none; backdrop-filter: none;
@@ -464,8 +464,6 @@ html.airport .ex-end .pk-l .ed2 { color: var(--adim); }
 html.airport .ex-end .ev2 { color: var(--aorange); }
 html.airport .ex-end .ev2.none { color: var(--adim); }
 html.airport .ex-end:not(.off):active { background: #1a1c21; }
-html.airport body.theme-lv .ex-pair.end .pk-f.on { box-shadow: inset 0 0 0 1.5px var(--alv); }
-html.airport body.theme-lv .ex-pair.end .pk-f.on .pk-l, html.airport body.theme-lv .ex-end .ev2 { color: var(--alv); }
 /* 진행 시간 바 */
 html.airport .sl-end { color: var(--agrey); }
 
@@ -484,7 +482,6 @@ html.airport .b-trash.hot { color: #fff; }
 /* ---------- 날짜 · 시간 고르는 창 ---------- */
 html.airport .popbg { background: rgba(0, 0, 0, .65); --pa: #ffc61a; --pa-soft: #1a1c21; --pa-head: #121418; --pa-dim: rgba(255, 198, 26, .6); --pa-sh: rgba(255, 198, 26, .45); }
 html.airport .popbg[data-w="e"] { --pa: #ff8a1f; --pa-soft: #1a1c21; --pa-head: #121418; --pa-dim: rgba(255, 138, 31, .6); --pa-sh: rgba(255, 138, 31, .45); }
-html.airport body.theme-lv .popbg { --pa: #4fd8ff; --pa-dim: rgba(79, 216, 255, .6); --pa-sh: rgba(79, 216, 255, .45); }
 html.airport .pop { background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 24px 48px -16px rgba(0, 0, 0, .9); }
 html.airport .pop-t { color: var(--awhite); -webkit-text-stroke: 0; text-shadow: none; }
 html.airport .pop-tag { color: var(--acc-ink); background: var(--pa); text-shadow: none; border-radius: 3px; box-shadow: none; }
@@ -614,7 +611,6 @@ html.airport .ex-slider.holding .sl-track { background-color: #24262c; }
 html.airport .sl-cap { box-shadow: none; color: var(--acc);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%23ffc61a' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 0 4px rgba(255, 198, 26, .55)); }
-html.airport body.theme-lv .sl-cap { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 12c0 .9-.9 1.6-2 1.6h-4.3l-4.4 6.5H8.5l2.2-6.5H6.4l-1.8 2.4H2.8l1-4-1-4h1.8l1.8 2.4h4.3L8.5 3.9h2.4l4.4 6.5h4.3c1.1 0 2 .7 2 1.6z' fill='%234fd8ff' stroke='%230a0b0d' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E"); filter: drop-shadow(0 0 4px rgba(79, 216, 255, .55)); }
 html.airport .sl-cap svg { display: none; }
 html.airport .ex-slider.from .sl-end.l, html.airport .ex-slider.max .sl-end.r { color: var(--acc); }
 /* 핵심 일정 사진 = 전광판 화면
@@ -852,8 +848,6 @@ html.airport .daykey.kvable:focus-visible { outline-color: var(--acc); }
 /* 일정 창 (v148) */
 html.airport .ex-end.on { box-shadow: inset 0 0 0 1.5px var(--aorange); }
 html.airport .ex-end.on .pk-l { color: var(--aorange); }
-html.airport body.theme-lv .ex-end.on { box-shadow: inset 0 0 0 1.5px var(--alv); }
-html.airport body.theme-lv .ex-end.on .pk-l { color: var(--alv); }
 html.airport .wi.dis, html.airport .wi.dis.on { color: #24272d; }
 html.airport .wi .wnd, html.airport .pop-tag .nxt { border-radius: 3px; color: var(--acc); background: #17191d; box-shadow: inset 0 0 0 1px rgba(255, 198, 26, .55); }   /* (v157) 가운데 접힘 줄이 그림을 가르지 않게 = 한 색 판 */   /* (v157) 공항: 검은 안내판 칸 + 노란 그림 */
 

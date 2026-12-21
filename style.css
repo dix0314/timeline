@@ -1249,25 +1249,46 @@ html.classic .daycard.today .det.m-tbd:not(.done):not(.live):not(.saving) .dt::a
    · 그날 화면 안의 분홍 포인트가 보라(주색) + 연두(띠 · 숨쉬기)로 바뀜
    · 꽉 찬 알약 · 버튼만 연두→보라 그라데이션, 나머지는 옅은 라벤더 · 연두 단색 → 촌스럽지 않게
    ============================================================= */
-body.theme-lv main, body.theme-lv .dbtn, body.theme-lv .sheetbg, body.theme-lv .popbg {
+/* (v184) 일정 창 · 고르는 창(.sheetbg · .popbg)은 특별한 날에도 평소 색 그대로 — 창 위 미리보기(#edSrc)만 그날 색 */
+body.theme-lv main, body.theme-lv .dbtn, body.theme-lv #edSrc {
   --hot: #7a62e6; --pink: #a6d65a; --soft: #f1edff; --rose: #6550cf; --dotline: #c9bdf6;
 }
 body.theme-lv .tab.dbtn.active { background: var(--lvgrad); }
 body.theme-lv .hero-pill.hot { background: var(--lvgrad); }
 body.theme-lv .hero.hero-day::before { background: linear-gradient(180deg, #a6d65a, #7a62e6); }
-/* 일정 카드는 연두·보라 날에도 평소 색 그대로 (분홍 · 골드) */
-body.theme-lv .ev { --hot: #ff5a7a; --pink: #f7a0b2; --soft: #ffeef2; --rose: #c4506a; --dotline: #f2a9b9; }
+/* (v184) 일정 카드도 특별한 날 색으로 (BASIC · UNTIL · TBD · MAJOR) — 분홍 → 보라, 금 → 연두·보라 */
+body.theme-lv .ev { --hot: #7a62e6; --pink: #b9a2f3; --soft: #f1edff; --rose: #6550cf; --dotline: #c9bdf6; }
+body.theme-lv .ev .eline { border-top-color: rgba(101, 80, 207, .08); }
+body.theme-lv .ev .lenchip { box-shadow: inset 0 0 0 1px #c4b6f4; color: #6a52d8; }
+body.theme-lv .ev.live .lenchip { box-shadow: inset 0 0 0 1px var(--hot); }
+body.theme-lv .ev.live .evcard { background: #e3dbff; }
+body.theme-lv .ev.k-out .evcard { background: #e6e1f2; }
+body.theme-lv .ev.k-out .evcard::before { background: #9a8fc4; }
+body.theme-lv .ev.live.k-out .evcard { background: #ddd5f0; }
+body.theme-lv .ev.live.k-out .evcard::before { background: #7d6fb0; }
+body.theme-lv .ev.m-tbd .evcard { background: #fff; border-color: #c4b6f4; }
+body.theme-lv .ev.m-tbd .evname { border-left-color: #d6ccf8; }
+body.theme-lv .ev.m-tbd .lenchip { box-shadow: inset 0 0 0 1px #d6ccf8; color: #7a62e6; }
+body.theme-lv .ev.live.m-tbd .evcard { border-color: var(--hot); background: #fff; }
+body.theme-lv .ev.m-imp .evcard, body.theme-lv .ev.live.m-imp .evcard { background: linear-gradient(160deg, #fbfff2 0%, #f1edff 100%); box-shadow: 0 8px 16px -11px rgba(122, 98, 230, .6); }
+body.theme-lv .ev.m-imp::before { background: conic-gradient(from var(--iang), #8fc34a 0deg, #c3e88a 60deg, #efe9ff 100deg, #b49bff 140deg, #7a62e6 200deg, #a6d65a 280deg, #8fc34a 360deg); }
+body.theme-lv .ev.m-imp::after { background: linear-gradient(180deg, #7cc04a, #7357e6); }
+body.theme-lv .ev.m-imp .elab { color: #6550cf; }
+body.theme-lv .ev.m-imp .eline { border-top-color: rgba(122, 98, 230, .2); }
+body.theme-lv .ev.m-imp .evname { border-left-color: #b9a2f3; }
+body.theme-lv .ev.m-imp .lenchip { box-shadow: inset 0 0 0 1px #b49bff; color: #5b45c4; background: rgba(255, 255, 255, .7); }
+body.theme-lv .ev.past .evcard { background: #e9e9ee; }
+body.theme-lv .ev.past .evcard::before { background: #d4d4db; }
+body.theme-lv .ev.past .lenchip { box-shadow: inset 0 0 0 1px #d4d4db; color: #a3a3ad; background: transparent; }
+body.theme-lv .ev.past.m-tbd .evcard { background: #fff; border-color: #d4d4db; }
+body.theme-lv .ev.past .evname { border-left-color: #ccc; }
+body.theme-lv .ev.past.m-imp::after { background: #d4d4db; }
+body.theme-lv .ev.past.m-imp .evcard { background: #e9e9ee; box-shadow: none; }
+body.theme-lv .ev.past.m-imp .elab { color: var(--sub); }
+body.theme-lv .ev.past .eline { border-top-color: rgba(0, 0, 0, .05); }
 body.theme-lv .nowline > span { background: var(--lvgrad); box-shadow: 0 1px 4px rgba(122, 98, 230, .35); }
 
-/* 일정 창 · 고르는 창 */
-body.theme-lv .pk-f .pk-v.tm { color: #6550cf; }
-body.theme-lv .ex-end .ev2 { color: #5b45c4; }
-body.theme-lv .ex-pair.end .pk-f.on { box-shadow: inset 0 0 0 1.5px #5b45c4; }
-body.theme-lv .ex-pair.end .pk-f.on .pk-l { color: #5b45c4; }
-body.theme-lv .sheet input.ename:focus, body.theme-lv .sheet textarea.etext:focus { box-shadow: 0 0 0 3px rgba(122, 98, 230, .14); }
-body.theme-lv .popbg { --pa: #7a62e6; --pa-soft: #efeaff; --pa-head: #f1edff; --pa-dim: #c4b6f4; --pa-sh: rgba(122, 98, 230, .45); }
-body.theme-lv .popbg[data-w="e"] { --pa: #5b45c4; --pa-soft: #e9e4fb; --pa-head: #ebe6fb; --pa-dim: #b3a6e6; --pa-sh: rgba(91, 69, 196, .45); }
-body.theme-lv .pd.today .pn { color: #a596ec; }
+/* (v184) 일정 창 · 고르는 창: 특별한 날 색 바꿈 없앰 (늘 평소 색) */
 /* 달력: 연두·보라 날 표시 (아주 옅은 연두→라벤더 칸 · 고르면 그라데이션) */
 /*  · 칸 바탕은 그대로 두고 숫자만 연두→보라 (다른 날짜와 어울리게) */
 .cday.lv .cmon { color: #6550cf; }
@@ -1815,8 +1836,6 @@ html.classic .kv { border: 2px solid transparent;
    ============================================================= */
 .ex-end.on { box-shadow: inset 0 0 0 1.5px #c2335d; }
 .ex-end.on .pk-l { color: #c2335d; }
-body.theme-lv .ex-end.on { box-shadow: inset 0 0 0 1.5px #5b45c4; }
-body.theme-lv .ex-end.on .pk-l { color: #5b45c4; }
 .wi.dis, .wi.dis.on { color: #e2e2e8; -webkit-text-stroke: 0; cursor: default; }
 .wi.dis.on > span { transform: none; }
 /* 다음 날 표시(달력 넘김): 숫자 바로 왼쪽에 붙지만 자리는 차지하지 않음 → 00 · 01 · 23 이 모두 같은 자리에 (v150) */
