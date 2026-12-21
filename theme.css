@@ -67,7 +67,7 @@ html.royale {
   --rtile: 48px;
   --rbgimg: linear-gradient(45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)), linear-gradient(-45deg, transparent calc(50% - 1.2px), rgba(255, 255, 255, .028) calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px));
   --lvgrad: linear-gradient(120deg, #fff3b0 0%, #ffd23f 40%, #f0a000 100%);
-  --lvgrad2: linear-gradient(90deg, #fff3b0 0%, #ffd23f 16.667%, #f0a000 33.333%, #ffd23f 50%, #fff3b0 66.667%, #ffd23f 83.333%, #fff3b0 100%);   /* (v184) 처음 · 끝 색이 같고 세로 방향 → 한 바퀴 돌아도 이음매 없이 이어짐 */
+  --lvgrad2: linear-gradient(90deg, #f7d564 0%, #efb21c 16.667%, #cf8600 33.333%, #efb21c 50%, #f7d564 66.667%, #efb21c 83.333%, #f7d564 100%);   /* (v184) 처음 · 끝 색이 같고 세로 방향 → 한 바퀴 돌아도 이음매 없이 이어짐 */
   /* (v148) FROM · UNTIL 화살 배너 색 */
   --rb-gloss: linear-gradient(180deg, rgba(255, 255, 255, .5) 0 1.5px, rgba(255, 255, 255, 0) 1.5px);
   --rb-blue: linear-gradient(180deg, #74b5ff 0%, #4a8cf5 34%, #2f6ad8 100%);   /* (v157) 가운데 끊김(48→52%) 없앰 */
@@ -897,21 +897,31 @@ html.royale body.theme-lv .nowline { --nlc: #ffc21f; }
 /* (v184) 일정 창 · 고르는 창은 특별한 날에도 평소 색 그대로 */
 /* (v184) 특별한 날: 날짜 화면 일정(BASIC · UNTIL · TBD · MAJOR)도 황금으로 */
 html.royale body.theme-lv .ev { --hot: #ffc21f; --pink: #ffe48a; --rose: #ffe9a8; }
-html.royale body.theme-lv .ev .evcard::before { background: #ffd23f; }
+html.royale body.theme-lv .ev .evcard { background-color: #e9a514; background-image: linear-gradient(180deg, #ffd85a 0%, #f2b21e 55%, #d99200 100%); }   /* (v185) BASIC: 금색 칸 */
+html.royale body.theme-lv .ev .evcard::before { background: #fff3b0; }
+html.royale body.theme-lv .ev .eline { border-top-color: rgba(120, 70, 0, .18); }
+html.royale body.theme-lv .ev .evname { border-left-color: rgba(255, 255, 255, .7); }
+html.royale body.theme-lv .ev .lenchip { background: rgba(90, 50, 0, .38); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }
 html.royale body.theme-lv .ev.k-out .evcard::before { background: #d9b45a; }
-html.royale body.theme-lv .ev .elab, html.royale body.theme-lv .ev .tm { color: #ffe9a8; }
-html.royale body.theme-lv .ev.live .evcard { background-color: #f0a000; background-image: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 55%); }
+html.royale body.theme-lv .ev .elab, html.royale body.theme-lv .ev .tm { color: #fff6d0; }
+html.royale body.theme-lv .ev.live .evcard { background-color: #ffc21f; background-image: linear-gradient(180deg, #fff0a0 0%, #ffd23f 50%, #f0a800 100%); }
 html.royale body.theme-lv .ev.live .evcard::before { background: #fff6c8; }
 html.royale body.theme-lv .ev.live .elab { color: #fff; }
-html.royale body.theme-lv .ev.live .lenchip { color: #b07400; }
-html.royale body.theme-lv .ev.live.k-out .evcard { background-color: #b8892a; }
+html.royale body.theme-lv .ev.live .lenchip { background: #fff; color: #b07400; box-shadow: 0 0 0 1px var(--ol); }
+html.royale body.theme-lv .ev.live.k-out .evcard { background-color: #b8892a; background-image: none; }
+html.royale body.theme-lv .ev.m-tbd .evcard { background: #272d69; }
+html.royale body.theme-lv .ev.m-tbd .evname { color: #d6d9ff; }
 html.royale body.theme-lv .ev.m-tbd .evcard { border-color: #ffd23f; }
 html.royale body.theme-lv .ev.m-tbd .evname { border-left-color: rgba(255, 210, 63, .6); }
 html.royale body.theme-lv .ev.m-tbd .lenchip { color: #ffe9a8; box-shadow: inset 0 0 0 1px rgba(255, 210, 63, .55); }
 html.royale body.theme-lv .ev.live.m-tbd .evcard { border-color: #ffc21f; background: #3d3a5e; }
-html.royale body.theme-lv .ev.m-imp .evcard, html.royale body.theme-lv .ev.live.m-imp .evcard { background-color: #a8700a; background-image: linear-gradient(160deg, #d99a1c 0%, #a8700a 55%, #77490a 100%); }
-html.royale body.theme-lv .ev.m-imp::before { background: conic-gradient(from var(--iang), #fff8d6 0deg, #ffe36a 60deg, #ffffff 100deg, #ffe36a 140deg, #fff3a8 200deg, #ffd23f 280deg, #fff8d6 360deg); }
-html.royale body.theme-lv .ev.m-imp::after { background: linear-gradient(180deg, #ffffff 0%, #fff3a8 40%, #ffd23f 100%); }
+/* (v185) MAJOR: 깊은 남보라 칸 + 금테 · 금빛 은은하게 (금색 BASIC 사이에서 또렷) */
+html.royale body.theme-lv .ev.m-imp .evcard, html.royale body.theme-lv .ev.live.m-imp .evcard { background-color: #221a58; background-image: linear-gradient(160deg, #3a2d8c 0%, #261c66 55%, #170f44 100%);
+  box-shadow: inset 0 0 0 1.5px var(--ol), inset 0 2.5px 0 rgba(255, 255, 255, .14), 0 2px 0 rgba(8, 10, 40, .4), 0 0 16px -2px rgba(255, 210, 63, .55); }
+html.royale body.theme-lv .ev.m-imp .elab { color: #ffe36a; }
+html.royale body.theme-lv .ev.m-imp .eline { border-top-color: rgba(255, 210, 63, .14); }
+html.royale body.theme-lv .ev.m-imp .evname { border-left-color: rgba(255, 210, 63, .85); }
+html.royale body.theme-lv .ev.m-imp .lenchip { background: rgba(10, 6, 40, .5); color: #ffe36a; box-shadow: inset 0 0 0 1px rgba(255, 210, 63, .75); }
 html.royale body.theme-lv .ev.past .evcard::before { background: #4a5199; }
 html.royale body.theme-lv .ev.past .evcard { background-color: #262c70; background-image: none; }
 html.royale body.theme-lv .ev.past.m-tbd .evcard { background: #1a1f55; border-color: #3d4494; }
@@ -1141,7 +1151,7 @@ html.royale .savebar.expanded .sb-list { border-bottom: 2px solid var(--ol); }
 html.royale .sbi + .sbi { border-top-color: rgba(255, 255, 255, .1); }
 html.royale .sbi:active { background: rgba(255, 255, 255, .06); }
 /* (v164) 종류 아이콘: 로열 보라 — 훨씬 쨍하게 (마젠타 → 보라 → 라벤더 · 추가 → 수정 → 메모 → 삭제) */
-html.royale .sbi-tag.t-add { color: #ffd23f; } html.royale .sbi-tag.t-edit { color: #ffc21f; } html.royale .sbi-tag.t-memo { color: #ffe27a; } html.royale .sbi-tag.t-del { color: #ffeaa0; }   /* (v184) 분홍 → 노랑 계열 */
+html.royale .sbi-tag.t-add, html.royale .sbi-tag.t-edit, html.royale .sbi-tag.t-memo, html.royale .sbi-tag.t-del { color: #ffc21f; }   /* (v185) 네 아이콘 모두 같은 진한 노랑 */
 html.royale .sbi-tag svg { stroke-width: 1.9; }   /* (v164) 선 살짝 가늘게 (2.3 → 1.9) · 남색 테 · 그림자 없음 */
 html.royale .savebar.expanded { box-shadow: 0 0 0 2.5px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .18); }   /* (v164) 목록 열림: 바깥 그림자 없이 */
 html.royale .sbi-tx b { color: #fff; text-shadow: 0 1.5px 0 var(--ol); }
