@@ -277,10 +277,10 @@ html.airport .ev.fromln.past .elab.first, html.airport .ev.untilln.past .elab.fi
 html.airport .ev.lnbox { --lbc: var(--agreen); }
 html.airport .ev.lnbox.k-out { --lbc: var(--aorange); }
 /* (v185) 특별한 날: FROM(시작) = 하늘색 · UNTIL(엔딩) = 보라 — 초록 · 주황 대신 통째로 */
-html.airport body.theme-lv :is(#main, #edSrc) .ev.fromln:not(.past) { --fl: var(--alv); --fll: rgba(79, 216, 255, .75); --fc: var(--alv); --flt: var(--alv); }
-html.airport body.theme-lv :is(#main, #edSrc) .ev.fromln.live { --fll: #a6ecff; }
+html.airport body.theme-lv :is(#main, #edSrc) .ev.fromln:not(.past) { --fl: #ff6fae; --fll: rgba(255, 111, 174, .75); --fc: #ff6fae; --flt: #ff6fae; }   /* (v186) 시작 = 분홍 */
+html.airport body.theme-lv :is(#main, #edSrc) .ev.fromln.live { --fll: #ffb0d3; }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.untilln:not(.past) { --ul: #9b8cff; --fc: #9b8cff; --ult: #9b8cff; }
-html.airport body.theme-lv :is(#main, #edSrc) .ev.lnbox:not(.past) { --lbc: var(--alv); --fc: var(--alv); }
+html.airport body.theme-lv :is(#main, #edSrc) .ev.lnbox:not(.past) { --lbc: #ff6fae; --fc: #ff6fae; }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.lnbox.k-out:not(.past) { --lbc: #9b8cff; --fc: #9b8cff; }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.live.k-out .evcard { background: #9b8cff; }
 
@@ -919,10 +919,13 @@ html.airport .nmx { --nms: rgba(0, 0, 0, .45); }
 html.airport .nmx-e { stroke: rgba(255, 198, 26, .6); }
 html.airport .nmx-t { border-radius: 2px; background: var(--acc); color: var(--acc-ink); }   /* (v185) 안내판 글꼴 대신 칸 안 TODAY 와 같은 글꼴 */
 /* (v185) 특별한 날: 출발 · 도착 비행기 그림 · 미정 점선도 그날 색 */
-html.airport body.theme-lv :is(#main, #edSrc) .ev.fromln:not(.past) .fl-dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49L21 11.49c.81-.23 1.28-1.05 1.07-1.85z' fill='%234fd8ff'/%3E%3C/svg%3E"); }
+html.airport body.theme-lv :is(#main, #edSrc) .ev.fromln:not(.past) .fl-dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49L21 11.49c.81-.23 1.28-1.05 1.07-1.85z' fill='%23ff6fae'/%3E%3C/svg%3E"); }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.untilln:not(.past) .ul-dot { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm7.18-5.73l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z' fill='%239b8cff'/%3E%3C/svg%3E"); }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.m-tbd:not(.past) .evcard { border-color: rgba(79, 216, 255, .5); }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.m-tbd:not(.past) .evname { border-left-color: rgba(79, 216, 255, .3); }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.m-tbd:not(.live):not(.past):not(.narrow):not(.saving) .evbody::after { box-shadow: inset 0 0 0 1px rgba(79, 216, 255, .5); }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.m-imp:not(.past):not(.live) .lenchip { box-shadow: inset 0 0 0 1px rgba(79, 216, 255, .6); }
 html.airport body.theme-lv :is(#main, #edSrc) .ev.m-imp:not(.past) .evname { border-left-color: rgba(79, 216, 255, .7); }
+/* (v186) 특별한 날 일반 일정: 1H 칸도 하늘색 */
+html.airport body.theme-lv :is(#main, #edSrc) .ev:not(.past):not(.live):not(.m-tbd) .lenchip, html.airport body.theme-lv :is(#main, #edSrc) .ev:not(.past):not(.live):not(.m-tbd) .lenchip .lct { color: #4fd8ff; }
+html.airport body.theme-lv :is(#main, #edSrc) .ev:not(.past):not(.live):not(.m-tbd) .lenchip { box-shadow: inset 0 0 0 1px rgba(79, 216, 255, .6); }
