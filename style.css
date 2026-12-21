@@ -1953,7 +1953,7 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .nmx svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .nmx-s { fill: none; stroke: var(--nms, rgba(0, 0, 0, .35)); stroke-width: 9; }
 .nmx-e { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 2px 5px 1.5px; font: 800 9px/1 var(--font-num); letter-spacing: .4px; }   /* (v185) 칸 안 TODAY 글자와 같은 글꼴 · 크기 */
+.nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 1px 5px 2.5px; font: 800 9px/1 var(--font-num); letter-spacing: .4px; }   /* (v185) 칸 안 TODAY 글자와 같은 글꼴 · 크기 · (v187) 숫자 글꼴이 아래로 앉아서 위 여백을 줄여 상하 가운데로 */
 .nmx-f { fill: #f6f0f7; }
 .nmx-e { stroke: rgba(232, 51, 106, .35); }
 .nmx { --nms: transparent; }   /* 오리지널: 흰 바탕에서는 그림자가 얼룩처럼 보여서 뺌 (판 색 + 분홍 경계선만) */
