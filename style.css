@@ -1001,7 +1001,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 html:not(.airport) .det.live:not(.saving) .dt::after, html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after,
 html:not(.airport) .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after, html:not(.airport) .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after,
 html:not(.airport) .det.done:not(.saving) .dt::after {
-  margin-left: 1px; padding: 3px 6px 2.5px; border-radius: 999px; font: 800 8.5px/1 var(--font-tag, var(--font-num)); letter-spacing: .6px; -webkit-text-stroke: var(--tag-st, 0) currentColor; }   /* (v197) 글꼴은 테마가 --font-tag 로 바꿈 (로열 = 마리오) */
+  margin-left: 1px; padding: 3px 6px 2.5px; border-radius: 999px; font: 800 8.5px/1 var(--font-tag, var(--font-num)); letter-spacing: .6px; -webkit-text-stroke: var(--tag-st, 0) currentColor; position: relative; top: var(--tag-y, .5px); }   /* (v198) 살짝 내려서 시각 숫자와 가운데 맞춤 */   /* (v197) 글꼴은 테마가 --font-tag 로 바꿈 (로열 = 마리오) */
 html:not(.airport) .det.live:not(.saving) .dt::after { content: 'ONGOING'; background: var(--hot); color: #fff; animation: tagBlink 1.1s steps(1) infinite; }
 html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after, html:not(.airport) .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after {
   content: 'NEXT'; background: repeating-linear-gradient(115deg, rgba(232, 51, 106, 0) 0 5px, rgba(232, 51, 106, .2) 5px 8px, rgba(232, 51, 106, 0) 8px 12px) 0 0 / 24px 100%, #fff; color: var(--hot); box-shadow: inset 0 0 0 1px rgba(232, 51, 106, .45); animation: tagFlow 1.1s linear infinite; }
