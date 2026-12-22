@@ -423,8 +423,13 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 
 /* ---------- 시간표: 30분 = 한 칸 ---------- */
 .grid { position: relative; margin-top: 0; border-bottom: 1px solid #f0f0f3; }
-.row { display: flex; height: var(--slot); position: relative; border-top: 1px dotted #f3f3f6; cursor: pointer; }
-.row.hour { border-top: 1px solid #efeff2; }
+.row { --rl: #f3f3f6; display: flex; height: var(--slot); position: relative; border-top: 1px dotted var(--rl); cursor: pointer; }
+.row.hour { --rl: #efeff2; border-top: 1px solid var(--rl); }
+/* (v201) 미정 일정 뒤 칸 (app.js tbdRows): 카드 바탕이 투명해서, 뒤에 비치면 안 되는 칸 줄 · 시간 글자만 숨김
+   · 1시간 단위 줄은 카드가 직접 그림 (.eline) / --rlx = 나란히 놓인 미정 일정이면 그 폭만큼만 비운 줄 */
+.row.nl { border-top-color: transparent !important; }
+.row.nlx { border-image: var(--rlx) 1; }
+.row.ng .gut { visibility: hidden; }
 .gut { width: var(--gut); flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px 0 0; white-space: nowrap; font: 600 11px/1 var(--font-num); color: var(--sub); }   /* 시간 글자: 칸 세로 가운데 */
 .row.past { background: var(--grey); cursor: default; }
 .ev.past { cursor: default; }
@@ -540,6 +545,10 @@ body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a5
 .ev.m-tbd .evcard { background: #fff; border: 1.5px dashed #f2a3b6; border-radius: 10px; }
 .ev.m-tbd .evcard::before { display: none; }
 .ev.m-tbd .evname { color: #6b6b78; border-left-color: #f2c4cf; }
+
+/* (v201) 날짜 화면의 미정 일정은 모든 테마에서 바탕 없음 (점선 테두리만) — 수정 창 위 표(#edSrc)는 바탕 그대로 */
+#main .ev.m-tbd .evcard { background-color: transparent; background-image: none; }
+html:not(.classic) body.theme-lv #main .ev.m-tbd .eline { border-top-color: rgba(255, 255, 255, .1); }   /* 특별한 날: 어두운 바탕에서도 1시간 줄이 보이게 */
 
 /* 진행 중 / 지난 일정 */
 .ev.live .evcard { background: #ffd9e2; }
@@ -1009,7 +1018,7 @@ html:not(.airport) .det.live:not(.saving) .dt::after { content: 'ONGOING'; backg
 html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after, html:not(.airport) .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after {
   content: 'NEXT'; background: repeating-linear-gradient(115deg, rgba(232, 51, 106, 0) 0 5px, rgba(232, 51, 106, .2) 5px 8px, rgba(232, 51, 106, 0) 8px 12px) 0 0 / 24px 100%, #fff; color: var(--hot); box-shadow: inset 0 0 0 1px rgba(232, 51, 106, .45); animation: tagFlow 1.1s linear infinite; }
 html:not(.airport) .det.done:not(.saving) .dt::after { content: 'ENDED'; color: #b9b9c4; box-shadow: inset 0 0 0 1px #e2e2e8; }
-html.classic .daycard.today .det.done:not(.saving) .dt::after { color: #f58aa3; box-shadow: inset 0 0 0 1px #f9b9c7; }
+html.classic .daycard.today .det.done:not(.saving) .dt::after { color: #f0708f; box-shadow: inset 0 0 0 1px #f58aa3; }   /* (v201) 외곽선이 카드 분홍에 묻히던 것 → 또렷하게 */
 html:not(.airport) .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { content: 'TBD'; color: #c46f86; box-shadow: inset 0 0 0 1px #f2a3b6; }
 html.classic .daycard.today .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8); }
 @keyframes tagBlink { 0%, 62% { opacity: 1; } 63%, 100% { opacity: .25; } }

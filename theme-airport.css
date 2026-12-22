@@ -174,8 +174,8 @@ html.airport .memo .msv { color: #a07500; }
 
 /* ---------- 시간표 ---------- */
 html.airport .grid { border-bottom-color: var(--aline); }
-html.airport .row { border-top-color: rgba(255, 255, 255, .045); }
-html.airport .row.hour { border-top-color: rgba(255, 255, 255, .1); }
+html.airport .row { --rl: rgba(255, 255, 255, .045); }
+html.airport .row.hour { --rl: rgba(255, 255, 255, .1); }
 
 html.airport .gut { color: var(--agrey); }
 html.airport .thumb.fail { color: var(--agrey); }
@@ -217,6 +217,7 @@ html.airport .tm { color: var(--acc); }
 html.airport .ev.past .tm, html.airport .ev.past .elab { color: var(--apast); text-shadow: none; }
 html.airport .ev.past .evname { color: var(--apast); border-left-color: #2e3138; }
 html.airport .ev.past.m-tbd .evcard { background: #101115; border-color: #34373e; }
+html.airport #main .ev.past.m-tbd .evcard { box-shadow: none; }   /* (v201) 바탕을 없앴으니 안쪽 네모 테도 없이 점선만 */
 
 html.airport .ev.saving .evcard { background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .25) 50%, rgba(255, 255, 255, 0) 65%) !important; }
 

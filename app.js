@@ -2229,7 +2229,7 @@ function cardHtml(g, isToday, nm, list) {
 
   var nm2 = esc(e.name);
   // FROM (시간표): 그 시각에 점 + 가로선, 선 위에 깃발 태그 "🏳 이름 부터" — 태그만 눌림 (선 위 빈 곳은 일정 추가)
-  var lnPos = 'style="top:' + (list ? 0 : g.top) + "px;left:0;right:0;height:" + SLOT + 'px"';
+  var lnPos = 'style="top:' + (list ? 0 : g.top) + "px;left:0;right:0;height:" + SLOT + "px;" + (list ? "" : g.clip || "") + '"';
   if (kind === "in" && !list) {
     return '<div class="ev k-in fromln' + (g.s % 60 ? " lng" : "") + (past ? " past" : "") + (live ? " live" : "") + (e.saving ? " saving" : "") + (e.unsaved ? " unsaved" : "") + '" ' + lnPos + ' data-edit="' + e.id + '">' +
       // 정각이면 시간표 글자(5 PM)가 이미 그 자리에 있으므로 따로 쓰지 않음 (겹쳐 두꺼워 보이지 않게)
@@ -2298,6 +2298,39 @@ function dayHeroHtml(key, an) {
   return h;
 }
 
+// (v201) 미정 일정은 바탕이 투명 → 뒤에 비치면 안 되는 것만 골라 숨김 (시간표)
+//  · 칸 줄: 카드 안을 지나는 줄은 숨김 — 1시간 단위 줄은 카드가 직접 그리므로(.eline) 30분 줄만 사라져 보임
+//  · 시간 글자: 카드에 같은 글자가 있으므로 겹치는 칸은 숨김
+//  · FROM 줄: 예전처럼 카드 뒤에 가려진 부분은 안 보이게 (글자끼리 겹치지 않게)
+//  돌려주는 값: 칸마다 { cls, css }
+function tbdRows(segs) {
+  var rows = [], list = segs.filter(function (g) { return g.ev.kind === "norm" && g.ev.mark === "tbd"; });
+  if (!segs.Y || !list.length) return rows;
+  var colX = function (g, c) { return "calc(var(--gut) + (100% - var(--gut)) * " + c + " / " + g.n + ")"; };
+  for (var i = 0; i < 48; i++) {
+    var y = segs.Y(i * 30), cls = "", css = "";
+    var hit = list.filter(function (g) { return y > g.top + .5 && y < g.bot - .5; }).sort(function (a, b) { return a.col - b.col; });
+    if (hit.some(function (g) { return g.n <= 1; })) cls += " nl";
+    else if (hit.length) {                                       // 나란히 놓인 일정: 미정 일정 폭만큼만 줄을 비움
+      css = "--rlx:linear-gradient(90deg," + hit.map(function (g) {
+        var a = g.col ? colX(g, g.col) : "0px", b = colX(g, g.col + 1);
+        return "var(--rl) " + a + ",transparent " + a + ",transparent " + b + ",var(--rl) " + b;
+      }).join(",") + ");";
+      cls += " nlx";
+    }
+    if (list.some(function (g) { return !g.col && y + SLOT - 9 > g.top && y + 9 < g.bot; })) cls += " ng";
+    rows.push({ cls: cls, css: css });
+  }
+  segs.forEach(function (f) {
+    if (f.ev.kind !== "in") return;                              // UNTIL 태그는 원래 카드 위에 그려지므로 그대로
+    list.forEach(function (g) {
+      if (f.top < g.top - .5 || f.top >= g.bot - .5) return;
+      if (g.n <= 1) f.hid = true;
+      else f.clip = "clip-path:inset(-8px " + (g.col ? "calc((100% - var(--gut)) * " + (g.n - g.col) + " / " + g.n + ")" : "0px") + " -8px " + (g.col ? "0px" : colX(g, 1)) + ");";
+    });
+  });
+  return rows;
+}
 // 날짜 화면 본문 (위 날짜 아래: 핵심 일정 · 메모 · 시간표) — 옆으로 끌 때 옆 날짜 미리 보기에도 같이 씀
 function dayBodyHtml(key) {
   var isToday = key === todayKey();
@@ -2326,14 +2359,14 @@ function dayBodyHtml(key) {
     if (!segs.length) h += '<div class="none" style="margin-top:8px">NO EVENTS</div>';
     h += "</div>";
   } else {
-    var g = '<div class="grid">';
+    var g = '<div class="grid">', tr = tbdRows(segs);
     for (var i = 0; i < 48; i++) {
-      var past = isToday && (i + 1) * 30 <= nm, rhi = segs.rh ? segs.rh[i] : SLOT;
-      g += '<div class="row' + (i % 2 === 0 ? " hour" : "") + (past ? " past" : "") + (rhi > SLOT ? " tall" : "") + '" data-add="' + i + '"' + (rhi > SLOT ? ' style="height:' + rhi + 'px"' : "") + ">" +
+      var past = isToday && (i + 1) * 30 <= nm, rhi = segs.rh ? segs.rh[i] : SLOT, tb = tr[i] || { cls: "", css: "" };
+      g += '<div class="row' + (i % 2 === 0 ? " hour" : "") + (past ? " past" : "") + (rhi > SLOT ? " tall" : "") + tb.cls + '" data-add="' + i + '"' + (rhi > SLOT || tb.css ? ' style="' + (rhi > SLOT ? "height:" + rhi + "px;" : "") + tb.css + '"' : "") + ">" +
         '<div class="gut">' + (i % 2 === 0 ? '<span class="elt">' + fmtMinAmPm(i * 30) + "</span>" : "") + "</div></div>";
     }
     g += '<div class="ovl">';
-    segs.forEach(function (sg) { g += cardHtml(sg, isToday, nm, false); });
+    segs.forEach(function (sg) { if (!sg.hid) g += cardHtml(sg, isToday, nm, false); });
     g += "</div>";
     if (isToday) g += nowLineHtml((segs.Y ? segs.Y(nm) : nm / 30 * SLOT) + "px");
     h += g + "</div>";
@@ -4042,8 +4075,10 @@ function sbListHtml() {
     var tag, name, when, k;
     if (o.t === "memo") {
       tag = o.text ? ["memo", "메모"] : ["del", "메모 삭제"];
-      name = o.text ? o.text.split("\n")[0] : "메모 " + o.slot;
-      when = qDay(o.date) + " · 메모 " + o.slot; k = o.date;
+      // (v201) 메모 자리 번호(1 · 2 · 3)는 안 보여 줌 — 지운 메모는 시트에 있던 내용 첫 줄로 구분
+      var bm = o.text ? null : ((state.base && state.base.memos) || []).filter(function (m) { return m.date === o.date && m.slot === o.slot; })[0];
+      name = (o.text || (bm && String(bm.text || "").trim()) || "메모").split("\n")[0];
+      when = qDay(o.date); k = o.date;
     } else {
       var f = o.mode === "delete" ? (o.old || {}) : o, kind = kindOf(f.dur);
       tag = o.mode === "add" ? ["add", "추가"] : o.mode === "delete" ? ["del", "삭제"] : ["edit", "수정"];
