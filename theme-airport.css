@@ -11,6 +11,9 @@
 /* (v159) 공항 변수를 이 한 블록으로 합침 (예전엔 v120 에 나뉘어 있었음) */
 /* (v194) 띄어쓰기만 에스코어드림으로: 안내판 글꼴은 띄어쓰기도 글자 한 칸 폭이라 "치과 3층" 이 벌어져 보여서 */
 @font-face { font-family: 'EvSpace'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff') format('woff'); font-weight: 100 900; font-display: swap; unicode-range: U+20; }
+/* (v196) 일정 이름용 안내판 글꼴: 영어 · 숫자 · 기호만 1px 작게 (한글 크기는 그대로) — 크기는 size-adjust 로 조절 (8% = 1px)
+   · JetBrains Mono · 라이선스 OFL-1.1 (https://github.com/JetBrains/JetBrainsMono) */
+@font-face { font-family: 'EvBoard'; src: url('https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/files/jetbrains-mono-latin-700-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+21-7E; size-adjust: 92%; }
 html.airport {
   --acc: #ffc61a;
   --hot: var(--acc); --dotline: rgba(255, 198, 26, .45); --tlline: rgba(255, 198, 26, .7);
@@ -46,7 +49,7 @@ html.airport {
   --flip: linear-gradient(180deg, var(--atile) 0 calc(50% - .5px), rgba(0, 0, 0, .3) calc(50% - .5px) calc(50% + .5px), var(--atile2) calc(50% + .5px));
   --flipy: linear-gradient(180deg, #ffd23f 0 50%, #ffc61a 50%);
   --font-board: 'JetBrains Mono', 'Exo 2', monospace;
-  --font-ev: 'EvSpace', 'JetBrains Mono', var(--font-body);   /* (v194) 일정 이름의 영어 · 숫자: 마리오 대신 시각과 같은 안내판 글꼴 (한글은 그대로) */
+  --font-ev: 'EvSpace', 'EvBoard', var(--font-body);   /* (v194) 일정 이름의 영어 · 숫자: 마리오 대신 시각과 같은 안내판 글꼴 (한글은 그대로) */
   color-scheme: only dark;
   background: var(--rbgimg), var(--abg); background-size: var(--rtile) var(--rtile), auto;
 }
@@ -587,8 +590,8 @@ html.airport .daycard .dets .det.m-imp::after, html.airport .daycard .dets .det.
    · 한글이 섞이는 곳(날짜 · 이름 · 창 안 글자)은 원래 글꼴 그대로 → 띄어쓰기가 벌어지지 않음
    ============================================================= */
 /* 공항 색 · 글꼴 변수는 (v159) 파일 맨 위 html.airport 블록으로 옮김 */
-/* (v195) TIMELINE 카드의 날짜 · 요일도 안내판 글꼴 (띄어쓰기는 좁게 EvSpace) */
-html.airport .daycard .dch .dd8, html.airport .daycard .wpill { font-family: 'EvSpace', var(--font-board); }
+/* (v195) TIMELINE 카드의 날짜도 안내판 글꼴 (띄어쓰기는 좁게 EvSpace) · (v196) 1px 작게 (14 → 13) */
+html.airport .daycard .dch .dd8 { font-family: 'EvSpace', var(--font-board); font-size: 13px; }
 html.airport .dt, html.airport .gut, html.airport .elab, html.airport .evbody .tm, html.airport .nowline > span { font-family: var(--font-board); }   /* (v121) .tm 은 일정 카드 안만 — 수정 창 시작 시간(.pk-v.tm)은 원래 글꼴 */
 /* (v139) 고정폭 글꼴은 글자 · 빈칸이 모두 넓어 "10:30 PM" 같은 긴 시각이 시간 칸(--gut)을 넘쳐 카드 왼쪽 노란 띠에 걸림
    → 빈칸 · 자간만 살짝 좁힘 (글자 크기 · 오른쪽 끝 위치는 그대로, 빈 칸 시간 글자 .gut 도 같이 맞춤) */

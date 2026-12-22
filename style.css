@@ -30,6 +30,7 @@
   --font-body: 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif;
   --font-cal: 'Bungee', 'Exo 2', sans-serif;
   --font-ev: 'SuperMarioMaker2', var(--font-body);   /* 일정 이름 (영어 · 숫자만 다른 글꼴) */
+  --font-mk: 'SuperMarioMaker2', var(--font-num);    /* (v196) 요일 · TODAY · 달력 꼬리표 (모든 테마) */
   /* 색상 (시트 디자인 기준) */
   --hot: #ff5a7a;
   --pink: #f7a0b2;
@@ -246,7 +247,7 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 .cday.sel { background: var(--hot); }
 .cday.sel .cnum, .cday.sel .cmon { color: #fff; }
 /* 11월 · TODAY : 같은 글꼴·크기·위치 */
-.cmon { position: absolute; top: 5px; left: 0; right: 0; text-align: center; font: 800 9px/1 var(--font-num); letter-spacing: .4px; text-indent: .4px; color: var(--rose); }
+.cmon { position: absolute; top: 5px; left: 0; right: 0; text-align: center; font: 800 9px/1 var(--font-mk); letter-spacing: .4px; text-indent: .4px; color: var(--rose); }
 .cday.today .cmon { color: var(--hot); }
 .cday.today.sel .cmon { color: #fff; }
 .cday.past .cmon { color: #e6e6ea; }
@@ -357,7 +358,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .mini.mk { border-radius: 999px; background: var(--hot); color: rgba(255, 255, 255, .96); }   /* 핵심 일정 칩: 짙은 바탕 + 흰 글자 */
 .mini.mk i { flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .mini.mm { border-radius: 2px; background: linear-gradient(160deg, #fff7c4, #ffe98c); color: #5c4a0a; box-shadow: 0 3px 5px -3px rgba(120, 90, 0, .35); transform: rotate(var(--rot, -1.5deg)); }
-.hero-pill { font: 800 11px/1 var(--font-num); border-radius: 999px; background: var(--soft); }
+.hero-pill { font: 800 11px/1 var(--font-mk); border-radius: 999px; background: var(--soft); -webkit-text-stroke: .4px currentColor; }
 .hero-pill.hot { background: var(--hot); color: #fff; height: 20px; display: inline-flex; align-items: center; padding: 0 9px 0 9.9px; font-size: 10.5px; line-height: 1; letter-spacing: .9px; }
 .hero-pill.wpill { margin-left: 0; position: relative; }   /* 날짜 화면 요일: TIMELINE 요일 알약과 같은 크기 · 색 규칙 */
 .hero-pill.wpill .pill-to { position: absolute; inset: 0; width: auto; margin: 0; opacity: 0; pointer-events: none; }   /* 넘기는 동안 겹쳐 두는 다음 날 알약 */
@@ -673,7 +674,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 .daycard.today .dch .dd8.sun { color: #e51440; }
 /* 요일 알약: 날짜 줄 오른쪽 끝 · 기본은 차분한 검정 계열 / 오늘 · 내일 · 토 · 일(빨간 날) · 연두보라 날은 색이 다름 */
 .wpill { margin-left: auto; flex: none; box-sizing: border-box; width: 44px; height: 20px; padding: 0 0 0 .9px; border-radius: 999px; background: #3a3a46; color: #fff;
-  display: inline-flex; align-items: center; justify-content: center; font: 800 10.5px/1 var(--font-num); letter-spacing: .9px; }   /* 왼쪽 .9px = 글자 간격만큼 → 정확히 가운데 */
+  display: inline-flex; align-items: center; justify-content: center; font: 800 10.5px/1 var(--font-mk); letter-spacing: .9px; -webkit-text-stroke: .4px currentColor; }   /* 왼쪽 .9px = 글자 간격만큼 → 정확히 가운데 */
 .wpill.w-today { background: #d81e4e; box-shadow: 0 2px 6px -2px rgba(216, 30, 78, .6); }
 .wpill.w-tmr { background: #ef6f8e; }
 .wpill.w-red { background: #e51440; }
@@ -1397,7 +1398,7 @@ body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-co
 
 /* 달력 오늘 버튼: 분홍 알약 + 작은 점 · 이미 이번 달이면 옅게 (눌러도 오늘 날짜 화면으로 감) */
 .cb-today { display: inline-flex; align-items: center; gap: 5px; height: 23px; margin-top: -3px; padding: 0 11px 0 9px; border-radius: 999px;
-  background: linear-gradient(135deg, #ff5f86, #ec2d5f); color: #fff; font: 400 10.5px/1 var(--font-cal); letter-spacing: .5px;
+  background: linear-gradient(135deg, #ff5f86, #ec2d5f); color: #fff; font: 400 10.5px/1 var(--font-mk); letter-spacing: .5px; -webkit-text-stroke: .4px currentColor;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 10px -5px rgba(200, 20, 70, .6); }
 .cb-today .cbt-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); font-style: normal; }
 .cb-today.here { opacity: 1; background: #f0f0f3; color: #9d9da8; box-shadow: inset 0 0 0 1px #e2e2e8; }   /* 이미 이번 달: 회색 */
@@ -1937,7 +1938,7 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .nmx svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .nmx-s { fill: none; stroke: var(--nms, rgba(0, 0, 0, .35)); stroke-width: 9; }
 .nmx-e { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 1px 5px 2.5px; font: 800 9px/1 var(--font-num); letter-spacing: .4px; }   /* (v185) 칸 안 TODAY 글자와 같은 글꼴 · 크기 · (v187) 숫자 글꼴이 아래로 앉아서 위 여백을 줄여 상하 가운데로 */
+.nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 1.5px 5px 2px; font: 800 9px/1 var(--font-mk); letter-spacing: .4px; }   /* (v185) 칸 안 TODAY 글자와 같은 글꼴 · 크기 · (v187) 숫자 글꼴이 아래로 앉아서 위 여백을 줄여 상하 가운데로 */
 .nmx-f { fill: #f6f0f7; }
 .nmx-e { stroke: rgba(232, 51, 106, .35); }
 .nmx { --nms: transparent; }   /* 오리지널: 흰 바탕에서는 그림자가 얼룩처럼 보여서 뺌 (판 색 + 분홍 경계선만) */

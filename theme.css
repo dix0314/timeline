@@ -1161,11 +1161,14 @@ html.royale .sbi-tx small { color: #b8bdf0; }
 html.royale .sbi.err .sbi-tx small { color: #ff9a9a; }
 html.royale .sbi-x { color: #c9cdf8; background: #232a80; box-shadow: 0 0 0 1.5px var(--ol); }
 
-/* (v195) TIMELINE 카드의 시각 · 날짜 · 요일: 일정 이름과 같은 마리오 글꼴 (ENDED 같은 꼬리표는 그대로)
+/* (v195) TIMELINE 카드의 시각 · 날짜: 일정 이름과 같은 마리오 글꼴 (요일은 style.css 에서 모든 테마 공통 · ENDED 같은 꼬리표는 그대로)
    · 마리오 글꼴이 원래 글꼴보다 커 보여서 시각 · 날짜는 1px 작게 (시각 13 → 12 · 날짜 14 → 13) */
-html.royale .daycard .dt, html.royale .daycard .dch .dd8, html.royale .daycard .wpill { font-family: 'SuperMarioMaker2', var(--font-num); }
+html.royale .daycard .dt, html.royale .daycard .dch .dd8 { font-family: var(--font-mk); }
 html.royale .daycard .dt { font-size: 12px; }
 html.royale .daycard .dch .dd8 { font-size: 13px; }
+/* (v196) 날짜 화면 시각(11 PM · 5:30 PM · 지금 시각)도 마리오 글꼴 · 같은 이유로 1px 작게 (11 → 10 · 지금 시각 13 → 12) */
+html.royale .gut, html.royale .elab, html.royale .evbody .tm, html.royale .nowline > span { font-family: var(--font-mk); font-size: 10px; }
+html.royale .nowline > span { font-size: 12px; }
 /* (v176) 달력 다음 달 판: 이번 달 판 밑에 깔린 한 톤 깊은 남색 · 경계는 금빛 가장자리 · 꼬리표는 금색 알약 */
 html.royale .nmx-f { fill: rgba(16, 19, 72, .32); }
 html.royale .nmx { --nms: rgba(0, 0, 0, .3); }
