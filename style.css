@@ -15,11 +15,14 @@
 
 /* (v190) 일정 이름의 영어 · 숫자: Super Mario Maker 2 (GitHub 저장소에 같이 올린 SuperMarioMaker2.woff2)
    · unicode-range 로 0-9 · A-Z · a-z 만 → 한글 · 기호 · 띄어쓰기는 원래 글꼴 그대로
-   · 크기는 size-adjust 한 곳에서만 조절 (일정 이름 12.5px 기준 8% = 1px · v192: 95 → 103%) · 굵기는 한 가지뿐이라 억지로 굵게 그리지 않게 100 ~ 900 전부 이 파일로
+   · 크기는 size-adjust 한 곳에서만 조절 (일정 이름 12.5px 기준 8% = 1px · v192: 95 → 103%) · 굵기 두 가지: 600 ~ 900 = 원본 / 100 ~ 500 = 획을 깎은 얇은 버전(-Light, v199 · 원본은 한글보다 획이 20% 두꺼워서)
    · 폰트 저작권: "Super Mario Maker 2" © 2019 Quinn Davis (https://fontstruct.com)
      원작: "Super Mario Maker Extended" · "Super Mario Maker" by Dale Thiessen (https://fontstruct.com/fontstructors/show/239346/gnarizard)
-     라이선스: CC BY-NC-SA 3.0 (비상업용) http://creativecommons.org/licenses/by-nc-sa/3.0/ */
-@font-face { font-family: 'SuperMarioMaker2'; src: url('SuperMarioMaker2.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+     라이선스: CC BY-NC-SA 3.0 (비상업용) http://creativecommons.org/licenses/by-nc-sa/3.0/
+     SuperMarioMaker2-Light.woff2 = 원본에서 획만 얇게 바꾼 파일 (같은 라이선스) */
+@font-face { font-family: 'SuperMarioMaker2'; src: url('SuperMarioMaker2.woff2') format('woff2'); font-weight: 600 900; font-display: swap;
+  unicode-range: U+30-39, U+41-5A, U+61-7A; size-adjust: 103%; }
+@font-face { font-family: 'SuperMarioMaker2'; src: url('SuperMarioMaker2-Light.woff2') format('woff2'); font-weight: 100 500; font-display: swap;
   unicode-range: U+30-39, U+41-5A, U+61-7A; size-adjust: 103%; }
 
 /* 기본(오리지널) 변수 — 모든 테마의 바탕값 (v159: 위 · 아래로 나뉘어 있던 :root 두 개를 합침) */
@@ -1399,7 +1402,7 @@ body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-co
 
 /* 달력 오늘 버튼: 분홍 알약 + 작은 점 · 이미 이번 달이면 옅게 (눌러도 오늘 날짜 화면으로 감) */
 .cb-today { display: inline-flex; align-items: center; gap: 5px; height: 23px; margin-top: -3px; padding: 0 11px 0 9px; border-radius: 999px;
-  background: linear-gradient(135deg, #ff5f86, #ec2d5f); color: #fff; font: 400 10.5px/1 var(--font-mk); letter-spacing: .5px; -webkit-text-stroke: .4px currentColor;
+  background: linear-gradient(135deg, #ff5f86, #ec2d5f); color: #fff; font: 700 10.5px/1 var(--font-mk); letter-spacing: .5px; -webkit-text-stroke: .4px currentColor;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 10px -5px rgba(200, 20, 70, .6); }
 .cb-today .cbt-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); font-style: normal; }
 .cb-today.here { opacity: 1; background: #f0f0f3; color: #9d9da8; box-shadow: inset 0 0 0 1px #e2e2e8; }   /* 이미 이번 달: 회색 */
