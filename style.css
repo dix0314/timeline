@@ -1890,6 +1890,7 @@ html.classic .kv { border: 2px solid transparent;
 .sbi-tag.t-add, .sbi-tag.t-edit, .sbi-tag.t-memo, .sbi-tag.t-del { color: #e3245f; }   /* (v185) 네 아이콘 모두 같은 진한 색 */
 .sbi-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .sbi-tx b { font: 700 13px/1.25 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbi-tx b.evn { font-family: var(--font-ev); }   /* (v193) 일정 이름만 (메모는 원래 글꼴) */
 .sbi-tx small { font: 500 11px/1.25 var(--font-body); color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sbi.err .sbi-tx small { color: #c62840; white-space: normal; }
 .sbi-x { flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: var(--grey); color: #8a8a96; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }

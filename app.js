@@ -4053,7 +4053,7 @@ function sbListHtml() {
     }
     return '<div class="sbi' + (o.err ? " err" : "") + '" data-qi="' + i + '" data-k="' + esc(k || "") + '">' +
       '<span class="sbi-tag t-' + tag[0] + '" title="' + tag[1] + '" aria-label="' + tag[1] + '">' + SBI_ICON[tag[0]] + "</span>" +
-      '<span class="sbi-tx"><b>' + esc(name) + "</b><small>" + esc(when).replace(/\d+(?:[.:]\d+)?/g, '<i class="sbn">$&</i>') + (o.err ? " · " + esc(o.err) : "") + "</small></span>" +   // (v164) 숫자만 <i class="sbn"> (공항: 안내판 글꼴)
+      '<span class="sbi-tx"><b' + (o.t === "memo" ? "" : ' class="evn"') + ">" + esc(name) + "</b><small>" + esc(when).replace(/\d+(?:[.:]\d+)?/g, '<i class="sbn">$&</i>') + (o.err ? " · " + esc(o.err) : "") + "</small></span>" +   // (v164) 숫자만 <i class="sbn"> (공항: 안내판 글꼴)
       '<button class="sbi-x" type="button" data-qx="' + i + '" aria-label="이 변경만 취소">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>';
   }).join("");
 }
