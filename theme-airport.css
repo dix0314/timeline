@@ -899,7 +899,7 @@ html.airport .savebar.expanded .sb-list { border-bottom-color: var(--aline2); }
 html.airport .sbi + .sbi { border-top-color: var(--aline2); }
 html.airport .sbi:active { background: rgba(255, 255, 255, .04); }
 /* (v161) 종류 아이콘: 안내판 노랑 단계 (호박색 → 옅은 노랑) · 가는 각진 선 + 은은한 불빛 */
-html.airport .sbi-tag.t-add, html.airport .sbi-tag.t-edit, html.airport .sbi-tag.t-memo, html.airport .sbi-tag.t-del { color: #ffa800; }   /* (v185) 네 아이콘 모두 같은 진한 색 */
+html.airport .sbi-tag.t-add, html.airport .sbi-tag.t-edit, html.airport .sbi-tag.t-memo, html.airport .sbi-tag.t-del { color: var(--acc); }   /* (v191) 네 아이콘 모두 저장 버튼과 같은 노랑 */
 html.airport .sbi-tag svg { stroke-width: 1.8; stroke-linecap: square; stroke-linejoin: miter; }   /* (v162) 불빛(오라) 뺌 */
 html.airport .sbi-tx small .sbn { font: 500 10.5px/1 var(--font-board); letter-spacing: -.2px; }   /* (v164) 날짜 · 시각 숫자만 안내판 글꼴 (한글은 그대로) */
 html.airport .savebar.expanded { box-shadow: 0 0 0 1px var(--aline2); }   /* (v164) 목록 열림: 바깥 그림자 없이 */

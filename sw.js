@@ -16,7 +16,7 @@ const PAGES = ["./", "index.html"];
 const DOC_PATHS = PAGES.map((p) => new URL(p, self.location.href).pathname);   // (v188) 앱 화면 주소 (뒤의 ?... 는 상관없음)
 const ASSET_RE = /[\w-]+\.(?:css|js)\?v=[\w.]+/g;
 // 저장소에 올린 글꼴(세방고딕 · 일정 이름 영어 · 숫자용 SuperMarioMaker2): 설치할 때 글꼴 저장소에 미리 넣어 둠 (처음부터 인터넷 없이도 글꼴이 보이게) — 이미 있으면 다시 받지 않음
-const LOCAL_FONTS = ["SebangGothic2-Regular.woff2", "SebangGothic2-Bold.woff2", "SuperMarioMaker2.woff2"];
+const LOCAL_FONTS = ["SebangGothic2-Regular.woff2", "SebangGothic2-Bold.woff2", "SuperMarioMaker2-up1.woff2"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net"];
 const LOCAL_FONT_RE = /\.(woff2?|ttf|otf)$/i;
 

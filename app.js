@@ -2899,8 +2899,6 @@ function openSheet(ed, src) {
   ed.custom = ed.kind === "norm" && !isSliderLen(ed.len);   // 10분 단위 · 2시간 안이 아니면 직접 입력(잠김)으로 열림
   ed.pop = null;
   $("edTitle").textContent = ed.mode === "add" ? "일정 추가" : "일정 수정";
-  // "○○ 일정 수정 중.." — 이름이 길면 이름만 … 으로 줄이고 "일정 수정 중.." 은 항상 보이게
-  $("edMod").innerHTML = ed.mode === "edit" ? '<span class="esn">' + esc(ed.name) + '</span><span class="ess">&nbsp;일정 수정 중..</span>' : "";
   $("edName").value = ed.name;
   if (ed.kind === "out") {
     setEnd({ key: ed.date, min: ed.start });
@@ -2926,7 +2924,7 @@ function openSheet(ed, src) {
 // (v166 · v167) 일정 수정 중 표: 창 바로 위에 고치는 일정(원래 모습)을 띄움
 //  · 요약하기 화면의 일정 상자를 그대로 씀 → 몇 분짜리든 몇 시간짜리든 같은 크기 · 테마마다 그 테마 모양 그대로
 //  · 위에 "EDITING · 날짜" 꼬리표 하나 (글꼴 하나로 한 덩어리)
-//  · 창 위에 자리가 모자라면(창이 길거나 키보드가 올라와서) 표는 숨기고, 제목 옆 "○○ 일정 수정 중.." 글이 대신 보임
+//  · 창 위에 자리가 모자라면(창이 길거나 키보드가 올라와서) 표는 숨김
 function edSrcHtml(ed) {
   var o = ed.old, mine = function (x) { return x.ev.id === ed.id; };
   var gk = o.date, g = segsFor(gk).filter(mine)[0];
@@ -4157,12 +4155,12 @@ function flushDone(sent, failed, all, err) {
   if (!failed || !failed.length) toast("저장 완료 · " + nOk + "건");
   else toast((nOk ? nOk + "건 저장 · " : "") + failed.length + "건 못 함: " + failed[0].error);
 }
-// 되돌리기: 두 번 눌러야 (실수로 모두 날리지 않게)
+// 취소: 두 번 눌러야 (취소 → 취소 확정) (실수로 모두 날리지 않게)
 var undoT = 0;
 function undoArm(on) {
   clearTimeout(undoT);
   $("sbUndo").classList.toggle("arm", on);
-  $("sbUndo").textContent = on ? "모두 취소?" : "되돌리기";
+  $("sbUndo").textContent = on ? "취소 확정" : "취소";
   if (on) undoT = setTimeout(function () { undoArm(false); }, 3000);
 }
 $("sbUndo").onclick = function () {
