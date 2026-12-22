@@ -13,6 +13,7 @@ const FONTS = "timeline-fonts-v1";
 const CORE = ["style.css?v=" + V, "theme.css?v=" + V, "theme-airport.css?v=" + V, "fx.js?v=" + V, "app.js?v=" + V];
 const OPTIONAL = ["manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 const PAGES = ["./", "index.html"];
+const DOC_PATHS = PAGES.map((p) => new URL(p, self.location.href).pathname);   // (v188) 앱 화면 주소 (뒤의 ?... 는 상관없음)
 const ASSET_RE = /[\w-]+\.(?:css|js)\?v=[\w.]+/g;
 // 저장소에 올린 세방고딕: 설치할 때 글꼴 저장소에 미리 넣어 둠 (처음부터 인터넷 없이도 글꼴이 보이게) — 이미 있으면 다시 받지 않음
 const LOCAL_FONTS = ["SebangGothic2-Regular.woff2", "SebangGothic2-Bold.woff2"];
@@ -72,7 +73,7 @@ self.addEventListener("fetch", (e) => {
   if (FONT_HOSTS.includes(url.hostname) || (url.origin === location.origin && LOCAL_FONT_RE.test(url.pathname))) {
     e.respondWith(
       caches.open(FONTS).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res.ok || res.type === "opaque") c.put(req, res.clone());
+        if (res.ok) c.put(req, res.clone());                  // (v188) 성공이 확인된 응답만 저장 (opaque 는 오류인지 알 수 없어서 뺌)
         return res;
       })))
     );
@@ -80,15 +81,15 @@ self.addEventListener("fetch", (e) => {
   }
 
   // 앱 파일: 저장본을 바로 주고, 뒤에서 새로 받아 저장 (인터넷이 없어도 열림)
-  //  · 페이지 주소(./?...)는 뒤의 ?... 를 무시하고 찾음
+  //  · (v188) 앱 화면은 주소 뒤에 ?... 가 붙어도 늘 "./" 하나로 찾고 저장 (주소마다 따로 쌓여 옛 화면이 나오지 않게)
   //  · style.css?v= · app.js?v= 는 숫자까지 맞아야 함 → 새 index.html 이 옛 app.js 와 섞이지 않음
   //  · 화면(페이지)은 cachePage 로: 새 화면이 쓰는 파일을 다 받아 둔 다음에만 저장본을 바꿈
   if (url.origin === location.origin) {
-    const nav = req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
+    const doc = DOC_PATHS.includes(url.pathname);
     e.respondWith(
-      caches.open(SHELL).then((c) => c.match(req, { ignoreSearch: nav }).then((hit) => {
-        const fresh = nav
-          ? cachePage(c, req.url, req).catch(() => hit || fetch(req))
+      caches.open(SHELL).then((c) => c.match(doc ? PAGES[0] : req).then((hit) => {
+        const fresh = doc
+          ? cachePage(c, req.url, PAGES[0]).catch(() => hit || fetch(req))
           : fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
         if (hit) { e.waitUntil(fresh.catch(() => {})); return hit; }
         return fresh;

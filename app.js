@@ -62,7 +62,7 @@ document.getElementById("keyOk").addEventListener("click", function () {
 });
 
 var REFRESH_MS = 180000;         // 시트 데이터 자동 갱신 간격: 3분 (v146 · TIMELINE 꾹 눌러 새로고침 · 앱을 다시 열 때는 바로 불러옴)
-var FULL_EVERY_MS = 120000;      // 변경 번호가 같아도 2분에 한 번은 전체를 새로 읽음 (행 삭제처럼 번호가 안 올라가는 수정 대비)
+var FULL_EVERY_MS = 480000;      // 변경 번호가 같아도 8분이 지나면 전체를 새로 읽음 (행 삭제처럼 번호가 안 올라가는 수정 대비) — REFRESH_MS 보다 커야 가벼운 확인이 쓰임 (v188)
 var SLOT = 28;                   // 30분 한 칸 높이(px) — CSS --slot 과 같게
 var DAYS = 35;                   // 달력 칸 수 (이번 주 일요일부터 5주)
 var MEMO_SLOTS = 3;
@@ -121,6 +121,18 @@ function evPhase(e) {
   var nm = nowMin(), g = segsFor(tk).filter(function (x) { return x.ev.id === e.id; })[0];
   if (!g) return "future";
   return g.le <= nm ? "past" : g.ls <= nm ? "live" : "future";
+}
+// (v188) 고칠 수 없는 끝난 일정인지: 아직 저장 안 한 변경은 시간이 지나도 열어서 고칠 수 있게
+//  · 저장 안 한 새 일정 → 언제나 열림 / 저장 안 한 수정 → 시트에 있는 원래 일정이 아직 안 끝났으면 열림
+function srvEv(id) { return ((state.base && state.base.sched) || []).filter(function (x) { return x.id === id; })[0]; }
+function evLocked(e) {
+  if (evPhase(e) !== "past") return false;
+  if (!e.unsaved) return true;
+  if (e.id < 0) return false;
+  var b = srvEv(e.id);
+  if (!b) return true;
+  var len = b.kind === "norm" ? b.len : b.kind === "in" ? FROM_LIVE : 0;
+  return keyMs(b.date) + (b.start + len) * 60000 <= nowAbs();
 }
 // 편집 창에서 고른 시각이 규칙에 맞는지 → 안 맞으면 안내 문구
 //  · pt: 창에서 고치는 시각 (UNTIL 이면 그 시각, 아니면 시작) / len: 진행 시간(분)
@@ -1355,7 +1367,7 @@ function holidaySend(k, on) {
   state.pending++;
   state.seq++;
   google.script.run
-    .withSuccessHandler(function () { state.pending--; saveCache(); settle(false); })
+    .withSuccessHandler(function () { state.pending--; saveCache(); })
     .withFailureHandler(function (err) {
       state.pending--;
       var list = state.all.holidays || (state.all.holidays = []), j = list.indexOf(k);
@@ -1383,14 +1395,13 @@ function setLv(k, on) {
   state.pending++;
   state.seq++;
   google.script.run
-    .withSuccessHandler(function () { state.pending--; saveCache(); settle(false); })
+    .withSuccessHandler(function () { state.pending--; saveCache(); })
     .withFailureHandler(function (err) {
       state.pending--;
       var L = state.all.lvdays || (state.all.lvdays = []), H = state.all.holidays || (state.all.holidays = []);
       var li = L.indexOf(k), hi = H.indexOf(k);
       if (wasL && li < 0) L.push(k); else if (!wasL && li >= 0) L.splice(li, 1);
       if (wasH && hi < 0) H.push(k); else if (!wasH && hi >= 0) H.splice(hi, 1);
-      settle(false);
       renderTabs();
       renderPage();
       toast(saveErr(err));
@@ -2262,14 +2273,12 @@ function setMain(html) {
 }
 
 // 날짜 화면 위 날짜 (an: 그어지는 효과 — 옆으로 끌다 취소했을 때는 그어지지 않은 그대로 다시 씀)
-// 날짜 화면 위 "MM. DD" 칸 폭: 1년 중 가장 넓은 날짜에 맞춰 고정 → 넘겨도 요일 · TODAY 알약 자리가 그대로
+// 날짜 화면 위 "MM. DD" 칸 폭: 고정 (숫자 칸 폭이 모두 같아서 어떤 날짜든 폭이 같음 → 한 번만 잼) → 넘겨도 요일 · TODAY 알약 자리가 그대로
 var heroDayW = 0;
 function setHeroDayW() {
   if (heroDayW) return;
-  for (var m = 1; m <= 12; m++) for (var d = 1; d <= 31; d++) {
-    var mt = /width="([\d.]+)"/.exec(heroDateSvg(pad(m) + ". " + pad(d), { h: 30 }).svg);
-    if (mt) heroDayW = Math.max(heroDayW, parseFloat(mt[1]));
-  }
+  var mt = /width="([\d.]+)"/.exec(heroDateSvg("00. 00", { h: 30 }).svg);
+  if (mt) heroDayW = parseFloat(mt[1]);
   if (heroDayW) document.documentElement.style.setProperty("--hdw", Math.ceil(heroDayW) + "px");
 }
 function dayHeroHtml(key, an) {
@@ -2661,7 +2670,7 @@ function toggleMemoDone(slot) {
   state.pending++;
   state.seq++;                   // 진행 중인 갱신 결과로 덮어쓰지 않게
   google.script.run
-    .withSuccessHandler(function () { state.pending--; saveCache(); settle(false); })
+    .withSuccessHandler(function () { state.pending--; saveCache(); })
     .withFailureHandler(function (err) {   // 실패하면 되돌림
       state.pending--;
       m.done = bm.done = !done;
@@ -2864,7 +2873,7 @@ function openEdit(id, src) {
   if (state.flushing) { toast("저장 중이에요. 잠시 후 다시 눌러 주세요"); return; }   // (v154) 저장 안 한 새 일정(임시 번호)도 열어서 고칠 수 있음
   var e = state.all.sched.filter(function (x) { return x.id === id; })[0];
   if (!e) return;
-  if (evPhase(e) === "past") { toast("종료된 일정입니다."); return; }   // 끝난 일정은 열리지 않음
+  if (evLocked(e)) { toast("종료된 일정입니다."); return; }   // 끝난 일정은 열리지 않음
   openSheet({
     mode: "edit", id: id,
     old: { date: e.date, name: e.name, start: e.start, dur: e.dur, mark: e.mark || "" },
@@ -2883,7 +2892,9 @@ function openSheet(ed, src) {
   ed.mark = ed.kind === "norm" ? (ed.mark || "") : "";   // 중요(imp) / 미정(tbd)
   ed.dur0 = ed.dur;                                  // 시트에 적혀 있던 원래 표기 (FROM/IN, UNTIL/OUT 그대로 유지용)
   // 수정: 원래 일정의 시각 (진행 중인 일정은 이보다 더 과거로 못 옮김)
-  ed.origAbs = ed.mode === "edit" && ed.old ? keyMs(ed.old.date) + Number(ed.old.start) * 60000 : null;
+  //  · (v188) 시트에 있는 원래 시각 기준 — 저장 안 한 새 일정은 원래 시각이 없음 (지난 시간이면 새로 골라야 저장됨)
+  var so = ed.mode !== "edit" || ed.id < 0 ? null : srvEv(ed.id) || ed.old;
+  ed.origAbs = so ? keyMs(so.date) + Number(so.start) * 60000 : null;
   ed.len = ed.kind === "norm" ? durMin(ed.dur) : 30;
   ed.custom = ed.kind === "norm" && !isSliderLen(ed.len);   // 10분 단위 · 2시간 안이 아니면 직접 입력(잠김)으로 열림
   ed.pop = null;
@@ -3198,6 +3209,7 @@ function slEnd(e, cancel) {
   slDrag = null;
   clearTimeout(d.t); clearTimeout(d.ot);
   d.el.classList.remove("drag", "holding", "overhold");
+  if (d.held) state.slHeldAt = Date.now();                     // (v188) 오래 누르다 떼도 뒤따르는 클릭이 시간 휠을 열지 않게 (뗀 때부터 셈)
   if (!ed || d.held) return;
   function restore() { var o = d.snap; ed.kind = o.kind; ed.mark = o.mark; ed.len = o.len; ed.dur = o.dur; ed.markKeep = o.markKeep; setEnd(o.e); }
   if (cancel) { if (d.moved) { restore(); renderEditor(); } return; }
@@ -3635,7 +3647,6 @@ function closeSheet() {
   bg.classList.remove("open");
   state.edit = null;
   lockScroll(false);
-  if (!ed || !ed.killing) setTimeout(function () { settle(false); }, 0);
 }
 
 // ---------- 일정 수정 창: 카드에서 촥 펼쳐지기 / 접히기 ----------
@@ -3774,7 +3785,7 @@ holdTrash($("edDel"), $("sheetbg").querySelector(".sheet"), function () {
   var ed = state.edit;
   if (!ed || ed.mode !== "edit" || ed.killing) return;
   var orig = state.all.sched.filter(function (x) { return x.id === ed.id; })[0];
-  if (orig && evPhase(orig) === "past") { toast("종료된 일정입니다."); closeSheet(); renderPage(); return; }
+  if (orig && evLocked(orig)) { toast("종료된 일정입니다."); closeSheet(); renderPage(); return; }
   ed.killing = true;
   var card = document.querySelector('#main [data-edit="' + ed.id + '"]');
   closeSheet();
@@ -3810,7 +3821,7 @@ function submit(mode) {
   // 창을 열어 둔 사이에 일정이 끝났으면 수정 · 삭제 불가
   if (mode === "edit" || mode === "delete") {
     var orig = state.all.sched.filter(function (x) { return x.id === ed.id; })[0];
-    if (orig && evPhase(orig) === "past") { toast("종료된 일정입니다."); closeSheet(); renderPage(); return; }
+    if (orig && evLocked(orig)) { toast("종료된 일정입니다."); closeSheet(); renderPage(); return; }
   }
   // 지난 시간이 들어간 일정은 저장 불가 (진행 중인 일정은 원래 시작까지 허용)
   if (mode !== "delete") {
@@ -3870,7 +3881,7 @@ function openMemo(slot) {
   $("memobg").classList.add("open");
   lockScroll(true);
 }
-function closeMemo() { $("memobg").classList.remove("open"); state.memo = null; lockScroll(false); setTimeout(function () { settle(false); }, 0); }
+function closeMemo() { $("memobg").classList.remove("open"); state.memo = null; lockScroll(false); }
 function setMemoBusy(b) { if (state.memo) state.memo.busy = b; $("mmDel").disabled = b; updateMemoSave(); }
 // 메모: 내용이 처음과 같으면 저장 버튼을 끔 (새 메모는 빈칸이면 끔)
 function updateMemoSave() {
@@ -4168,15 +4179,6 @@ $("sbUndo").onclick = function () {
 $("sbSave").onclick = function () { undoArm(false); flushQueue(); };
 
 // ---------- 자동 갱신 ----------
-// (v137) 연달아 저장할 때: 앞 요청의 결과를 화면에 안 쓰고 넘겼으면(뒤 요청을 기다리느라) 표시해 두고,
-//  모든 요청이 끝났는데 마지막 결과로 화면을 맞추지 못했으면 서버에서 다시 읽음 → "저장 중" 에 갇히는 일정 · 메모 없게
-function settle(skipped) {
-  if (skipped) state.needSync = true;
-  if (state.pending || !state.needSync) return;
-  if (state.edit || state.memo) return;                 // 창이 열려 있으면 닫을 때 (closeSheet · closeMemo)
-  state.needSync = false;
-  load(true);
-}
 function canRefresh() { return document.visibilityState === "visible" && state.pending === 0 && !state.edit && !state.memo && !state.kv && !state.killing; }
 
 setInterval(function () { if (canRefresh()) load(); }, REFRESH_MS);

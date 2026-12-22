@@ -609,7 +609,9 @@ html.royale .daykey {
   background-size: 260% 100%, auto, auto, auto, auto;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
   background-position: 150% 0, 0 0, 0 0, 0 0, 0 0;
-  animation: dkShineR 6s ease-in-out infinite; }
+  animation: dkShineR 6s ease-in-out infinite;
+  height: 74px; margin-bottom: 6px; padding: 5px 14px 5px 5px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 4px 0 #8a0c72, 0 7px 6px -3px rgba(8, 10, 40, .55), 0 0 22px -4px rgba(255, 60, 180, .55); }   /* 남색 테두리 없이 마젠타 입체 턱 · 바깥 빛 */
 @keyframes dkShineR {
   0%, 62% { background-position: 150% 0, 0 0, 0 0, 0 0, 0 0; }
   100% { background-position: -60% 0, 0 0, 0 0, 0 0, 0 0; }
@@ -651,7 +653,6 @@ html.royale .ex-sb[data-kind="tbd"].on small { color: #d9dcff; }
    · 짙은 입체 테두리를 상자 안쪽 아래(사진과 겹치던 자리)에서 → 상자 바깥 아래로 뺌
    · 그래서 앞면이 74px 전부 → 사진 64px 이 위아래 5px 씩 정가운데 (오리지널과 같은 크기 · 같은 여백) */
 
-html.royale .daykey { margin-bottom: 6px; }
 html.royale .daykey + .daykey { margin-top: 14px; }
 html.royale .daykey .thumb { box-shadow: 0 0 0 1.2px var(--ol), 0 2px 5px -2px rgba(40, 0, 40, .5); }
 
@@ -663,9 +664,7 @@ html.royale .daykey .thumb { box-shadow: 0 0 0 1.2px var(--ol), 0 2px 5px -2px r
 html.royale .evrow .thumb { box-shadow: 0 0 0 2px var(--ol), 0 4px 0 1px rgba(8, 10, 40, .5); position: relative; top: 2px; }
    /* 사진 아래 입체 그림자(4px)가 아래 구분선에 닿지 않게 */
 
-/* 날짜 화면 핵심 일정 상자: 남색 테두리 없앰 (마젠타 입체 턱 · 바깥 빛은 그대로) */
-html.royale .daykey { height: 74px; padding: 5px 14px 5px 5px;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 4px 0 #8a0c72, 0 7px 6px -3px rgba(8, 10, 40, .55), 0 0 22px -4px rgba(255, 60, 180, .55); }
+/* 날짜 화면 핵심 일정 상자 (특별한 날): 입체 턱만 보라로 */
 html.royale body.theme-lv .daykey { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 4px 0 #3a2f9a, 0 7px 6px -3px rgba(8, 10, 40, .55); }
 
 /* =============================================================
@@ -931,7 +930,7 @@ html.royale body.theme-lv .ev.past.m-tbd .evcard { background: #1a1f55; border-c
 html.royale body.theme-lv .ev.past.m-imp .evcard { background-color: #2c2a72; background-image: none; }
 html.royale body.theme-lv .ev.past .elab, html.royale body.theme-lv .ev.past .tm { color: #6f76b8; }
 html.royale body.theme-lv .ev.past.m-imp::after { background: #4a4596; }
-html.royale body.theme-lv .ev.past .lenchip { color: #6f76b8; box-shadow: inset 0 0 0 1px #3d4494; }
+html.royale body.theme-lv .ev.past .lenchip { background: transparent; box-shadow: inset 0 0 0 1px #3d4494; }
 html.royale body.theme-lv .ev.past .evname { border-left-color: #3d4494; }
 
 /* v133 — 로열 색 · 바탕 무늬 → (v159) 파일 맨 위 html.royale 변수 블록으로 옮김 */
@@ -1169,5 +1168,4 @@ html.royale .nmx-e { stroke: rgba(255, 210, 63, .55); }
 html.royale .nmx-t { border-radius: 999px; background: linear-gradient(180deg, #ffe768, #f5a915); color: #1b1f5e; box-shadow: 0 0 0 1px #10133f, 0 1.5px 0 #10133f; }
 /* (v186) 지난 일정 · 미정 일정의 시간 칸은 원래 색 유지 */
 html.royale body.theme-lv .ev.past .lenchip, html.royale body.theme-lv .ev.past .lenchip .lct { color: #6f76b8; }
-html.royale body.theme-lv .ev.past .lenchip { background: transparent; }
 html.royale body.theme-lv .ev.m-tbd:not(.past) .lenchip .lct { color: #ffe9a8; }
