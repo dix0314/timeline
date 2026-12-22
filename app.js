@@ -4092,13 +4092,19 @@ function sbListHtml() {
       '<button class="sbi-x" type="button" data-qx="' + i + '" aria-label="이 변경만 취소">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>';
   }).join("");
 }
+// (v203) 목록 채우기 + 실제 높이를 CSS 에 알려 줌 (--lh) → 여닫을 때 빈 높이만큼 멈칫하거나 뚝 끊기지 않음
+function sbFill() {
+  var l = $("sbList");
+  l.innerHTML = sbListHtml();
+  l.style.setProperty("--lh", [].reduce.call(l.children, function (h, c) { return h + c.offsetHeight; }, 0) + 6 + "px");   // 6 = 위아래 여백 4 + 아래 선 (최대 2)
+}
 function sbOpen(on) {
   var bar = $("savebar");
   if (on && !state.q.length) on = false;
+  if (on) sbFill();
   bar.classList.toggle("expanded", !!on);
   document.body.classList.toggle("sb-open", !!on);               // 목록이 열려 있는 동안 알림은 화면 위쪽에 (목록을 가리지 않게)
   $("sbHead").setAttribute("aria-expanded", on ? "true" : "false");
-  if (on) $("sbList").innerHTML = sbListHtml();
 }
 $("sbHead").addEventListener("click", function () { if (!state.flushing) sbOpen(!$("savebar").classList.contains("expanded")); });
 $("sbList").addEventListener("click", function (e) {
@@ -4121,7 +4127,7 @@ $("sbList").addEventListener("click", function (e) {
 function updateSaveBar() {
   var n = state.q.length, bar = $("savebar");
   if (!bar) return;
-  if (bar.classList.contains("expanded")) { if (!n || state.flushing) sbOpen(false); else $("sbList").innerHTML = sbListHtml(); }
+  if (bar.classList.contains("expanded")) { if (!n || state.flushing) sbOpen(false); else sbFill(); }
   var fails = state.q.filter(function (o) { return o.err; }).length;
   bar.classList.toggle("open", n > 0);
   bar.classList.toggle("busy", !!state.flushing);
