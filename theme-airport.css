@@ -590,6 +590,9 @@ html.airport .daycard .dets .det.m-imp::after, html.airport .daycard .dets .det.
    · 한글이 섞이는 곳(날짜 · 이름 · 창 안 글자)은 원래 글꼴 그대로 → 띄어쓰기가 벌어지지 않음
    ============================================================= */
 /* 공항 색 · 글꼴 변수는 (v159) 파일 맨 위 html.airport 블록으로 옮김 */
+/* (v197) TIMELINE 시각 1px 작게 (13 → 12) · 줄높이 18px: 숫자 가운데 = 왼쪽 점 가운데 (점은 줄 위에서 9px) */
+html.airport .daycard .dt { font-size: 12px; line-height: 18px; }
+html.airport .daycard .dn { margin-top: 2px; }
 /* (v195) TIMELINE 카드의 날짜도 안내판 글꼴 (띄어쓰기는 좁게 EvSpace) · (v196) 1px 작게 (14 → 13) */
 html.airport .daycard .dch .dd8 { font-family: 'EvSpace', var(--font-board); font-size: 13px; }
 html.airport .dt, html.airport .gut, html.airport .elab, html.airport .evbody .tm, html.airport .nowline > span { font-family: var(--font-board); }   /* (v121) .tm 은 일정 카드 안만 — 수정 창 시작 시간(.pk-v.tm)은 원래 글꼴 */

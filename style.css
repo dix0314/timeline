@@ -248,6 +248,7 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 .cday.sel .cnum, .cday.sel .cmon { color: #fff; }
 /* 11월 · TODAY : 같은 글꼴·크기·위치 */
 .cmon { position: absolute; top: 5px; left: 0; right: 0; text-align: center; font: 800 9px/1 var(--font-mk); letter-spacing: .4px; text-indent: .4px; color: var(--rose); }
+.cmon:not(.mo) { font-size: 8px; -webkit-text-stroke: .4px currentColor; }   /* (v197) 칸 안 TODAY: 1px 작게 · 두껍게 ("12월" 은 그대로) */
 .cday.today .cmon { color: var(--hot); }
 .cday.today.sel .cmon { color: #fff; }
 .cday.past .cmon { color: #e6e6ea; }
@@ -1000,7 +1001,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 html:not(.airport) .det.live:not(.saving) .dt::after, html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after,
 html:not(.airport) .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after, html:not(.airport) .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after,
 html:not(.airport) .det.done:not(.saving) .dt::after {
-  margin-left: 1px; padding: 3px 6px 2.5px; border-radius: 999px; font: 800 8.5px/1 var(--font-num); letter-spacing: .6px; }
+  margin-left: 1px; padding: 3px 6px 2.5px; border-radius: 999px; font: 800 8.5px/1 var(--font-tag, var(--font-num)); letter-spacing: .6px; -webkit-text-stroke: var(--tag-st, 0) currentColor; }   /* (v197) 글꼴은 테마가 --font-tag 로 바꿈 (로열 = 마리오) */
 html:not(.airport) .det.live:not(.saving) .dt::after { content: 'ONGOING'; background: var(--hot); color: #fff; animation: tagBlink 1.1s steps(1) infinite; }
 html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after, html:not(.airport) .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after {
   content: 'NEXT'; background: repeating-linear-gradient(115deg, rgba(232, 51, 106, 0) 0 5px, rgba(232, 51, 106, .2) 5px 8px, rgba(232, 51, 106, 0) 8px 12px) 0 0 / 24px 100%, #fff; color: var(--hot); box-shadow: inset 0 0 0 1px rgba(232, 51, 106, .45); animation: tagFlow 1.1s linear infinite; }
@@ -1933,12 +1934,12 @@ body.sb-open .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); 
 .cal-grid.nmgrid .cday.nm:not(.sel) .cmon.mo { visibility: hidden; }   /* 칸 안 "1월" 대신 꼬리표 */
 .cal-grid.nmgrid:has(.cday.nm.sel .cmon.mo) .nmx-t { display: none; }   /* 1일을 고르면: 꼬리표 대신 상자 안에 "1월" (TODAY 처럼) */
 .cal-grid .cday.sel .cmon.mo { left: 0; right: 0; text-align: center; font-size: 0; }   /* (v183) 고른 칸: "1월" 대신 "27. 01" — TODAY 글자처럼 가운데 */
-.cal-grid .cday.sel .cmon.mo::after { content: attr(data-en); font-size: 9px; }
+.cal-grid .cday.sel .cmon.mo::after { content: attr(data-en); font-size: 8px; -webkit-text-stroke: .4px currentColor; }
 .nmx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .nmx svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .nmx-s { fill: none; stroke: var(--nms, rgba(0, 0, 0, .35)); stroke-width: 9; }
 .nmx-e { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 1.5px 5px 2px; font: 800 9px/1 var(--font-mk); letter-spacing: .4px; }   /* (v185) 칸 안 TODAY 글자와 같은 글꼴 · 크기 · (v187) 숫자 글꼴이 아래로 앉아서 위 여백을 줄여 상하 가운데로 */
+.nmx-t { position: absolute; z-index: 2; white-space: nowrap; transform: translateX(-50%); padding: 2px 5px 2px; font: 800 8px/1 var(--font-mk); letter-spacing: .4px; -webkit-text-stroke: .4px currentColor; }   /* (v185) 칸 안 TODAY 글자와 같은 글꼴 · 크기 · (v187) 숫자 글꼴이 아래로 앉아서 위 여백을 줄여 상하 가운데로 */
 .nmx-f { fill: #f6f0f7; }
 .nmx-e { stroke: rgba(232, 51, 106, .35); }
 .nmx { --nms: transparent; }   /* 오리지널: 흰 바탕에서는 그림자가 얼룩처럼 보여서 뺌 (판 색 + 분홍 경계선만) */
