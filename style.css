@@ -13,6 +13,15 @@
 @font-face { font-family: 'SebangGothic'; src: url('SebangGothic2-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'SebangGothic'; src: url('SebangGothic2-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
+/* (v190) 일정 이름의 영어 · 숫자: Super Mario Maker 2 (GitHub 저장소에 같이 올린 SuperMarioMaker2.woff2)
+   · unicode-range 로 0-9 · A-Z · a-z 만 → 한글 · 기호 · 띄어쓰기는 원래 글꼴 그대로
+   · 크기는 size-adjust 한 곳에서만 조절 · 굵기는 한 가지뿐이라 억지로 굵게 그리지 않게 100 ~ 900 전부 이 파일로
+   · 폰트 저작권: "Super Mario Maker 2" © 2019 Quinn Davis (https://fontstruct.com)
+     원작: "Super Mario Maker Extended" · "Super Mario Maker" by Dale Thiessen (https://fontstruct.com/fontstructors/show/239346/gnarizard)
+     라이선스: CC BY-NC-SA 3.0 (비상업용) http://creativecommons.org/licenses/by-nc-sa/3.0/ */
+@font-face { font-family: 'SuperMarioMaker2'; src: url('SuperMarioMaker2.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+30-39, U+41-5A, U+61-7A; size-adjust: 95%; }
+
 /* 기본(오리지널) 변수 — 모든 테마의 바탕값 (v159: 위 · 아래로 나뉘어 있던 :root 두 개를 합침) */
 :root {
   /* 글꼴 */
@@ -20,6 +29,7 @@
   --font-title: 'SebangGothic', 'S-CoreDream', sans-serif;
   --font-body: 'S-CoreDream', 'Apple SD Gothic Neo', sans-serif;
   --font-cal: 'Bungee', 'Exo 2', sans-serif;
+  --font-ev: 'SuperMarioMaker2', var(--font-body);   /* 일정 이름 (영어 · 숫자만 다른 글꼴) */
   /* 색상 (시트 디자인 기준) */
   --hot: #ff5a7a;
   --pink: #f7a0b2;
@@ -438,7 +448,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .ev.narrow .evbody { left: 12px; padding-right: 6px; }
 .evname {
   flex: 1 1 auto; min-width: 0; margin-top: 0; padding-left: 10px; border-left: 0 dotted var(--dotline);
-  font: 500 12.5px/20px var(--font-body); color: var(--ink);   /* 날짜 화면 일정 이름 (에스코어드림 5Medium) */
+  font: 500 12.5px/20px var(--font-ev); color: var(--ink);   /* 날짜 화면 일정 이름 (에스코어드림 5Medium) */
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   position: relative; top: 1px;   /* 에스코어드림 한글이 살짝 위에 그려져서 → 글자 가운데를 시간 글자(1 AM) 가운데에 맞춤 */
   -webkit-text-stroke: .3px currentColor;   /* 정말 살짝만 두껍게 */
@@ -480,7 +490,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 /* 날개: 오른쪽이 < 모양으로 파이고 세 꼭짓점이 모두 둥근 끝 조각 (14 × 22) */
 .ev.fromln { --fl: #e8466f; --fll: #ff94b0; --flt: #f2628a; --flwing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cpath d='M0 0H10.6Q13.6 0 12.2 2.7L8.6 9.4Q7.8 11 8.6 12.6L12.2 19.3Q13.6 22 10.6 22H0Z'/%3E%3C/svg%3E"); }
 .fl-tag svg { flex: none; width: 12px; height: 12px; }
-.fl-tag b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .75); font: 500 12.5px/16px var(--font-body); -webkit-text-stroke: .3px currentColor; }
+.fl-tag b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .75); font: 500 12.5px/16px var(--font-ev); -webkit-text-stroke: .3px currentColor; }
 .fl-tag .dwait.sv { color: #fff; }
 .ev.fromln.live { --fl: var(--hot); --fll: #ff8aa8; }
 .ev.fromln.live .fl-dot { animation: flBeat 1.4s ease-in-out infinite; }
@@ -716,7 +726,7 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 
 /* 시간 줄: 숫자 칸(폭 고정)을 쓰지 않고 글꼴 원래 폭으로 → "11" 사이가 벌어지지 않고, 첫 글자가 일정 이름과 같은 왼쪽 선에서 시작 */
 .dt { display: flex; align-items: center; gap: 6px; font: 700 13px var(--font-num); color: var(--navy); font-variant-numeric: proportional-nums; }
-.dn { margin-top: 3px; margin-left: 0; padding-left: 0; font: 500 12.5px var(--font-body); color: #33378e; word-break: break-all; }   /* TIMELINE 일정 이름 (예전 14px) */
+.dn { margin-top: 3px; margin-left: 0; padding-left: 0; font: 500 12.5px var(--font-ev); color: #33378e; word-break: break-all; }   /* TIMELINE 일정 이름 (예전 14px) */
 
 /* 오늘 카드 (진분홍 바탕) */
 /* 오늘 카드: 반투명 대신 바탕(#ffbccb)에 미리 섞은 불투명 색 → 선과 점이 겹쳐 보이지 않음 */
@@ -1412,7 +1422,7 @@ body.theme-lv .tabs .tab.dbtn.active .dbw { color: #5b45c8; -webkit-text-fill-co
   pointer-events: auto; cursor: pointer;
   display: inline-flex; align-items: center; gap: 5px; padding: 0 28px 0 9px; border-radius: 4px 11px 11px 4px; background: var(--ul); color: #fff;
   box-shadow: 0 4px 10px -6px color-mix(in srgb, var(--ul) 70%, transparent); }
-.ul-tag b { flex: 1 1 auto; min-width: 0; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .7); font: 500 12.5px/16px var(--font-body); -webkit-text-stroke: .3px currentColor;
+.ul-tag b { flex: 1 1 auto; min-width: 0; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .7); font: 500 12.5px/16px var(--font-ev); -webkit-text-stroke: .3px currentColor;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ul-end { position: absolute; right: 3px; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-sizing: border-box; border-radius: 50%; font-style: normal;
   background: rgba(255, 255, 255, .16); border: 1.5px solid rgba(255, 255, 255, .92); }   /* 정지 마크: 요약 화면과 같은 모양 */

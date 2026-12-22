@@ -1043,7 +1043,7 @@ html.royale body.theme-lv :is(#main, #edSrc) .ev.untilln:not(.past) .ul-tag::aft
 html.royale body.theme-lv :is(#main, #edSrc) .ev.untilln:not(.past) .ul-line { background: #f5b014; }
 html.royale body.theme-lv :is(#main, #edSrc) .ev.untilln:not(.past) .elab.first { color: #ffe9a8; }
 html.royale :is(#main, #edSrc) .ev.fromln .fl-tag b, html.royale :is(#main, #edSrc) .ev.untilln .ul-tag b {
-  padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .6); color: #fff; font: 700 12.5px/16px var(--font-body); -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 var(--ol); text-decoration: none; }
+  padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .6); color: #fff; font: 700 12.5px/16px var(--font-ev); -webkit-text-stroke: 0; text-shadow: 0 1.5px 0 var(--ol); text-decoration: none; }
 /* 결승선 띠: 이름표 안 오른쪽 끝에 따로 붙인 칸 (오른쪽 끝까지 꽉 → 옆으로 빨강이 비치지 않음) · 8px · 4px 칸 */
 html.royale :is(#main, #edSrc) .ev.untilln .ul-end { display: block; position: absolute; top: 0; bottom: 0; right: 0; width: 8px; height: auto; margin: 0; border: 0; border-radius: 0;
   box-shadow: none; filter: none;
