@@ -4075,10 +4075,10 @@ function sbListHtml() {
     var tag, name, when, k;
     if (o.t === "memo") {
       tag = o.text ? ["memo", "메모"] : ["del", "메모 삭제"];
-      // (v201) 메모 자리 번호(1 · 2 · 3)는 안 보여 줌 — 지운 메모는 시트에 있던 내용 첫 줄로 구분
+      // (v202) "메모"만 쓰고 자리 번호(1 · 2 · 3)는 안 보여 줌 — 지운 메모는 시트에 있던 내용 첫 줄로 구분
       var bm = o.text ? null : ((state.base && state.base.memos) || []).filter(function (m) { return m.date === o.date && m.slot === o.slot; })[0];
       name = (o.text || (bm && String(bm.text || "").trim()) || "메모").split("\n")[0];
-      when = qDay(o.date); k = o.date;
+      when = qDay(o.date) + " · 메모"; k = o.date;
     } else {
       var f = o.mode === "delete" ? (o.old || {}) : o, kind = kindOf(f.dur);
       tag = o.mode === "add" ? ["add", "추가"] : o.mode === "delete" ? ["del", "삭제"] : ["edit", "수정"];

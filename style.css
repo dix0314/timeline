@@ -952,6 +952,11 @@ body.theme-lv .daykey .lbtn { color: #6a55d0; box-shadow: 0 1px 3px rgba(106, 85
 .esx { flex: 0 0 auto; width: 32px; height: 32px; margin: -2px -8px -2px 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #7a7a88; display: inline-flex; align-items: center; justify-content: center; transition: color .15s; }
 .esx svg { width: 18px; height: 18px; display: block; }
 .esx:active { color: var(--hot); }
+/* (v202) 오리지널 닫기 버튼: 회색 X 만 있던 것 → 연분홍 동그라미 + 진분홍 X */
+html.classic .esx { width: 30px; height: 30px; margin: -1px 0; border-radius: 50%; background: #ffe9ef; color: #e8336a; transition: transform .12s, background .15s; }
+html.classic .esx svg { width: 15px; height: 15px; stroke-width: 3; }
+html.classic .esx:active { transform: scale(.9); background: #ffd3de; }
+html.classic body.theme-lv .esx { background: #eee9ff; color: #6f55e0; }
 .sheet input.ename { margin-top: 14px; height: 50px; padding: 0 14px; border: 1px solid #e3e3e9; border-radius: 12px; background: #fff; font: 600 16px var(--font-ev); color: var(--ink); }
 /* 글 칸을 누르면: 테두리에 분홍 · 복숭아 · 라벤더 그라데이션이 빙글빙글 돎 */
 @property --gang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
@@ -1869,8 +1874,11 @@ html.classic .kv { border: 2px solid transparent;
 .savebar.open { transform: translate(calc(-50% + var(--shift, 0px)), 0); opacity: 1; pointer-events: auto; }
 .sb-row { display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 7px 0 4px; }   /* (v156) 위아래 여백 조금 더 (보이는 높이 36 → 42) */
 .sb-head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 4px 0 12px; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; }
-.sb-cv { flex: none; width: 15px; height: 15px; opacity: .55; transition: transform .25s ease; }
-.savebar.expanded .sb-cv { transform: rotate(180deg); }
+/* (v202) 접고 펴는 표시: 얇은 꺾쇠 → 작은 동그란 칸 안의 꽉 찬 세모 (열리면 세모가 뒤집히고 칸이 진하게 채워짐 · 색은 테마마다) */
+.sb-cv { flex: none; box-sizing: border-box; width: 20px; height: 20px; padding: 4px; border-radius: 50%; background: #ffe4eb; color: var(--hot); transition: background .2s, color .2s; }
+.sb-cv path { transform-origin: 12px 12px; transition: transform .28s cubic-bezier(.3, 1.4, .5, 1); }
+.savebar.expanded .sb-cv { background: var(--hot); color: #fff; }
+.savebar.expanded .sb-cv path { transform: rotate(180deg); }
 .sb-t { flex: 0 1 auto; min-width: 0; font: 700 12.5px/1.2 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb-t b { color: var(--hot); font-weight: 700; }
 .savebar.fail .sb-t b { color: #c62840; }

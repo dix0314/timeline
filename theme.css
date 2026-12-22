@@ -394,10 +394,11 @@ html.royale .eshead .esmod .esn { color: #ff8fb0; }
 /* (v166 · v167) 일정 수정 중 표의 꼬리표: 분홍 버튼 + 굵은 테 (상자 자체는 요약 화면 상자 그대로) */
 html.royale .edsrc .es-st { background: linear-gradient(180deg, #ff6fae, #e41a9b); box-shadow: 0 0 0 1.5px var(--ol), 0 2px 0 1px rgba(8, 10, 40, .5); text-shadow: 0 1px 0 var(--ol); }
 html.royale .edsrc .es-st b { border-left-color: rgba(255, 255, 255, .5); }
-html.royale .esx { width: 32px; height: 32px; border-radius: 9px; color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%);
-  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), inset 0 -3px 0 rgba(110, 0, 20, .35), 0 2.5px 0 2px var(--ol); }
-html.royale .esx svg { stroke-width: 3; filter: drop-shadow(0 1.5px 0 var(--ol)); }
-html.royale .esx:active { color: #fff; transform: translateY(2px); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .4), 0 .5px 0 2px var(--ol); }
+/* (v202) 닫기 버튼: 빨간 네모 → 아래 메뉴 버튼과 같은 파란 동그란 게임 버튼 */
+html.royale .esx { width: 30px; height: 30px; margin: -2px 2px 0 0; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #6f82ff 0%, #4a58e0 55%, #3a45c4 100%);
+  box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(10, 12, 70, .35), 0 2px 0 2px var(--ol); }
+html.royale .esx svg { width: 15px; height: 15px; stroke-width: 3.4; filter: drop-shadow(0 1.5px 0 var(--ol)); }
+html.royale .esx:active { color: #fff; transform: translateY(2px); box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .35), 0 0 0 2px var(--ol); }
 html.royale .sheet input[type=text], html.royale .sheet input.ename, html.royale .sheet textarea.etext {
   background: linear-gradient(#161b52, #1a1f5e); color: #fff; border: 1px solid var(--ol); box-shadow: 0 0 0 1px var(--ol), inset 0 3px 6px rgba(0, 0, 0, .4), inset 0 -1px 0 rgba(255, 255, 255, .06); }
 html.royale .sheet input::placeholder, html.royale .sheet textarea::placeholder { color: #6f76bb; }
@@ -1115,6 +1116,8 @@ html.royale .savebar { border-radius: 14px 14px 0 0; color: #fff; background: li
 html.royale .sb-t { text-shadow: 0 1.5px 0 var(--ol); }
 html.royale .sb-t b { color: #ffd23f; }
 html.royale .savebar.fail .sb-t b { color: #ff9a9a; }
+html.royale .sb-cv { background: #232a80; color: #ffd23f; box-shadow: 0 0 0 1.5px var(--ol); }   /* (v202) 남색 칸 + 금색 세모 */
+html.royale .savebar.expanded .sb-cv { background: #ffd23f; color: var(--ol); }
 html.royale .sb-undo { color: #b8bdf0; text-shadow: 0 1px 0 var(--ol); }
 html.royale .sb-undo.arm { border-radius: 8px; color: #fff; background: linear-gradient(180deg, #ff7a7a 0%, #f0384c 55%, #d61f37 100%); box-shadow: 0 0 0 2px var(--ol); }
 html.royale .sb-save { border-radius: 8px; color: #fff; background: linear-gradient(180deg, #ffe768 0%, #ffc72b 55%, #f5a915 100%);

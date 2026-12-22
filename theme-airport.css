@@ -875,7 +875,9 @@ html.airport #main .ev.fromln .fl-tag .dwait, html.airport #main .ev.untilln .ul
    v154 (공항) — 저장 막대 · 미저장 표시
    · 막대 = 어두운 안내판(가는 테) · 개수는 문구(.sb-t b, 노랑) 안에 · 저장 = 노란 버튼 · 글자 = 안내판 글꼴
    ============================================================= */
-html.airport .savebar { border-radius: 10px 10px 0 0; color: var(--awhite); background: #121418; box-shadow: 0 0 0 1px var(--aline2), 0 -8px 18px -10px rgba(0, 0, 0, .9); }
+html.airport .savebar { border-radius: 10px 10px 0 0; color: var(--awhite); background: #1a1d23; box-shadow: 0 0 0 1.5px #747a85, 0 -8px 18px -10px rgba(0, 0, 0, .9); }   /* (v202) 폭은 다른 테마와 같은데 어두운 테가 배경에 묻혀 좁아 보이던 것 → 테 · 바탕을 밝게 */
+html.airport .sb-cv { border-radius: 4px; background: var(--flip); color: var(--acc); box-shadow: inset 0 0 0 1px #4a4e57; }   /* (v202) 안내판 네모 칸 + 노란 세모 */
+html.airport .savebar.expanded .sb-cv { background: var(--acc); color: var(--acc-ink); box-shadow: none; }
 html.airport .sb-t { font: 700 12px/1.2 var(--font-body); }
 html.airport .sb-t b { color: var(--acc); font-family: var(--font-board); }
 html.airport .savebar.fail .sb-t b { color: var(--ared); }
@@ -910,7 +912,7 @@ html.airport .sbi:active { background: rgba(255, 255, 255, .04); }
 html.airport .sbi-tag.t-add, html.airport .sbi-tag.t-edit, html.airport .sbi-tag.t-memo, html.airport .sbi-tag.t-del { color: var(--acc); }   /* (v191) 네 아이콘 모두 저장 버튼과 같은 노랑 */
 html.airport .sbi-tag svg { stroke-width: 1.8; stroke-linecap: square; stroke-linejoin: miter; }   /* (v162) 불빛(오라) 뺌 */
 html.airport .sbi-tx small .sbn { font: 500 10.5px/1 var(--font-board); letter-spacing: -.2px; }   /* (v164) 날짜 · 시각 숫자만 안내판 글꼴 (한글은 그대로) */
-html.airport .savebar.expanded { box-shadow: 0 0 0 1px var(--aline2); }   /* (v164) 목록 열림: 바깥 그림자 없이 */
+html.airport .savebar.expanded { box-shadow: 0 0 0 1.5px #747a85; }   /* (v164) 목록 열림: 바깥 그림자 없이 */
 html.airport .sbi-tx b { color: var(--awhite); }
 html.airport .sbi-tx small { color: var(--agrey); }   /* (v157) 글꼴은 기본 테마와 같게 */
 html.airport .sbi.err .sbi-tx small { color: var(--ared); }
