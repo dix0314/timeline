@@ -920,3 +920,9 @@ html.airport body.theme-lv :is(#main, #edSrc) .ev.m-imp:not(.past) .evname { bor
 /* (v186) 특별한 날 일반 일정: 1H 칸도 하늘색 */
 html.airport body.theme-lv :is(#main, #edSrc) .ev:not(.past):not(.live):not(.m-tbd) .lenchip, html.airport body.theme-lv :is(#main, #edSrc) .ev:not(.past):not(.live):not(.m-tbd) .lenchip .lct { color: #4fd8ff; }
 html.airport body.theme-lv :is(#main, #edSrc) .ev:not(.past):not(.live):not(.m-tbd) .lenchip { box-shadow: inset 0 0 0 1px rgba(79, 216, 255, .6); }
+
+/* =============================================================
+   v207 — TIMELINE 중요 일정 줄: 오른쪽으로 갈수록 흐려지던 것 없앰 (모든 날짜 카드)
+   ============================================================= */
+html.airport .daycard .det.m-imp:not(.done), html.airport .daycard.today .det.m-imp:not(.done) { background: rgba(255, 198, 26, .11); }
+html.airport .daycard .det.m-imp:not(.done) .impfx, html.airport .daycard.today .det.m-imp:not(.done) .impfx { border-color: rgba(255, 198, 26, .5); -webkit-mask-image: none; mask-image: none; }
