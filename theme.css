@@ -1183,14 +1183,15 @@ html.royale body.theme-lv .ev.m-tbd:not(.past) .lenchip .lct { color: #ffe9a8; }
 /* 오리지널: 펄 반짝이 — 부드러운 흰 바탕이 오른쪽으로 연분홍 · 연보라 · 살구빛으로 은은하게 번짐 + 오른쪽 작은 반짝이
    · 지난 중요 일정 = 같은 모양을 옅게 (예전 연보라 띠 대신) · 글자는 읽히게 조금 진하게 */
 html.classic .daycard.today .det.m-imp:not(.done) {
-  background: linear-gradient(105deg, rgba(255, 250, 251, .78) 0%, rgba(255, 248, 250, .76) 42%, rgba(255, 239, 243, .74) 64%, rgba(246, 238, 250, .74) 82%, rgba(253, 240, 233, .74) 100%);   /* (v207) 조금 투명하게 → 카드 분홍이 비침 */
+  background: linear-gradient(105deg, rgba(255, 250, 251, .52) 0%, rgba(255, 248, 250, .5) 42%, rgba(255, 239, 243, .48) 64%, rgba(246, 238, 250, .5) 82%, rgba(253, 240, 233, .5) 100%);   /* (v207) 조금 투명하게 → 카드 분홍이 비침 · (v209) 더 차분하게 .76 → .5 */
   box-shadow: none; }   /* (v207) 바탕이 비쳐서 그림자는 뺌 */
-html.classic .daycard.today .det.m-imp.done { background: linear-gradient(105deg, rgba(255, 255, 255, .36) 0%, rgba(255, 255, 255, .3) 50%, rgba(246, 238, 250, .28) 100%); }
+html.classic .daycard.today .det.m-imp.done { background: linear-gradient(105deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, .2) 50%, rgba(246, 238, 250, .2) 100%); }
 html.classic .daycard.today .det.m-imp .impfx, html.classic .daycard.today .det.m-imp:not(.done) .impfx {
-  display: block; position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, .9); border-radius: 10px; pointer-events: none;
+  display: block; position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, .6); border-radius: 10px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 50'%3E%3Cpath d='M66 7Q66 18 77 18Q66 18 66 29Q66 18 55 18Q66 18 66 7z' fill='%23f79db3'/%3E%3Cpath d='M45 26.5Q45 33 51.5 33Q45 33 45 39.5Q45 33 38.5 33Q45 33 45 26.5z' fill='%23c9b8ee'/%3E%3Cpath d='M80 33.5Q80 38 84.5 38Q80 38 80 42.5Q80 38 75.5 38Q80 38 80 33.5z' fill='%23f5c6a4'/%3E%3Cpath d='M38 8.2Q38 12 41.8 12Q38 12 38 15.8Q38 12 34.2 12Q38 12 38 8.2z' fill='%23f9b9c8'/%3E%3C/svg%3E") right 4px center / 82px 46px no-repeat;
   -webkit-mask-image: none; mask-image: none; }
-html.classic .daycard.today .det.m-imp.done .impfx { border-color: transparent; opacity: .35; }
+html.classic .daycard.today .det.m-imp:not(.done) .impfx { opacity: .75; }   /* (v209) 반짝이 · 테두리도 같이 옅게 */
+html.classic .daycard.today .det.m-imp.done .impfx { border-color: transparent; opacity: .3; }
 html.classic .daycard.today .det.m-imp:not(.done)::before { background: #ffa9bc; }   /* 세로 선: 흰 바탕에 묻히지 않게 분홍 */
 html.classic .daycard.today .det.m-imp:not(.done) .tl-in { background: linear-gradient(rgba(255, 169, 188, 0), #ffa9bc); }
 html.classic .daycard.today .det.m-imp.cont:last-child:not(.done)::before { background: linear-gradient(#ffa9bc, rgba(255, 169, 188, 0)); }
@@ -1219,10 +1220,11 @@ html.royale .daycard .det.m-imp:not(.done) .impfx, html.royale .daycard.today .d
    · 남색 → 보라로 번지는 반투명 바탕 + 얇은 금테 + 오른쪽 별빛 · 지난 줄은 같은 모양을 옅게
    · 내일 이후 카드는 바탕이 이미 남색이라 그대로 (오늘 카드가 돋보이게)
    ============================================================= */
-html.royale .daycard.today .det.m-imp:not(.done) { background: linear-gradient(105deg, rgba(31, 30, 110, .68) 0%, rgba(58, 34, 150, .62) 50%, rgba(122, 44, 190, .58) 100%); }
-html.royale .daycard.today .det.m-imp.done { background: linear-gradient(105deg, rgba(31, 30, 110, .24) 0%, rgba(122, 44, 190, .2) 100%); }
+html.royale .daycard.today .det.m-imp:not(.done) { background: linear-gradient(105deg, rgba(31, 30, 110, .44) 0%, rgba(58, 34, 150, .4) 50%, rgba(100, 40, 180, .4) 100%); }   /* (v209) 더 차분하게 .62 → .4 */
+html.royale .daycard.today .det.m-imp.done { background: linear-gradient(105deg, rgba(31, 30, 110, .16) 0%, rgba(100, 40, 180, .14) 100%); }
 html.royale .daycard.today .det.m-imp .impfx, html.royale .daycard.today .det.m-imp:not(.done) .impfx {
-  display: block; position: absolute; inset: 0; border: 1.2px solid rgba(255, 220, 120, .7); border-radius: 10px; pointer-events: none;
+  display: block; position: absolute; inset: 0; border: 1.2px solid rgba(255, 220, 120, .6); border-radius: 10px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2050%27%3E%3Cpath%20d%3D%27M74%205Q74%2017%2086%2017Q74%2017%2074%2029Q74%2017%2062%2017Q74%2017%2074%205z%27%20fill%3D%27%23ffe58a%27/%3E%3Cpath%20d%3D%27M52%2027.5Q52%2034%2058.5%2034Q52%2034%2052%2040.5Q52%2034%2045.5%2034Q52%2034%2052%2027.5z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M91%2032Q91%2037%2096%2037Q91%2037%2091%2042Q91%2037%2086%2037Q91%2037%2091%2032z%27%20fill%3D%27%23ffb3e0%27/%3E%3Cpath%20d%3D%27M42%208Q42%2012%2046%2012Q42%2012%2042%2016Q42%2012%2038%2012Q42%2012%2042%208z%27%20fill%3D%27%23b9c4ff%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2730%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%278%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2742%27%20r%3D%271.1%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2716%27%20r%3D%270.9%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2712%27%20r%3D%271.1%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%2728%27%20r%3D%270.8%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3C/svg%3E") right 2px center / 100px 50px no-repeat;
   -webkit-mask-image: none; mask-image: none; }
-html.royale .daycard.today .det.m-imp.done .impfx { opacity: .3; }
+html.royale .daycard.today .det.m-imp:not(.done) .impfx { opacity: .72; }   /* (v209) 별빛 · 금테도 같이 옅게 */
+html.royale .daycard.today .det.m-imp.done .impfx { opacity: .26; }
