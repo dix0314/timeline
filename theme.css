@@ -1211,7 +1211,18 @@ html.royale .daycard.today .det.m-imp.done { background-image: linear-gradient(9
 /* 오리지널: 내일 이후 카드의 금빛 띠 (오늘 카드는 위 v206 펄 반짝이) */
 html.classic .daycard:not(.today) .det.m-imp { background: rgba(255, 200, 70, .2); }
 /* 로열 */
-html.royale .daycard.today .det.m-imp:not(.done) { background: rgba(90, 10, 80, .32); }
-html.royale .daycard.today .det.m-imp.done { background: rgba(90, 10, 80, .13); }
 html.royale .daycard:not(.today) .det.m-imp:not(.done) { background: rgba(14, 16, 58, .36); }
 html.royale .daycard .det.m-imp:not(.done) .impfx, html.royale .daycard.today .det.m-imp:not(.done) .impfx { border-color: rgba(255, 210, 63, .6); -webkit-mask-image: none; mask-image: none; }
+
+/* =============================================================
+   v208 (로열) — TIMELINE 오늘 카드 중요 일정: 밤하늘 별빛 (오리지널 펄 반짝이와 짝)
+   · 남색 → 보라로 번지는 반투명 바탕 + 얇은 금테 + 오른쪽 별빛 · 지난 줄은 같은 모양을 옅게
+   · 내일 이후 카드는 바탕이 이미 남색이라 그대로 (오늘 카드가 돋보이게)
+   ============================================================= */
+html.royale .daycard.today .det.m-imp:not(.done) { background: linear-gradient(105deg, rgba(31, 30, 110, .68) 0%, rgba(58, 34, 150, .62) 50%, rgba(122, 44, 190, .58) 100%); }
+html.royale .daycard.today .det.m-imp.done { background: linear-gradient(105deg, rgba(31, 30, 110, .24) 0%, rgba(122, 44, 190, .2) 100%); }
+html.royale .daycard.today .det.m-imp .impfx, html.royale .daycard.today .det.m-imp:not(.done) .impfx {
+  display: block; position: absolute; inset: 0; border: 1.2px solid rgba(255, 220, 120, .7); border-radius: 10px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2050%27%3E%3Cpath%20d%3D%27M74%205Q74%2017%2086%2017Q74%2017%2074%2029Q74%2017%2062%2017Q74%2017%2074%205z%27%20fill%3D%27%23ffe58a%27/%3E%3Cpath%20d%3D%27M52%2027.5Q52%2034%2058.5%2034Q52%2034%2052%2040.5Q52%2034%2045.5%2034Q52%2034%2052%2027.5z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M91%2032Q91%2037%2096%2037Q91%2037%2091%2042Q91%2037%2086%2037Q91%2037%2091%2032z%27%20fill%3D%27%23ffb3e0%27/%3E%3Cpath%20d%3D%27M42%208Q42%2012%2046%2012Q42%2012%2042%2016Q42%2012%2038%2012Q42%2012%2042%208z%27%20fill%3D%27%23b9c4ff%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2730%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%278%27%20r%3D%271%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2742%27%20r%3D%271.1%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2716%27%20r%3D%270.9%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2795%27%20cy%3D%2712%27%20r%3D%271.1%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%2728%27%20r%3D%270.8%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3C/svg%3E") right 2px center / 100px 50px no-repeat;
+  -webkit-mask-image: none; mask-image: none; }
+html.royale .daycard.today .det.m-imp.done .impfx { opacity: .3; }
