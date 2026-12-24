@@ -1014,6 +1014,7 @@ html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after,
 html:not(.airport) .det.done:not(.saving) .dt::after { content: 'ENDED'; color: #b9b9c4; box-shadow: inset 0 0 0 1px #e2e2e8; }
 html.classic .daycard.today .det.done:not(.saving) .dt::after { color: #dc5277; box-shadow: inset 0 0 0 1px #ee7c98; }   /* (v201) 외곽선이 카드 분홍에 묻히던 것 → 또렷하게 */
 html:not(.airport) .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { content: 'TBD'; color: #c2255a; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px #d9547a; }
+html.classic .det.live, html.classic .det.done, html.classic .det.m-tbd { --tag-y: .5px; }   /* (v205) 오리지널: ONGOING · ENDED · TBD 만 1px 아래로 (NEXT 는 -.5px 그대로) */
 @keyframes tagBlink { 0%, 62% { opacity: 1; } 63%, 100% { opacity: .25; } }
 @keyframes tagFlow { from { background-position: 0 0, 0 0; } to { background-position: 24px 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) { html:not(.airport) .det.live .dt::after, html:not(.airport) .det.next .dt::after, html:not(.airport) .det.nxt .dt::after { animation: none; } }
