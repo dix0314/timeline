@@ -41,7 +41,6 @@
   --rose: #c4506a;
   --dotline: #f2a9b9;
   --navy: #2a2f6e;
-  --orange: #f0a07a;
   --tlline: #ffa3b8;
   --ink: #2b2b33;
   --sub: #9a9aa5;
@@ -289,6 +288,9 @@ html.wide[data-pos="-1"] .mvh.l, html.wide[data-pos="1"] .mvh.r { opacity: 0; po
 
 main { max-width: var(--maxw); margin: 0 auto; padding: env(safe-area-inset-top) 16px calc(var(--navh) + 7px + env(safe-area-inset-bottom)); }   /* 아래: 떠 있는 메뉴 바만큼 비움 */
 main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO MORE KEY EVENTS)일 때 그 아래 여백도 절반 */
+.loading.lderr { font-family: var(--font-body); letter-spacing: 0; line-height: 1.6; }   /* (v204) 처음 불러오기 실패 */
+.lderr small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; opacity: .8; }
+.lderr button { margin-top: 14px; padding: 9px 20px; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 700 13px var(--font-body); }
 .loading { text-align: center; color: var(--sub); padding: 60px 0; font: 600 13px var(--font-num); letter-spacing: 1px; }
 
 /* 제목 영역: 카드와 같은 왼쪽 핑크 띠 모티브 */
@@ -442,10 +444,7 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .evcard { position: absolute; top: 1px; bottom: 1px; left: 0; right: 0; border-radius: 2px 10px 10px 2px; background: var(--soft); overflow: hidden; }
 /* 메모지를 붙인 느낌: 카드 맨 왼쪽 세로 띠 */
 .evcard::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 5px; background: var(--pink); z-index: 1; }
-/* FROM 은 BASIC 과 같은 색 / UNTIL 은 같은 분홍을 살짝 탁하게 */
-.ev.k-out .evcard::before { background: #b88d99; }
 .ev.live .evcard::before { background: var(--hot); }
-.ev.live.k-out .evcard::before { background: #9c6576; }
 .ev.past .evcard::before { background: #d4d4db; }
 .elab { left: 0; }   /* 줄높이를 빈 칸 시간 글자(.gut)와 같게 */
 .elab.first { top: 0; }
@@ -466,7 +465,6 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 
 .xpill { flex: 0 0 auto; border-radius: 999px; padding: 1px 6px; font: 700 11px var(--font-num); white-space: nowrap; letter-spacing: .3px; }
 .ev.past .xpill { background: #dedee4; color: #a3a3ad; }
-.evbody .dur { padding: 1px 8px; font-size: 10.5px; flex: 0 0 auto; }
 .ev.one .elab.first { top: 50%; transform: translateY(-50%); }
 .ev:not(.one) .evbody { bottom: auto; height: var(--slot); align-items: center; }   /* 30분 넘는 카드: 첫 줄(시작 시각 줄) 가운데에 이름 · 칩 */
 /* 소요 시간 칩 (BASIC): 이름 오른쪽 끝 · 시계 + "1시간" (다음 날로 이어지면 시계 대신 "다음 날로" 심볼) */
@@ -499,7 +497,6 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
   mask: linear-gradient(#000, #000) left / calc(100% - 13px) 100% no-repeat, var(--flwing) right / 14px 22px no-repeat; }
 /* 날개: 오른쪽이 < 모양으로 파이고 세 꼭짓점이 모두 둥근 끝 조각 (14 × 22) */
 .ev.fromln { --fl: #e8466f; --fll: #ff94b0; --flt: #f2628a; --flwing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cpath d='M0 0H10.6Q13.6 0 12.2 2.7L8.6 9.4Q7.8 11 8.6 12.6L12.2 19.3Q13.6 22 10.6 22H0Z'/%3E%3C/svg%3E"); }
-.fl-tag svg { flex: none; width: 12px; height: 12px; }
 .fl-tag b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 8px; border-left: 2px dotted rgba(255, 255, 255, .75); font: 500 12.5px/16px var(--font-ev); -webkit-text-stroke: .3px currentColor; }
 .fl-tag .dwait.sv { color: #fff; }
 .ev.fromln.live { --fl: var(--hot); --fll: #ff8aa8; }
@@ -510,8 +507,6 @@ main > .sec:last-child { margin-bottom: 5px; }   /* 맨 끝이 제목 한 줄(NO
 .ev.fromln.saving { opacity: .6; }
 body.theme-lv .ev.fromln:not(.past) { --fl: #8f63e8; --fll: #b9a2f3; --flt: #7a55dc; }   /* 특별한 날: 태그 보라 · 선은 옅은 보라 */
 
-/* UNTIL: 기본 분홍을 회색 쪽으로 눌러 둔탁하게 (FROM 은 BASIC 과 똑같이) */
-.ev.k-out .evcard { background: #eddfe3; }
 
 /* 중요 일정: 아이보리 카드 + 금빛 테두리 · 네이비 띠 · 네이비 이름 · 네이비 알약에 금색 끝 시간 (별 색은 그대로) */
 /*  · 테두리: 카드 안쪽 가장자리에 얇은 금색 선(1px) — 카드 크기 · 안의 내용 위치는 다른 일정과 똑같이 두고 선만 안쪽에
@@ -563,8 +558,6 @@ html:not(.classic) body.theme-lv #main .ev.m-tbd .eline { border-top-color: rgba
   animation: liveSweep var(--sw, 2.6s) cubic-bezier(.4, .1, .5, .95) infinite;
 }
 @keyframes liveSweep { 0% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(var(--evh, 54px) + 110px)); } }
-/* 진행 중인 UNTIL: 둔탁한 분홍 안에서 숨쉬기 */
-.ev.live.k-out .evcard { background: #ecd6dc; }
 /* 진행 중인 중요 일정: 모양은 그대로 (진행 중 표시는 위에서 내려오는 흰 빛 띠만) */
 .ev.live.m-imp .evcard { background: linear-gradient(160deg, #fffdf6 0%, #fff6e3 100%); }
 /* 진행 중인 미정 일정: 점선이 진해지고 흰 바탕이 연분홍으로 숨쉬기 */
@@ -578,7 +571,6 @@ html:not(.classic) body.theme-lv #main .ev.m-tbd .eline { border-top-color: rgba
 .ev.past .tm { color: var(--sub); }
 .ev.past .elab { color: var(--sub); }
 .ev.past .evname { color: var(--sub); text-decoration: line-through; border-left-color: #ccc; }
-.ev.past .dur { opacity: .55; }
 .ev.past.m-imp::before { display: none; }
 .ev.past.m-imp::after { background: #d4d4db; }
 .ev.past.m-imp .evcard { box-shadow: none; }
@@ -600,10 +592,6 @@ html:not(.classic) body.theme-lv #main .ev.m-tbd .eline { border-top-color: rgba
 
 .sheet .actions { margin-top: 14px; }
 
-/* 시간 칩 */
-.dur { display: inline-block; color: #fff; border-radius: 999px; padding: 2px 9px; font: 700 11px var(--font-num); }
-.d-in { background: #ee6a88; }    /* FROM: 기본 일정과 같은 분홍 */
-.d-out { background: #a77f8b; }   /* UNTIL: 둔탁한 분홍 */
 
 /* TIMELINE */
 .thumb { display: block; width: 112px; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; object-fit: cover; background: var(--grey); flex: 0 0 auto; }
@@ -1019,14 +1007,13 @@ html.classic body.theme-lv .esx { background: #eee9ff; color: #6f55e0; }
 html:not(.airport) .det.live:not(.saving) .dt::after, html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after,
 html:not(.airport) .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after, html:not(.airport) .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after,
 html:not(.airport) .det.done:not(.saving) .dt::after {
-  margin-left: 1px; padding: 3px 6px 2.5px; border-radius: 999px; font: 800 8.5px/1 var(--font-tag, var(--font-num)); letter-spacing: .6px; -webkit-text-stroke: var(--tag-st, 0) currentColor; position: relative; top: var(--tag-y, .5px); }   /* (v198) 살짝 내려서 시각 숫자와 가운데 맞춤 */   /* (v197) 글꼴은 테마가 --font-tag 로 바꿈 (로열 = 마리오) */
-html:not(.airport) .det.live:not(.saving) .dt::after { content: 'ONGOING'; background: var(--hot); color: #fff; animation: tagBlink 1.1s steps(1) infinite; }
+  margin-left: 1px; padding: var(--tag-p, 3px 5.7px 2.5px 6.3px); border-radius: 999px; font: 800 8.5px/1 var(--font-tag, var(--font-num)); letter-spacing: .6px; -webkit-text-stroke: var(--tag-st, 0) currentColor; position: relative; top: var(--tag-y, -.5px); }   /* (v204) 공항처럼 시각 숫자보다 아주 살짝 위 · 왼쪽 여백이 조금 넓은 건 글자 간격만큼 (글자가 정확히 가운데) */   /* (v197) 글꼴은 테마가 --font-tag 로 바꿈 (로열 = 마리오) */
+html:not(.airport) .det.live:not(.saving) .dt::after { content: 'ONGOING'; background: #d81e4e; color: #fff; animation: tagBlink 1.1s steps(1) infinite; }
 html:not(.airport) .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after, html:not(.airport) .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after {
-  content: 'NEXT'; background: repeating-linear-gradient(115deg, rgba(232, 51, 106, 0) 0 5px, rgba(232, 51, 106, .2) 5px 8px, rgba(232, 51, 106, 0) 8px 12px) 0 0 / 24px 100%, #fff; color: var(--hot); box-shadow: inset 0 0 0 1px rgba(232, 51, 106, .45); animation: tagFlow 1.1s linear infinite; }
+  content: 'NEXT'; background: repeating-linear-gradient(115deg, rgba(232, 51, 106, 0) 0 5px, rgba(232, 51, 106, .13) 5px 8px, rgba(232, 51, 106, 0) 8px 12px) 0 0 / 24px 100%, rgba(255, 255, 255, .55); color: #d81e4e; box-shadow: inset 0 0 0 1px rgba(216, 30, 78, .5); animation: tagFlow 1.1s linear infinite; }
 html:not(.airport) .det.done:not(.saving) .dt::after { content: 'ENDED'; color: #b9b9c4; box-shadow: inset 0 0 0 1px #e2e2e8; }
-html.classic .daycard.today .det.done:not(.saving) .dt::after { color: #f0708f; box-shadow: inset 0 0 0 1px #f58aa3; }   /* (v201) 외곽선이 카드 분홍에 묻히던 것 → 또렷하게 */
-html:not(.airport) .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { content: 'TBD'; color: #d42a5f; background: #fff; box-shadow: inset 0 0 0 1px #ee6f8f; }   /* (v203) 더 또렷하게 */
-html.classic .daycard.today .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { color: #c2255a; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px #d9547a; }
+html.classic .daycard.today .det.done:not(.saving) .dt::after { color: #dc5277; box-shadow: inset 0 0 0 1px #ee7c98; }   /* (v201) 외곽선이 카드 분홍에 묻히던 것 → 또렷하게 */
+html:not(.airport) .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { content: 'TBD'; color: #c2255a; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px #d9547a; }
 @keyframes tagBlink { 0%, 62% { opacity: 1; } 63%, 100% { opacity: .25; } }
 @keyframes tagFlow { from { background-position: 0 0, 0 0; } to { background-position: 24px 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) { html:not(.airport) .det.live .dt::after, html:not(.airport) .det.next .dt::after, html:not(.airport) .det.nxt .dt::after { animation: none; } }
@@ -1052,7 +1039,6 @@ html.classic .daycard.today .det.m-tbd:not(.done):not(.live):not(.saving) .dt::a
    일정 추가 · 수정 창 (시골 펜션과 같은 규칙)
    ============================================================= */
 .ex-lab { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-top: 12px; font: 700 13px var(--font-body); color: var(--sub); }
-.ex-note { font: 600 11.5px var(--font-body); color: var(--rose); }
 /* 종류: 회색 판 위에 고른 칸만 흰 바탕으로 떠 있는 3칸 스위치 */
 .ex-seg { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin-top: 4px; border-radius: 14px; background: var(--grey); }
 .ex-sb { height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #8a8a96; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: background .2s, color .2s, box-shadow .2s; }
@@ -1133,7 +1119,6 @@ html.classic .daycard.today .det.m-tbd:not(.done):not(.live):not(.saving) .dt::a
 }
 .sl-end { flex: none; display: flex; align-items: center; font: 700 11px/1 var(--font-num); color: #a3a3ad; letter-spacing: .2px; }
 .ex-slider.from .sl-end.l, .ex-slider.max .sl-end.r { color: var(--hot); }   /* "2h": 왼쪽 정렬 + 바에서 살짝 띄움 */
-.sl-end svg { display: none; }
 .sl-rail { position: relative; flex: 1 1 auto; height: 24px; }
 .sl-track {
   position: absolute; left: 0; right: 0; top: 50%; height: 10px; margin-top: -5px; background: #dcdce4; overflow: hidden;   /* 마름모 바: 조금 더 진하게 */
@@ -1229,7 +1214,9 @@ html.classic .daycard.today .det.m-tbd:not(.done):not(.live):not(.saving) .dt::a
 
 .popbg[data-w="s"] .pd.s .pn, .popbg[data-w="e"] .pd.e .pn { --cbg: var(--pa); }
 
-                                                /* 오늘: 동그라미 없이 옅은 분홍 숫자 */
+/* 오늘: 동그라미 없이 분홍 숫자 + 밑에 작은 점 (v204) — 고른 날이면 숫자색은 그대로 두고 점만 */
+.pd.today:not(.s):not(.e) .pn { color: var(--hot); }
+.pd.today .pn::after { content: ''; position: absolute; left: 50%; bottom: 2.5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
 .pd.s .pn, .pd.e .pn { background: #fff; }
 .popbg[data-w="s"] .pd.s .pn, .popbg[data-w="e"] .pd.e .pn { background: var(--pa); color: #fff; box-shadow: 0 3px 8px -3px var(--pa-sh); }
 /* 시작 날짜 창: 뒤에 이어지는 기간은 아주 옅게 */
@@ -1286,10 +1273,6 @@ body.theme-lv .ev .eline { border-top-color: rgba(101, 80, 207, .08); }
 body.theme-lv .ev .lenchip { box-shadow: inset 0 0 0 1px #c4b6f4; color: #6a52d8; }
 body.theme-lv .ev.live .lenchip { box-shadow: inset 0 0 0 1px var(--hot); }
 body.theme-lv .ev.live .evcard { background: #e3dbff; }
-body.theme-lv .ev.k-out .evcard { background: #e6e1f2; }
-body.theme-lv .ev.k-out .evcard::before { background: #9a8fc4; }
-body.theme-lv .ev.live.k-out .evcard { background: #ddd5f0; }
-body.theme-lv .ev.live.k-out .evcard::before { background: #7d6fb0; }
 body.theme-lv .ev.m-tbd .evcard { background: #fff; border-color: #c4b6f4; }
 body.theme-lv .ev.m-tbd .evname { border-left-color: #d6ccf8; }
 body.theme-lv .ev.m-tbd .lenchip { box-shadow: inset 0 0 0 1px #d6ccf8; color: #7a62e6; }
@@ -1459,6 +1442,10 @@ body.theme-lv .ev.untilln:not(.past) { --ul: #2f8f7a; --ult: #2f8f7a; }   /* 특
 .ev.lnbox .evcard::before, .ev.lnbox.k-out .evcard::before, .ev.lnbox.live .evcard::before { background: color-mix(in srgb, var(--lbc) 72%, #000); }
 .ev.lnbox .elab, .ev.lnbox.k-out .elab, .ev.lnbox.past .elab { color: #fff; }
 .ev.lnbox .evname, .ev.lnbox.k-out .evname, .ev.lnbox.past .evname { color: #fff; border-left-color: rgba(255, 255, 255, .75); }
+/* (v204) 오리지널 · 특별한 날: 시간표의 FROM(보라) · UNTIL(청록)과 같은 색 (연보라 바탕에 흰 글자라 안 읽히던 것) */
+html.classic body.theme-lv .ev.lnbox:not(.past) { --lbc: #7f55dc; }
+html.classic body.theme-lv .ev.lnbox.k-out:not(.past) { --lbc: #2a8370; }
+html.classic body.theme-lv .ev.lnbox .evcard { background: var(--lbc); }
 .ev.lnbox.k-in .evcard { border-radius: 2px 0 0 2px;
   -webkit-mask: linear-gradient(#000, #000) left / calc(100% - 17px) 100% no-repeat, var(--lbwing) right / 18px 100% no-repeat;
   mask: linear-gradient(#000, #000) left / calc(100% - 17px) 100% no-repeat, var(--lbwing) right / 18px 100% no-repeat; }
@@ -1753,7 +1740,6 @@ html.classic .daycard.today .det.m-imp.done { background-image: linear-gradient(
    · 이제: 작은 숫자(.mn)에만 큰 칸과 같은 표시를 작게 (app.js calMiniHtml 의 <b class="hl">)
    ============================================================= */
 .cmini .mn { position: relative; z-index: 0; }
-.cmini.haskey { box-shadow: none; }
 /* 원래 테마만 (로열 · 공항은 theme.css · theme-airport.css 맨 아래) */
 html.classic .cmini .hl { width: calc(100% + 5px); height: 4px; bottom: -1px; background: #ffc4d0; }
 html.classic .cday.today .cmini .hl, html.classic .cmini.today .hl { background: #ffb0c1; }

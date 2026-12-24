@@ -59,7 +59,6 @@ html.royale {
   --rpanel: #2a3189;
   --gold: #ffd23f;
   --navy: #ffffff;
-  --orange: #ffa45a;
   --ink: #ffffff;
   --sub: #9aa1e0;
   --line: #343b93;
@@ -208,9 +207,7 @@ html.royale .gut { color: #8d94d6; }
 html.royale .evcard { background-color: #4653e2; background-image: linear-gradient(180deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 55%);
   box-shadow: inset 0 0 0 1.5px var(--ol), inset 0 2.5px 0 rgba(255, 255, 255, .22), inset 0 -3px 0 rgba(10, 12, 50, .25), 0 2px 0 rgba(8, 10, 40, .4); }
 html.royale .evcard::before { background: #ff8fb0; box-shadow: 1px 0 0 var(--ol); }
-html.royale .ev.k-out .evcard::before { background: #c2a6e6; }
 html.royale .ev.live .evcard::before { background: #fff; }
-html.royale .ev.live.k-out .evcard::before { background: #e6d6ff; }
 html.royale .ev.past .evcard::before { background: #4a5199; }
 html.royale .elab { color: #ffe1ea; text-shadow: 0 1px 0 var(--ol); }
 html.royale .eline { border-top-color: rgba(255, 255, 255, .09); }
@@ -228,7 +225,6 @@ html.royale .ev.m-tbd .evname { color: #d6d9ff; text-shadow: none; border-left-c
 /* 진행 중: 진분홍 칸 + 흰 빛이 훑고 지나감 */
 html.royale .ev.live .evcard { background-color: #ff4f86; background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%); }
 html.royale .ev.live .elab { color: #fff; }
-html.royale .ev.live.k-out .evcard { background-color: #8a6fc0; }
 html.royale .ev.live.m-tbd .evcard { border-color: var(--hot); background: #3e2b68; }   /* (v165) 분홍 14% 를 불투명하게 */
 /* 지난 일정: 어둡게 */
 html.royale .ev.past .evcard { background-color: #262c70; background-image: none; box-shadow: inset 0 0 0 1.5px #1a1f55; }
@@ -250,8 +246,8 @@ html.royale .det.saving .dt::after { background: var(--ol); color: #ff8fb0; }
 /* (v165) TIMELINE 상태 글자 (모양 · 움직임은 style.css): ONGOING = 금 버튼 · NEXT = 하늘색 버튼 · TBD = 분홍 점선 테 · (v166) ENDED = 흐린 테 */
 html.royale .det.live:not(.saving) .dt::after { background: linear-gradient(180deg, #ffe768, #f5a915); color: var(--ol); text-shadow: none; box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after, html.royale .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after {
-  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 5px, rgba(255, 255, 255, .38) 5px 8px, rgba(255, 255, 255, 0) 8px 12px) 0 0 / 24px 100%, linear-gradient(180deg, #6fd3ff, #2c9be8);
-  color: #fff; text-shadow: 0 1px 0 var(--ol); box-shadow: 0 0 0 1.5px var(--ol); }
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 5px, rgba(255, 255, 255, .3) 5px 8px, rgba(255, 255, 255, 0) 8px 12px) 0 0 / 24px 100%, linear-gradient(180deg, #8fe0ff, #45b4f5);
+  color: var(--ol); text-shadow: none; box-shadow: 0 0 0 1.5px var(--ol); }
 html.royale .det.done:not(.saving) .dt::after { color: #7d84c4; text-shadow: none; box-shadow: 0 0 0 1.5px #4a52a6; }   /* (v201) 테를 바깥으로 → ONGOING · NEXT 와 같은 크기 (안쪽 테라 혼자 3px 작았음) */
 html.royale .daycard.today .det.done:not(.saving) .dt::after { color: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .36); }
 html.royale .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { background: transparent; color: #ffc2d2; text-shadow: none; box-shadow: 0 0 0 1.5px rgba(255, 194, 210, .6); }   /* (v201) ENDED 와 같은 이유로 바깥 테 */
@@ -394,6 +390,8 @@ html.royale .eshead .esmod .esn { color: #ff8fb0; }
 /* (v166 · v167) 일정 수정 중 표의 꼬리표: 분홍 버튼 + 굵은 테 (상자 자체는 요약 화면 상자 그대로) */
 html.royale .edsrc .es-st { background: linear-gradient(180deg, #ff6fae, #e41a9b); box-shadow: 0 0 0 1.5px var(--ol), 0 2px 0 1px rgba(8, 10, 40, .5); text-shadow: 0 1px 0 var(--ol); }
 html.royale .edsrc .es-st b { border-left-color: rgba(255, 255, 255, .5); }
+html.royale body.theme-lv .edsrc .es-st { background: linear-gradient(180deg, #ffe768, #f5a915); color: var(--ol); text-shadow: none; }   /* (v204) 특별한 날: 금색 */
+html.royale body.theme-lv .edsrc .es-st b { border-left-color: rgba(18, 20, 62, .4); }
 /* (v202) 닫기 버튼: 빨간 네모 → 아래 메뉴 버튼과 같은 파란 동그란 게임 버튼 */
 html.royale .esx { width: 30px; height: 30px; margin: -2px 2px 0 0; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #6f82ff 0%, #4a58e0 55%, #3a45c4 100%);
   box-shadow: 0 0 0 2px var(--ol), inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 0 rgba(10, 12, 70, .35), 0 2px 0 2px var(--ol); }
@@ -405,7 +403,6 @@ html.royale .sheet input::placeholder, html.royale .sheet textarea::placeholder 
 html.royale .sheet input.ename:focus, html.royale .sheet textarea.etext:focus { border: 2px solid transparent; box-shadow: 0 0 0 1px var(--ol), 0 0 0 4px rgba(255, 210, 63, .18);
   background: linear-gradient(#1a1f5e, #1a1f5e) padding-box, conic-gradient(from var(--gang), #ffd23f, #ff8fb0, #ffe9a8, #8fa0ff, #ff8fb0, #ffd23f) border-box; }
 html.royale .ex-lab { color: #9aa1e0; }
-html.royale .ex-note { color: #ffc2d2; }
 /* 종류 스위치: 어두운 홈 + 파란 게임 버튼이 미끄러짐 */
 html.royale .ex-seg { background: #171c55; box-shadow: 0 0 0 1.5px var(--ol), inset 0 3px 5px rgba(0, 0, 0, .4); }
 html.royale .ex-sb { color: #8d94d0; }
@@ -482,6 +479,7 @@ html.royale .pk-cal { border-color: var(--ol); background: #262c80; box-shadow: 
 html.royale .pk-head span { color: #c3c7f5; }
 html.royale .pk-head .sun { color: #ff7a8c; }
 html.royale .pd .pn { color: #fff; --cbg: #262c80; }
+html.royale .pd.today:not(.s):not(.e) .pn { color: #ffd23f; }   /* 오늘 */
 html.royale .pd.inr .pn { --cbg: var(--bg); }
 html.royale .pd.sun .pn { color: #ff7a8c; }
 html.royale .pd.s .pn, html.royale .pd.e .pn { background: #1d2260; }
@@ -813,7 +811,6 @@ html.royale .nowline { --nlc: #ff4f86; height: 3px; margin-top: -1.5px; backgrou
   filter: drop-shadow(2px 0 0 var(--ol)) drop-shadow(-2px 0 0 var(--ol)) drop-shadow(0 2px 0 var(--ol)) drop-shadow(0 -2px 0 var(--ol)) drop-shadow(0 3px 0 rgba(8, 10, 40, .45)); }
 
 html.royale .nowline > span { top: 50%; transform: translateY(-50%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(120, 0, 40, .25); }
-html.royale .nowline > span::after { content: none; }
 
 /* =============================================================
    v122 · v123 — 로열: 진행 시간 바 = 엘릭서 바
@@ -826,7 +823,6 @@ html.royale .ex-slider { --cap: 28px; }
 html.royale .sl-track { left: calc(var(--cap) / 2); right: calc(var(--cap) / 2); height: 18px; margin-top: -9px; border-radius: 6px; -webkit-clip-path: none; clip-path: none; overflow: hidden;
   background: linear-gradient(90deg, transparent calc(100% - 2px), rgba(10, 12, 50, .9) calc(100% - 2px)) 0 0 / calc(100% / 12) 100% repeat-x, #1b1f5c;
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, .55), 0 0 0 2px var(--ol), 0 2px 0 2px rgba(8, 10, 40, .45); }
-html.royale .sl-track::after { content: none; }
 html.royale .sl-fill { width: calc(var(--x) * 100%);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .45) 0 3px, rgba(255, 255, 255, 0) 3px),
@@ -903,14 +899,12 @@ html.royale body.theme-lv .ev .eline { border-top-color: rgba(30, 10, 90, .2); }
 html.royale body.theme-lv .ev .evname { border-left-color: rgba(255, 255, 255, .7); }
 html.royale body.theme-lv .ev .lenchip, html.royale body.theme-lv .ev .lenchip .lct { color: #ffe36a; }
 html.royale body.theme-lv .ev .lenchip { background: rgba(28, 12, 90, .45); box-shadow: inset 0 0 0 1px rgba(255, 210, 63, .6); }
-html.royale body.theme-lv .ev.k-out .evcard::before { background: #d9b45a; }
 html.royale body.theme-lv .ev .elab, html.royale body.theme-lv .ev .tm { color: #fff6d0; }
 html.royale body.theme-lv .ev.live .evcard { background-color: #9a76ff; background-image: linear-gradient(180deg, #c8b3ff 0%, #a07cff 50%, #7d55f0 100%); }
 html.royale body.theme-lv .ev.live .evcard::before { background: #fff6c8; }
 html.royale body.theme-lv .ev.live .elab { color: #fff; }
 html.royale body.theme-lv .ev.live .lenchip, html.royale body.theme-lv .ev.live .lenchip .lct { color: #6440d6; }
 html.royale body.theme-lv .ev.live .lenchip { background: #fff; box-shadow: 0 0 0 1px var(--ol); }
-html.royale body.theme-lv .ev.live.k-out .evcard { background-color: #b8892a; background-image: none; }
 html.royale body.theme-lv .ev.m-tbd .evcard { background: #272d69; }
 html.royale body.theme-lv .ev.m-tbd .evname { color: #d6d9ff; }
 html.royale body.theme-lv .ev.m-tbd .evcard { border-color: #ffd23f; }
@@ -1169,7 +1163,7 @@ html.royale .sbi-x { color: #c9cdf8; background: #232a80; box-shadow: 0 0 0 1.5p
 html.royale .daycard .dt, html.royale .daycard .dch .dd8 { font-family: var(--font-mk); }
 html.royale .daycard .dt { font-weight: 500; font-size: 12px; line-height: 18px; }   /* (v197) 줄높이 18px: 시각 숫자 가운데 = 왼쪽 점 가운데 (점은 줄 위에서 9px) */
 html.royale .daycard .dn { margin-top: 1px; }
-html.royale { --font-tag: var(--font-mk); --tag-y: 0px; }   /* ONGOING · NEXT · TBD · ENDED 도 마리오 */
+html.royale { --font-tag: var(--font-mk); --tag-y: -.5px; --tag-p: 2px 5.4px 1.5px 6.6px; }   /* (v204) 남색 테(1.5px)가 바깥이라 안쪽을 2px 줄임 → 겉 크기가 다른 테마와 같게 */   /* ONGOING · NEXT · TBD · ENDED 도 마리오 */
 html.royale .daycard .dch .dd8 { font-weight: 500; font-size: 13px; }
 /* (v196) 날짜 화면 시각(11 PM · 5:30 PM · 지금 시각)도 마리오 글꼴 · 같은 이유로 1px 작게 (11 → 10 · 지금 시각 13 → 12) */
 html.royale .gut, html.royale .elab, html.royale .evbody .tm, html.royale .nowline > span { font-family: var(--font-mk); font-size: 10px; }

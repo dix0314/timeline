@@ -60,7 +60,7 @@ var FX = (function () {
       " c *= .99 + .01 * sin(T * 47.); c *= 1. - .22 * dot(e, e) * 1.6; gl_FragColor = vec4(c, 1.); }",
 
     // 테마 전환 공통: A = 덮는 정도 0 → 1 · Z = 걷히는 정도 0 → 1
-    wroyale: "uniform float A, Z; uniform vec2 O;\n" +
+    wroyale: "uniform float A, Z;\n" +
       "void main(){ vec2 uv = gl_FragCoord.xy / R, p = gl_FragCoord.xy / K; float n = (vn(p / 150.) - .5) * .12 + (vn(p / 48. + T) - .5) * .022;\n" +
       " float s = (uv.x * .42 + uv.y * .58) + n, ea = A * 1.28 - .12, ez = Z * 1.28 - .12, da = ea - s, dz = s - ez;\n" +
       " float in1 = smoothstep(0., .012, da) * smoothstep(0., .012, dz);\n" +
@@ -71,8 +71,8 @@ var FX = (function () {
       " float sp = spark(p + vec2(0., -T * 60.), 17., T * 1.1) + spark(p * 1.0 + vec2(T * 22., -T * 95.) + 31., 27., T * 1.5 + .4) * 1.5;\n" +
       " vec3 gold = vec3(1., .82, .25); vec3 add = gold * g * .85 + vec3(1., .95, .75) * g * g * g * .28 + mix(gold, vec3(1., .5, .95), step(.8, h1(floor(p / 27.)))) * sp * (nr * 1.5 + in1 * .5);\n" +
       " float a = in1; vec3 c = base * a + add; gl_FragColor = vec4(min(c, 1.), clamp(max(a, max(add.r, add.g)), 0., 1.)); gl_FragColor.rgb = min(gl_FragColor.rgb, gl_FragColor.a); }",
-    wairport: "uniform float A, Z; uniform vec2 O;\n" +
-      "void main(){ vec2 p = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) / K, sz = vec2(floor(R.x / K / 9. + .5), 0.); sz.x = R.x / K / 9.; sz.y = sz.x * 1.36; vec2 id = floor(p / sz), f = fract(p / sz), n = R / K / sz;\n" +
+    wairport: "uniform float A, Z;\n" +
+      "void main(){ vec2 p = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) / K, sz = vec2(1., 1.36) * R.x / K / 9.; vec2 id = floor(p / sz), f = fract(p / sz), n = R / K / sz;\n" +
       " float o = (id.x / n.x * .4 + id.y / n.y * .6) * .62 + h1(id + 5.) * .1, a = clamp((A - o) / .28, 0., 1.), z = clamp((Z - o) / .28, 0., 1.); a = a * a * (3. - 2. * a); z = z * z * (3. - 2. * z);\n" +
       " float in1 = step(f.y, a) * step(z, f.y) * step(.001, a); if (z > .999) in1 = 0.;\n" +
       " vec3 c = mix(vec3(.112, .12, .14), vec3(.082, .09, .105), step(.5, f.y)); c *= 1. - .75 * (1. - smoothstep(.0, .016, abs(f.y - .5)));\n" +
@@ -472,9 +472,9 @@ var FX = (function () {
       // 아래쪽 엘릭서 빛이 숨 쉬듯
       " c += vec3(.62, .2, .85) * exp(-uv.y * 3.4) * (.13 + .05 * sin(T * .5)) * (.6 + .8 * vn(vec2(p.x / 130. + T * .08, T * .11)));\n" +
       // 떠오르는 가루 세 겹 (가까울수록 크고 빠름)
-      " float al = 0.; for (int i = 0; i < 3; i++) { float f = float(i), cell = 58. + f * 34.; vec2 q = p + vec2(sin(T * .22 + f * 2.1 + p.y / 170.) * (7. + f * 5.) + f * 37., -T * (7. + f * 6.)); vec2 id = floor(q / cell), o = fract(q / cell) - .5;\n" +
+      " for (int i = 0; i < 3; i++) { float f = float(i), cell = 58. + f * 34.; vec2 q = p + vec2(sin(T * .22 + f * 2.1 + p.y / 170.) * (7. + f * 5.) + f * 37., -T * (7. + f * 6.)); vec2 id = floor(q / cell), o = fract(q / cell) - .5;\n" +
       "  float r = h1(id + f * 17.), r2 = h1(id + f * 31. + 4.); vec2 k = (o - (vec2(r, r2) - .5) * .62) * cell; float z = 1. + f * .55 + r2 * .8, d = length(k), tw = max(0., .5 + .5 * sin(T * (.7 + r) + r2 * 6.28));\n" +
-      "  float m = (smoothstep(z + .6, z - .6, d) * .75 + exp(-d * d / (z * z * 7.)) * .3) * tw * step(.34, r); c += mix(vec3(1., .82, .3), vec3(1., .45, .92), step(.74, r2)) * m * .8; al += m * .5; }\n" +
+      "  float m = (smoothstep(z + .6, z - .6, d) * .75 + exp(-d * d / (z * z * 7.)) * .3) * tw * step(.34, r); c += mix(vec3(1., .82, .3), vec3(1., .45, .92), step(.74, r2)) * m * .8; }\n" +
       " float v = smoothstep(.45, 1.05, length((uv - .5) * vec2(1.15, 1.))) * .34; c = min(c, 1.); gl_FragColor = vec4(c * (1. - v * .4), clamp(max(max(c.r, max(c.g, c.b)), v), 0., 1.)); }",
     // 공항: 원래의 검은 점무늬 바탕 그대로 + 옅은 회색 구름만 옆으로 천천히 지나감 (멀리 = 작고 느리게 · 가까이 = 크고 조금 빠르게)
     //  · 진하기는 맨 아래 .10(먼 구름) · .165(가까운 구름), 속도는 T * 9.(먼 구름) · T * 20.(가까운 구름) = 1초에 몇 px

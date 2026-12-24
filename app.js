@@ -80,7 +80,7 @@ try { imgCache = JSON.parse(localStorage.getItem(IMG_KEY) || "{}") || {}; } catc
 // 열 때마다 항상 TIMELINE 에서 시작 — 마지막에 본 페이지는 저장하지 않음 (요약하기 설정은 그대로 기억)
 var state = {
   view: "TIMELINE", all: null, seq: 0, pending: 0, hideEmpty: false, scrollNow: true,
-  edit: null, memo: null, calOpen: false, lastLoad: null, fromCache: false, loading: false, err: null
+  edit: null, memo: null, calOpen: false, fromCache: false, loading: false, err: null
 };
 try { state.hideEmpty = localStorage.getItem("hideEmpty") === "1"; } catch (e) {}
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";    // 스크롤 위치도 기억하지 않음
@@ -93,7 +93,6 @@ function esc(s) {
   });
 }
 function pad(n) { return ("0" + n).slice(-2); }
-function hhmm(d) { return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
 function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 function errMsg(e) { return e && e.message ? e.message : String(e); }
 // 시트에 쓰다가 실패했을 때 알림: 겹침만 그대로 보여 주고 나머지는 "재시도 해주세요"
@@ -407,9 +406,11 @@ function liveSpans(segs) {
 // ---------- 불러오기 ----------
 //  · force: 새로고침 버튼 등 → 변경 번호와 상관없이 전체를 새로 읽음
 //  · 자동 갱신: 마지막으로 받은 변경 번호를 보내서, 바뀐 게 없으면 서버가 시트를 읽지 않음
-function load(force) {
+//  · say: 직접 누른 새로고침 → 실패하면 짧게 알려 줌 (자동 갱신 실패는 조용히). 도중에 자동 갱신이 끼어들어도 답은 한 번 나옴
+function load(force, say) {
   var my = ++state.seq;
   state.loading = true;
+  if (say) state.loadSay = true;
   updateStatus();
   var since = (!force && state.all && state.all.ver && !state.fromCache && state.lastFull &&
     Date.now() - state.lastFull < FULL_EVERY_MS) ? state.all.ver : "";
@@ -418,16 +419,32 @@ function load(force) {
       if (my !== state.seq) return;
       state.loading = false;
       if (all && all.same) {                                   // 바뀐 게 없음 → 화면은 그대로, 갱신 시각만
-        state.lastLoad = new Date();
         state.err = null;
+        state.loadSay = false;
         updateStatus();
         return;
       }
       onAll(all, false);
     })
-    .withFailureHandler(function (e) { if (my !== state.seq) return; state.loading = false; state.err = errMsg(e); updateStatus(); })
+    .withFailureHandler(function (e) { if (my !== state.seq) return; state.loading = false; loadFail(e); })
     .getAll(since);
 }
+
+// (v204) 불러오기 실패: 직접 누른 새로고침이면 토스트 · 보여 줄 일정이 하나도 없으면 LOADING… 대신 이유 + 다시 시도
+function loadFail(e) {
+  var say = state.loadSay && !(e && e.auth);                   // 앱 키 문제는 키 입력 창이 따로 뜸
+  state.loadSay = false;
+  state.err = navigator.onLine === false || e instanceof TypeError ? "인터넷 연결을 확인해 주세요" : errMsg(e);   // fetch 연결 실패 = TypeError
+  updateStatus();
+  if (!state.all) renderPage();
+  else if (say) toast("새로 불러오지 못했어요 · " + state.err);
+}
+$("main").addEventListener("click", function (e) {
+  if (!e.target.closest("[data-reload]")) return;
+  state.err = null;
+  renderPage();
+  load(true);
+});
 
 // 화면에 영향을 주는 내용만 모은 글자 (같으면 다시 그릴 필요 없음)
 function dataSig(all) {
@@ -441,7 +458,7 @@ function okAll(all) {
 }
 function onAll(all, fromCache) {
   if (!okAll(all)) {
-    if (!fromCache) { state.err = "서버 응답이 이상해요 · 잠시 뒤 다시 불러올게요"; updateStatus(); }
+    if (!fromCache) loadFail(new Error("서버 응답이 이상해요"));
     return;
   }
   // (v154) 서버에서 받은 그대로 = state.base / 화면 = 그 위에 아직 저장 안 한 변경(state.q)을 얹은 것 = state.all
@@ -456,9 +473,9 @@ function onAll(all, fromCache) {
   state.sig = sig;
   state.fromCache = fromCache;
   if (!fromCache) {
-    state.lastLoad = new Date();
     state.lastFull = Date.now();
     state.err = null;
+    state.loadSay = false;
     saveCache();
   }
   updateSaveBar();
@@ -907,7 +924,6 @@ var ML_START = new Date(2026, 10, 1);                            // 2026년 11�
 var YEAR_COL = ["#ff5a7a", "#c41a52", "#2c0a17"];                // 올해 분홍 → 내년 짙은 자줏빛 분홍 → 2년 뒤 거의 검정 (3년째부터는 마지막 색 그대로)
 var YEAR_COL_R = ["#ff5a8a", "#ffd23f", "#5fd0ff"];               // 로열: 올해 분홍 → 내년 금색 → 2년 뒤 하늘색 (어두운 바탕에서도 보이게)
 function yearCol(y) { var YEAR_COL = pal().year; return YEAR_COL[Math.max(0, Math.min(YEAR_COL.length - 1, y - new Date().getFullYear()))]; }
-// 색을 어둡게 (f: 남길 밝기 비율)
 // 역 하나의 색: 2026년 11월 앞 = 회색 / 지난 달 = 그 해 색을 어둡게 / 이번 달부터 = 그 해 색
 function mlCol(p) {
   var mo = calMonth(p);
@@ -1008,7 +1024,7 @@ $("tabs").addEventListener("pointerdown", function (e) {
   tlHold.t = setTimeout(function () {
     tlHold.fired = true; tlHoldEnd();
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) {} }
-    load(true); toast("새로 불러오는 중…");
+    load(true, true); toast("새로 불러오는 중…");
   }, 1000);
 });
 $("tabs").addEventListener("pointermove", function (e) { if (tlHold.t && (Math.abs(e.clientX - tlHold.x) > 10 || Math.abs(e.clientY - tlHold.y) > 10)) tlHoldEnd(); });
@@ -1054,7 +1070,7 @@ $("tabs").addEventListener("click", function (e) {
     if (to && isDayKey(to)) selectView(to); else renderTabs();
     return;
   }
-  if (t.getAttribute("data-v") === "TIMELINE" && state.view === "TIMELINE") { load(true); toast("새로 불러오는 중…"); }   // 지금 TIMELINE 에서 한 번 더 → 바로 동기화
+  if (t.getAttribute("data-v") === "TIMELINE" && state.view === "TIMELINE") { load(true, true); toast("새로 불러오는 중…"); }   // 지금 TIMELINE 에서 한 번 더 → 바로 동기화
   selectView(t.getAttribute("data-v"));
   renderTabs();
 });
@@ -1467,7 +1483,10 @@ function syncFlow(root) {
 function renderPage() {
   if (state.swiping) { state.renderLater = true; return; }   // 옆으로 끄는 중: 끝난 뒤에 그림 (끄던 화면이 갑자기 바뀌지 않게)
   if (state.kv || state.killing) { state.drawLater = true; return; }   // (v170) 사진 크게 보기 · 삭제 연출 중: 끝난 뒤에 그림 (연출이 끊기거나 엉뚱한 사진 자리로 닫히지 않게)
-  if (!state.all) { $("main").innerHTML = '<div class="loading">LOADING…</div>'; return; }
+  if (!state.all) {
+    $("main").innerHTML = state.err ? '<div class="loading lderr">일정을 불러오지 못했어요<small>' + esc(state.err) + '</small><button type="button" data-reload="1">다시 시도</button></div>' : '<div class="loading">LOADING…</div>';
+    return;
+  }
   state.drawLater = false;
   state.drawnMin = nowMin();                 // 1분마다 다시 그릴지 판단용
   state.drawnDay = todayKey();
@@ -1559,7 +1578,7 @@ function ringCards() {
     ringRun(card, "ring", cb.width - RING_BW, cb.height - RING_BW, RING_R - RING_BW / 2, -1, now);
   });
 }
-// 사진의 배경색: 가장자리(사진 바깥 테두리 = 대개 배경)에서 가장 많이 보이는 색 → { css, dark }
+// 사진의 배경색: 가장자리(사진 바깥 테두리 = 대개 배경)에서 가장 많이 보이는 색 → { css }
 var pbgCache = {};
 function photoBg(img) {
   var key = img.src;
@@ -1580,8 +1599,7 @@ function photoBg(img) {
       if (!top || s.n > top.n) top = s;
     }
     var r = Math.round(top.r / top.n), gg = Math.round(top.g / top.n), b = Math.round(top.b / top.n);
-    var lum = (0.299 * r + 0.587 * gg + 0.114 * b) / 255;
-    out = { css: "rgb(" + r + "," + gg + "," + b + ")", dark: lum < .55 };
+    out = { css: "rgb(" + r + "," + gg + "," + b + ")" };
   } catch (e) { out = null; }
   return (pbgCache[key] = out);
 }
@@ -2242,9 +2260,8 @@ function cardHtml(g, isToday, nm, list) {
       '<i class="ul-line"></i><i class="ul-dot"></i><div class="elab first"><span class="elt"><span class="elt-s" aria-hidden="true">' + fmtMinAmPm(g.s) + "</span>" + fmtMinAmPm(g.s) + "</span></div>" +
       '<span class="ul-tag"><b>' + nm2 + "</b>" + (e.saving ? '<span class="dwait sv"><i></i></span>' : "") + (e.unsaved ? '<span class="usv dot' + (e.qerr ? " err" : "") + '"></span>' : "") + '<i class="ul-end"></i></span></div>';
   }
-  // 알약: (나란히 놓인 칸이면 시작 시각) · 대기 표시 · FROM/UNTIL · 시간 미정 — 이름 오른쪽 끝에는 소요 시간 칩 (BASIC)
+  // 알약: (나란히 놓인 칸이면 시작 시각) · 대기 표시 · 시간 미정 — 이름 오른쪽 끝에는 소요 시간 칩 (BASIC)
   var pills = (narrow ? '<span class="tm">' + fmtMinAmPm(g.s) + "</span>" : "") +
-    (kind !== "norm" && !list ? '<span class="dur d-' + kind + '">' + kindLabel(kind) + "</span>" : "") +
     (e.noTime ? '<span class="xpill">NO TIME</span>' : "");
   var chip = kind === "norm" && !narrow ? '<span class="lenchip">' + (g.cont ? ICON_NEXTDAY : ICON_CLOCK) + '<span class="lct">' + esc(lenChip(e.len)) + "</span></span>"
     : list && kind === "out" ? '<i class="lb-stop"></i>' : "";                  // 요약 화면 UNTIL 상자: 오른쪽 끝 정지 마크
@@ -3026,7 +3043,6 @@ function renderEditor() {
   if (ki >= 0) kb.style.setProperty("--ki", ki);
   kb.setAttribute("data-sel", sel || "");
   kb.classList.toggle("none", ki < 0);                         // FROM(바 맨 왼쪽)일 때는 아무 칸도 안 고름
-  $("exNote").textContent = "";                                // "BASIC · 기본 일정" 같은 안내 글은 없앰
   function field(id, icon, lab, val, cls) {
     return '<button class="pk-f' + (ed.pop === id ? " on" : "") + '" data-pf="' + id + '"><span class="pk-l">' + icon + lab + "</span>" +
       '<span class="pk-v' + (cls ? " " + cls : "") + '">' + val + "</span></button>";
