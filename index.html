@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko" class="dix">
+<head>
+<meta charset="utf-8">
+<!-- =============================================================
+     TIMELINE 앱 (GitHub Pages 에 올리는 파일)
+     · 할 일은 하나: 아래 API_URL 따옴표 안에 Apps Script 웹앱 주소(/exec 로 끝나는 주소)를 붙여 넣기
+     ============================================================= -->
+<script>
+  var API_URL = "https://script.google.com/macros/s/AKfycbwjCcyIC0rB8L3SP35rsibD-wAXzLxL1pzzoGXOvO87EGOesr_ut6mFL6U3lyU57O3w/exec";
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>TIMELINE</title>
+<meta name="theme-color" content="#2a112a">
+<!-- 다크 모드: 휴대폰 · 브라우저가 화면 색을 강제로 바꾸지 않게 -->
+<meta name="color-scheme" content="only dark">
+<!-- 딕스 스타일: 깎인 모서리 모양 (여기 숫자 · 색만 바꾸면 됨 · 나머지 색은 theme.css)
+     · BOX  = 테두리가 있는 판 → CSS 에서 border-image: var(--bx-이름)
+         [깎인 크기, 위쪽 색, 아래쪽 색, 테두리 색, 테두리 두께, 바깥 짙은 테 두께, 아래로 떨어지는 턱, 점선이면 1, 둥글림(없으면 ROUND)]
+     · CLIP = 테두리 없이 모서리만 깎는 크기 → CSS 에서 clip-path: var(--k크기) · 획만 그릴 때는 var(--kr크기) 얇게 · var(--kp크기) 사진용 -->
+<script>
+(function () {
+  var ROUND = .64;                                               // 깎인 모서리를 둥글리는 정도 (0 = 각지게)
+  var OL = "#2b0a26";                                            // 바깥 짙은 테 · 턱 색 (theme.css --ol 과 같게)
+  var BOX = {
+    panel: [15, "#673360", "#512750", "#9a5790", 1.6, 2, 3],      // 편집 창 · 사진 창
+    bar:   [14, "#673360", "#512750", "#9a5790", 1.6, 2, 3, 0, .3],      // 아래 메뉴 바 · 달력
+    sheet: [15, "#673360", "#512750", "#9a5790", 1.6, 2, 0],      // 일정 창 (아래 모서리는 화면 밖)
+    memo:  [8, "#ffeaf3", "#f4c9dc", "#fff6fa", 1.2, 1.5, 2],     // 메모지
+    memodone: [8, "#633159", "#4f2849", "#7d4274", 1.2, 1.5, 2],  // 끝난 메모
+    memonew: [8, "rgba(43,10,38,.34)", "rgba(43,10,38,.34)", "#8f4f86", 1.3, 0, 0],   // 빈 메모
+    card:  [13, "#5f2d58", "#4a2146", "#85467c", 1.6, 1.5, 3],    // 일정 카드
+    tmr:   [13, "#7b3a70", "#642c5e", "#b768a6", 1.6, 1.5, 3],    // 내일 카드
+    today: [13, "#cf4a87", "#7f3587", "#ff8fbf", 2, 2, 3],        // 오늘 카드
+    well:  [9, "#2a0f27", "#351731", "#6d3765", 1.3, 0, 0],       // 입력 칸 · 어두운 홈
+    on:    [9, "#5c2550", "#6a2b5b", "#ff6fa8", 2, 0, 0],         // 고른 칸 (핫핑크 테두리)
+    focus: [9, "#2a0f27", "#351731", "#ff6fa8", 1.8, 0, 0],         // 누른 입력 칸 · 고른 칸 (바탕은 그대로 · 테두리만)
+    off:   [9, "#4d2548", "#4d2548", "#6d3765", 1.3, 0, 0],       // 눌리지 않는 칸
+    toast: [10, "#43203f", "#331530", "#c26fae", 1.5, 1.5, 0],    // 알림
+    impbg: [8, "rgba(255,196,86,.17)", "rgba(196,112,255,.17)", "rgba(255,210,74,0)", 1.3, 0, 0],   // TIMELINE 중요 일정의 옅은 바탕
+    ev:    [8, "none", "none", "#c98abb", 1.3, 0, 0],             // 시간표 일정 칸의 획
+    evlive:[8, "none", "none", "#ffe0ec", 1.5, 0, 0],             // 진행 중
+    evpast:[8, "none", "none", "#4f2a4a", 1.2, 0, 0],             // 지난 일정
+    tbd:   [8, "none", "none", "#ff9cc4", 1.4, 0, 0, 1],      // 미정 (점선)
+    tbdm:  [6, "none", "none", "#d8709f", 1.3, 0, 0, 1],      // 미저장 메모 (점선)
+    tbdlv: [8, "none", "none", "#d3a6ff", 1.4, 0, 0, 1],      // 미정 · 특별한 날
+    tbdpast:[8,"none", "none", "#6b3a64", 1.4, 0, 0, 1],      // 미정 · 지난 일정
+    line:  [5, "none", "none", "#b98aae", 1.3, 0, 0],             // 작은 표시의 획 (ENDED)
+    linep: [5, "none", "none", "#7d4a74", 1.2, 0, 0],             // 지난 일정의 길이
+    lineg: [5, "none", "none", "#ffd24a", 1.2, 0, 0],             // 중요 일정의 길이
+    tag:   [3.6, "none", "none", "#b98aae", 1.2, 0, 0],           // TIMELINE 상태 글자의 획 (ENDED · TBD)
+    tagt:  [3.6, "rgba(43,10,38,.62)", "rgba(43,10,38,.62)", "rgba(211,154,194,.5)", 1.2, 0, 0],
+    tagw:  [3.6, "none", "none", "#f3cfe2", 1.2, 0, 0],
+    linew: [5, "none", "none", "#f3cfe2", 1.3, 0, 0]              // 오늘 카드 안의 작은 획
+  };
+  var CLIP = [3, 4, 5, 6, 7, 8, 10];
+  // ---------- 아래는 계산 (고칠 일 없음) ----------
+  function n2(v) { return String(Math.round(v * 100) / 100); }
+  function oct(x0, y0, x1, y1, c) { return [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]]; }
+  function near(a, b, d) { var l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] + (b[0] - a[0]) / l * d, a[1] + (b[1] - a[1]) / l * d]; }
+  function corners(P, d) { return P.map(function (p, i) { return [near(p, P[(i + 7) % 8], d), p, near(p, P[(i + 1) % 8], d)]; }); }
+  function path(P, c, r) { return corners(P, c * (r || ROUND) * .414).map(function (q, i) { return (i ? "L" : "M") + n2(q[0][0]) + " " + n2(q[0][1]) + "Q" + [q[1][0], q[1][1], q[2][0], q[2][1]].map(n2).join(" "); }).join("") + "Z"; }
+  var root = document.documentElement.style;
+  function uri(s) { return 'url("data:image/svg+xml,' + encodeURIComponent(s).replace(/'/g, "%27").replace(/\(/g, "%28").replace(/\)/g, "%29") + '")'; }
+  Object.keys(BOX).forEach(function (k) {
+    var b = BOX[k], c = b[0], w = b[4], ol = b[5], lip = b[6], out = ol + lip, S = b[7] ? w / 2 + c + 6.34 : Math.ceil(out + c + 3), N = 2 * S + 8, E = N - out, X = 4;   // out = 상자 밖으로 나가는 두께 · S = 모서리 한 칸
+    function o(i) { return path(oct(out + i, out + i, E - i, E - i, c - i * .586), Math.max(1, c - i * .586), b[8]); }
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + N * X + '" height="' + N * X + '" viewBox="0 0 ' + N + " " + N + '">';
+    if (b[1] !== "none") s += '<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + S + '" y2="' + (N - S) + '"><stop stop-color="' + b[1] + '"/><stop offset="1" stop-color="' + b[2] + '"/></linearGradient>';
+    if (lip) s += '<path transform="translate(0 ' + lip + ')" d="' + o(-ol) + '" fill="' + OL + '" fill-opacity=".6"/>';
+    if (ol) s += '<path d="' + o(-ol) + '" fill="' + OL + '"/>';
+    if (b[7]) {                                                  // 점선: 모서리는 이어진 사선 · 변은 8px 마다 한 칸 (늘이지 않고 되풀이)
+      // 조각 · 빈칸을 8px 마다 되풀이. 모서리 한 칸도 정확히 8px × 3 이 되게 잡아서 (S), 사선 위에도 똑같은 조각 하나가 올라감
+      var d = "", h = w / 2, y0 = S + 2.4, y1 = S + 5.6;
+      [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(function (a) {
+        function X(v) { return a[0] ? N - v : v; } function Y(v) { return a[1] ? N - v : v; }
+        var m = (c + 2 * h) / 2, q = 3.2 / 2 * Math.SQRT1_2, e0 = S - 5.6, e1 = S - 2.4;
+        d += "M" + X(h) + " " + Y(e0) + "V" + Y(e1) + "M" + X(e0) + " " + Y(h) + "H" + X(e1) + "M" + X(m - q) + " " + Y(m + q) + "L" + X(m + q) + " " + Y(m - q);
+      });
+      [h, N - h].forEach(function (y) { d += "M" + y0 + " " + y + "H" + y1 + "M" + y + " " + y0 + "V" + y1; });
+      s += '<path d="' + d + '" fill="none" stroke="' + b[3] + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    } else
+    s += '<path d="' + o(w / 2) + '" fill="' + (b[1] === "none" ? "none" : "url(#g)") + '" stroke="' + b[3] + '" stroke-width="' + w + '"/></svg>';
+    root.setProperty("--bx-" + k, uri(s) + " " + S * X + " fill / " + S + "px / " + out + "px " + (b[7] ? "round" : "stretch"));
+  });
+  // 버튼 입체감: 위쪽 밝은 빛 · 아래쪽 어두운 턱 · 얇은 테가 깎인 모서리를 따라 꺾임 → border-image: var(--bv크기) (바탕색 위에 얹음)
+  // 티켓 모양 일정 칸: 깎인 네 모서리 + 시간과 이름 사이(--stub) 위아래 V 홈
+  function ticket(i) {
+    var c = 8, v = 5, P = [];
+    corners(oct(i, i, 1000 - i, 1000 - i, c - i * .586), c * ROUND * .414).forEach(function (q, n) {
+      [0, .5, 1].forEach(function (t) { var u = 1 - t; P.push([0, 1].map(function (a) { var o = u * u * q[0][a] + 2 * u * t * q[1][a] + t * t * q[2][a]; return o > 500 ? "max(50%, calc(100% - " + n2(1000 - o) + "px))" : "min(50%, " + n2(o) + "px)"; }).join(" ")); });
+      var k = v + i * .414, X = function (o) { return "calc(var(--stub) " + (o < 0 ? "- " : "+ ") + n2(Math.abs(o)) + "px) "; };
+      if (n === 0) P.push(X(-k) + n2(i) + "px", X(0) + n2(v + i * 1.414) + "px", X(k) + n2(i) + "px");
+      if (n === 4) P.push(X(k) + "calc(100% - " + n2(i) + "px)", X(0) + "calc(100% - " + n2(v + i * 1.414) + "px)", X(-k) + "calc(100% - " + n2(i) + "px)");
+    });
+    P.push(P[0]); return P.join(", ");
+  }
+  // (v236) 핵심 일정 상자: 같은 티켓 모양, 홈 자리만 오른쪽에서 잼 (링크 버튼 앞 · d = 날짜 화면 · v = 사진 크게 보기)
+  [["d", 42], ["v", 38]].forEach(function (a) {
+    function at(i) { return ticket(i).replace(/var\(--stub\)/g, "100% - " + a[1] + "px"); }
+    root.setProperty("--tk" + a[0], "polygon(" + at(0) + ")"); root.setProperty("--tk" + a[0] + "r", "polygon(evenodd, " + at(0) + ", " + at(1.4) + ")");
+  });
+  root.setProperty("--tk", "polygon(" + ticket(0) + ")"); root.setProperty("--tkr", "polygon(evenodd, " + ticket(0) + ", " + ticket(1.6) + ")");
+  CLIP.forEach(function (c) {
+    var S = c + 5, N = 2 * S + 8, X = 4, d = path(oct(0, 0, N, N, c), c), hi = c < 7 ? 1.4 : 2, lo = c < 7 ? 1.6 : 2.8, B = '<path d="' + d + '" ';
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + N * X + '" height="' + N * X + '" viewBox="0 0 ' + N + " " + N + '"><clipPath id="c">' + B + '/></clipPath>' +
+      '<mask id="h"><path fill="#fff" d="M0 0H' + N + "V" + N + 'H0Z"/>' + B + 'transform="translate(0 ' + hi + ')"/></mask><mask id="l"><path fill="#fff" d="M0 0H' + N + "V" + N + 'H0Z"/>' + B + 'transform="translate(0 -' + lo + ')"/></mask>' +
+      '<g clip-path="url(#c)">' + B + 'fill="#fff" fill-opacity=".34" mask="url(#h)"/>' + B + 'fill="' + OL + '" fill-opacity=".34" mask="url(#l)"/>' + B + 'fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/></g></svg>';
+    root.setProperty("--bv" + c, uri(s) + " " + S * X + " fill / " + S + "px stretch");
+  });
+  CLIP.forEach(function (c) {
+    function poly(i, r) {
+      var P = [];
+      corners(oct(i, i, 1000 - i, 1000 - i, c - i * .586), c * (r || ROUND) * .414).forEach(function (q) { [0, .5, 1].forEach(function (t) { var u = 1 - t; P.push([0, 1].map(function (a) { return u * u * q[0][a] + 2 * u * t * q[1][a] + t * t * q[2][a]; })); }); });
+      P.push(P[0]);
+      return P.map(function (p) { return p.map(function (v) { return v > 500 ? "max(50%, calc(100% - " + n2(1000 - v) + "px))" : "min(50%, " + n2(v) + "px)"; }).join(" "); }).join(", ");
+    }
+    root.setProperty("--k" + c, "polygon(" + poly(0) + ")");
+    root.setProperty("--kr" + c, "polygon(evenodd, " + poly(0) + ", " + poly(1.6) + ")");
+    root.setProperty("--kp" + c, "polygon(evenodd, " + poly(0) + ", " + poly(2.2) + ")");
+    root.setProperty("--kl" + c, "polygon(evenodd, " + poly(2.2) + ", " + poly(3.2) + ")");       // 사진 획 안쪽의 가는 선
+  });
+})();
+</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TIMELINE">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css?v=239">
+<link rel="stylesheet" href="theme.css?v=239">
+</head>
+<body>
+  <header><div class="tabs" id="tabs"></div><div class="cal" id="cal"></div></header>
+  <main id="main"><div class="loading">LOADING…</div></main>
+  <!-- 넓은 화면: 앱을 왼쪽 · 오른쪽으로 옮기는 손잡이 -->
+  <button class="mvh l" id="mvL" aria-label="앱을 왼쪽으로"><span class="grip"></span><svg viewBox="0 0 22 18" width="22" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="2" width="8.5" height="14" rx="2.2"/><path d="M15.5 13.2h1.5"/><path d="M9 9H1.8M4.6 6.2L1.8 9l2.8 2.8"/></svg></button>
+  <button class="mvh r" id="mvR" aria-label="앱을 오른쪽으로"><span class="grip"></span><svg viewBox="0 0 22 18" width="22" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2" width="8.5" height="14" rx="2.2"/><path d="M5 13.2h1.5"/><path d="M13 9h7.2M17.4 6.2L20.2 9l-2.8 2.8"/></svg></button>
+
+  <!-- 일정 편집: 이름 → 종류 → [시작 날짜 | 시작 시간] → [종료 날짜 | 종료 시간] → 길이 버튼
+       날짜·시간 칸을 누르면 위에 달력 / 시간 휠 창이 열림 -->
+  <div class="sheetbg" id="sheetbg">
+    <!-- (v166) 일정 수정 중: 창 위에 고치는 일정을 표처럼 띄움 (일정 길이와 상관없이 늘 같은 크기) -->
+    <div class="edsrc" id="edSrc" aria-hidden="true"></div>
+    <div class="sheet esheet">
+      <div class="sheet-tint"></div>
+      <div class="eshead">
+        <h3 id="edTitle">일정 추가</h3>
+        <button class="esx" id="edClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      </div>
+      <input type="text" id="edName" class="ename" placeholder="일정 이름" autocomplete="off" enterkeyhint="done">
+      <div class="ex-lab">종류</div>
+      <div class="ex-seg" id="exKind"></div>
+      <div class="ex-lab">시간</div>
+      <div class="ex-row">
+        <div class="ex-pair" id="exStart"></div>
+        <span class="ex-arrow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        <div class="ex-end" id="exEnd"></div>
+      </div>
+      <div class="ex-lab">진행 시간<span class="ex-lenval" id="exLenVal"></span></div>
+      <div class="ex-slider" id="exLens"></div>
+      <div class="actions eactions">
+        <button class="b-save" id="edSave">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 날짜 / 시간 고르는 창 (일정 창 위에 뜸) -->
+  <div class="popbg" id="popbg">
+    <div class="pop">
+      <div class="pop-h"><span class="pop-t" id="popT">시작 날짜</span><span class="pop-tag" id="popTag"></span></div>
+      <div id="popDate"><div id="pkCal"></div></div>
+      <div id="popTime"><div class="wheel" id="pkWheel"></div></div>
+      <div class="actions pop-act">
+        <button class="b-cancel" id="popCancel">취소</button>
+        <button class="b-save" id="popOk">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메모 편집 -->
+  <div class="sheetbg" id="memobg">
+    <div class="sheet esheet">
+      <div class="sheet-tint"></div>
+      <div class="eshead">
+        <h3 id="mmTitle">메모 추가</h3>
+        <span class="esmod"><span class="esn" id="mmSub"></span><span class="ess" id="mmSs"></span></span>
+        <button class="esx" id="mmClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      </div>
+      <textarea id="mmText" class="etext" placeholder="메모를 적어 주세요"></textarea>
+      <div class="actions eactions">
+        <button class="b-save" id="mmSave">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- (v145) 핵심 일정 사진 크게 보기: 날짜 화면 위 핵심 일정 상자를 누르면 열림 -->
+  <div class="kvbg" id="kvbg" aria-hidden="true">
+    <div class="kv hide" id="kv" role="dialog" aria-modal="true" aria-labelledby="kvTitle">
+      <div class="kv-head">
+        <span class="kv-date" id="kvDate"></span>
+        <button class="kv-x" id="kvClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      </div>
+      <div class="kv-card">
+      <div class="kv-ph" id="kvPh"><i class="kv-blur" id="kvBlur"></i><img id="kvImg" alt=""><span class="kv-none" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-4.6-4.6L8 19"/></svg></span></div>
+      <div class="kv-info">
+        <div class="kv-title" id="kvTitle"></div>
+        <div class="kv-side">
+          <span class="kv-dd bng" id="kvDd"></span>
+          <a class="kv-link" id="kvLink" target="_blank" rel="noopener" aria-label="링크 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></a>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- (v154) 저장 막대: 일정 · 메모 변경을 모아 두었다가 한 번에 시트에 저장 (저장 안 된 변경이 있을 때만 보임) -->
+  <div class="savebar" id="savebar" role="status" aria-live="polite">
+    <div class="sb-list" id="sbList"></div>
+    <div class="sb-row">
+      <button class="sb-head" id="sbHead" type="button" aria-expanded="false" aria-controls="sbList"><span class="sb-t" id="sbT"></span><span class="sb-cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5l6 8.5H6z"/></svg></span></button>
+      <button class="sb-undo" id="sbUndo" type="button">취소</button>
+      <button class="sb-save" id="sbSave" type="button"><i class="sb-spin"></i><span>저장</span></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="keybg" id="keybg">
+    <div class="keybox">
+      <img src="icon-192.png" alt="">
+      <b id="keyT">앱 키를 넣어 주세요</b>
+      <p id="keyP">구글 시트 메뉴 <strong>[RUNDOWN] → 앱 키 보기</strong>에<br>나오는 키를 복사해서 붙여 넣으세요.</p>
+      <input id="keyIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="앱 키 32자리">
+      <button id="keyOk">시작하기</button>
+      <div class="kerr" id="keyErr"></div>
+    </div>
+  </div>
+
+<script src="fx.js?v=239"></script>
+<script src="app.js?v=239"></script>
+</body>
+</html>
