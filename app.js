@@ -699,7 +699,6 @@ function renderCal() {
   el.innerHTML = h;
   fixDigits(el);
   calSheet();
-  if (el.querySelector(".mline")) mlineCover(el.querySelector(".mline"), 0);
   // 달마다 주 수(4~6줄)가 달라서 → 달력 높이를 지금 달에 맞춰 부드럽게 늘이고 줄임
   var vp = el.querySelector(".cal-vp"), cur = el.querySelectorAll(".cal-page")[1];
   if (vp && cur) {
@@ -908,7 +907,7 @@ function calGridHtml(pg, tk, isCur) {
   //  · 기존 5줄 · 달력 높이는 그대로. 나누는 선이 칸을 감싸 내려온 주머니 모양 (style.css .cal-ext)
   //  · (v238) 모양 전체가 이 페이지에 들어 있어서, 달을 넘기는 동안에도 달력과 함께 바로 따라 들어옴
   var over = Object.keys(fk.fold);
-  if (over.length) { h += '</div><div class="cal-grid cal-ext x' + over.length + '" style="--xn:' + over.length + '"><i class="xfl"></i><i class="xln"></i>'; over.forEach(function (i) { cell(fk.fold[i], -1); }); }
+  if (over.length) { h += '</div><div class="cal-grid cal-ext x' + over.length + '" style="--xn:' + over.length + '"><i class="xsh"></i><i class="xfl"></i><i class="xln"></i>'; over.forEach(function (i) { cell(fk.fold[i], -1); }); }
   return h + "</div></div>";
 }
 
@@ -952,17 +951,6 @@ function mlineShift(dx, ms) {
   tr.style.transition = ms ? "transform " + ms + "ms cubic-bezier(.2, .8, .2, 1)" : "none";
   tr.style.transform = "translateX(" + dx + "px)";
   tr.querySelectorAll(".ms").forEach(function (st) { var hit = +st.getAttribute("data-i") === k; st.classList.toggle("on", hit); });
-  mlineCover(ml, k);
-}
-// (v239) 덧붙은 칸(30 · 31)의 주머니에 걸리는 역은 숨김 (선만 주머니까지 이어짐 → 잘린 역 이름이 남지 않음)
-//  · k = 지금 가운데에 온 역 → 넘기는 도중 절반을 지날 때 부드럽게 바뀜
-function mlineCover(ml, k) {
-  var to = Math.max(0, (state.calPage || 0) + k), n = Object.keys(calFoldKeys(to).fold).length;
-  var w = ml.clientWidth, edge = n ? 4 + n * ((w - 26) / 7 + 3) : -99;       // 주머니 오른쪽 끝 (style.css .cal-ext 의 --xw 와 같은 셈)
-  ml.querySelectorAll(".ms").forEach(function (st) {
-    var half = +st.querySelector("span:last-child").textContent.replace(/\D/g, "") > 9 ? 14 : 11;   // 역 이름 너비의 절반 (두 자리 달 · 한 자리 달)
-    st.classList.toggle("cov", w / 2 + (+st.getAttribute("data-i") - k) * MS_GAP - half < edge);
-  });
 }
 // 그 페이지(달)로 넘어감 — 한 칸이면 옆 달이 들어오고, 여러 칸이면 옆 칸에 그 달을 미리 그려 두고 한 번에 넘어감
 //  · 달 줄도 넘어가는 칸 수만큼 달력과 같은 속도로 미끄러짐
@@ -1606,7 +1594,7 @@ function photoKey(img) {
 // 글꼴이 늦게 내려와 글자 폭이 바뀌면 테두리 빛 · 위 날짜 칩 자리를 다시 잼 (한 프레임에 한 번)
 function refit() {
   if (refit._r) return;
-  refit._r = requestAnimationFrame(function () { refit._r = 0; ringCards(); measureHero(); calSheet(true); if ($("cal").querySelector(".mline") && !state.mlDrag && !state.calAnim) mlineCover($("cal").querySelector(".mline"), 0); });
+  refit._r = requestAnimationFrame(function () { refit._r = 0; ringCards(); measureHero(); calSheet(true); });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refit);
