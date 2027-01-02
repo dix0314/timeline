@@ -2719,7 +2719,12 @@ $("main").addEventListener("click", function (e) {
   var kvBox = e.target.closest(".daykey[data-kv]");
   if (kvBox) { openKeyView(Number(kvBox.getAttribute("data-kv")), kvBox); return; }   // (v145) 핵심 일정 → 사진 크게 보기
   var open = e.target.closest("[data-open]");
-  if (open) { selectView(open.getAttribute("data-open")); return; }
+  if (open) {
+    var ok = open.getAttribute("data-open");
+    if (open.classList.contains("evrow") && isDayKey(ok)) state.calPage = calPageOf(ok);   // (v242) MORE KEY EVENTS 로 이동: 달력도 그 날짜가 있는 달로 맞춰 둠
+    selectView(ok);
+    return;
+  }
   var mini = e.target.closest(".mini");
   if (mini) {                                                  // 날짜 옆 칩: 핵심 일정 → 맨 위로 / 메모 · +N → 메모 자리로 (메모를 바로 열지 않음)
     if (mini.classList.contains("mk")) fastScrollTop();

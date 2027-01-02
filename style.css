@@ -1239,7 +1239,7 @@ img.thumb.fresh { animation: thIn .45s ease both; }
    · .xsh = 칸 오른쪽의 짧은 그림자 (12px) · 밑의 역 · 선은 숨기지 않고 유리 너머로 옅게 이어져 보임 (v240)
    · 모두 달력 페이지 안에 있어서 넘기는 동안에도 같이 움직임 */
 .cal-page { position: relative; }
-.cal-ext { position: absolute; left: 0; right: 0; top: calc(100% + 4px); --xw: calc(var(--xn) * ((100% - 18px) / 7 + 3px) + 6px); }
+.cal-ext { position: absolute; left: 0; right: 0; top: calc(100% + 4px); --xw: calc(var(--xn) * ((100% - 18px) / 7 + 3px) + 10px); }   /* 고른 칸의 왼쪽 · 오른쪽 여백이 같게 */
 .cal-ext > i { position: absolute; left: -4px; top: 0; width: var(--xw); height: 51px; pointer-events: none; }
 .cal-ext > .xfl { -webkit-clip-path: polygon(0px 0px, 0px calc(100% - 7px), 7px 100%, calc(100% - 12px) 100%, calc(100% - 5px) calc(100% - 7px), calc(100% - 5px) 5px, 100% 0px); clip-path: polygon(0px 0px, 0px calc(100% - 7px), 7px 100%, calc(100% - 12px) 100%, calc(100% - 5px) calc(100% - 7px), calc(100% - 5px) 5px, 100% 0px); }
 .cal-ext > .xln { -webkit-clip-path: polygon(0px 0px, 0px calc(100% - 7px), 7px 100%, calc(100% - 12px) 100%, calc(100% - 5px) calc(100% - 7px), calc(100% - 5px) 5px, 100% 0px, calc(100% - 1.69px) 0px, calc(100% - 6.2px) 4.51px, calc(100% - 6.2px) calc(100% - 7.49px), calc(100% - 12.49px) calc(100% - 1.2px), 7.49px calc(100% - 1.2px), 1.2px calc(100% - 7.49px), 1.2px 0px); clip-path: polygon(0px 0px, 0px calc(100% - 7px), 7px 100%, calc(100% - 12px) 100%, calc(100% - 5px) calc(100% - 7px), calc(100% - 5px) 5px, 100% 0px, calc(100% - 1.69px) 0px, calc(100% - 6.2px) 4.51px, calc(100% - 6.2px) calc(100% - 7.49px), calc(100% - 12.49px) calc(100% - 1.2px), 7.49px calc(100% - 1.2px), 1.2px calc(100% - 7.49px), 1.2px 0px); }
