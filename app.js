@@ -907,7 +907,7 @@ function calGridHtml(pg, tk, isCur) {
   //  · 기존 5줄 · 달력 높이는 그대로. 나누는 선이 칸을 감싸 내려온 주머니 모양 (style.css .cal-ext)
   //  · (v238) 모양 전체가 이 페이지에 들어 있어서, 달을 넘기는 동안에도 달력과 함께 바로 따라 들어옴
   var over = Object.keys(fk.fold);
-  if (over.length) { h += '</div><div class="cal-grid cal-ext x' + over.length + '" style="--xn:' + over.length + '"><i class="xsh"></i><i class="xfl"></i><i class="xln"></i>'; over.forEach(function (i) { cell(fk.fold[i], -1); }); }
+  if (over.length) { h += '</div><div class="cal-grid cal-ext x' + over.length + '" style="--xn:' + over.length + '"><i class="xsh"></i><i class="xgl"></i><i class="xfl"></i><i class="xln"></i>'; over.forEach(function (i) { cell(fk.fold[i], -1); }); }
   return h + "</div></div>";
 }
 
