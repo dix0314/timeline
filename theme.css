@@ -130,8 +130,8 @@ html.dix .dwait.sv { color: #ff8fb0; }
 html.dix .det.saving .dt::after { background: var(--ol); color: #ff8fb0; }
 html.dix .det.live:not(.saving) .dt::after { text-shadow: none; }
 html.dix .daycard.today .det.next:not(.saving):not(.m-tbd) .dt::after, html.dix .daycard .det.nxt:not(.saving):not(.m-tbd) .dt::after {
-  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 5px, rgba(255, 255, 255, .3) 5px 8px, rgba(255, 255, 255, 0) 8px 12px) 0 0 / 24px 100%, linear-gradient(180deg, #c497f7, #974af0);
-  color: var(--ol); text-shadow: none; }
+  background: repeating-linear-gradient(120deg, rgba(255, 255, 255, .28) 0 5.196px, transparent 5.196px 10.392px) 0 0 / 24px 100%, linear-gradient(180deg, #bfe0b0, #86b886);   /* (v245) 민트 연두 · 사선 간격은 가로 12px 이라 24px 씩 흘러도 이음새가 없음 */
+  color: #1c3524; text-shadow: none; }
 html.dix .det.done:not(.saving) .dt::after { color: #c47db1; text-shadow: none; }
 html.dix .daycard.today .det.done:not(.saving) .dt::after { color: rgba(255, 255, 255, .7); }
 html.dix .det.m-tbd:not(.done):not(.live):not(.saving) .dt::after { background: transparent; text-shadow: none; }
